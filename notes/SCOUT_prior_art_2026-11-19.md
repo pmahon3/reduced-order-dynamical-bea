@@ -1,0 +1,21 @@
+# Hostile prior-art scout on core.tex (sonnet, 2026-11-19)
+
+Scope: C1–C9 of `prior_art_targets.md` as numbered in the brief. The scout read abstracts, snippets and secondary summaries only;
+no verdict rests on a theorem read in full. Owners named are the owner's *topic*, not a verified statement number.
+
+| # | claim | verdict | nearest owners (verified DOI where given) |
+|---|---|---|---|
+| C1 | Prop 2, identified ⇔ factors through ρ; constant-rank local form | **OWNED, textbook** | Chis–Banga–Balsa-Canto 2011 (PLoS ONE 6:e27755); "identifiable functions of parameters" (arXiv 2507.04496 review); Catchpole–Morgan 1997 Biometrika 84:187, DOI 10.1093/biomet/84.1.187 (derivative-matrix rank, estimable combinations f(θ)); Rothenberg 1971. Exact "Dg kills ker Dρ under constant rank" wording not found: folklore. |
+| C2 | Prop 3, stacked rank across conditions + constraints, for a functional | **PARTLY OWNED** | Rothenberg 1971 constraint theorem (statement not checked); Catchpole–Morgan derivative matrix = stacked form; Chis 2011 / Villaverde–Banga multi-experiment; functional row-span = estimability (Bose 1944). Packaging unconfirmed. |
+| C3 | Fisher = Dρᵀ I_C Dρ + O(ε); sloppy = ker Dρ | **PARTLY OWNED** | reparametrisation rule (Lehmann–Casella); Machta 2013 Science 342:604, DOI 10.1126/science.1238723; Transtrum 2015 JCP 143:010901 §IV ("parameters of the reduced model … combinations of parameters in the original model"); Quinn 2022 review. Centre-manifold form with explicit O(ε) not found. |
+| C4 | two-part leak; info about fast rate ∝ T/γ⁴, concentrated where slow flow fast | **PARTLY OWNED / application not found** | GSPT (Fenichel, Tikhonov, Vasil'eva); Pavliotis–Stuart 2007 JSP, DOI 10.1007/s10955-007-9300-6 (homogenised coefficients, subsampling); Papavasiliou–Pavliotis–Stuart 2009 (arXiv 0806.3248); Papanicolaou–Spiliopoulos, DOI 10.1137/140952648 (reduced-likelihood MLE with hidden fast process: nearest owner, theorems unread); Kutoyants (Girsanov Fisher info, standard). |
+| C5 | BEA reading: κ = ∞ along fibre; BEA paired with identification | **NOT FOUND** | searches returned only identifiability/sloppiness papers (arXiv 1403.1417, 1602.05135, 1607.07705). GAP: Chis et al. 2016 Math. Biosci. "On the relationship between sloppiness and identifiability" not retrieved. Corless–Fillion / Fillion–Corless / Fillion–Moir not opened. |
+| C6 | robustness = prediction about ker Dρ | **PARTLY OWNED** | Daniels et al. 2008 COB 19:389 (sloppiness → robustness via neutral subspace); Gutenkunst 2007 DOI 10.1371/journal.pcbi.0030189; Transtrum 2015 §I compensation. Synergetics perturbation test: not found. |
+| C7 | (∂_v E B)² ≤ Var(B) I[v,v] | **OWNED, textbook** | Cramér–Rao / Hammersley–Chapman–Robbins; Lehmann–Casella ch. 2; Cover–Thomas. |
+| C8 | Ψ_d factors through ρ ⇔ reduced model causally sufficient for d | **PARTLY OWNED** | Rubenstein et al. 2017 UAI (arXiv 1707.00819) exact transformations agreeing on interventions; Beckers–Halpern 2019 (arXiv 1812.03789); Beckers–Eberhardt–Halpern approximate abstraction (arXiv 1906.11583) ≈ "up to the leak"; Chalupka–Perona–Eberhardt causal coarsening (arXiv 1412.2309, 1512.07942). Parametric slow–fast form / Fisher-kernel link not found. |
+| C9 | Conjecture: entropic part slow-measurable, frenetic not unless (L−L*)V slaved | **NOT FOUND, heavily adjacent → UNCLEAR** | Basu–Helden–Krüger PRL 2018 (arXiv 1707.00932) coarse-grained response theory (bath in equilibrium); Basu–Maes frenesy overview (arXiv 1507.01228); Müller–Basu–Sollich–Krüger 2020; Wouters–Lucarini (arXiv 1208.3080, 1110.6113) + Lucarini–Wouters 2017 J. Phys. A: Ruelle response + Mori–Zwanzig, response of reduced dynamics (nonequilibrium not covered, they say); Zhu–Lei–Kim arXiv 2104.05222 (second FDT in NESS via MZ); Harada–Sasa 2005 DOI 10.1103/PhysRevLett.95.130602; Seifert–Speck 2010 DOI 10.1209/0295-5075/89/10007. **Must read before any claim: Wouters–Lucarini; Basu–Helden–Krüger.** |
+
+Other verified DOIs: Crooks 2007 PRL 99:100602, DOI 10.1103/PhysRevLett.99.100602. Ruppeiner 1995 RMP 67:605 (journal DOI unconfirmed).
+
+Most likely misses (scout's own words): Chis et al. 2016 for C5/C6; the Rothenberg constraint theorem for C2.
+Access: WebSearch + WebFetch of arXiv/ar5iv/publisher pages; no logins, CAPTCHAs or paywalls hit; nothing downloaded.
