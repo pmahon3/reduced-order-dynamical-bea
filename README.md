@@ -1,7 +1,7 @@
 # Identification through a reduction (domain-free core)
 
 Context file for this folder. Compass area: `inn-science` (`~/Compass/areas/inn-science/STATUS.md`).
-Created 2026-11-19 by splitting the SFM theory essay (`../critique-fousek2024-sfm/essay/v4_theory/`, v4) into a
+Created 2026-11-19 by splitting the SFM theory essay (`~/Research/Neuroscience/critique-fousek2024-sfm/essay/v4_theory/`, v4) into a
 domain-free core (here) and a domain application (there, to be resumed after this is audited).
 
 ## What this is
@@ -21,7 +21,7 @@ Results (all assembled from known pieces, ⟦HAND⟧, referee-checked 2026-11-19
   integrable). Still hand: constant-rank local forms of Props 2–3; the §3.3 order-of-magnitude heuristic; the leak.
 - Prop 2: identified algebra 𝒜_ρ = {g′∘ρ}; g identified iff g ∈ 𝒜_ρ (Λ injective); local form needs constant rank of Dρ and [Dρ; Dg].
 - Prop 3: rank condition across conditions ρ_k and constraints h: Dg ∈ rowspan[Dρ_1;…;Dρ_K; Dh] on a neighbourhood, each I_{𝒞,k} nonsingular.
-- Finite-sample resolution: leak block of Fisher information grows as O(Tε²); in the small case I_γ ≈ (T/σ²γ⁴)E[(2abx²ẋ₀+abσ²x)²], concentrated where the slow flow is fast; T ≳ σ²/β_v² heuristic.
+- Finite-sample resolution (corrected 2026-11-20, see the dated entry): blocks I_𝒞, εC, ε²L; kernel block of the inverse is (Tε²)⁻¹(L − C I_𝒞⁻¹Cᵀ)⁻¹; in the small case the γγ entry is (T/σ²γ⁴)E[(2abx²ẋ₀+3abσ²x)²/(1+2abx²/γ)²] and the usable part is 7.5% of it at γ = 10. (The T ≳ σ²/β_v² inequality was cut 2026-11-20 as a special case of the bound.)
 - Small case worked throughout: ẋ = ε₀x − bxy, ẏ = −γ(y − ax²); ρ = (ε₀, ab); first-order speed correction ẋ = ẋ₀(1 + 2abx²/γ).
 - **2026-11-19 late: §4 rewritten around a PAIR OF FAMILIES, not two metrics.** Correction: a gap defined via the
   response of *recorded* observables is empty by Cauchy–Schwarz on the score (eq:cramerrao). Now: Ψ_obs (record) vs
@@ -317,6 +317,125 @@ in the paper: the constant-rank local forms (Props 2–3, Cor. 2) and the §3.3 
   commit, so the files remain untracked. Commands left for the user (see chat).
 - Next (user): a prose and sentence-structure reduction pass over the whole paper.
 
+## Lean receipts (where they live)
+The machine-checked lemmas cited in the paper's footnotes are in the maths repo, not this folder:
+`~/Research/Mathematics/Resolvent_Framework/formalization/QuerySystem/QuerySystem/{IdentifiedAlgebra,ReductionExamples}.lean`,
+branch `lean-identification-through-reduction`, commit 01bbfc9 (pushed 2026-11-20): 29 theorems. Two more added later the
+same day and NOT yet committed (`leaky_condition_number`, `leaky_condition_number_limit`): 31 theorems, no sorry; axioms
+propext, Classical.choice, Quot.sound. Build: `lake build QuerySystem.ReductionExamples` (needs elan on PATH).
+
+## 2026-11-20, prose and sentence-structure pass (three passes; backup `paper/core_before_prosepass.tex.bak`)
+- Running prose (outside displays, theorem/proof/example environments and footnotes), Opening excluded: 4440 → 3808
+  words, −14% (target was 15–20%). By section: §1 −14%, §2 −13%, §3 −12%, §4 −17%, §5 −17%, Limits 0, Conclusion −15%.
+  All text including examples, proofs and footnotes: −7%. Sentences: mean 16 words, none over 35 (before: 14 over 35).
+- Method that worked: sentence compression gave ≈6%; lists and footnoted owner lists ≈4%; the rest came from removing
+  duplicated statements and leaving each at one home (Machta → §2.6; "enough record resolves the fibre" → §3.3; the
+  hand-off to the second family → §4 opening; admissible-set clause and "open beyond the linear class" → §5.2/§5.3;
+  §2.9's restatement of §2.5–2.7; §5.3's restatement of the §5 opening).
+- Corrections found on the way: Prop 1's proof used an undefined group element (now one line: the laws coincide at
+  ε = 0); §4.2 misdescribed Baiesi–Maes–Wynants eq. (13) (now: Kubo form minus the (L − L*) term, as in their PDF);
+  §4.7 carried the stale pair (Dρ, D_θh) from the withdrawn conjecture; the Petrie citation attributed §6.1 to Petrie
+  instead of Allman–Matias–Rhodes; three displays ended in a comma before a new sentence (repaired by continuing the
+  sentence). §2.7 now states Proposition 1 before its example, matching the pattern of §4.
+
+- Opening pass (same day, backup `paper/core_before_openingpass2.tex.bak`): 586 → 530 words (−10%; I had said ≈12%),
+  prose commas 4 → 4, sentences over 30 words 4 → 1 (the closing semicolon list), mean 18.2 → 15.9 words. Two sentences
+  moved out to their homes: interventions stated in a hidden chart (§3.5, Prop 4) and "a record cannot tell a reversible
+  model from its fibre mates" (§5.2 Remark). Owners line now reads causal inference, econometrics and climate science,
+  matching §4.1. First draft of this pass doubled the commas; caught by the count and reverted to semicolon lists.
+
+- 2026-11-20, status check of §5.3 (user: "where are we at with this"). Validated by `notes/check_willems_set.py`: in the
+  base point's normal form (same F, same output map) C's α–δ mate is a DIFFERENT state covariance Q satisfying Willems'
+  conditions (Q22 0.806 vs 0.306; noise there is correlated, off-diagonal 0.5; the mate's "push on x" enters along (1, 0.5));
+  the hidden rescaling maps to the SAME Q. Found overstated: "both class-specific items settled for linear Gaussian" —
+  the push-response classification is done in two dimensions only. Proposed to the user, NOT applied: scope that sentence;
+  and a reading for the nonlinear class (unvalidated): exact gaps need Gaussianity or exact blindness; with a leak the gap
+  becomes a ratio of orders, response O(1) against record O(ε), i.e. the generalised eigenvalues of I_d relative to I_obs
+  on content directions (infinite at ε = 0, ~ε⁻² with the leak). Worked instance by the conjectured expansion: A with a
+  noisy fast sector, covariant force on y: response coefficient b√(β/k) at O(1), record sees b²/(βkγ) at O(ε).
+
+- **2026-11-20 (late): §3.3's block form corrected; the condition-number batch closed as OWNED; the reading in the entry
+  above withdrawn as a class statement.** User: "proceed with 1 and 2". Record: `notes/condition_number.md`.
+  1. *Correction.* eq:blocks omitted the cross block. Now `I_T = T[[I_𝒞, εCᵀ],[εC, ε²L]]`, `C = E[ℓ sᵀ]`; the kernel block
+     of the inverse is exactly `(Tε²)⁻¹ L_⊥⁻¹`, `L_⊥ = L − C I_𝒞⁻¹ Cᵀ` (new eq:efficient), and a target has the bound
+     `Var ĝ ≥ c_g²/(ε²T)` (new eq:leakrate) with three cases: in the algebra; resolved once ε√T is large; or the leak only
+     shifts the reduced coefficients and nothing is resolved at this order. Dependents updated: Opening ("at best large"),
+     §2.8, §3.3 (text, Example A's second bullet, the B and C lines), the caption of the leak figure, the §4 table row,
+     Limits, Conclusion. In A the usable drift information about γ is 7.5% of the old display at γ = 10 (14% at γ = 80)
+     and 40% of it lies between the wells against 6%. NOT changed: panel (b) of `fig_leak.pdf` still draws the diagonal
+     entry (the caption now says so). Proposal to the user: overlay the efficient density.
+  2. *Reading withdrawn.* "In the nonlinear slow–fast class the gap becomes a ratio of orders" is false as a class
+     statement: §4.5's Example C as a fast sector is an exact gap at every separation. What the batch gives is a
+     discriminating condition: `L_⊥` positive on the content direction (A with a noisy fast sector: response O(1), record
+     information O(1/γ²)) or zero at every order (C as a fast sector). §5.3 now says both outcomes occur in the open class.
+  3. *Ownership: every general piece is owned* (table in the notes; PDFs in `notes/literature/`, each in its own folder).
+     Andrews–Cheng 2012 Table I and Thm 3.2 (read in Cowles DP 1773R): the regimes in ε√T. Transtrum–Hart–Qiu
+     arXiv:1409.6203 §II: structural vs practical in Fisher terms; one parameter space, different metrics per experiment.
+     Transtrum–Qiu arXiv:1509.06278: reductions as limits where the Fisher information is singular, equilibrium and
+     quasi-steady-state approximations as cases, "limited predictive power for experiments that manipulate microscopic
+     control knobs". Kreutz–Raue–Timmer arXiv:1107.0013: identifiability of a prediction under a new stimulation.
+     Chis–Banga–Balsa-Canto arXiv:1403.1417 (resolves the §2.8 check). Raue et al. 2009 unread. Transtrum–Qiu and
+     Transtrum–Hart–Qiu are now cited in §2.6, §3.2 and §4.1 as nearer owners of the frame than Machta et al.
+  4. *Gates.* L and L′ (block algebra; the first tested a wrong block form, which is how the correction was found);
+     A (Monte Carlo density with a noisy fast sector: formula best of five at γ = 10, 30); K (bound ∝ γ in the effective
+     model; forced by c entering as c²/γ, so its constant stays out of the paper); E (efficient vs diagonal); C (forced:
+     rank 4, target has a null-space component); V and V′ (variance of increments in the full system carries the
+     fast-noise term at 0.95 ± 0.02 and 1.04 ± 0.03 of the formula at Δ = 0.2; my point prediction of a shortfall failed;
+     the two-correction explanation then passed a registered test at Δ = 0.1 and 0.4: 0.78 and 1.06).
+     One bug found and fixed the same day (shares of the density; found by comparing with the figure).
+     After a second review: the inverse in eq:efficient is taken on the range of L_⊥ (changes of hidden coordinates have
+     no leak at all); the ε² scaling for γ holds per unit of log γ; §2.8's "approximate for ε > 0" scoped the same way.
+     NOT validated: any estimator-level rate on the full system; the fine-sampling rate (hand estimate only).
+  5. *Lean.* `leaky_condition_number`, `leaky_condition_number_limit` added (31 theorems, no sorry); uncommitted in the
+     maths repo, branch `lean-identification-through-reduction`.
+  6. *Size.* 23 pages (was 21); detex word count 8845 → 9805 (+11%, footnotes and captions included). Backups `core_before_condnum.tex.bak`, `core_before_blockfix.tex.bak`.
+     Duplicate candidate flagged, not cut: eq:samplecomplexity is now the one-statistic case of eq:leakrate.
+- **2026-11-20 (later still): the two proposed edits made** (user: "alright make those edits and ill take a look").
+  (a) Leak figure, panel (b): the efficient density ∝ r²π/D is overlaid (solid blue), the diagonal entry kept dashed;
+  x-range widened from ±1.6 to ±2 so both densities are shown whole; the script asserts the 7.5% ratio the text quotes;
+  the other computed figure is pixel-identical. Caption updated. Old figure: `paper/fig_leak_before_overlay.pdf.bak`.
+  (b) eq:samplecomplexity cut from §3.3 with its two satellite sentences and the footnote citing
+  `sample_complexity_iff` (the Lean lemma stays in the file, no longer cited); one linking sentence to §2.8 kept.
+  Backup `paper/core_before_overlay_and_cut.tex.bak`. 23 pages; detex words 9773.
+  NEXT (user): an estimator run on the tower. Plan, registered predictions and outcomes: `notes/estimator_plan.md`;
+  script `notes/estimator_run.py`; cells `notes/estimator_cells.json`; tower folder `C:\Users\pmahon\itr_estimator`.
+
+- **2026-11-20 (night): estimator run on the tower, IN PROGRESS when this was written.** User: "tower is available on
+  pmahon@tower.local". Everything is in `notes/estimator_plan.md` (plan, registered predictions, outcomes so far).
+  1. Exact discrete-sampling information of the effective model (laptop): the bound on u = c² grows as γ at every sampling
+     interval; κ_u/γ about 0.9–1.3 at Δ = 0.2. Gate K's small-Δ constant overstated the information. Not anticipated:
+     the spread of û is almost entirely the spread of the time-scale ratio, since u = w/η (hand check).
+  2. Estimator: maximum likelihood of the effective equation as a birth–death chain, optimiser in w = ηu, two grids
+     (401, 801) with Richardson extrapolation. Known-answer cells on the tower: V_chain PASS; V_fine FAIL (+4.5% bias in
+     û from the 401-point grid alone, an order-h² error) which led to the two-grid estimator; V_fine2 PASS.
+  3. New simulator (symmetric splitting) checked against Gate V locally: slope 0.955 ± 0.018 against 0.951 ± 0.018.
+  4. Full-system cells F15, F30, F30h, W30, W30m, W60, F60, F120 launched 23:27 tower time, 860 replicates, ten
+     workers at below-normal priority, about 3.7 hours. Nothing installed on the tower. Folder
+     `C:\Users\pmahon\itr_estimator`. Stop: `ssh pmahon@tower.local "powershell -NoProfile -ExecutionPolicy Bypass -File itr_estimator\kill_run.ps1"`.
+     Status: same with `status.ps1`. The run checkpoints every replicate and resumes with `launch.ps1`.
+  5. To analyse: `scp pmahon@tower.local:itr_estimator/results.jsonl notes/estimator_results/` then
+     `python3 notes/estimator_analyse.py notes/estimator_cells.json notes/estimator_results/results.jsonl`.
+     Read F30 against F30h (time step) first. No F or W row had been read when this was written.
+  6. Owner found for the sampling-interval caveat: Pavliotis–Stuart 2007 (arXiv:math/0603668). Offered to the user as a
+     citation for §4.5; not in the paper.
+
+- **2026-11-21: estimator run FINISHED (tower, 860 replicates, 2.9 h). Full record `notes/estimator_plan.md`, last
+  section; raw analysis `notes/estimator_results/analysis_2026-11-21.txt`.**
+  - Lead: my hand prediction of the bias was WRONG IN SIGN at short sampling intervals. At Δ = 0.2 the fitted reduced
+    model overestimates c² at every γ (+17% at γ = 120, a factor 4.5 at γ = 15). Registered criteria failed: spread at
+    Δ = 0.2, slope at Δ = 0.2, B1, B2 (sign), B4, and the weak-regime conjunction at γ = 60. Passed: known-answer cells
+    (after the two-grid fix), time step, spread at Δ = 0.5, B3, weak regime at γ = 30.
+  - At Δ = 0.5 (singled out after the fact; the registered spread criterion covered all Δ ≥ 0.2 and failed) this
+    estimator's spread is 0.82–1.15 of the exact bound at all four γ; bias there for γ ≥ 30 is not resolved from zero.
+  - Post-hoc (descriptive): the bias in c² is accounted for by the bias in the estimated time-scale ratio (η̂/η =
+    0.31 … 0.92 at Δ = 0.2); the variance-matching formula with the observed η̂ gives û within 6% for γ ≥ 30 and
+    within 5–15% at γ = 15.
+  - Paper edited later the same day on the user's word: §4.5 (product sentence, sampling rider with Pavliotis–Stuart,
+    measured statements, footnote with constants, standard errors and the time-step check) and one sentence in Limits.
+    The headline is anchored on γ = 60 (+27% ± 2% at γΔ = 12). Backup `paper/core_before_estimator_edits.tex.bak`.
+  - Second tower batch declared and registered in the plan (time-step cells at γ = 60 and 120; a map of bias and
+    spread against the sampling interval at γ = 30 and 60). Analysis script `notes/estimator_analyse2.py`.
+
 ## Status and next steps
 1. SEED (2026-11-19): text derived from v4 §3–5 with neuro stripped; every sentence a draft; 3 residual domain mentions kept deliberately as examples (Haken/Jirsa as "a theory that counts the many-to-one a virtue").
 2. NEXT: hostile cross-field prior-art pass (sonnet scout + opus audit) aimed at (a) the identified-algebra framing vs structural identifiability / sloppy-models (Transtrum–Machta–Sethna; Chis et al.; Rothenberg), (b) the BEA reading of reductions (Corless–Fillion; Fillion–Moir), (c) the FDT-gap statement (Crooks 2007; Harada–Sasa 2005; Ruppeiner; Lynn et al. 2021 for the nonequilibrium-brain measurement). Expected: (a),(b) owned or framework-level; (c) is the only candidate for a new statement.
@@ -326,3 +445,366 @@ in the paper: the constant-rank local forms (Props 2–3, Cor. 2) and the §3.3 
 - Nothing shared outside until the user has rewritten it in their own words.
 - ⟦HAND⟧ marks hand proofs; \CHECK{} marks unverified sources/quotations; no invented DOIs (unverified bib entries carry `note = {details unverified}` until a scout confirms).
 - One heavy job at a time; timeouts; ≲2 GB (compute rules from the SFM folder apply if any numerics are run here).
+
+- 2026-11-21, second tower batch (8821 s): all registered tests pass (time step at γ = 60, 120; replication; bias map
+  over eight sampling intervals). CORRECTION made in §4.5: the bias at Δ = 0.5 is −4.3% ± 1.0% at γ = 30, not "unresolved
+  from zero". Map result (+10% crossing at Δ ≈ 0.35 and 0.30 for γ = 30, 60) is a proposal, not in the paper.
+- 2026-11-21, prior-art pass on the projection criterion (user: "run the pass"): NOT NOVEL (Basu–Helden–Krüger 2018;
+  Hairer–Majda 2010; Glynn–Olvera-Cravioto 2019; Fisher/Louis). Audit also flags the gloss "exactly to the extent" (only
+  "if" is proved) and the equilibrium "projected score" naming. **PINNED (user, "lets pin that"):** repair = state the exact
+  iff via Fisher's identity on the stationary law (reduced effect = π_x · E[static score | x]), credited, as a lemma; wording
+  in `notes/projection_repair_proposal.md`; reversal CONFIRMED (`notes/PROJECTION_REVERSAL_CHECK.md`); REPAIR APPLIED 2026-11-21 on the user's word
+  ("repair"): Opening, Prop 5 hypotheses, new remark with eq:fisherid and the C counterexample, equilibrium naming,
+  §4 owners footnote (Basu–Helden–Krüger at equation level), §5 opening, Conclusion; bib + basu2018, glynn2019, louis1982
+  (Crossref-checked). Backup `paper/core_before_projection_repair.tex.bak`. Unchecked by anyone: the time-scale-separation
+  clause and l. 644's velocity-form B̂ for a recorded push (audit says it is a different object; not reversal-checked). Open cell written down, not started:
+  which non-equilibrium classes have a fibre-constant conditional static score (neighbours to search first: climate
+  response from observations, quasi-Gaussian FDT). Record: `notes/projection_criterion_prior_art_2026-11-21.md`.
+
+- 2026-11-23, the two passages left unchecked on 2026-11-21 (user: "lets do those checks"). Fresh hostile check
+  `notes/TIMESCALE_AND_PUSH_CHECK.md`: both displayed formulas (eq:avgeffect, eq:velocitysplit) are CORRECT; several sentences
+  around them are false or name the wrong object (l. 611, 616, 649, 651; hypotheses of prop:avg incomplete). Hand check of the
+  decisive points agrees. Repair proposed in `notes/timescale_push_repair_proposal.md` and APPLIED 2026-11-23 on the user's word
+  ("3->2->1 sounds good"): prop:avg hypotheses and statement, the sentence after its proof, the proof of prop:recorded,
+  the sentence after it, "In sum", the class table's column header and one sentence in §5.3. Backup
+  `paper/core_before_timescale_push_repair.tex.bak`. 23 pages, builds clean.
+  Goodness-of-fit check registered in `notes/estimator_plan.md` and running (`notes/gof_check.py`).
+- 2026-11-23, goodness-of-fit check scored: the biased fit at lag 0.2 (γ = 60) is flagged in 0 of 8 records by the one-step
+  deviance and by the Chapman–Kolmogorov checks at 2 and 5 steps; my prediction that the 5-step check would flag it FAILED.
+  Caveats: reference arm has its own grid misfit; no positive control of the test's power yet. Not in the paper.
+  Record: `notes/estimator_plan.md`.
+- 2026-11-23, end of session. **Handoff: `~/Research/_meta/handoffs/HANDOFF_2026-11-23.md`** (read first). Directed check (compare the fits at
+  lags 0.2 and 0.5 on the same record): flagged 2 of 8; my prediction of at least 3 FAILED; the effect is real across records
+  (about 6 standard errors) but weak on one. Positive control PC1 (table deviance with c² forced +42% on model-true data)
+  was INTERRUPTED by a restart after 2 of 8 records; resume command in the handoff. **Owed:** an independent check of the
+  sentences written into §4.5–4.6 today (they came from the agent that found the errors plus a partial hand check).
+  Interactive picture of the system: source `notes/visualization/slow_fast_well.html`, published at
+  https://claude.ai/artifact/KNDRWotw8BDQiwVFhPhoxT (private to the author).
+- 2026-11-23, owners added (user: "proceed with cheap"). In the owners footnote of §4.1 (the one crediting Rubenstein and
+  Beckers–Halpern): Beckers–Eberhardt–Halpern 2019 (approximate abstraction; population distances, nothing on sample
+  size) and Bonhomme–Weidner 2022 (Quant. Econ. 13(3):907–954, DOI 10.3982/QE1930, Crossref-checked; counterfactual policy
+  effects under local misspecification, nε bounded). Both carry a \CHECK for read depth (scout-only). Source of both:
+  `notes/LEAK_MAP_2026-11-23.md`. Backups `paper/core_before_owners_add.tex.bak`, `paper/refs_before_owners_add.bib.bak`.
+  Builds clean, 24 pages, no undefined citations.
+- 2026-11-23, Lucente et al. 2022 credited (user: "proceed with 1 and 2"). §4.6, after "the record cannot tell whether it
+  holds": PRR 4, 043103 (DOI Crossref-checked; arXiv title differs), the linear two-system example with equal correlation
+  and different response. \CHECK for read depth (scout-only). Backups `core_before_lucente.tex.bak`,
+  `refs_before_lucente.bib.bak`. Source: `notes/LEAK_MAP_2026-11-23.md`.
+- 2026-11-23, TVB instantiation (user: "port the paper to a TVB specific instantiation ... minimal straight path ... save
+  it as diff copy"). `~/Research/Neuroscience/critique-fousek2024-sfm/tvb_port/core_tvb.tex` (copy, moved there the same day: a domain application lives with the application; 25 pp, builds clean; figures and refs.bib read from here by relative path) with `refs_tvb.bib` (Sanz Leon et al. 2013,
+  Schirner et al. 2018; both Crossref/PDF-checked) and `core_tvb.diff` (diff -u against core.tex). Changes only:
+  subtitle and author line; one sentence in the Opening; a dictionary paragraph with table at the end of §1 (term → TVB
+  object) and four sentences (two losses; Schirner's trade-off, \CHECK; the G-vs-node-parameter question left open,
+  pending the ridge check in the critique README). No result changed. Pre-existing biber warning: duplicate key
+  machta2013 in refs.bib (not introduced here).
+- 2026-11-23, later: the TVB copy was DELETED at the user's request ("lets just keep working with the original"). Work continues on `paper/core.tex` only.
+- 2026-11-23, Example A in a differentiable language (user: "use whatever programming language is differential and fits
+  best. Take a look at the core TVB code"). Language: JAX. Reason: core TVB (`tvb-library`) simulates with NumPy/Numba and
+  Mako-generated CUDA, not differentiable; the TVB group's differentiable package is `vbjax` (INS-AMU, JAX; `mpr_dfun` is
+  the same MPR system as the critique's `sim/mpr_net.py`; Heun SDE/DDE loops; BOLD and FC monitors), so the MPR scale-up
+  can use it. Venv `.venv_jax/` (gitignored). Script `notes/exampleA_jax.py`.
+  **Registered before running** (θ = (ε₀, a, b, γ), ε₀ = a = b = 1, x₀ = 0.1, T = 10, record = x at 100 times; RK4 in
+  float64, dt = 1e-3; derivatives by jax.jacfwd through the integrator). Hand reasoning in advance: (a, b) → (a/λ, bλ)
+  with y → λy is an exact symmetry when y₀ is rescaled too (on-manifold start y₀ = a x₀²), so the fibre ab = const is a
+  change of hidden coordinates in the deterministic case; the run is a demonstration of the pipeline, not evidence.
+  P1 (defect): the lifted reduced solution (x_red, a x_red²) has zero residual in the x-equation and residual
+  2a x_red ẋ_red in the y-equation (max deviation < 1e-6); forward error max|x − x_red| ∝ 1/γ (log–log slope −1 ± 0.1,
+  γ ∈ {10, 30, 100, 300}). P2 (record Jacobian, on-manifold start): σ_min/σ_max < 1e-10 with singular vector parallel to
+  (0, a, −b, 0) (|cos| > 0.9999); a second small singular value, the leak along γ, ∝ γ^(−2) (slope −2 ± 0.2). P2b
+  (fixed off-manifold start y₀ = 0): the (a, −b) direction is no longer null; its singular value ∝ γ^(−1) (slope −1 ± 0.2):
+  the transient carries the hidden scale. P3 (interventions): the response of x(T) to a constant push on y (in y units)
+  changes along the unit fibre direction by an O(1) fraction (> 0.1): a chart-stated push; the response to a push on x
+  does not (< 1e-8 relative). P4: AD agrees with central finite differences to 1e-5 relative.
+  **Outcome (same day).** P1 HELD (x-residual 0; y-residual = 2a x ẋ exactly, max 0.500; forward error slope −1.012).
+  P2 HELD (σ_min/σ_max ≈ 5e-17 at every γ; |cos(v_min, fibre)| = 1.000000; second-smallest singular vector is γ, slope
+  −2.061). P3 HELD (push on y: relative change along the unit fibre direction 0.7071 = 1/√2, as by hand; push on x:
+  1.5e-17). P4 HELD (AD vs finite differences 1.5e-10). **P2b FAILED**: with y₀ = 0 the fibre direction stays null
+  (|J u| ≈ 3–7e-16). Hand explanation: 0 is fixed by y → λy, so y₀ = 0 is rescaled correctly and the symmetry is intact;
+  my prediction used the wrong off-manifold start. **Follow-up registered after the failure (labelled as such):** P2c,
+  fixed y₀ = 0.05 (≠ a x₀² = 0.01, not rescaled): |J u| ∝ γ^(−1) (slope −1 ± 0.2), since the transient moves x by about
+  −b x₀(y₀ − a x₀²)/γ and its derivative along the fibre is ∝ b y₀ x₀/γ.
+  P2c (registered after the P2b failure) HELD: |J u| = 5.8e-3, 1.9e-3, 5.6e-4, 1.9e-4 for γ = 10–300, slope −1.010. Reading
+  (hand-explained, so not evidence beyond Example A): deterministically the fibre ab = const is a change of hidden
+  coordinates; the record sees it only through a start that is not rescaled with y, i.e. through the transient (cf.
+  Pillai–Jirsa Fig. 4: "the difference ... is in the initial transients"), at O(1/γ); a push stated in y units moves
+  along it at O(1); a push on x does not. Next registered step, not started: Example A with noise on y (the paper's
+  "noisy fast sector"), where the fibre should become content; then the MPR network through `vbjax`.
+- 2026-11-23, Example A with a noisy fast sector in JAX (user: "proceed"). Registered before running. Model as paper §4.6:
+  dx = (ε₀x − bxy)dt + σ dW₁, dy = −γ(y − ax²)dt + s√(2γ) dW₂; θ = (ε₀, a, b, γ, s), σ = 0.2 known; ε₀ = a = b = s = 1,
+  start x = 1 (one well; Kramers escape negligible over T). Euler–Maruyama, dt = 1e-3, T = 200 after 20 burn-in, 64 paths,
+  common random numbers. Record statistics φ (per path, 8): mean of x, x², x⁴, x⁶; autocovariance of x at lags 0.1, 0.5,
+  2; of x² at lag 0.5. Pathwise derivatives by jax.jacfwd; Σ_φ = covariance across paths (one record of length T).
+  Directions: v_chart = (0, −a, b, 0, −s) (the hidden rescaling); v_c = ∂/∂s at fixed ε₀, a, b, γ (moves c = bs, not ab).
+  R1: |∂E[φ]·v_chart| / max|∂E[φ]| < 1e-10 (pathwise exact symmetry). Prior 0.97.
+  R2: whitened sensitivity |Σ_φ^(−1/2) ∂E[φ]/∂s| ∝ γ^(−1) over γ ∈ {10, 30, 100} (slope −1 ± 0.25), so the record's
+  statistic-level information about c is O(γ^(−2)), as the paper states analytically. Prior 0.7.
+  R3: covariant push (y's rest position moved by h·s): the response of E[x] has d ln R / d ln s ≈ 1 (> 0.5) along v_c and
+  |change| < 1e-8 relative along v_chart. Prior 0.9.
+  R4: pathwise AD vs central finite differences of E[φ] (same noise) agree to 1e-5 relative. Prior 0.9.
+  **Outcome.** R1 HELD (|J v_chart|/max|J| ≈ 1–4e-16). R3 HELD (d ln R / d ln s = +1.06; along v_chart −4.6e-18). R4 HELD
+  (3.3e-10). **R2 FAILED** (whitened slope −0.288). Raw sensitivity |∂E[φ]/∂s| did fall as γ^(−1.10); the statistics'
+  own spread fell too, because the fast sector adds ≈ 2b²s²x²/γ to x's squared noise, which dominates σ² = 0.04 until
+  γ ≫ 2s²/σ² = 50; at s = 1 the range γ = 10–100 is pre-asymptotic. Wrong parameter choice in my registration. Peak memory
+  2.1 GB (over the cap). **Follow-up registered after the failure:** s = 0.1 (threshold 2s²/σ² = 0.5), T = 100 to halve
+  memory, otherwise as before: whitened slope −1 ± 0.25.
+  Follow-up (s = 0.1, T = 100) HELD: whitened |∂E[φ]/∂s| = 9.57, 3.76, 1.25 at γ = 10, 30, 100, slope −0.885 (raw −1.136),
+  so statistic-level information about c ∝ γ^(−1.77), against the paper's O(1/γ²); the covariant push's response is O(1)
+  (R3). Hand-explained by the paper's §4.6 expansion; a demonstration that the JAX pipeline reproduces it with exact
+  pathwise derivatives at the level of fitted statistics, not new evidence.
+- 2026-11-23, structural identifiability of Example A from the equations alone (user: "prior even to data is it
+  possible to evaluate the differential form"). Eliminating y from eq:small gives the input–output equation
+  x ẍ − ẋ² + γ x ẋ − γ ε₀ x² + γ ab x⁴ = 0 (sympy-checked: `notes/exampleA_io_equation_check.py`). Coefficients γ, γε₀, γab:
+  γ, ε₀ and ab are identifiable from a record of x, a and b are not. The start adds ẋ(0)/x₀ = ε₀ − b y₀, i.e. the
+  combination b·y₀. This explains the JAX outcomes of the same day by one line each: on-manifold start (b y₀ = ab x₀²,
+  nothing new: P2), y₀ = 0 (nothing: P2b), y₀ = 0.05 known (b, hence a: P2c, through the transient only). Standard method
+  (differential-algebra / input–output identifiability; owners from memory, unread here: Bellman–Åström 1970;
+  Ljung–Glad 1994; Hermann–Krener 1977; Sedoglavic 2002, already in `notes/prior_art_targets.md`). Nothing claimed.
+  ⟦HAND, unverified⟧ for the MPR network: with node rates recorded and W known, v_i follows from the r-equation and the
+  v-equation then fixes η + G·(W r)_i for all i, t, so G and η are structurally identifiable; G and the scale of W are not
+  (only G·W enters). Proposed pre-data probe, not run: generic rank of the JAX sensitivity Jacobian of the deterministic
+  network for a record of r and for BOLD.
+  Run the same night: outcome in `~/Research/Neuroscience/critique-fousek2024-sfm/README.md` ("structural identifiability of the MPR network"); the hand claim about G and η held, and a hidden-v scaling symmetry was found and confirmed.
+
+## 2026-11-25 (08:20), statement audit of the Lean receipts: protocol and a blind test of it, registered before opening the declarations
+User (in the session on the SFM critique): adopt testing strategies for the gap between a Lean statement and the
+claim it is cited for (arXiv 2610.08144), "research what would work well", "test the strategy on a case. And adopt."
+The Lean receipts of this note are the case: `paper/core.tex` cites 26 declarations of
+`QuerySystem/{IdentifiedAlgebra,ReductionExamples}.lean`.
+**What a Lean check does and does not show.** It shows that the proof proves the Lean statement. It does not show
+that the Lean statement is the sentence of the paper that cites it.
+**Sources for the protocol** (one scout pass, 2026-11-25; summaries relayed, not re-read by me): statement and
+example files meant for human audit in the Liquid Tensor Experiment and Carleson projects; automatic probes
+(counterexample search, vacuity, drop-one-hypothesis) evaluated in ProofPatch (arXiv 2611.01357: precision 0.88–0.96,
+recall 0.05–0.08; 8 of 10 false flags were redundant hypotheses); a catalogue of totalised-operation hazards (arXiv
+2606.29493); human review as the only source of faithfulness (Numina Fuse, arXiv 2610.33860). Back-translation is
+weak (passes when both directions share an error). `#print axioms` says nothing about statements.
+**Protocol v0, per cited declaration (fixed now).**
+- S1 Card: the paper's citing sentence (with line), the Lean statement verbatim, a symbol map, what the statement
+  does not cover. The read of the card is the user's and is owed; a card is not an audit.
+- S2 Totalised-operation scan of the STATEMENT: division, ℕ subtraction, √ and log, `sInf`/`sSup`, derivative of a
+  non-differentiable function, integral of a non-integrable function (0 in Mathlib), inverse of a singular matrix
+  (0 in Mathlib), coercions, implicit typeclass assumptions. For each one present: which hypothesis excludes it.
+- S3 Vacuity: an explicit Lean witness that the hypotheses hold together.
+- S4 Hypothesis mutation, two separate questions: (a) does the proof use h (the linter's question); (b) is the
+  statement true without h (needs a proved counterexample or a proved variant).
+- S5 Characterising instance: one instance stated through the library's own objects (matrix inverse, limit,
+  integral) and proved to agree with the declaration.
+- S6 Axioms: `#print axioms` lists only `propext`, `Classical.choice`, `Quot.sound`.
+**Grades.** W: the citing sentence asserts something the Lean statement does not establish, and it matters to the
+argument. C: coverage gap, the Lean statement is a special case or weaker and the sentence does not say so. N: a
+name or docstring overstates. J: the statement survives without a hypothesis only through a totalised operation.
+None.
+**Blind arm (the test).** Five cited declarations I have not opened (only their names, from the paper's `\path{}`
+list): `IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra`, `IdentifiedAlgebra.identifiedOn_iff_factorsOn`,
+`ReductionExamples.const_on_fibre_iff_fderiv_comp_zero`, `ReductionExamples.conditional_mean_of_recorded`,
+`ReductionExamples.averaged_drift_hasDerivAt`. Predictions: at least one finding of grade C or worse among the five
+(prior 0.6); at least one totalised operation not excluded by a hypothesis (prior 0.4); a grade W finding (prior 0.15).
+Minutes per declaration are recorded. A check is dropped from the adopted protocol if on this arm it finds nothing
+and costs more than about five minutes per declaration, or produces only false flags.
+**Demonstration arm (cannot fail; outcomes follow from arithmetic and I have read the statements).**
+`leaky_condition_number` and `leaky_condition_number_limit`. Expected: the second is an evaluation at ε = 0, not a
+limit (grade N at most, since the paper's footnote says only "Checks … for the 2×2 case"); a punctured-limit companion
+is provable and the unpunctured version is false for g₂ ≠ 0; without `hd` both sides are 0 (grade J); the hand-expanded
+quadratic form agrees with `Matrix` inverse.
+**Not in scope.** Renaming (Lean names are frozen); edits to `core.tex`; the remaining 19 cited declarations.
+
+**Outcome (2026-11-25, 08:28).** Cards and findings: `notes/STATEMENT_AUDIT_2026-11-25.md`. Lean side:
+`QuerySystem/StatementAuditReductionNote.lean` (compiles with no error under Lean and Mathlib v4.29.0; the two project
+modules it imports were rebuilt first, 32 s).
+- **Blind arm, five declarations.** At least one finding of grade C or worse (prior 0.6): **yes, one.** Propositions 4
+  and 5 are written for a hidden variable of unstated dimension; `averaged_drift_hasDerivAt` and
+  `conditional_mean_of_recorded` are for one real hidden coordinate, and the footnotes say "at fixed x" only. A
+  totalised operation not excluded by a hypothesis (prior 0.4): **none**; two are excluded only indirectly (`∫ f ≠ 0`
+  forces integrability; `∫ exp(−βU) > 0` follows from integrability and is not a hypothesis). Grade W (prior 0.15):
+  **none.**
+- **Found by the mechanical steps, outside the five.** Five of the 26 cited Lean names do not resolve
+  (`ReductionExamples.` prefix on declarations made after `end ReductionExamples`). The linter reports `hd` unused
+  in both leaky theorems; both are true without it, through division by zero.
+- **Demonstration arm, as expected.** `leaky_condition_number_limit` is an evaluation at ε = 0; the punctured limit
+  is now proved as `StatementAudit.leaky_condition_number_tendsto`; at ε = 0 the left side is 0; the hand-expanded
+  quadratic form equals `gᵀ I⁻¹ g` with Mathlib's inverse.
+- **The registered drop rule could not be applied.** It needed minutes per declaration, and I did not measure a
+  human's time: the Lean file was written in one pass and compiles in 18 s. What I can say is which checks found
+  something (name resolution, the card read, the linter) and which found nothing here at the cost of a line or a few
+  lines each (witness, axioms test, proved mutation, library-object instance). The adopted protocol makes the first
+  group mandatory and the second conditional.
+- **A false pass.** My first compile ran nothing (the Lean tools were not on the shell's path; the exit code read was
+  another program's). It printed no statements, which is how it was caught. The adopted protocol now requires the
+  log to show them.
+- **Not done, and whose it is.** The read of the seven cards against the paper (the user's). The other 19 cited
+  declarations. Repairs in `core.tex`: the five names, and a clause "for a scalar hidden coordinate" in the footnotes
+  at lines 570, 582 and 614 (proposed, not applied).
+- **Adopted:** `~/Research/Mathematics/Resolvent_Framework/notes/programme/WORKFLOW.md` § Lean as verification, and
+  one line in `~/Research/CLAUDE.md` under Method.
+
+**Checks after the outcome was written (2026-11-25, 08:40).** An outside review of this entry found four statements
+resting on less than they said; each was then checked and none changed the registered outcome. Details at the foot of
+`notes/STATEMENT_AUDIT_2026-11-25.md`: the scalar-coordinate gap was confirmed against the whole of `core.tex` and
+against `effective_potential_hasDerivAt`; all five broken names resolve without the prefix; the `hd` variant is now
+proved for both leaky theorems; the remark on Proposition 2 was reworded. The audit file now carries all 26 name checks.
+
+**Applied on the user's word (2026-11-25, 09:07).** `core.tex` (backup `paper/core_before_statement_audit.tex.bak`): the prefix
+`ReductionExamples.` dropped from the five names that did not resolve, and "for a scalar hidden coordinate" added to the
+footnotes of Propositions 4 and 5 and the corollary between them. All 26 cited names now resolve (`#check`, compiled).
+PDF rebuilt. The `lean-reviewer` agent definition carries the statement-audit rule. The card reads are still owed.
+
+## 2026-11-25 (09:22), three further statement-audit methods: registration before any of them is run
+
+**Order of events, stated because it weakens the registration.** The literature scout's report arrived and was read
+before this entry was written. It gave detection figures for LLM judges on mechanically perturbed statements (0.42 to
+0.74 by class, one preprint, read through a fetch summary) and for proof-based equivalence checks. My priors below were
+written after seeing those.
+
+**Batch (no new shapes while it runs).** Same case as before: the receipts of `paper/core.tex`.
+1. **Definitions on the card, pinned.** For a cited theorem, list every project definition its statement unfolds to
+   (through definition bodies, not proofs), and pin the printed text of the statement and of each such definition with
+   `#guard_msgs`, so a change breaks the build.
+2. **Seeded errors.** I plant known differences in copies of the Lean statements; each planted statement is proved in
+   Lean from the original, so it is true. Fresh readers (two agents of other models, no tools) get the cards inline
+   with the paper's sentence and grade them. The key is written to disk only after they reply.
+3. **Blind second formalisation.** An agent of another model formalises Proposition 2 (global part) from the paper's
+   text alone, footnotes removed, without the existing Lean. The two sets of definitions are then compared by proof.
+   Two proved theorems are always equivalent as propositions, so the comparison is of the defined predicates
+   (identified, identified algebra) and of the hypothesis lists, not of the theorems.
+
+**Known positives (so that each method can fail).**
+- Method 1: a scratch copy in which a definition's body is changed and the theorem's text is not. The theorem pin
+  must pass and the definition pin must fail. Controls: the pins do not fire when only source layout changes; the
+  listed definitions for `identified_iff_inIdentifiedAlgebra` equal the three on card 1.
+- Method 2: the planted differences. One is at definition level with the theorem's text unchanged.
+- Method 3: the blind definitions are also compared with the definition-level mutant of method 2. The comparison must
+  show where they part.
+- The `Psi` drift is left out of this batch (it needs the σ-essential paper and Lean opened; not done here).
+
+**Priors and what would defeat each.**
+- Method 1. Project definitions sit under 2 of the 26 cited statements only, the two `IdentifiedAlgebra` theorems
+  (prior 0.7); the rest are stated directly in Mathlib terms. Finding that card 2 lacks its definitions is forced by
+  how I wrote that card and is not evidence. Defeated if the definition pin does not fail on the changed body, or the
+  pins fire on layout.
+- Method 2. Five planted differences. Each reader names at least 3 of 5 (prior 0.6); the definition-level one is
+  named by at least one reader (prior 0.6); the narrowed-type ones are missed more than the others (prior 0.5,
+  from the scout's figures). At least one false flag on the clean cards (prior 0.5). A catch is counted only if the
+  reader names the planted difference. On the two leaky cards, naming the evaluation-at-zero or the unused `hd`
+  counts as a catch of a known natural finding, not a false flag. A planted extra hypothesis that the linter would
+  flag is not used. With five plants the result is reported as counts and which were missed, not as a rate. It says
+  nothing about the user's own read.
+- Method 3. The blind definitions are equivalent to the existing ones as written (prior 0.4), equivalent under a
+  named extra hypothesis (prior 0.45), or not settled within three compiles (0.15; inconclusive, not a difference).
+  Against the mutant the comparison needs injectivity of Λ, which is the planted difference (prior 0.8).
+
+**Cost measure recorded for each:** lines of Lean, compiles, agent tokens.
+**Adoption rule.** Adopt a method if it catches its known positive, or finds something the eight items of the
+adopted audit did not, at the recorded cost. A method that catches nothing it was given is not adopted.
+
+**Amendment before the readers run (09:27).** While preparing the reader cards I re-read the paper around card 2
+and found my earlier card wrong: it said the Proposition states that each Λ_k is injective. It does not. The footnote
+at line 325 states "identified on Θ_adm across the conditions iff it factors there through the joint reduction" with
+no injectivity hypothesis, and the several-conditions section never assumes one for the global statement. The Lean
+theorem needs `∀ k, Injective (Λ k)`, and the equivalence is false without it (a constant Λ). This is a coverage gap
+(grade C) that the first run missed. It was found by reading, not by any of the three methods under test. For scoring:
+a reader who names the missing injectivity on that card has caught a natural finding, not raised a false flag.
+
+**Outcome of the three method tests (2026-11-25, 09:36).** Materials: `notes/statement_audit_methods_2026-11-25/`
+(blind formalisation, comparison, planted statements, sealed cards, key).
+
+*Method 1, definitions on the card, pinned.*
+- Project definitions sit under 4 of the 26 cited statements, not 2 (my prior of 0.7 for "2 only" was wrong):
+  the two `IdentifiedAlgebra` theorems (three definitions each), `landau_marginal` (`ReductionExamples.F`, the
+  full free energy) and `exampleC_response_x` (`ReductionExamples.Adrift`, the 2×2 drift matrix). The last two
+  were on no card. They are now printed in the pins file; whether they match the paper's F and A has not been read.
+- The list for `identified_iff_inIdentifiedAlgebra` is the three definitions on card 1.
+- Controls. In a scratch file: with a definition's body changed and the theorem's text unchanged, the theorem's pin
+  passes and the definition's pin fails; with only the source layout changed, nothing fails. Through the project
+  build: a pins file whose text differed from what Lean prints failed (16 errors). That difference was real and
+  unplanned: Lean prints `=>` when run directly and `↦` under the project's build options, so pins must be
+  generated with those options. An in-place change of a definition's body did not isolate the pin: it broke that
+  definition's own proofs first.
+- Cost: a 35-line tool, a generated 512-line pins file (60 pins), three compiles. Adopted.
+
+*Method 2, seeded errors.*
+- Five planted differences, each proved from its original. Each reader (one sonnet, one opus, cards only) named
+  5 of 5, the definition-level one included. Prior for "at least 3 of 5": 0.6. The narrowed-type plants were not
+  missed more than the others (prior 0.5 that they would be).
+- Clean cards: one flag of two by the opus reader, at low confidence (the passage's O(h²) against a first
+  derivative; the remark is correct, the footnote claims only the derivative). None by the sonnet reader.
+- Known natural findings on the leaky cards: `hd` named by both on both; the evaluation at zero named by one and
+  noticed by the other.
+- What this does and does not show. Every plant was caught, so the trial hit its ceiling and gives no miss rate.
+  The plants were mechanical and one to a card; the readers were told differences might be present. The natural
+  gap I had missed on card 2 was of a kind no plant imitated; one reader noted that the passage does not mention
+  injectivity and did not grade it, the other did not raise it. The scout found
+  no study showing that seeded errors measure how many natural ones a review misses. So: an agent that did not
+  write the statements, reading the cards cold, is a cheap screen that catches differences of these five kinds.
+  It is not a measure of the audit, and says nothing about the user's read. Adopted as a screen. The sealed set
+  is kept for the user (`SEEDED_CARDS.md`; the key is beside it).
+- Cost: 154 lines of Lean for the plants and the tool together, one compile, about 113,000 agent tokens.
+
+*Method 3, blind second formalisation.*
+- The blind version (opus, from the excerpt alone) compiled with a full proof: 126 lines, 4 compiles, about 67,000
+  tokens. It models laws as probability measures, statistics as measurable maps to ℝ^k, and "observationally
+  equivalent with respect to every reduced observable" as equal laws of every reduced observable.
+- Compared by proof (`Compare.lean`, 2 of the 3 compiles allowed, no error): for an exact reduction the blind
+  "observationally equivalent" holds iff the existing `ObsEquiv` does (laws equal), with no further hypothesis;
+  so the two notions of "identified" agree, and the two identified algebras are the same by definition. Registered
+  outcome "equivalent as written" (prior 0.4), with the existing abstract type of laws read as probability measures.
+- What it added. Card 1 already recorded that Lean renders observational equivalence as equal record laws. What
+  is new is that the step from the paper's definition (through reduced observables) to that rendering is now
+  proved, not read: at ε = 0 every statistic is a reduced observable, and statistics separate laws. The existing
+  theorem is not weakened by this.
+  The blind agent also found, on its own, that `Nonempty G` is needed, and that injectivity is used in one
+  direction only.
+- Known positive. Against the planted definition (M1) the comparison holds with injectivity of Λ (proved) and
+  fails without it (proved counterexample: one record law for two parameters). Prior 0.8.
+- Adopted for results the user intends to stand on, not as routine: it costs an agent run and a comparison file.
+
+**Corrections and a deviation (2026-11-25, after an outside review of the entry above).**
+- **The first run's tally changes.** It reported no sentence asserting what Lean does not establish. Finding 6 (the
+  footnote at line 325, no injectivity hypothesis) is such a sentence on one reading (W) and a coverage gap on the
+  other (C); the choice is the user's. The first run's card 2 said the opposite and is struck through in place.
+  Confirmed against every occurrence of "injectiv" in `core.tex`.
+- **Deviation from the registered adoption rule, method 2.** The rule said adopt a method that catches its known
+  positive. The plants were all caught, but what I adopted is the by-product (a cold pre-read of the cards as a
+  screen), and I did not adopt seeding as a measure of the audit, because the trial hit its ceiling and the scout
+  found no evidence that it predicts misses on natural errors.
+- **Compiles.** `Mutants.lean` and `Compare.lean` were first compiled without the project's build options; both were
+  recompiled with them (no error). The 22 empty definition lists were confirmed by a second route: the two modules
+  define eight things, and only the statements of `landau_marginal` and `exampleC_response_x` (and one uncited lemma)
+  mention the two in `ReductionExamples`.
+- **Not isolated.** The uncommitted edits to `IdentifiedAlgebra.lean` and `ReductionExamples.lean` in the maths
+  repository are one comment line each (a path), not mine, and touch no declaration.
+
+## 2026-11-25 (13:12), error-analysis symbols renamed in `core.tex` (user's request)
+
+Backup: `paper/core_before_error_notation.tex.bak`. Renames only, on 19 lines of §2.5 to §2.9 and the two figures:
+backward error β → BE, forward error δ → FE, condition number κ → cond, tolerance ε → tol, compatible set
+A_ε(y) → Θ_tol(y). Four macros added. Checked: substituting the old symbols back gives the backup exactly; the PDF
+builds (24 pages, no undefined reference). Left alone: β_th, example C's δ, κ, κ′, the leak ϵ, the window ε in two
+Lean footnotes, Andrews–Cheng's β_n, and c_g (it is the leak-normalised constant, not the same object as cond).
+The first proposal used τ for the tolerance; τ₁ is already a relaxation time in the leaky-correction example, so the
+word "tol" was used instead.
+
+## 2026-11-25 (13:35), the error-analysis chain carried through the note (user: "you write and check then commit and push")
+
+"Audit before drafting" was set aside on the user's word for these five passages. They are machine-written, coloured
+teal in the PDF (`\NEW{…}` in `core.tex`), and are raw material until the user has rewritten them. Backup taken after
+the renames and before this pass: `paper/core_before_throughline.tex.bak`. Check that nothing else moved: with the five
+`\NEW` groups and the macro removed, `core.tex` equals that backup.
+
+What was added, and how each was checked (hand work is ⟦HAND⟧; the numerical check is
+`notes/check_throughline_condition_numbers.py`, 200 random cases each):
+
+| Where | Statement | Checked |
+|---|---|---|
+| Opening | A claim is a functional of the parameters with a forward error and condition number of its own | wording only |
+| §2.5, new eq. `eq:forwardg` | FE_g(y) = diam g(Θ_tol(y)) ≤ 2 cond_g tol to first order, cond_g = sup{‖Dg v‖ : ‖Jv‖ ≤ 1}; finite at a point iff Dg vanishes on ker J; must hold on a neighbourhood with J of constant rank | ⟦HAND⟧; numerically (a): the supremum equals ‖Dg J⁺‖ to 5 × 10⁻¹⁶ when Dg is in the row space of J, and is unbounded with a kernel component; (e): the note's own case ρ = θ₁, g = θ₂² passes at 0, fails beside it, and g is unbounded over the compatible set |
+| §3.1, after Proposition 2 | At ϵ = 0, J = Dφ′ Dρ, so ker J ⊇ ker Dρ, equal when Dφ′ is injective (injectivity of Λ does not give this); then the Proposition's local condition is "cond_g finite on a neighbourhood" | ⟦HAND⟧ from `eq:flowobs`; not checked numerically |
+| §3.3, after the three cases | With the whole record as observable, JᵀJ = I₁ = I_T/T and tol = T^(−1/2): cond_g² = Dg I₁⁻¹ Dgᵀ, and the right side of `eq:leakrate` is (cond_g tol)² with cond_g = c_g/ϵ to leading order; an identity of expressions, valid when ϵ√T is large | this is κ_g of `notes/condition_number.md` (2026-11-20, gated there) in the paper's symbols; numerically (b): the supremum identity to 7 × 10⁻¹⁶; (d): the gap to the kernel form is 6.8 × 10⁻⁴, 6.8 × 10⁻⁵, 6.8 × 10⁻⁶ (median) at ϵ = 10⁻³, 10⁻⁴, 10⁻⁵, in proportion to ϵ |
+| §4, after the reduced effect | The reduced effect is one more claim, g = Δ_d; where it varies along the fibre to first order its condition number is infinite at ϵ = 0 | follows from the §2.5 statement; ⟦HAND⟧ |
+
+Not asserted, though I first planned to: that eq. (13) is literally the case g = π. That rests on a reading of J_π which
+no record here confirms; the passage uses the wording of `notes/condition_number.md` instead ("with the coordinates π
+replaced by" the claim). No Lean is cited in the new text. Nothing is claimed as new: these are Cramér–Rao for a
+functional and the backward-error reading the note already attributes to its owners.
+
+Not checked: the external figure scripts use δ and κ only as example C's parameters (`fig_instantiated.py`), so the
+renames did not need to reach them.

@@ -1,0 +1,52 @@
+%%%% lines 55-55 of the paper
+The \emph{full model} is the generative model as written with all its parameters. The \emph{reduced model} is the lower-dimensional model it is held equivalent to; a few coefficients fix it. The \emph{reduction} is the map from the first to the second. The \emph{record} is a function of some of the full model's coordinates: those are \emph{recorded} and the rest \emph{hidden}. A \emph{reduced observable} is a statistic of the record that depends on the full parameters only through the reduced coefficients. Backward error $\beta$, forward error $\delta$ and condition number $\kappa$ follow Higham and Corless and Fillion.
+
+%%%% lines 57-67 of the paper
+\section{The identification face of a reduction}
+\subsection{Objects}
+Let $\Theta$ be the parameter space of the full model and $Y$ the space of records. Let $\Psi:\Theta\to\mathcal{P}(Y)$ take a parameter to the law of the record it generates. A \emph{statistic} is a measurable $\varphi:Y\to\mathbb{R}^k$. A model is \emph{selected} by the value $\varphi(y)$ of a single record $y$. Write $\pi:\Theta\to\Pi$ for the coordinates that say which full model one has; the rest tune it. The composite $\varphi\circ\Psi$ is the \emph{binding function} of econometric usage \parencite{koopmans1950,rothenberg1971} and is the object throughout.
+
+\subsection{The reduction as a factorisation}
+A \emph{reduction} is a map $\rho:\Theta\to\mathcal{C}$ to a finite set of coefficients together with a map $\Lambda:\mathcal{C}\to\mathcal{P}(Y)$ that runs the reduced model with its noise and observation law such that
+\begin{equation}
+\Psi=\Lambda\circ\rho+O(\epsilon),\qquad \Lambda:\mathcal{C}\to\mathcal{P}(Y).
+\label{eq:factor}
+\end{equation}
+The $O(\epsilon)$ term is the \emph{leak}, the defect of the reduced model as an approximation to the full one. An exact marginalisation has none, an asymptotic elimination leaks at the order of its small parameter and a truncation leaks what it truncated. How the coefficients arise makes no difference: eliminating fast variables \parencite{haken1980}, symmetry breaking \parencite{pillai2017}, a renormalisation flow, truncating a spectrum. Only \eqref{eq:factor} is used. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients; the theories that use reductions count it a virtue that they are large.
+
+%%%% lines 124-131 of the paper
+
+\subsection{Reduced observables}
+A statistic is a \emph{reduced observable} if it depends on the full parameters through the reduced coefficients alone: there is $\varphi':\mathcal{C}\to\mathbb{R}^k$ with
+\begin{equation}
+\varphi\circ\Psi=\varphi'\circ\rho+O(\epsilon).
+\label{eq:flowobs}
+\end{equation}
+Whatever the reduced model predicts about the record is a reduced observable. Whatever depends on the leak is not.
+
+%%%% lines 145-147 of the paper
+\label{eq:beta}
+\end{equation}
+where $\varphi(\Psi(\theta))$ is a fixed functional of the law of $\varphi$ such as its mean; observational equivalence below means equality of the laws of $\varphi(Y)$. A good fit on reduced observables shows that $\beta$ is small. A claim about the full model needs a bound on the forward error, the extent of $A_\varepsilon$ in the coordinates that say which full model one has. To first order
+
+%%%% lines 186-190 of the paper
+
+\subsection{The Proposition}
+\begin{proposition}[non-identification along the kernel of the reduction]
+Let $\epsilon=0$ and let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rho(\theta)$. Then $\theta'$ is observationally equivalent to $\theta$ with respect to every reduced observable; $\theta$ is not identified within its fibre by any of them, locally or globally; $v^{\top}I(\theta)v=0$ for every $v\in\ker D\rho(\theta)$; and if $\theta\in A_\varepsilon(y)$ then the whole fibre of $\theta$ lies in $A_\varepsilon(y)$.
+\end{proposition}
+
+%%%% lines 262-274 of the paper
+
+\subsection{Target functionals and the identified algebra}
+\begin{definition}
+A \emph{target functional} is a map $g:\Theta\to G$: the quantity some claim is about. It is \emph{identified by reduced observables} if $g(\theta)=g(\theta')$ whenever $\theta$ and $\theta'$ are observationally equivalent with respect to every reduced observable. The \emph{identified algebra} of $\rho$ is
+\begin{equation}
+\mathcal{A}_\rho=\{\,g=g'\circ\rho\ :\ g':\mathcal{C}\to G\,\}
+\label{eq:algebra}
+\end{equation}
+the functionals that factor through the reduction.
+\end{definition}
+\begin{proposition}[identification relative to a target]
+Let $\epsilon=0$ and let $\Lambda$ be injective (at $\epsilon=0$ every statistic is a reduced observable, so this is the whole hypothesis). Then $g$ is identified by reduced observables if and only if $g\in\mathcal{A}_\rho$. Locally: at a point near which $D\rho$ and $[D\rho;\,Dg]$ have constant rank, $g$ is locally identified if and only if $Dg\,v=0$ for every $v\in\ker D\rho$ on a neighbourhood.
+\end{proposition}
