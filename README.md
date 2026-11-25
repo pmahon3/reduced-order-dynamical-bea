@@ -823,3 +823,8 @@ B and C fragments of §3.1 had relied on. PDF: 25 pages, no undefined reference.
 Left in the body on purpose, and narrower than first proposed: §2.3, which introduces all three examples; and every
 example block of §4 and §5. There B and C are not parallels of A: four of those blocks have no A paragraph at all, and
 the gap figure shows B and C. Moving them would leave those sections without their cases.
+
+**2026-11-25, 13:55: backups deleted on the user's word.** All 44 `paper/core_before_*.tex.bak` files (40 from 19 to 23
+November, 4 from today) are gone; they were never in git. The paper as it now stands is commit 881bd8b. Earlier entries
+of this file that name a backup point to files that no longer exist. Not recoverable: the intermediate drafts, and the
+paper as it stood this morning before today's edits (the first commit, e05c78e, is older than that).
