@@ -808,3 +808,18 @@ functional and the backward-error reading the note already attributes to its own
 
 Not checked: the external figure scripts use δ and κ only as example C's parameters (`fig_instantiated.py`), so the
 renames did not need to reach them.
+
+## 2026-11-25 (13:51), examples B and C of §2 and §3 moved to an appendix (user: keep the slow–fast example in the body)
+
+Backup: `paper/core_before_bc_to_appendix.tex.bak`. In the seven example blocks of §2 and §3 where A, B and C restate
+one result side by side (Reduced observables; The Proposition; Target functionals and the identified algebra; Admissible
+sets and families of reductions; Finite-sample resolution; Class-level claims as tests; The fibre as content), the B
+and C paragraphs moved, unreworded, to a new Appendix A, "The same results on examples B and C", under the same
+headings. The body keeps A after each result. 307 words moved. Check: every non-blank line of the backup is still in
+`core.tex`, the same number of times. Added: the appendix heading, seven sub-headings, the example wrappers, and two
+coloured (`\NEW`) lines: a pointer at the end of "Three running examples", and the lead-in "𝒜_ρ consists of" that the
+B and C fragments of §3.1 had relied on. PDF: 25 pages, no undefined reference.
+
+Left in the body on purpose, and narrower than first proposed: §2.3, which introduces all three examples; and every
+example block of §4 and §5. There B and C are not parallels of A: four of those blocks have no A paragraph at all, and
+the gap figure shows B and C. Moving them would leave those sections without their cases.
