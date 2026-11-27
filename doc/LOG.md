@@ -1265,3 +1265,18 @@ writes η for the smallest backward error; BE here is the largest the record all
   `~/Research/Neuroscience/tvb-error-analysis/doc/LOG.md`, line 42). Its sweep write-up does not use either name.
   That repository was not edited.
 - Unread-source marks: nine, as before.
+
+## 2026-11-27 (13:12), "regularity" in place of "law"
+
+User: "lets use regularity instead of law".
+
+- In `paper/core.tex` the probability distribution of a record, or of a statistic of it, is now its *regularity*
+  (15 places). It is glossed at first use in the Opening and defined in §1.1: "its probability distribution, which
+  probability theory calls its law". That sentence is the one remaining use of "law".
+- Five other distributions, which are not the record's, now say "distribution" or "model", not "regularity": the
+  distribution in the statement of Lehmann's theorem; the reduced model's "observation model"; "a distribution with
+  parameter c³"; the quasi-stationary distribution of the fast variable; the stationary distribution of Example B.
+  This split is the assistant's reading of the instruction, for the user to confirm.
+- Noted: in mathematics "regularity" usually means smoothness. The paper does not use the word in that sense
+  anywhere, so there is no clash inside it; the delay-embedding notes do use it that way.
+- Builds, 17 pages. The README does not use either word. Not committed.
