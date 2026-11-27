@@ -4,18 +4,18 @@ An exposition note. When a full dynamical model is fitted through statistics tha
 
 **Status:** a working note, not peer reviewed. Every result in it is credited to its owner and nothing is claimed as new. Much of the text is machine-drafted under the author's direction.
 
-The note: [`paper/core.pdf`](paper/core.pdf) (16 pages).
+The note: [`paper/core.pdf`](paper/core.pdf) (17 pages).
 
 ## The question, on one case
 
-A slow variable *x* is recorded. A fast variable *y* is hidden.
+A slow variable *x* is recorded. A fast variable *z* is hidden.
 
-    dx/dt = ε₀ x − b x y
-    dy/dt = −γ (y − a x²),        γ large
+    dx/dt = ε₀ x − b x z
+    dz/dt = −γ (z − a x²),        γ large
 
-The fast variable settles to *y* ≈ *a x²*, and the recorded variable then follows a reduced model, d*x*/d*t* ≈ ε₀ *x* − *ab* *x*³. The full model has four parameters (ε₀, *a*, *b*, γ). The record depends on them almost only through two numbers: ε₀ and the product *ab*. Double *a* and halve *b*: the full model has changed and the record has not.
+The fast variable settles to *z* ≈ *a x²*, and the recorded variable then follows a reduced model, d*x*/d*t* ≈ ε₀ *x* − *ab* *x*³. The full model has four parameters (ε₀, *a*, *b*, γ). The record depends on them almost only through two numbers: ε₀ and the product *ab*. Double *a* and halve *b*: the full model has changed and the record has not.
 
-Numerical analysis has words for this. A model that reproduces the data has a small *backward error*: the data are the exact output of some nearby model. What the fit establishes about a claim is at most that backward error times the claim's *condition number*.
+Numerical analysis has words for this. A model that reproduces the data has a small *forward error*: its output is close to the data. Its *backward error* is how far its parameters can be from the true ones while it still does so. For a claim, the backward error is at most the forward error times the claim's *condition number*.
 
 - A claim about *ab* is well conditioned. Its condition number is the reduced model's own when the reduction is exact, and at least that when it is not.
 - A claim about *a* or *b* alone has an infinite condition number. Rescaling the hidden variable trades one for the other and leaves the record as it was, so no amount of this record fixes it.
@@ -23,10 +23,10 @@ Numerical analysis has words for this. A model that reproduces the data has a sm
 
 ## What the note contains
 
-- The vocabulary: a reduction from full parameters to reduced coefficients, the directions it forgets, and backward error, forward error and condition number for a fit made through it.
+- The vocabulary: a reduction from full parameters to reduced coefficients, the directions it forgets, and forward error, backward error and condition number for a fit made through it.
 - Which claims about the full model a record fixes: those that depend on the parameters only through the reduced coefficients. More conditions and independent measurements enlarge that set.
 - What a small departure from the reduction adds, and at what record length.
-- One statement of the forward-error bound for a claim, with and without such a departure (Proposition 4).
+- One statement of the bound on a claim's backward error, with and without such a departure (Proposition 4).
 - Which forgotten directions are facts about the system and which only relabel the hidden variables.
 - Three worked examples in the appendix, set against the sections of the body in one table: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.
 

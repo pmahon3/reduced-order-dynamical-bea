@@ -55,6 +55,9 @@ what bringing it back would take. The full text as last typeset is always recove
   `notes/projection_criterion_prior_art_2026-11-21.md`, `notes/PROJECTION_REVERSAL_CHECK.md`,
   `notes/TIMESCALE_AND_PUSH_CHECK.md`. Sources not read at the level cited are marked `\CHECK{}` in the text.
 - **To bring a piece back.** Section and proposition numbers typed by hand in the text are those of the 27-page
-  version. Known rough spots, from the assessment of 2026-11-27: two dead ends told as narrative ("It is tempting…",
+  version. Its letters and names are also the older ones: y for the hidden variable (the paper now writes z and keeps y
+  for the record); a model Ψ(θ) with no starting state (now Ψ(θ, X)); and the two errors named the other way round.
+  There the misfit is the "backward error" BE and the spread among parameters the "forward error" FE. The paper now
+  calls the misfit the forward error FE and the spread among parameters the backward error BE. Known rough spots, from the assessment of 2026-11-27: two dead ends told as narrative ("It is tempting…",
   "one expects… It is not"), "ours" in the status column of the class table, a 350-word caption on Figure 4, and a
   footnote crediting an audit by date.

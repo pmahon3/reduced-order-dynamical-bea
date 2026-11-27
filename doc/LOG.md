@@ -987,3 +987,281 @@ about interventions stated in a hidden chart. Only the archived text uses them.
 **Checks.** Builds with no undefined reference, 16 pages (body 10, appendix 4, references 2).
 `notes/check_forward_error_through_reduction.py` rerun: unchanged output. Committed and pushed later the same night on
 the user's word ("update public page and commit and push").
+
+## 2026-11-27 (late), notation against convention: checked, one sentence added, symbols kept
+
+User: "lets check and aligne closer with convention, double check on paper notation conflict before making change".
+
+- **Convention, read at source today.** Higham's own pages (nhigham.com, "What is a condition number?" and "What is
+  backward error?", 2020): `cond(f, x)` for the condition number of a function, `κ(A)` for a matrix with respect to
+  inversion, `η(y)` for the backward error, the words "forward error" with no symbol, and no symbol for a tolerance.
+  Arioli, Baboulin and Gratton write `κ_g` for the condition number of a function g of a least-squares solution.
+  Corless and Fillion 2016 write Δx for a backward error and use "condition number" in words. Higham's 2002 book was
+  not consulted.
+- **Conflicts in the paper.** `κ` and `κ′` are Example C's couplings (32 uses) and `δ` its hidden rate (17), so the
+  change proposed in chat (`cond_g` → `κ_g`, `tol` → `δ`) collides with Example C. `ε` is the leak (77) and `ε₀` a
+  parameter of Example A (27). `η` appears twice in Example A; `τ` once, quoting Claeskens and Hjort's `τ₀²`.
+  The same letters run through the archived text and nine scripts.
+- **Done.** No symbol changed. `cond` is already Higham's. One sentence in §1.1 now says which symbols are
+  conventional and which are abbreviations of the note, and why. Not committed.
+- **Then, on the user's word ("rename / rename \eta in examples").** The backward error is now `η` (Higham's symbol);
+  Example A's `η` (two uses) is now `ζ`. `FE`, `cond` and `tol` are unchanged. Builds, 16 pages. Not committed.
+- **Raised by the user and open.** Which space each error lives in. The paper takes the *fit* as the problem: its
+  input is the observed statistic, its output a parameter or claim. So the backward error is a distance among
+  observables and the forward error a distance among parameters, as for a linear system or least squares, and as in
+  Corless and Fillion's "residual as backward error". If the *model* (parameters to statistics) is taken as the
+  problem, the two swap. Figure 1 says it follows Corless and Fillion's diagram; there the backward error sits on the
+  input side, and the figure draws the model's arrow, so its two error labels are on the opposite sides from theirs.
+  Recommendation given to the user: keep the fit as the problem, say so in one sentence, and redraw or recaption
+  Figure 1. Awaiting the user's decision.
+
+## 2026-11-27 (late), which error lives where: the picture the user settled on; parameters against states
+
+reviewed: false. The user's words are quoted; the readings are machine-drafted. Nothing is written into the paper yet.
+
+**The picture, in the user's words, in order.**
+- "lets consider forwards error naively as the typical distance in the space of solutions of the time series Y. The
+  intent of an order reducing statistic is to partion the space into regimes via some probability measure over Y, in
+  internal neuro jargon the 'possibility space' i think a la ross/mcintosh."
+- "for a stochastic system. P(Y) is the probabilistic solution to the system. I think this might be closer to the
+  'possibility space', and a given model with marginalized on given parameters gives a given P(Y)"
+- "we are aligned. Keep in mind on the inputs. For a given \Psi(\theta) we really want to more explicitly say
+  \Psi(\theta, X)."
+
+**Reading agreed in chat.** The problem is the model read forwards. Its input is the pair (θ, X): the parameters and
+the state the system starts in, hidden variables included. Its solution is the probability distribution over
+recorded time series, P(Y | θ, X), which the paper writes Ψ(θ). That distribution is the user's reading of
+"possibility space"; an order-reducing statistic summarises it as regimes with weights. The forward error is a
+distance between two such distributions. The backward error is a change of the input. A recorded series is one draw
+from the solution, so the forward error is only estimated, and the tolerance is the gap between a finite record and
+its distribution. This reverses the recommendation of the entry above: the two readings (model forwards; fit
+backwards) are both to be stated, with each distance named by its space. Under this reading η belongs on the input
+side; it currently sits on the misfit.
+- Gap, stated: Ross, Jirsa and McIntosh describe possibility space qualitatively (available states, hard and soft
+  constraints) and for the whole system. A distribution over *recorded* series is its recorded shadow, and the
+  identification with a distribution is ours, not theirs
+  (`~/Research/Neuroscience/lab-meeting-2026-09-23/ross-jirsa-mcintosh-2025-possibility-space.txt`).
+- The two readings, with reciprocal condition numbers, were already noted on 2026-11-26 in the delay-embedding log
+  (`~/Research/Mathematics/Resolvent_Framework/notes/open_questions/delay_embedding/backward_error_explication_log.md`,
+  entry 13:31), in connection with the chain conjecture parked there.
+
+**The choice the user raised next (verbatim).**
+> ya this is where we have a real choice. The generic mathematical treatment would just stuff X into \Theta like we
+> are doing. Now we are adding some parameterized structure a straight differential system, and in some sense that's
+> irrelevant from a generic differential equation pov, its all inputs, just some inputs are "parameters" that don't
+> change and some are the "state" which is the time series solution which the solution is generated from under
+> iteration. I think this is a key point we have to weigh, especially when considering down stream potential for
+> iterating the reduced order treatment across nested spatial-temporal scales in a way that is coherent but makes the
+> proper and elegantly clarifying disctinctions between parameters and states that the overall solution is iterated
+> under
+
+**A small illustration, registered before it is run.**
+- *Question.* Is there a difference between a parameter and a starting state that shows in the record itself, and
+  does it depend on the time scale? Candidate: what a record of length T says about a constant grows with T; what it
+  says about a starting state stops growing once the system has forgotten it; a slow state behaves like a constant
+  until its own time scale.
+- *Case.* A recorded variable x driven by a hidden one y: dx = −(x + y) dt + dW₁, dy = −δ y dt + √(2δ) dW₂, started
+  at x = 0, y = 1, recorded every 0.2 time units for T = 5 … 320. Exact Gaussian likelihood, no simulation. Fisher
+  information in the x-record about (a) the hidden start y₀ and (b) the rate constant of x (the 1 multiplying x),
+  for a fast hidden variable (δ = 2) and a slow one (δ = 0.02).
+- *Prior.* (b) grows in proportion to T in both cases (ratio near 2 per doubling at large T). (a) with δ = 2 is flat
+  from the first T. (a) with δ = 0.02 grows up to T of order 1/δ = 50 and is flat by T = 320.
+- *Forcedness.* For a stable linear system all three are expected from a short argument (the mean's dependence on
+  y₀ decays like e^(−δt); the information about a drift constant in an ergodic diffusion grows like T). So this is
+  an illustration with numbers, not evidence for anything general.
+- *What would count against the candidate.* Information about a forgotten start that keeps growing with T, or
+  information about the constant that saturates.
+- Script: `notes/check_parameter_against_state.py`.
+
+**Outcome (same night).** The first run had a sign error in the transition matrix (it used e^{+A·dt}), overflowed,
+and is discarded; the script now asserts the transition is stable. Scored on the second run.
+
+| T | start, fast hidden (δ = 2) | rate constant | start, slow hidden (δ = 0.02) | rate constant |
+|---|---|---|---|---|
+| 5 | 0.199 | 2.25 | 3.52 | 4.55 |
+| 10 | 0.199 | 4.73 | 4.37 | 7.95 |
+| 20 | 0.199 | 9.70 | 4.51 | 13.06 |
+| 40 | 0.199 | 19.62 | 4.51 | 22.96 |
+| 80 | 0.199 | 39.47 | 4.51 | 42.76 |
+| 160 | 0.199 | 79.16 | 4.51 | 82.35 |
+| 320 | 0.199 | 158.55 | 4.51 | 161.53 |
+
+- Prior on the rate constant: met. Its information doubles when T doubles (0.495 T and 0.505 T at T = 320).
+- Prior on the fast start: met. Flat at 0.199 from the first T.
+- Prior on the slow start: **met in kind, wrong in time scale.** It grows and then stops, but it has stopped by
+  T ≈ 20, not at T ≈ 1/δ = 50. On a short record (T = 5) the slow start is about as visible as the rate constant
+  (3.5 against 4.6); at T = 320 the constant is 36 times more visible.
+- Explanation, checked afterwards and not part of the registration (⟦HAND⟧ for the argument, numbers below from a
+  variant run in the session): the hidden variable's own noise blurs its start before its relaxation does. Averaging
+  x for a time t resolves y to about 1/t, while y's noise has moved it by about 2δt; the two balance at
+  t ≈ 1/√(2δ) = 5. Consistent with it: with δ = 0.08, 0.02, 0.005 the information reaches 90% of its plateau at
+  T = 5, 10, 20 (it doubles when δ is quartered) and the plateau is 2.04, 4.51, 9.49. With no noise on y the
+  information keeps growing to T ≈ 80–160, that is to about 1/δ, and reaches 24.9, as the prior had assumed.
+- So: a starting state is forgotten at the earlier of its relaxation time and the time its own noise takes to blur
+  it. Scope: one stable linear system with a hidden driver, exact Gaussian likelihood. A short argument explains all
+  of it, so it is an illustration and is withdrawn as evidence for anything general.
+
+**Two corrections to the outcome above, made after a review the same night.**
+- The comparisons between the two quantities ("about as visible as the rate constant", "36 times more visible") are
+  withdrawn. They compare Fisher information for two different quantities, which depends on their units. Only the
+  shapes stand: one doubles with T, the other is flat.
+- The candidate does not separate a parameter from a state. Information that stops growing is true of a forgotten
+  start and equally of a constant the record cannot see (a and b separately in Example A: zero at every record
+  length). The illustration shows one direction only, for an *identified* constant: growing information means the
+  input is not forgotten. It also answers when a start stops mattering, not how long a faster level may treat a slow
+  variable as fixed, which is the question nesting would need.
+- The explanation check is now in the script, after the registered part, so its numbers can be reproduced.
+
+**Where the distinction should come from instead** (machine reading of the user's own sentence; ⟦HAND⟧). From the
+dynamics, relative to a level: a parameter is what the iteration holds fixed and a state is what it updates. Example A
+already has one variable on both sides. At the fast level x is held frozen, exactly as a and γ are (Appendix A.1: "the
+fast coordinate at frozen x has a quasi-stationary law"). At the slow level x is the state, and the coefficient ab of
+its equation is what the fast level hands up (the slow drift is the average over the fast law). So within one level
+folding X into Θ costs nothing: Propositions 1 to 4 are about inputs of any kind. Across levels the split is the
+structure: a frozen state is handed down, an averaged coefficient is handed up.
+- Owners: none on the shelf (searched `SHELF_INDEX.json`, the programme notes and the covered leads). From memory and
+  unread: Haken's slaving principle; the frozen slow variable of slow–fast theory (Tikhonov, Fenichel); multiscale
+  numerical methods in which the coarse state constrains the fine simulation and the fine simulation supplies the
+  coarse coefficients (E and Engquist; Kevrekidis). One literature search would be needed before anything is built.
+- Nested scales stay set aside on the user's word of 2026-11-26. Nothing is built. The paper is untouched.
+
+## 2026-11-27 (12:20), literature search on notation for parameters, states and reductions: registered before it runs
+
+Correction to the record: the words "evening", "night" and "late" in today's headings above are order labels written
+without looking at the clock. Everything above was written before 12:20.
+
+User: "run the lit search, we don't need to include all of this in the treatment at this point, we just want to have
+the proper desiderata potential via correct, clean, elegant notation now".
+
+**Aim.** Notation for the paper that is correct by the conventions of the fields it borrows from, and that leaves
+room for the nested-scale treatment without containing it. One literature search (one agent), then a proposal checked
+against the symbols the paper already uses.
+
+**Expectations, from memory and unread unless marked.**
+1. Numerical analysis. Higham's backward error takes a tolerance for each part of the data (for a linear system,
+   one for the matrix and one for the right-hand side); all inputs are "data".
+2. Inverse problems. A forward map from the unknown to the data; the unknown lumps parameters and initial
+   conditions; a noise level and a discrepancy rule ("accept anything that fits to within the noise").
+3. State-space models and data assimilation. Three letters with fixed roles: a static parameter, a state that the
+   dynamics updates, an observation. Parameters are sometimes estimated by appending them to the state with no
+   dynamics.
+4. Markov processes. The law of the path is indexed by where it starts.
+5. Slow–fast and multiscale methods. The slow variable is held frozen as a parameter of the fast problem; the fast
+   problem's long-run distribution at that frozen value gives the slow equation's coefficients. Named roles in
+   Haken's synergetics (control parameters, order parameters, enslaved modes) and in multiscale numerics (a map from
+   coarse state down to fine, and one back up).
+6. A reduction as a pair of maps, one on parameters and one on states. Maps on states are standard (lumping, factor
+   maps). A paired map on parameters is standard in the renormalisation group. Whether the pair has one name:
+   unknown.
+7. A backward-error analysis carried across levels: expected not found as such.
+
+**What would change the proposal.** A convention the paper's letters contradict (for example, if "x for state, y for
+observation" is near-universal, the paper's use of y for a hidden variable in its examples is against it). An
+established name for the pair of maps in 6. An existing treatment of 7.
+
+**Candidate notation before the search** (to be revised): parameters θ in Θ; state x in a state space, with the
+starting state an explicit second argument of the model, Ψ(θ, x₀); the record y in Y; a reduction as a map ρ on
+parameters together with a map on states; the reduced model written in the same form as the full one, so that a
+reduction can be applied to it in turn.
+
+**Outcome (same day).** Report saved verbatim, with what was then checked at the page:
+`notes/SCOUT_notation_parameters_states_2026-11-27.md`. The agent could not open many primary sources and said so.
+
+| Expectation | Found | Standing |
+|---|---|---|
+| 1. A tolerance for each part of the data | η(y) = min{ε : (A+ΔA)y = b+Δb, ‖ΔA‖ ≤ ε‖E‖, ‖Δb‖ ≤ ε‖f‖}, E and f arbitrary (Higham and Higham 1992, eq. 1.1) | met; read at the page here. The agent had it only from memory |
+| 2. Inverse problems lump the unknown | y = G(u) + η; "y as observed data and … u as the unknown"; η is the observational noise (Dashti and Stuart) | met; opening read here. "Noise level and discrepancy rule": not read by anyone |
+| 3. Static parameter, state, observation | θ, Xₙ, Yₙ; the extended state Zₙ = (Xₙ, θₙ) with θₙ = θₙ₋₁ "does not possess any forgetting property" (Kantas et al. 2015) | met; read here |
+| 4. The law indexed by its start | nothing opened | not checked |
+| 5. Slow variable frozen as a parameter | "with x viewed as fixed" (Pavliotis and Stuart 2007, held, read here). Coarse-to-fine and fine-to-coarse maps have two sets of names and letters in two schools; the letters for slow and fast are opposite in two schools | met for the wording; the rest reported by the search only |
+| 6. One name for a pair of maps (parameters, states) | none found. Causal abstraction pairs a map on states with a map on interventions | "unknown" stands; reported only |
+| 7. Backward-error analysis across levels | nothing found; the agent calls its own search shallow | **not found is not new.** Palmer, Freidlin–Wentzell and reiterated homogenisation were not searched |
+
+- Not expected, and useful: Corless (2025) sets a residual in the equation against shadowing, which shifts the
+  starting condition and leaves the equation alone. That is the split between parameters and state, already in the
+  backward-error literature for differential equations. His abstract also names as open "why the statistics of long
+  orbits are usually correct". Read here in the PDF.
+- Not settled by the search: who owns the statement that the same variable is a state at one level and a parameter
+  at the next faster one. The frozen-variable wording is standard; an explicit level-by-level treatment was not found.
+
+**Two corrections to what the user was told earlier today.**
+1. "η belongs on the parameter side" is withdrawn. Higham's η is a *minimum* over perturbations of the data. On the
+   parameter side the paper has only a diameter (the spread of the compatible set), not a minimum. The one true
+   minimum is the misfit, read as the fit's backward error, where η now sits. In inverse problems the same letter is
+   the gap between the data and the model's output. So η stays on the misfit.
+2. The sentence added to §1.1 this morning said Higham "has no symbol for … a tolerance". His E and f are tolerances.
+   The clause is removed.
+
+**Written into the paper (notation only; all marked as new).**
+- §1.1: a model has two kinds of input, parameters θ (what the dynamics holds fixed) and a state X = (x, z) (what it
+  updates; x recorded, z hidden); a record y; the model is Ψ on Θ × 𝒳; unless said otherwise the record is long
+  enough that its law does not depend on the starting state, and Ψ(θ) stands for Ψ(θ, X). One citation for the three
+  letters (Kantas et al. 2015); η cited to Higham and Higham 1992.
+- §1.2: the reduced model is a model in the same sense, with a state of its own to which a reduction also sends
+  each state of the full model. The displayed factorisation and every ρ(θ) are unchanged. No new letter.
+- §1.4 and the caption of Figure 1: the two names are the fit's; for the model read forwards they change places;
+  either way η and tol are distances among laws of records and FE a distance among parameters.
+- Limits: the assumption about the starting state is named. Example A's entry on a record that settles at a fixed
+  point now says that its law depends on where it started (the one place the assumption does not hold).
+- Examples: the hidden variable is now z everywhere (it was y, which the body uses for the record): 19 places and
+  σ_y → σ_z in 10, in the appendix only, counts asserted; the offset in Example A is ξ. The README's example follows.
+  The archived text keeps the old letters, as its index now says.
+- Left out of the paper on purpose, kept here and in the search file: the "no forgetting" quotation, Higham's
+  tolerances for each part of the input, shadowing, the reciprocal pair of condition numbers, and any statement
+  that reductions compose.
+- Builds with no undefined reference; 17 pages (one reference spills onto a new page); nine marks for unread
+  sources, as before. Not committed.
+
+**Open, the user's choice.** The Opening and Proposition 4 are worded in the fit's names (misfit = backward error;
+spread among parameters = forward error). They could instead take the names of the model read forwards.
+
+## 2026-11-27 (13:04), the two error names exchanged throughout: the model read forwards
+
+User, asked whether the Opening and Proposition 4 keep the fit's names or take those of the model read forwards:
+"whatever is consistent with the new names. Are figures updated?" Read as: take the names of the model read forwards,
+everywhere.
+
+**The names now.** The *forward error* FE is the misfit: a distance among laws of records, taken through the
+statistic. The *backward error* BE is a distance among parameters: BE(y) is the diameter of the compatible set, BE_g
+its diameter in a claim g. The bound reads BE_g ≤ 2 cond_g tol, with cond the condition number of the fit. §1.4 says
+once that for the fit the names change places and that (4) is then the usual bound.
+
+**A third position on η, stated once.** Morning: BE became η. Midday: "η on the parameter side" proposed, then
+withdrawn in favour of η on the misfit. Now: η is not used at all. The checkable fact is the same throughout: Higham
+and Higham's (1.1) defines η as a *minimum* over changes of the data. Under the new names the misfit is a forward
+error, so his backward-error letter cannot sit on it; and on the parameter side the paper has only a diameter, not a
+minimum (checked: the one `inf` in the paper is the misfit; the parameter side has two `diam`). §1.1 now says: he
+writes η for the smallest backward error; BE here is the largest the record allows.
+
+**What changed.**
+- The two symbols exchanged in the source, counts asserted: 13 uses of the misfit now print FE, 9 uses of the spread
+  now print BE.
+- Wording switched in: the Opening (first sentence and second paragraph), §1.1 (notation sentence), §1.4 (title,
+  definitions, the passage on the two readings, now inverted), the captions of Figures 1 and 2, §1.7 ("the leak is
+  the forward error of the reduction itself"), Proposition 4 (now "backward error of a claim through a reduction"),
+  the paragraph of limits after it, "the bound is the standard one for the fit", and the Conclusion.
+- Not changed: the title; "backward error analysis" as the method's name; Fillion's sentence in §1.6.
+- README and `archive/README.md` follow.
+
+**Checks.**
+- Every "forward error" now sits with FE or laws of records, and every "backward error" with BE or parameters,
+  except the one sentence in §1.4 that gives the fit's reading on purpose (listed by a search of the source).
+- Figures, looked at in the built PDF: Figure 1 has BE ≤ 2 cond tol on the parameter side and FE ≤ tol on the
+  observable side, which is now literally Corless and Fillion's layout (backward error on the input side). Figure 2
+  has "BE along the fibre: cond = ∞" on the left and FE on the right. Both are drawn in the paper's source and took
+  the new names from it. Figure 3 is a computed image; its labels (slow drift, x, γ, π(x), the two information
+  densities) contain none of the changed letters or names, in the image or in the script.
+- Builds with no undefined reference; 17 pages. Not committed. **FE and BE now mean the opposite of the public
+  version** (commit `09b4a50`).
+- **Files written before 13:04 today use the two names the other way round** and are left as they were run: the
+  earlier entries of this log, `notes/forward_error_through_reduction_2026-11-27.md`, its audit, and
+  `notes/check_forward_error_through_reduction.py` (cited in Table 2 for Proposition 4; it prints "forward error of
+  the claim" for what the paper now calls its backward error).
+- Across projects. The delay-embedding notes define the backward error as a change of the input (system, observable
+  or lag), so they agree with the new names
+  (`~/Research/Mathematics/Resolvent_Framework/notes/open_questions/delay_embedding/backward_error_statements.md`,
+  §2). The application's public log uses the old sense in its opening paragraph ("a small backward error (the data
+  are the exact output of a nearby model) is reported where a small forward error … is needed":
+  `~/Research/Neuroscience/tvb-error-analysis/doc/LOG.md`, line 42). Its sweep write-up does not use either name.
+  That repository was not edited.
+- Unread-source marks: nine, as before.
