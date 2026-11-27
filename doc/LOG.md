@@ -929,3 +929,61 @@ appropriate artifact, and write a succint and appropriate public facing readme."
   `notes/PROGRAM_PRIOR_ART_2026-11-23.md` (it reports a private conversation; left untracked for the user to decide).
 - The backup made earlier today was deleted on the user's word ("don't worry about backups please"); no backups are
   made from now on.
+
+## 2026-11-27 (night), the intervention half set aside; the paper cut from 27 to 16 pages
+
+User, after an assessment of where the 27 pages went: "i think we might be diverting from the motivation with 4 and 5,
+lets pull that out and log its content somewhere", and "agree with all your other suggestions though", then "just
+double check any content is now coherent and up to date with the current structure".
+
+**Set aside.** Sections 4 and 5 (interventions; classes), the Opening and Conclusion paragraphs that summarised them,
+14 appendix entries and Figure 4 were moved verbatim to `archive/interventions/interventions_cut_2026-11-27.tex`.
+Index, dependencies and status: `archive/README.md`. The 27-page version is `paper/core.pdf` at commit `e6bb0d2`.
+The convention for such material from now on is that index: one folder per topic, text verbatim, one entry saying
+what, from which commit, why, what it leans on, what is checked, and what bringing it back takes.
+
+**Kept from the cut region.** The generator of the leaky-correction conjecture and its three checks, now in Appendix
+A.1 (the paper's Example A and Limits rest on it); only its intervention clause went to the archive. The estimator
+sentence in Limits now points to `notes/estimator_plan.md`.
+
+**Cleanup of what remains** (`paper/core.tex`).
+- The old §1 (vocabulary) is the first paragraph of the setup; the old §2.9 header is gone and its paragraph and
+  Figure 2 follow Proposition 1; the stub §2.3 is a sentence. Sections renumbered: the setup is §1, identification
+  relative to a target is §2.
+- §3.3 (now §2.3): the three bullets that restated Proposition 4 are deleted. Proposition 4 and its limits are
+  unchanged in wording.
+- Footnotes: none remain (there were 26; 16 left with the cut). Owner citations and the marks for unread sources are in
+  the body; machine and numerical checks are in one table (Appendix A.5); reading-level detail is in the reference
+  notes. One sentence of a footnote, on interventions, went to the archive. Text of the ten removed footnotes was
+  compared: cited keys, check paths and the count of unread-source marks (9) are the same before and after, except
+  `rubenstein2017`, which went with that sentence.
+- Appendix: 21 example entries became one table (three examples against seven parts of the body) plus two long
+  entries for A. Cell text is verbatim except capital letters at three sentence starts and one displayed line set
+  inline.
+- Hand-typed section and proposition numbers replaced by references (the 8 that remained after the cut).
+- Title block: date now 27 November; "revised…; audited… and parked" and a local folder path removed; the application
+  is given by its public address. This is the author's byline: changed by the assistant, for the user to confirm.
+- New sentences, marked as new: one in the Opening (interventions set aside), one in Limits (Proposition 4's
+  first-order regime), three in the Conclusion (the backward-error reading), and short lead-ins to the two tables.
+- Coherence read of the rebuilt PDF, all pages: fixed a paragraph that had come to sit between Proposition 2 and the
+  sentence commenting on it; two ambiguous "the Proposition"; a missing paragraph break; a doubled figure reference;
+  and the sentence on where L_⊥ is singular, which now names both cases.
+
+**Corrected before reporting** (found by a final review). A new sentence in the Conclusion, and one in the public
+README, said a claim that factors through the reduction keeps the reduced model's condition number. Proposition 4(ii)
+says at least that, with a leak. Both now say so. Also: the citation of Transtrum et al. again credits them only with
+the structural/practical distinction; a phrase pointing to the archived class section was removed; the lead-in to the
+conjecture in Appendix A.1 is marked as new; the one check name still inline went into the checks table.
+
+**Changed without being asked.** The byline and date; the conjecture's statement, shortened to the generator; one
+detail of a removed footnote dropped (the rate of the normal limit in Andrews and Cheng's semi-strong case).
+
+**Page count.** 16 right after the cut and 16 after the cleanup. The cleanup removed clutter and no pages: two tables
+took the room of the footnotes and the short entries. The estimate of about five further pages was wrong.
+
+**Left as is, for the user.** §2.5 still defines a *covariant* intervention and Proposition 5's second sentence is
+about interventions stated in a hidden chart. Only the archived text uses them.
+
+**Checks.** Builds with no undefined reference, 16 pages (body 10, appendix 4, references 2).
+`notes/check_forward_error_through_reduction.py` rerun: unchanged output. Committed and pushed later the same night on
+the user's word ("update public page and commit and push").

@@ -4,7 +4,7 @@ An exposition note. When a full dynamical model is fitted through statistics tha
 
 **Status:** a working note, not peer reviewed. Every result in it is credited to its owner and nothing is claimed as new. Much of the text is machine-drafted under the author's direction.
 
-The note: [`paper/core.pdf`](paper/core.pdf) (27 pages).
+The note: [`paper/core.pdf`](paper/core.pdf) (16 pages).
 
 ## The question, on one case
 
@@ -17,7 +17,7 @@ The fast variable settles to *y* ≈ *a x²*, and the recorded variable then fol
 
 Numerical analysis has words for this. A model that reproduces the data has a small *backward error*: the data are the exact output of some nearby model. What the fit establishes about a claim is at most that backward error times the claim's *condition number*.
 
-- A claim about *ab* is well conditioned. It is nearly as well fixed as in the reduced model.
+- A claim about *ab* is well conditioned. Its condition number is the reduced model's own when the reduction is exact, and at least that when it is not.
 - A claim about *a* or *b* alone has an infinite condition number. Rescaling the hidden variable trades one for the other and leaves the record as it was, so no amount of this record fixes it.
 - A claim about γ is fixed only by the small correction the fast variable leaves in the record, of size 1/γ. Its condition number grows without bound as γ grows.
 
@@ -27,10 +27,10 @@ Numerical analysis has words for this. A model that reproduces the data has a sm
 - Which claims about the full model a record fixes: those that depend on the parameters only through the reduced coefficients. More conditions and independent measurements enlarge that set.
 - What a small departure from the reduction adds, and at what record length.
 - One statement of the forward-error bound for a claim, with and without such a departure (Proposition 4).
-- What the record says about the response to an intervention, in equilibrium, across a separation of time scales, and for a push on a recorded variable.
-- Three worked examples in the appendix: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.
+- Which forgotten directions are facts about the system and which only relabel the hidden variables.
+- Three worked examples in the appendix, set against the sections of the body in one table: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.
 
-The results are assembled from known ones: invariance and identification in statistics and econometrics, backward error analysis, sloppy models, linear response in statistical physics, and others. The note names the owner beside each. A `[CHECK: …]` mark in the text flags a source not yet read at the level cited.
+The results are assembled from known ones: invariance and identification in statistics and econometrics, backward error analysis, sloppy models, and others. The note names the owner beside each. A `[CHECK: …]` mark in the text flags a source not yet read at the level cited.
 
 ## Layout
 
@@ -39,6 +39,7 @@ The results are assembled from known ones: invariance and identification in stat
 | `paper/` | The note: `core.tex`, `core.pdf`, `refs.bib`, and the script that draws the computed figures. |
 | `notes/` | Prior-art searches and audits (`AUDIT_*`, `SCOUT_*`), numerical checks (`check_*.py`), and a simulation study of one estimator (`estimator_*`, results in `estimator_results/`). |
 | `doc/LOG.md` | The dated working log: predictions written down before each check, outcomes, audits and corrections. Long and unpolished. |
+| `archive/` | Material set aside from the note, kept whole with an index (`archive/README.md`). At present: what a record fixes about the response to an intervention. |
 
 Some algebraic steps are machine-checked in Lean 4. Those files are in a separate repository and are not included here.
 

@@ -1,0 +1,332 @@
+%% Parked 2026-11-27. Cut verbatim from paper/core.tex at commit e6bb0d2
+%% ("Backward Error Analysis of Reduced-Order Dynamical Models", then 27 pages).
+%% This file does not compile on its own: it uses the preamble, the labels and the
+%% bibliography of paper/core.tex as it stood at that commit. To read it typeset,
+%% see paper/core.pdf at that commit (pages 1, 11-18, 19-24).
+%% Index, dependencies and status: archive/README.md.
+
+%% ===== From the Opening (the two paragraphs on interventions) =====
+
+A claim about the full model asks for what the record does not contain: what happens when one acts on the system. The laws under intervention form a second family on the same parameters and identification is relative to the experiment. Do the two families agree along the content of the fibre? The question has owners in causal inference, econometrics and climate science (\S4.1).
+
+One statement answers it, and it is owned. The response of a recorded observable to an intervention is its time-integrated correlation with the intervention's score projected onto the recorded path \parencite{basu2018}. The record fixes the response if it fixes that projection, but not only then. Exactly, it fixes the response iff it fixes the conditional mean of the intervention's static score given the recorded coordinates, which is Fisher's identity \parencite{louis1982}. In equilibrium that is a conditional mean of the perturbing potential, the identification content of the fluctuation--dissipation theorem. At the limit of a time-scale separation the condition involves a conditional covariance and its first correction is a conjecture in explicit form. For a push on a recorded coordinate it involves the recorded increment and the projected current. Beyond that the answer is as detailed as the realisation theory of the class: the fibre is classified for linear Gaussian records and finite hidden Markov models; the criterion is structural in equilibrium; both are open for nonlinear diffusions off detailed balance.
+
+%% ===== Sections 4 and 5, whole =====
+
+\section{What interventions add}
+Each subsection of \S3 ended on something needed and not available. Four of the five read one object:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+needed & is & equation \\
+\midrule
+$D\rho$ for the reduction & the rank of the data metric & \eqref{eq:datametric} \\
+the stacked reductions & the data metric of the joint experiment & \eqref{eq:jointmetric} \\
+the stiff, cross and leak blocks & the data metric scaled by $T$ & \eqref{eq:blocks} \\
+the power of a class test & a length in the data metric & \S3.4 \\
+data from acting on $\theta$ & a second family of laws on the same $\Theta$ & \S3.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The fifth is not another reading of that metric but a second family of laws.
+
+\subsection{Two experiments on one parameter}\label{sub:ex8}
+Identification is relative to an experiment. The record is one experiment: the system is left to itself and the law $\Psi_{\mathrm{obs}}(\theta)$ of what it produces is sampled. Acting on it is another: a part is displaced, removed or driven, and what is then observed has a law $\Psi_d(\theta)$ that the same $\theta$ determines under a changed generator. A claim about the full model is a claim about laws of the second kind because the parts of a mechanism are the things whose displacement changes what the system does \parencite{kaplan2011}. Which functionals of $\theta$ an experiment identifies is the same question for both and Proposition 2 answers it for each. Write $I_{\mathrm{obs}}$ and $I_d$ for the two Fisher metrics. Along a direction with $I_{\mathrm{obs}}=0$ and $I_d\neq0$ the system responds to being acted on while the record stays the same. That is the gap: a statement about two experiments on one parameter space, not about two geometries on it.
+
+It is tempting to put the gap inside the first experiment, with an intervention metric $S(\theta)[v,v]=\|\partial_v\langle B\rangle_\theta\|^{2}$ for some observables $B$ and the gap where the data metric vanishes and $S$ does not. But if $B$ is a statistic of the record then for every $\theta$ and $v$ in or out of equilibrium
+\begin{equation}
+\Bigl(\partial_v\,\mathbb{E}_\theta B\Bigr)^{2}\;\le\;\operatorname{Var}_\theta(B)\;I(\theta)[v,v],
+\label{eq:cramerrao}
+\end{equation}
+the Cram\'er--Rao inequality for $B$ \CHECK{Lehmann--Casella ch.~2; cite}.\footnote{The Cauchy--Schwarz step, with the derivative identity $\partial_v\mathbb{E}B=\mathbb{E}[B_0\ell]$ taken as hypothesis, is machine-checked as \path{ReductionExamples.response_sq_le_var_mul_info}.} Along the fibre $I$ vanishes and every recorded observable is flat, so that gap is empty. When the conjugate statistics are recorded the fluctuation--dissipation theorem is a case of equality in \eqref{eq:cramerrao}.
+
+So the gap lies between the two families. With $\Psi_d(\theta)$, $d\in\mathcal{D}$, the laws under the interventions one is prepared to make and $I_{\mathrm{obs}}$ the data metric of \S3, the gap is
+\begin{equation}
+\ker I_{\mathrm{obs}}(\theta)\setminus\ker I_d(\theta),
+\label{eq:gap}
+\end{equation}
+and nothing forces it to be empty. Proposition 2 applies with $g=\Psi_d$:
+\begin{equation}
+\text{the effect of $d$ is identified from the record}\iff \Psi_d=\Psi_d'\circ\rho ,
+\label{eq:doident}
+\end{equation}
+on $\Theta_{\mathrm{adm}}$ and across conditions by Proposition 3. This is identifiability of an interventional distribution from an observational one in parametric form, and it has owners in causal inference, econometrics and climate science.\footnote{Pearl and Tian and Shpitser own it in the graphical setting; \textcite{rubenstein2017} and Beckers and Halpern own the question of when a coarse-grained model agrees with the full one on interventions \CHECK{all read at abstract level only}. \textcite{beckers2019approx} extend it to a coarse model that only approximates the full one; their distances are stated for the population, with nothing on sample size \CHECK{body read once, by a scout}. In econometrics it is Marschak's maxim: identify only the functional the policy question calls for. For a structural model that is only approximately right, \textcite{bonhomme2022} estimate counterfactual policy effects in the regime where the misspecification times the sample size stays bounded \CHECK{pp.~1--8 of arXiv:1807.02161 read, by a scout}. In climate science it is Majda and Gershgorin's observation that statistical fidelity at equilibrium is necessary but not sufficient for predicting the response to a perturbation \CHECK{Heckman 2010 and Majda--Gershgorin 2010, 2011 read only through secondary accounts}. For reduced models the nearest statements are those of \textcite{transtrum2014}, where different experimental conditions give ``different models with the same parameter space but different metrics'', and of \textcite{transtrum2016}: ``Phenomenological models have limited predictive power for experiments that manipulate microscopic control knobs.''} The robustness claim of \S\ref{sec:content} asserts \eqref{eq:doident} for the interventions the theory cares about: the observational fibre is also a fibre of $\Psi_d$.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{fig_instantiated.pdf}
+\caption{Figure~\ref{fig:reduction} instantiated for the three examples, one row each, with five points of the fibre shaded from light to dark along it. Left column: a slice of $\Theta$ with the fibre (solid), the band of parameters whose record is within tolerance (shaded), and the five points, two of which are the $\hat\theta$ and $\theta^{*}$ used in the text. Middle column: the record at the five points, which coincide, inside the band of records within tolerance, the image of the band of the left column. Right column: a statistic of the record under an intervention, against the intervention's amplitude, at the same five points; the five curves separate. Row A, Example A with $\varepsilon_0=1$: the fibre $ab=1$ in the $(a,b)$ plane with the band $|x_*^{2}-1|\le0.15$; the reduced drift inside the band of drifts with $ab$ within tolerance; the fixed point $x_*^{2}=1-bu$ under the input $u$ on the fast variable of \S3.2, whose slope $-b$ is a fibre coordinate; the input is stated in $y$'s units, so the fan is over the hidden unit (\S\ref{sec:content}). Row B, Example B with $a=-1$, $b=1$, $\beta_{\mathrm{th}}=1$: the whole $(c,k)$ plane is one fibre; the record law of $m$ inside the band of laws with $a$ within $0.1$ of $-1$; $\langle m^{2}\rangle$ under a field $h$ on the hidden variable $y$ (solid, slopes proportional to $c$; the field is stated in $y$'s units, \S\ref{sec:content}) and under the same field on the recorded $m^{2}$ (dashed), one line for all five points. Row C, Example C through $(\alpha,\delta,\kappa,\kappa',\sigma_x,\sigma_y)=(1,2,1,0.5,1,1)$ with $\kappa$ fixed and $\alpha$, $\sigma_y$ following the fibre: the fibre in the $(\delta,\kappa')$ plane with the band where the autocovariance differs from the base point's by at most $0.02$, the fifth point being the reversible one (circled); the $x$-autocovariance inside its band of half-width $0.02$; the stationary mean of $x$ under a constant push $h$ on $x$, slope $(A^{-1})_{11}=\delta/(\alpha\delta-\kappa\kappa')$, against the reversible value $2P_{11}h/\sigma_x^{2}$ (dashed), which the line of the reversible point meets.}
+\label{fig:inst}
+\end{figure}
+
+\subsection{Where the two families are linked}\label{sub:ex9}
+Statistical mechanics has two of the pieces already. In its terms the fibre of a reduction is a universality class and the identified algebra the algebra of universal quantities \parencite{machta2013}. It also has the theorems that link $\Psi_d$ to $\Psi_{\mathrm{obs}}$ for interventions that add a small potential $h_sV$ to a Markov dynamics. In equilibrium let $\lambda$ be the conjugate fields of an exponential family with sufficient statistics $B$. Then
+\begin{equation}
+\frac{\partial\langle B_i\rangle}{\partial\lambda_j}=\operatorname{Cov}(B_i,B_j)=I_{ij}(\lambda),
+\label{eq:fdt}
+\end{equation}
+so when the statistics $B$ are recorded the interventional response is a correlation in the observational law and the two families carry the same metric. When they are not recorded the theorem gives the response as a correlation under the full law and says nothing about the record.
+Away from equilibrium the link survives in a weaker form. For a Markov dynamics with generator $L$ in a steady state \textcite{baiesi2009} write the linear response of $Q(t)$ to the perturbation $U\to U-h_sV$ as
+\begin{equation}
+R_{QV}(t,s)=\frac{\beta_{\mathrm{th}}}{2}\,\frac{d}{ds}\bigl\langle V(s)\,Q(t)\bigr\rangle\;-\;\frac{\beta_{\mathrm{th}}}{2}\bigl\langle (LV)(s)\,Q(t)\bigr\rangle ,
+\label{eq:bmw}
+\end{equation}
+their equation (11), valid when the excess dynamical activity depends only on the state, as for jump processes and overdamped diffusions. The first term is \emph{entropic}, a correlation with the excess entropy flux, and the second \emph{frenetic}, a correlation with the excess dynamical activity. Equivalently the response is the Kubo form $\beta_{\mathrm{th}}\,\frac{d}{ds}\langle V(s)Q(t)\rangle$ minus $\tfrac{\beta_{\mathrm{th}}}{2}\langle[(L-L^{*})V](s)Q(t)\rangle$, their equation (13), and the correction vanishes under detailed balance. All expectations are under the unperturbed \emph{full} path measure \parencite{baiesi2009,maes2020}, so the failure of detailed balance does not by itself make the response unidentifiable. The frenetic term involves $LV$ and the generator reaches whatever the perturbed coordinate is coupled to. \CHECK{Maes 2020 read in part; Harada--Sasa unread}
+
+\subsection{Where the gap comes from}\label{sub:ex10}
+In equilibrium one expects the fluctuation--dissipation theorem to make responses functionals of the record, and so the gap \eqref{eq:gap} to be the frenetic part of the response that detailed balance removes. It is not. \NEW{Example B shows it (\S\ref{app:exB}, the entry under this heading).}
+A potential on the hidden sector moves the reduced coefficients through the conditional law of the hidden coordinates, which the record does not fix. One object covers this case and the recorded push of C: the first-order change of the record under the intervention.
+\begin{definition}[reduced effect]
+Let the full model be a Markov dynamics with generator $L_\theta$ and a unique stationary law $\pi_\theta$, and let an intervention $d$ perturb the generator to $L_\theta+hK_d$ with stationary law $\pi_{\theta,h}$, differentiable in $h$ at $0$ \parencite{hairer2010}. The \emph{reduced effect} of $d$ is the first-order change of the record's stationary law,
+\begin{equation}
+P_\theta d=\frac{d}{dh}\,\Pi_x\,\pi_{\theta,h}\Big|_{h=0},
+\label{eq:reducedeffect}
+\end{equation}
+with $\Pi_x$ the marginalisation onto the recorded coordinates, and its expansion in the reduced coefficients is
+\begin{equation}
+\Delta_d(\theta)=\frac{d}{dh}\,\rho(\theta_h)\Big|_{h=0}\in T\mathcal{C}.
+\label{eq:shift}
+\end{equation}
+\end{definition}
+To first order the intervened record law is $\Lambda(\rho(\theta)+h\Delta_d(\theta))$, so by Proposition 2 the effect of $d$ on reduced observables is identified from the record iff $\Delta_d\in\mathcal{A}_\rho$. \NEW{In the terms of \S2.5 the reduced effect is one more claim, $g=\Delta_d$ in \eqref{eq:forwardg}: where $\Delta_d$ varies along the fibre to first order, its condition number is infinite at $\epsilon=0$.} In B, $\Delta_{V=y}=(-2c,0)\notin\mathcal{A}_\rho$ and $\Delta_{V=m^{2}}=(-2,0)\in\mathcal{A}_\rho$. The general form of the criterion reads the intervention through its projection onto the record.
+\begin{proposition}[projection criterion]\label{prop:projection}
+Let $\pi_\theta$ be mixing with $(-L_\theta)$ invertible on centred functions in $L^{2}(\pi_\theta)$, let $\pi_{\theta,h}$ be differentiable in $h$ at $0$ \parencite{hairer2010}, and let $B_d=K_d^{*}\pi_\theta/\pi_\theta\in L^{2}(\pi_\theta)$ be the score of $d$. For a recorded observable $A$,
+\begin{equation}
+\langle A,\,P_\theta d\rangle=\int_0^\infty\mathbb{E}_\theta\bigl[A(X_t)\,\hat B_d\bigr]\,dt,\qquad
+\hat B_d=\mathbb{E}_\theta\bigl[B_d(X_0,Z_0)\,\big|\,X_{[0,\infty)}\bigr],
+\label{eq:projection}
+\end{equation}
+the time-integrated correlation of $A$ with the projection of the score onto the recorded path. If the pair (law of the recorded path, $\hat B_d$ as a functional of it) is constant on the fibre, then $P_\theta d\in\mathcal{A}_\rho$. A change of hidden coordinates (\S\ref{sec:content}) leaves the pair unchanged for a covariant $d$.
+\end{proposition}
+\begin{proof}
+$\langle A,\Pi_x(-L^{*})^{-1}K_d^{*}\pi\rangle=\langle(-L)^{-1}A,\,K_d^{*}\pi\rangle=\int_0^\infty\langle e^{tL}A,\,B_d\rangle_\pi\,dt$, Agarwal's response formula \parencite{agarwal1972}, with $A$ centred since $K_d^{*}\pi$ integrates to zero. $A(X_t)$ is measurable with respect to the recorded path, so conditioning on it inside the expectation gives \eqref{eq:projection}. The response is then a functional of the pair. If $d$ commutes with $\psi$, the intervened system at $\theta^{\psi}$ is the $\psi$-image of the intervened system at $\theta$, whose recorded path is the same, so the pair is unchanged.
+\end{proof}
+The formula is that of \textcite[eqs.~(3)--(4)]{basu2018} for coarse-grained response in equilibrium, and of \textcite{glynn2019} \CHECK{read} for steady-state score gradients. The proposition gives a sufficient condition only. On C's $\alpha$--$\delta$ trade the drift perturbation $A\to A+h\,\mathrm{diag}(1,5/8)$ commutes with the hidden rescaling. At every point of the trade the law of the record and the response $dP_{11}/dh=-1.0856$ are the same, while the projected score is not.\footnote{\path{notes/PROJECTION_REVERSAL_CHECK.md}. With $\theta=(1,2,1,0.5,1,1)$ and its trade mate $(1.5,1.5,1,0.75,1,\sqrt{2.75})$, $\mathbb{E}[\hat B_d\,x_{0.5}x_0]$ is $-1.0112$ and $-0.9782$. Among drift perturbations the counterexamples are exactly $c\,\mathrm{diag}(1,5/8)+t\,e_2e_1^{\top}$ with $c\neq0$.} The exact condition is on the \emph{static score} $s_d=\partial_h\log\pi_{\theta,h}|_{h=0}$. By Fisher's identity \parencite{louis1982}
+\begin{equation}
+P_\theta d=\pi_x\,\mathbb{E}_\theta\bigl[s_d\,\big|\,X=x\bigr],
+\label{eq:fisherid}
+\end{equation}
+so the effect of $d$ is identified from the record iff $\pi_x\,\mathbb{E}_\theta[s_d\mid X=x]$ depends on $\theta$ only through $\rho(\theta)$. This is close to a restatement of the definition. The dynamic score of the proposition is $B_d=-\tilde L s_d$ with $\tilde L$ the time-reversed generator, and the two give the same response. In each regime below the condition takes a computable form.
+
+\subsection{In equilibrium}\label{sec:eq}\label{sub:ex11}
+\begin{proposition}[interventional identifiability, equilibrium case]\label{prop:eq}
+Let the full system have stationary law $\propto e^{-\beta_{\mathrm{th}}U(x,y;\theta)}$, let the record be the stationary law of $x$, with reduction $\rho(\theta)$ the coefficients of the effective potential $U_{\mathrm{eff}}(x;\theta)=-\beta_{\mathrm{th}}^{-1}\log\int e^{-\beta_{\mathrm{th}}U(x,y;\theta)}\,dy$, and let the intervention be $U\to U-hV$. Then to first order in $h$,
+\begin{equation}
+U_{\mathrm{eff},h}(x;\theta)=U_{\mathrm{eff}}(x;\theta)-h\,\mathbb{E}_\theta\bigl[V\,\big|\,x\bigr]+O(h^{2}),
+\label{eq:condmean}
+\end{equation}
+so $\Delta_d(\theta)$ is the normal-form expansion of the conditional mean $x\mapsto\mathbb{E}_\theta[V\mid x]$, and the effect of $d$ is identified from the record iff that conditional mean depends on $\theta$ only through $\rho(\theta)$.
+\end{proposition}
+\begin{proof}
+Differentiate $-\beta_{\mathrm{th}}^{-1}\log\int e^{-\beta_{\mathrm{th}}(U-hV)}dy$ in $h$ at $0$: the derivative is $-\mathbb{E}_\theta[V\mid x]$, which is \eqref{eq:condmean}; the last clause is Proposition 2 with $g=\Delta_d$.\footnote{The derivative \eqref{eq:condmean} is machine-checked at each fixed $x$, for a scalar hidden coordinate, as \path{ReductionExamples.effective_potential_hasDerivAt}, by differentiation under the integral sign with the dominating function $\beta_{\mathrm{th}}|V|e^{-\beta_{\mathrm{th}}U}e^{\beta_{\mathrm{th}}\varepsilon|V|}$ assumed integrable on a window $|h|<\varepsilon$; the last clause is \path{IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra}.}
+\end{proof}
+Here the static score is $s_d=\beta_{\mathrm{th}}(V-\mathbb{E}V)$, the static response is a one-time covariance, and \eqref{eq:fisherid} reads $P_\theta d=\pi_x\,\beta_{\mathrm{th}}(\mathbb{E}_\theta[V\mid x]-\mathbb{E}V)$. The dynamic score of Proposition~\ref{prop:projection} is $-\beta_{\mathrm{th}}LV$ for overdamped dynamics, and its time-integrated correlations give the same response. The Fisher information splits as
+\begin{equation}
+I_{\mathrm{full}}(\theta)=I_{\mathrm{record}}(\theta)+\mathbb{E}_x\bigl[I_{y\mid x}(\theta)\bigr],
+\label{eq:chain}
+\end{equation}
+and the fibre is where the first term vanishes and the second does not.
+\begin{corollary}[recorded interventions in equilibrium are identified]\label{cor:recorded}
+Under the hypotheses of Proposition~\ref{prop:eq}, if $V$ depends on the recorded coordinate alone then $\mathbb{E}_\theta[V\mid x]=V(x)$, so $\Delta_d$ does not depend on $\theta$ and the effect of $d$ is identified from the record.
+\end{corollary}
+\begin{proof}
+$\int V(x)e^{-\beta_{\mathrm{th}}U}dy\big/\!\int e^{-\beta_{\mathrm{th}}U}dy=V(x)$.\footnote{\path{ReductionExamples.conditional_mean_of_recorded}, for a scalar hidden coordinate.}
+\end{proof}
+This is the identification content of \eqref{eq:fdt}.
+\begin{corollary}[the gap]\label{cor:gap}
+At a point where $D\rho$ and $[D\rho;\,D_\theta\Delta_d]$ have constant rank, the directions in which the data cannot see and the intervention $d$ responds are
+\begin{equation}
+\ker D\rho(\theta)\setminus\ker D_\theta\Delta_d(\theta),
+\label{eq:gapformula}
+\end{equation}
+the fibre directions along which the reduced effect of $d$ changes.
+\end{corollary}
+\begin{proof}
+Proposition 2, local form, with $g=\Delta_d$.
+\end{proof}
+The formula counts both kinds of direction of \S\ref{sec:content}; a covariant intervention sees only the quotient by changes of hidden coordinates.
+
+\subsection{Across a time-scale separation}\label{sec:leaky}\label{sub:ex12}
+For a slow--fast system at $\epsilon=0$ the record is the slow coordinate and the fast coordinate at frozen $x$ has a quasi-stationary law $\nu_x$. By the averaging principle \parencite{pavliotis2008} the slow dynamics is $\dot x=\bar F(x)=\int F(x,z)\,\nu_x(dz)$.
+\begin{proposition}[averaged reduced effect, $\epsilon=0$]\label{prop:avg}
+Let the fast sector at frozen $x$ be a gradient diffusion with potential $U(x,\cdot)$, so that $\nu_x\propto e^{-\beta_{\mathrm{th}}U(x,\cdot)}$, and let the intervention tilt it at the fast rate to $\nu_x^{h}\propto e^{-\beta_{\mathrm{th}}(U-hV)(x,\cdot)}$. Let the slow equation carry noise $D_x$ that depends on neither $z$ nor $h$. Then
+\begin{equation}
+\frac{d}{dh}\,\bar F_h(x)\Big|_{h=0}=\beta_{\mathrm{th}}\operatorname{Cov}_{\nu_x}\bigl(F(x,\cdot),\,V(x,\cdot)\bigr),
+\label{eq:avgeffect}
+\end{equation}
+so at $\epsilon=0$ the reduced drift shifts by $\beta_{\mathrm{th}}$ times the conditional covariance of the slow field with the perturbation. This is the shift $\Delta_d$ of \eqref{eq:shift}. The effect of $d$ is identified from the record if $x\mapsto\beta_{\mathrm{th}}\operatorname{Cov}_{\nu_x}(F,V)$ depends on $\theta$ only through $\rho(\theta)$, and only if when there is one slow coordinate and $D_x$ is a reduced coefficient.
+\end{proposition}
+\begin{proof}
+Differentiate the quotient $\int Fe^{-\beta_{\mathrm{th}}(U-hV)}\big/\!\int e^{-\beta_{\mathrm{th}}(U-hV)}$ in $h$ at $0$.\footnote{Machine-checked at fixed $x$, for a scalar hidden coordinate, as \path{ReductionExamples.averaged_drift_hasDerivAt}, from \path{ReductionExamples.tilt_integral_hasDerivAt}; hypotheses: integrability of $Fe^{-\beta_{\mathrm{th}}U}$ and of the dominating functions on a window $|h|<\varepsilon$. The averaging principle is cited, not formalised.} The limit $\epsilon\to0$ is taken before the derivative in $h$; that exchange is assumed. The last clause is Proposition 2 with $g=\Delta_d$.
+\end{proof}
+The drift shift is the $\nu_x$-covariance of $F$ with the fast static score $\beta_{\mathrm{th}}(V-\mathbb{E}_{\nu_x}V)$. With one slow coordinate the conditional static score of \eqref{eq:fisherid} is its integral, $\mathbb{E}_\theta[s_d\mid x]=\int^{x}D_x^{-1}\beta_{\mathrm{th}}\operatorname{Cov}_{\nu_{x'}}(F,V)\,dx'$ up to a constant. The dynamic score of Proposition~\ref{prop:projection} is of order $1/\epsilon$ here. When the well in $z$ is stiff $\nu_x$ concentrates at the slaved value and \eqref{eq:avgeffect} becomes $\partial_zF\,(\partial^{2}_zU)^{-1}\partial_zV$: the displacement of the slow manifold contracted with the slow field's sensitivity to it. In A this is the shift of $\varepsilon_0$ under a push on $y$ from \S3.2. One conjecture remains at this order.
+\begin{conjecture}[the leaky correction, explicit form]\label{conj:leaky}
+Let the slow equation carry noise $D$ and let $\Phi=(-L_0)^{-1}(F-\bar F)$ be the centred solution of the Poisson equation of the fast generator at frozen $x$. To $O(\epsilon)$ the generator of the slow variable is
+\begin{equation}
+L_{\mathrm{eff}}=\bigl[\bar F+\epsilon\,(\langle F\!\cdot\!\nabla_x\Phi\rangle+D\langle\Delta_x\Phi\rangle)\bigr]\!\cdot\!\nabla
++\bigl[D+\epsilon\,(\langle F\otimes\Phi\rangle^{\mathrm{sym}}+2D\langle\nabla_x\Phi\rangle^{\mathrm{sym}})\bigr]\!:\!\nabla^{2},
+\label{eq:leff}
+\end{equation}
+with averages in $\nu_x$, and the reduced effect of an intervention on the fast sector is the $h$-derivative at $0$ of these coefficient fields computed with $L_0^{h}$ and $\nu_x^{h}$. Its $O(1)$ part is \eqref{eq:avgeffect}. Its $O(\epsilon)$ part contains the resolvent $(-L_0^{h})^{-1}$ and its derivative in $h$, and so is not a functional of $\nu_x$ alone.
+\end{conjecture}
+The formula is the averaging expansion carried one order further; the slow-noise terms arise because $\langle\nabla_x\Phi\rangle\neq\nabla_x\langle\Phi\rangle$. The method is that of \textcite[Ch.~10--11]{pavliotis2008}: Result~10.1 and the cell problem (11.3.1), one order up. The error bound at this order is not reproduced, which is why it stays a conjecture. It passes three checks. On a linear slow--fast pair it is exact through relative $O(\epsilon)$ and wrong in sign without the cross term $2D\langle\nabla_x\Phi\rangle$. With a deterministic fast sector it is \eqref{eq:correction}. With slow noise it is \eqref{eq:leakynoise}, whose stationary density matches a pre-registered Monte Carlo of the full system to the next order.\footnote{\path{notes/check_averaging_correction.py} and \path{notes/check_exampleA_density.py}.} Nothing in it depends on detailed balance.
+
+\subsection{Out of equilibrium}\label{sec:noneq}
+\begin{proposition}[recorded pushes]\label{prop:recorded}
+Let the full model be a diffusion with constant nondegenerate diffusion matrix $D$, stationary density $p_s$ and current velocity $\nu_s=j_s/p_s$ with $j_s=bp_s-D\nabla p_s$, and let the noise of the recorded coordinate $x_1$ be independent of the hidden noise, $De_1=D_1e_1$. For a constant push on $x_1$ and a recorded observable $A$ the static response is
+\begin{equation}
+\chi=\frac{1}{D_1}\Bigl[\operatorname{Cov}_\pi(A,x_1)-\int_0^\infty\langle A(t)\,\nu_{s,1}(X_0)\rangle\,dt\Bigr].
+\label{eq:velocitysplit}
+\end{equation}
+The first term is a reduced observable. Hence $\chi$ is identified from the record iff the current term is, and it is when detailed balance holds throughout the admissible set, so that $\nu_s\equiv0$ on the whole fibre.
+\end{proposition}
+\begin{proof}
+The score is $B_d=-\partial_1\log p_s=(\nu_{s,1}-b_1)/D_1$. With the mean backward velocity $b^{*}=2\nu_s-b$ it reads $B_d=D_1^{-1}(b^{*}_1-\nu_{s,1})$. For $t>0$, $\mathbb{E}[A(X_t)\,b^{*}_1(X_0)]=\partial_s\mathbb{E}[A(X_t)\,x_1(s)]|_{s=0}$, the correlation with the recorded increment, and its time integral is $\operatorname{Cov}_\pi(A,x_1)$: the velocity form of the fluctuation--dissipation theorem in a steady state.\footnote{\textcite[eq.~(4.5) integrated, current term (4.4) with $O^{b}=x_1$]{chetrite2008}; equivalently \textcite[eq.~(13)]{speck2006}, \textcite[eq.~(40)]{seifert2010} and the $(L-L^{*})=2\nu_s\cdot\nabla$ term of \textcite[eq.~(13)]{baiesi2009}.} So $\hat B_d=D_1^{-1}(\mathbb{E}[b^{*}_1\mid X_{[0,\infty)}]-\mathbb{E}[\nu_{s,1}\mid X_{[0,\infty)}])$. For every $t>0$ its correlation with $A(X_t)$ equals that of the velocity-form conjugate $D_1^{-1}(\dot x_1-\nu_{s,1})$ of \textcite{speck2006}, whose first term is a functional of the record. $De_1=D_1e_1$ makes the push a tilt by $x_1$ at the recorded temperature $D_1$; without it the first term involves hidden entries of $D^{-1}$. $\operatorname{Cov}_\pi(A,x_1)$ and $D_1$ are functionals of the record, and the last sentence is Proposition 2 with $g=\chi$.
+\end{proof}
+For $t>0$ the response of a recorded push is the correlation of $A$ with $D_1^{-1}$ times the recorded increment minus the current velocity. Only the current needs the hidden coordinates. Detailed balance is time-reversal symmetry of the stationary dynamics and $\nu_s$ measures its breaking; the record cannot tell whether it holds (\S\ref{sec:linearclass}). For one recorded coordinate of a linear system this is in \textcite{lucente2022}: two systems, one in equilibrium, with the same correlation function and different responses \CHECK{arXiv:2205.08961 pp.~1--7 read, by a scout}. The split is owned for diffusions of this class and, in the form of \textcite{baiesi2009}, for any Markov generator. In the linear class both terms are explicit (\S\ref{sec:linearclass}).
+
+\subsection{In sum}
+The five needs of \S3 are statements about two objects. Four are about what the record identifies through $D\rho$. One is about what an intervention adds. In equilibrium it enters through the fibre dependence of the conditional static score \eqref{eq:fisherid}, which is that of the conditional law of the hidden coordinates. For a recorded push it enters through the time-integrated correlation with the current velocity.\footnote{Owners read at the level of the cited equations: \textcite{chetrite2008,speck2006,seifert2010,baiesi2009}, \textcite[eqs.~(3)--(6)]{basu2018}, and Result~10.1 and (11.3.1) of \textcite{pavliotis2008}. Abstract level only \CHECK{read}: \textcite{agarwal1972}; Hairer and Majda on the differentiability of the stationary law; Fenichel's persistence theorem; \textcite{rubenstein2017} on interventions that commute with a coarse-graining; Majda and Gershgorin on statistical fidelity versus response; \textcite{prost2009}; Wouters and Lucarini, and Wouters and Gottwald, on finite-separation corrections; Wang, Kawaguchi, Sasa and Tang on coarse-grained response. Adjacent: \textcite{abramov2013} ask when a reduced model has the full model's response to a forcing of the slow variables and need the slow density, the slow autocorrelations and agreement of the slow paths over the correlation time (their \S3); Example C compares two full models \CHECK{journal details}.}
+
+\section{What the record fixes, by class}\label{sec:byclass}
+Beyond the identity \eqref{eq:fisherid} two things depend on the class: the content of the fibre, the fibre modulo changes of hidden coordinates, and whether the conditional static score is constant on it. Both are realisation theory for the class.
+
+\subsection{The two kinds in the examples}\label{sec:kinds}\label{sub:ex13}
+The reduced effect of a covariant intervention is constant along changes of hidden coordinates (Proposition~\ref{prop:projection}). An intervention stated in a hidden chart is not covariant and its reduced effect changes along them by the chart's derivative. In the examples: \NEW{the entries under this heading in Appendix~\ref{app:examples}.}
+
+\subsection{The classes}\label{sec:linearclass}\label{sub:ex14}
+\begin{center}\small
+\begin{tabular}{@{}p{3.0cm}p{4.1cm}p{4.3cm}p{2.3cm}@{}}
+\toprule
+class & content of the fibre & what the intervention adds & status \\
+\midrule
+linear Gaussian, some coordinates recorded & the minimal stochastic realisations of the recorded spectrum; positive-dimensional in general & the smoothed current; varies unless the hidden rate is pinned (two dimensions: iff $\delta$ is) & owned, and ours \\
+finite hidden Markov models & generically a point & generically fixed & owned \\
+exact marginalisations, as B & every hidden conditional the class allows & for a covariant tilt, fixed iff $\mathbb{E}[V\mid x]$ is & ours, \S\ref{sec:eq} \\
+nonlinear diffusions off detailed balance & unclassified & criterion only & open \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Linear Gaussian.} The record is the spectral density of the recorded block. A minimal stochastic realisation of it is in general not unique, ``a fundamental fact of stochastic realization theory for Gaussian processes''. The theory reaches a falsifiable model by classifying all of them and dividing out the equivalence \parencite[p.~264]{vanschuppen1986}. Up to linear equivalence they are the solutions $Q$ of $FQ+QF^{\top}\le0$, $QH^{\top}=G$ for one minimal factorisation $(F,G,H)$ of the covariance. The solution set is convex and compact with extremes $Q_-\le Q\le Q_+$ \parencite[Thm~2]{willems1984}. The result goes back to Kalman, Faurre, \textcite{anderson1969} and \textcite{lindquist1979}. C's trade is a curve in that set and the hidden rescaling is a linear equivalence. Both terms of Proposition~\ref{prop:recorded} are explicit here.
+\begin{proposition}[static response in the linear class]\label{prop:linear}
+For a linear diffusion with drift $A$, noise covariance $\Sigma$ and stationary covariance $P$, so that $AP+PA^{\top}=\Sigma$, let $Q=AP-PA^{\top}$, which vanishes iff the dynamics is reversible. Then $\nu_s(x)=-\tfrac12QP^{-1}x$ and
+\begin{equation}
+A^{-1}=2P\,(\Sigma+Q)^{-1}=2P\Sigma^{-1}-A^{-1}Q\Sigma^{-1},
+\label{eq:responseQ}
+\end{equation}
+the reversible value corrected by the current; for diagonal $\Sigma$ the current term of \eqref{eq:velocitysplit} is $(A^{-1}Q)_{11}/2$, and without inverting $\Sigma$, $2P_{11}=\sigma_1^{2}(A^{-1})_{11}+(A^{-1}Q)_{11}$ whenever $\Sigma e_1=\sigma_1^{2}e_1$, which covers a noiseless hidden sector.
+\end{proposition}
+\begin{proof}
+$AP=\tfrac12(\Sigma+Q)$ by the Lyapunov equation; with Gaussian $p_s$, $j_s=-Axp_s-\tfrac12\Sigma\nabla p_s$ gives $\nu_s=-(A-\tfrac12\Sigma P^{-1})x$ and $A-\tfrac12\Sigma P^{-1}=\tfrac12QP^{-1}$.\footnote{\path{ReductionExamples.response_decomposition}, \path{response_split}, \path{response_split_noinv} and \path{local_mean_velocity_matrix}; the numbers below are from \path{notes/check_response_split.py}.}
+\end{proof}
+\begin{remark}
+In two dimensions, since $(A^{-1})_{11}=\delta/\det A$ with $\det A$, $P_{11}$ and $\sigma_x^{2}$ recorded, the current term is a reduced observable iff $\delta$ is: iff the trade is blocked, by a noiseless hidden coordinate, which makes $\delta^{2}\sigma_x^{2}+\kappa^{2}\sigma_y^{2}$ pin $\delta$, or by fixing $\delta$ on the admissible set. The criterion is the scalar current term and never $Q$, which rescales with the hidden coordinate. Reversibility is not a reduced observable here: a scalar stationary Gaussian law is fixed by a time-symmetric autocovariance, so C's fibre holds the reversible point $\delta=2.17$ among non-reversible mates, which is why detailed balance enters Proposition~\ref{prop:recorded} as a hypothesis on the admissible set.
+\end{remark}
+\emph{Finite hidden Markov models.} With $r$ hidden and $\kappa$ observable states the transition and emission matrices are generically identifiable, up to relabelling of the hidden states, from the marginal of $2k+1$ consecutive observations once $\binom{k+\kappa-1}{\kappa-1}\ge r$ \parencite[Thm~6]{allman2009}.\footnote{Petrie's theorem names the exceptional set: non-regular chains, a zero emission probability, no emission row with distinct entries, a singular transition matrix or a repeated unit eigenvalue \parencite[Thm~1.3]{petrie1969}, as reported by \textcite[\S6.1]{allman2009} \CHECK{Petrie not read directly}.} Relabelling is the discrete change of hidden coordinates, so gaps are confined to a non-generic locus. The contrast with the linear class is the richness of the record.
+
+\emph{Exact marginalisations.} B is the other way a gap is generic: the class is built so that the record is exactly blind to the hidden coordinates.
+
+\subsection{How detailed a general theorem can be}\label{sec:otherclasses}
+As detailed as the realisation theory of the class. The content of the fibre is settled for linear Gaussian records and finite hidden Markov models. How what the intervention adds varies on it is classified for two-dimensional linear systems, generically trivial for finite hidden Markov models and structural in equilibrium.
+
+Both are open for nonlinear diffusions away from detailed balance, the class the applications live in. There the two examples of \S\ref{sec:leaky} show both outcomes. With a Gaussian autonomous fast sector the gap is exact at every separation: structural. With A's noisy fast sector $L_\perp$ of \eqref{eq:efficient} is positive on the content direction $c=bs$ and the gap is a rate: a response of order one that the record resolves only when $\epsilon\sqrt{T}$ is large, which is practical non-identifiability. What decides between them is whether the leak carries a content direction beyond a shift of the reduced coefficients. No class-level criterion for that is given here.
+
+
+%% ===== From the Conclusion (paragraphs 2 and 3) =====
+
+The response of a recorded observable to an intervention is the time-integrated correlation of that observable with the intervention's score projected onto the recorded path \parencite{basu2018}. The record fixes the response if it fixes that projection, and exactly when it fixes the conditional mean of the static score given the recorded coordinates \parencite{louis1982}. That condition involves a conditional mean in equilibrium, a conditional covariance at the limit of a time-scale separation, and the recorded increment and the projected current for a push on a recorded coordinate. The gap is not the frenetic part of the nonequilibrium response, since it is there in equilibrium with no frenetic term. The first correction in the time-scale separation is a conjecture in explicit form.
+
+Beyond that the answer is as detailed as the realisation theory of the class. The fibre is classified for linear Gaussian records and for finite hidden Markov models, both owned, and the criterion is structural in equilibrium. Both are open for nonlinear diffusions off detailed balance, the class the applications live in. In that class the examples hold a gap that is exact at every separation and a gap that is a rate set by the leak. Any application waits on reading the owners named above.
+
+%% ===== Appendix, Example A: the entries that belonged to Sections 4 and 5 =====
+
+\begin{example}[\S\ref{sub:ex8} Two experiments on one parameter: the gap]
+A push on the fast variable reaches the record through $h(x;\theta)$ and $h$ depends on the fibre, at $\epsilon=0$ only through the units of $y$ (Proposition~\ref{prop:kinds}): this gap is a calibration.
+\end{example}
+
+\begin{example}[\S\ref{sub:ex12} Across a time-scale separation: the leaky correction]
+The input $u$ enters only through the slaved position, so $\Phi$ does not depend on it and
+\[
+\Delta_d=\partial_u\bar F_u\cdot\Bigl(1+\frac{2ab\,x^{2}}{\gamma}\Bigr)=-b\,x\Bigl(1+\frac{2ab\,x^{2}}{\gamma}\Bigr),
+\]
+the $\epsilon=0$ effect times the factor that corrects the record,\footnote{\path{exampleA_leaky_effect}.} with coefficients $(-b,\,-2ab^{2}/\gamma)$ on $(x,x^{3})$. Relative to the $\epsilon=0$ reduction, as in \eqref{eq:gapformula}, $e_\gamma$ enters the gap at $O(1/\gamma)$, the conjecture's last clause; relative to a record that resolves the leak and so identifies $ab/\gamma$ through \eqref{eq:correctioncoef}, the new coefficient $(ab/\gamma)\,b$ is identified iff $b$ is, and the gap is the scaling direction at both orders.
+
+\textbf{A with a noisy fast sector.} Give $y$ noise of stationary spread $s$: $dy=-\gamma(y-ax^{2})\,dt+s\sqrt{2\gamma}\,dW_2$. Then \eqref{eq:leff} adds $b^{2}s^{2}x/\gamma$ to the drift of \eqref{eq:leakynoise} and $2b^{2}s^{2}x^{2}/\gamma$ to its squared noise amplitude. A push that moves $y$'s rest position by $h$ of its own spreads is covariant. Its reduced effect is $-c\,x\,(1+2abx^{2}/\gamma)$ with $c=bs$, which the hidden rescaling leaves fixed as it does $ab$. The record carries $c$ only at $O(1/\gamma)$: in the drift as a shift of $\varepsilon_0$, which $L_\perp$ discards, and in the state dependence of the noise, which it keeps. So the response is of order one and the record's information about it of order $1/\gamma^{2}$. This is \eqref{eq:leakrate} with $\epsilon=1/\gamma$ and a positive $L_\perp$. The record carries $c$ only in the product $c^{2}/\gamma$, so an estimate of $c$ inherits the error of the estimated $\gamma$. The sampling interval $\Delta$ of the record then matters, as it does whenever a coarse-grained equation is fitted to data with two time scales \parencite{pavliotis2007}. Fitted to simulated records of the full system sampled at $\Delta=0.5$ the effective equation attains the spread the bound gives, and its bias is a few per cent: $-4\%$ at $\gamma=30$ and not resolved from zero at $\gamma=60$ and $120$. Sampled at $\Delta=0.2$ it overestimates $c^{2}$: by a quarter at $\gamma=60$ and by a factor of about $4.5$ at $\gamma=15$, and for $\gamma\le60$ the bias exceeds the estimate's own spread. So $\Delta\gg1/\gamma$ is not enough. At $\gamma\Delta=12$ the estimate is still off by a quarter.\footnote{Monte Carlo of the full system, with the gates and their outcomes in \path{notes/condition_number.md}. The stationary density matches the formula against four alternatives at $\gamma=10$ and $30$. The variance of the increments of $x$ over a lag $\Delta=0.2$ is where $c$ sits, and it carries the fast-noise term at $0.95\pm0.02$ ($\gamma=30$) and $1.04\pm0.03$ ($\gamma=60$) of the formula's value, and at $0.78\pm0.01$ when $\Delta=0.1$ nears the fast time scale. Estimator: maximum likelihood of the effective equation with all five parameters free, on $40$ to $100$ simulated records for each $\gamma\in\{15,30,60,120\}$. At $\Delta=0.5$ the exact information of the effective equation gives $\operatorname{sd}(\hat c^{2})\sqrt{T}=29,\,44,\,78,\,147$; the fits have $0.82,\,0.97,\,1.02,\,1.15$ of that spread and bias $-14\%,\,-4\%,\,-3\%,\,+7\%$ with standard errors $1\%,\,1\%,\,2\%,\,5\%$. At $\Delta=0.2$ the bias is $+359\%,\,+80\%,\,+27\%,\,+19\%$ with standard errors $5\%,\,2\%,\,2\%,\,5\%$ and the spread $4.9,\,1.6,\,1.6,\,1.5$ times the bound. Halving the simulation time step at $\gamma=30$, halving or doubling it at $\gamma=60$ and doubling it at $\gamma=120$ moved the mean by at most $5\%$ of $c^{2}$, each under two standard errors. A second set of records, pooled with the first, gives at $\Delta=0.5$ a bias of $-4.3\pm1.0\%$ at $\gamma=30$ and $-1.1\pm1.0\%$ at $\gamma=60$. The interval $\Delta=0.5$ was singled out after the results were seen. Registered predictions and all outcomes: \path{notes/estimator_plan.md}. Scripts: \path{notes/check_exampleA_noisyfast.py}, \path{check_increment_variance.py}, \path{estimator_run.py}.}
+\end{example}
+
+\begin{example}[\S\ref{sub:ex13} The two kinds in the examples]
+$\psi(y)=\lambda y$ sends $(a,b)$ to $(\lambda a,b/\lambda)$: the scaling direction is a change of hidden coordinates, and the input $u$ of \S3.2 is stated in that chart, so its reduced effect $-bx$ rescales with it.\footnote{\path{exampleA_hidden_rescaling} and \path{exampleB_hidden_rescaling}.} The $\gamma$ direction is a change of dynamics.
+\end{example}
+
+
+%% ===== Appendix, Example B: the entries that belonged to Sections 4 and 5 =====
+
+\begin{example}[\S\ref{sub:ex8} Two experiments on one parameter: the gap]
+A field on $y$ shifts $a$ by $-2h'c$. The response of $m$ therefore depends on $c$, which is a fibre coordinate, and the gap is nonempty in equilibrium; stated covariantly, as a field on $y\sqrt{\beta_{\mathrm{th}}k}$, the shift is $-2hc\sqrt{\beta_{\mathrm{th}}k}$ and the gap is the $k$ direction, which is content.
+\end{example}
+
+\begin{example}[\S\ref{sub:ex9} Where the two families are linked]
+The susceptibility of $m$ to a field on $m$ is $\beta_{\mathrm{th}}\operatorname{Var}(m)$ and that is a functional of the record.
+\end{example}
+
+\begin{example}[\S\ref{sub:ex10} Where the gap comes from: under a field on the hidden variable]
+Example B satisfies detailed balance. Intervene with $V=y$. Completing the square gives
+\[
+F-h'y=\tfrac{k}{2}\bigl(y-cm^{2}-h'/k\bigr)^{2}+\tfrac{a-2h'c}{2}m^{2}+\tfrac{b}{4}m^{4}-\tfrac{h'^{2}}{2k},
+\]
+so the intervened record has reduced coefficients $(a-2h'c,\;b)$ and the response of $Q=m^{2}$ is
+\[
+\frac{d}{dh'}\langle m^{2}\rangle_{h'}\Big|_{h'=0}=-2c\,\frac{\partial}{\partial a}\langle m^{2}\rangle .
+\]
+It is proportional to $c$, a fibre coordinate: not identified in equilibrium, with no frenetic term in sight.\footnote{The example is due to the independent audit of 2026-11-19; the integral identity behind it is machine-checked as \path{ReductionExamples.landau_marginal}.}
+\end{example}
+
+\begin{example}[\S\ref{sub:ex11} In equilibrium]
+$\mathbb{E}[y\mid m]=cm^{2}$, so the field on $y$ has $\Delta=(-2c,0)$ and the field on $m^{2}$ has $\Delta=(-2,0)$: the first is identified iff $c$ is, which the record does not fix, the second always. Stated covariantly, as a field on $y\sqrt{\beta_{\mathrm{th}}k}$, the shift of $a$ is $-2hc\sqrt{\beta_{\mathrm{th}}k}$ and the gap \eqref{eq:gapformula} is the $k$ direction, which is content (\S\ref{sec:content}).
+\end{example}
+
+\begin{example}[\S\ref{sub:ex13} The two kinds in the examples]
+$\psi(y)=\lambda y$ sends $(c,k)$ to $(\lambda c,k/\lambda^{2})$: one fibre direction is a change of hidden coordinates; the other, $k$ at fixed $c$, changes the stiffness of the hidden well and is content. The covariant field, on $y\sqrt{\beta_{\mathrm{th}}k}$, shifts $a$ by $-2hc\sqrt{\beta_{\mathrm{th}}k}$, invariant under $\psi$ and varying with $k$.
+\end{example}
+
+
+%% ===== Appendix, Example C: the entries that belonged to Sections 4 and 5 =====
+
+\begin{example}[\S\ref{sub:ex8} Two experiments on one parameter: the gap]
+A constant push $u$ on $y$ shifts the mean of $x$ by $-\kappa u/(\alpha\delta-\kappa\kappa')$ which varies along the scaling direction of the fibre. A push on the recorded coordinate $x$ itself shifts its mean by $\delta u/(\alpha\delta-\kappa\kappa')$ which varies along the $\alpha$--$\delta$ trade ($1.33$ against $1.00$ in the checked pair of parameter sets). Even an intervention on the recorded coordinate has an unidentified response unless detailed balance is imposed on the admissible set.
+\end{example}
+
+\begin{example}[\S\ref{sub:ex9} Where the two families are linked]
+When the process is reversible ($AP=\Sigma/2$ with $P$ the stationary covariance) $A^{-1}=2P\Sigma^{-1}$, so the static response of $x$ to a push on $x$ is $2P_{11}/\sigma_x^{2}$ and a functional of the record under the hypotheses of Proposition~\ref{prop:recorded}. When it is not reversible the same response is $(A^{-1})_{11}=\delta/(\alpha\delta-\kappa\kappa')$ and depends on the fibre.\footnote{\path{ReductionExamples.reversible_inverse} and \path{ReductionExamples.exampleC_response_x}.}
+\end{example}
+
+\begin{example}[\S\ref{sub:ex11} In equilibrium]
+With detailed balance imposed on the admissible set a push on $x$ is a field conjugate to a recorded quantity and Corollary~\ref{cor:recorded} applies; its value $2P_{11}/\sigma_x^{2}$ is computed in \S\ref{sec:linearclass}.
+\end{example}
+
+\begin{example}[\S\ref{sub:ex12} Across a time-scale separation: the leaky correction]
+Let C's process be the autonomous fast sector of $\dot x=\varepsilon_0x-cx^{3}-b\,xz_1$, with slow noise $D$ and $dz=-\epsilon^{-1}\Gamma z\,dt+\epsilon^{-1/2}B\,dW$. Since $\langle z_1\rangle=0$ the fast sector is invisible at $\epsilon=0$, and at $O(\epsilon)$ it enters through one number, $\tau_1=\int_0^\infty\langle z_1(t)z_1(0)\rangle\,dt=(\Gamma^{-1}P)_{11}$, through $\langle F\partial_x\Phi\rangle=b^{2}\tau_1x$ and $\langle F\Phi\rangle=b^{2}\tau_1x^{2}$; the record identifies $\varepsilon_0$, $c$ and $\epsilon b^{2}\tau_1$, and C's two parameter sets share the law of $z_1$, hence of the $x$-path at every order, so what follows is exact. A push on $z_1$ has $\Delta^{(0)}=-b(\Gamma^{-1})_{11}x$ and $\Delta^{(1)}=0$. A tilt of the hidden rate $\delta$ has $\Delta^{(0)}=0$ and $\Delta^{(1)}=b^{2}\partial_\delta\tau_1$, with $\tau_1=1.11$ at both parameter sets and $\partial_\delta\tau_1=-0.59$ against $-1.56$: identified at $\epsilon=0$, where it vanishes, and not at $O(\epsilon)$ or at any order: the two parameter sets give one law of the record, so $L_\perp$ vanishes along the trade and the bound of \eqref{eq:leakrate} is infinite at every separation. The gap moves along the $\alpha$--$\delta$ trade, a change of dynamics (Proposition~\ref{prop:kinds}); a hand argument explains it, since the tilt changes no static average the slow variable sees and does change the fast correlation time, so it is an instance of the $O(\epsilon)$ term and not evidence for the formula.\footnote{\path{integrated_autocov_symmetric_part}, which is $\Gamma^{-1}P+(\Gamma^{-1}P)^{\top}=\Gamma^{-1}\Sigma\Gamma^{-\top}$, and \path{exampleC_fast_sector_points}, the rational arithmetic at the two points; the closed form of $\partial_\delta S_{11}(0)$ is hand work checked by finite differences in \path{notes/check_leaky_gap.py}.}
+\end{example}
+
+\begin{example}[\S\ref{sub:ex13} The two kinds in the examples]
+$\psi(y)=y/\lambda$ is the scaling $(\lambda\kappa,\kappa'/\lambda,\sigma_y/\lambda)$, so the response to a push on $x$ cannot move along it. The $\alpha$--$\delta$ trade changes $\alpha$, the recorded coordinate's own rate, which no change of hidden coordinates can do, and is content.
+\end{example}
+
+\begin{example}[\S\ref{sub:ex14} The classes]
+On the fibre, in the units of \eqref{eq:velocitysplit} with $\sigma_x^{2}=1$:
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+same record & response $(A^{-1})_{11}$ & Kubo term $2P_{11}/\sigma_x^{2}$ & current term $(A^{-1}Q)_{11}/\sigma_x^{2}$ \\
+\midrule
+base point & $1.333$ & $1.444$ & $0.111$ \\
+$\alpha$--$\delta$ mate & $1.000$ & $1.444$ & $0.444$ \\
+hidden coordinate rescaled & $1.333$ & $1.444$ & $0.111$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The record fixes the middle column and not the last (Figure~\ref{fig:inst}, row C). Along the rescaling nothing moves while $Q_{12}$ halves. With $\Sigma_{12}\neq0$ the Kubo term involves hidden entries and a reversible point has response $1.33$ against the record's $1.00$, which is why the independence hypothesis of Proposition~\ref{prop:recorded} stands.
+\end{example}
+
+
+%% ===== From Section 3.5, the footnote to the proof of 'two kinds of fibre direction' (last sentence) =====
+
+Adjacent: \textcite{rubenstein2017} require interventions to be well specified under a map between models, and causal representation learning identifies latents only up to scaling or affine maps; neither says that an intervention stated in a latent chart is ill-defined along its orbit.
