@@ -1,0 +1,91 @@
+cells present: {'V_chain': 100, 'V_fine': 100, 'V_fine2': 100, 'F15': 100, 'F30': 100, 'F30h': 40, 'W30': 200, 'W30m': 120, 'W60': 200, 'F60': 60, 'F120': 40}
+
+== V_chain (known answer)
+  Delta 0.2: u sd/pred 1.050, bias -0.75 se | eta sd/pred 1.054, bias 1.28 se | gmax max 4.7e-03 | displaced start max diff 0.006 sd -> PASS
+  Delta 0.5: u sd/pred 1.086, bias -0.19 se | eta sd/pred 1.073, bias 0.76 se | gmax max 4.5e-03 | displaced start max diff 0.003 sd -> PASS
+
+== V_fine (known answer) [superseded by V_fine2: recorded failure of the single-grid estimator]
+  Delta 0.2: u sd/pred 0.927, bias 4.49 se | eta sd/pred 0.924, bias -3.85 se | gmax max 4.6e-03 -> FAIL
+  Delta 0.5: u sd/pred 0.956, bias 4.03 se | eta sd/pred 0.878, bias -3.14 se | gmax max 4.5e-03 -> FAIL
+
+== V_fine2 (known answer)
+  Delta 0.2: u sd/pred 0.941, bias -0.48 se | eta sd/pred 0.939, bias 0.61 se | gmax max 4.9e-03 -> PASS
+  Delta 0.5: u sd/pred 1.010, bias 0.55 se | eta sd/pred 0.985, bias -0.02 se | gmax max 4.9e-03 -> PASS
+
+== (K) spread against the exact bound, and scaling [close to forced]
+  F15 Delta 0.2: sd(u)/pred 4.907 (R=100) -> FAIL
+  F15 Delta 0.5: sd(u)/pred 0.823 (R=100) -> PASS
+  F15 Delta 1.0: sd(u)/pred 0.856 (R=100) -> PASS
+  F30 Delta 0.2: sd(u)/pred 1.603 (R=100) -> FAIL
+  F30 Delta 0.5: sd(u)/pred 0.972 (R=100) -> PASS
+  F30 Delta 1.0: sd(u)/pred 0.880 (R=100) -> PASS
+  F60 Delta 0.2: sd(u)/pred 1.569 (R=60) -> FAIL
+  F60 Delta 0.5: sd(u)/pred 1.021 (R=60) -> PASS
+  F60 Delta 1.0: sd(u)/pred 1.010 (R=60) -> PASS
+  F120 Delta 0.2: sd(u)/pred 1.527 (R=40) -> FAIL
+  F120 Delta 0.5: sd(u)/pred 1.149 (R=40) -> PASS
+  F120 Delta 1.0: sd(u)/pred 1.368 (R=40) -> FAIL
+  convergence of the fits (largest final gradient in predicted sd units; largest gap between the two starts):
+    F15 Delta 0.1: gmax 5.0e+13, starts differ by 0.000 sd, mean evaluations 592; Delta 0.2: gmax 2.2e-02, starts differ by 0.047 sd, mean evaluations 786; Delta 0.5: gmax 4.9e-03, starts differ by 0.002 sd, mean evaluations 150; Delta 1.0: gmax 5.0e-03, starts differ by 0.006 sd, mean evaluations 232
+    F30 Delta 0.1: gmax 5.0e+13, starts differ by 0.019 sd, mean evaluations 294; Delta 0.2: gmax 5.5e-03, starts differ by 0.002 sd, mean evaluations 218; Delta 0.5: gmax 4.9e-03, starts differ by 0.001 sd, mean evaluations 93; Delta 1.0: gmax 5.0e-03, starts differ by 0.002 sd, mean evaluations 103
+    F60 Delta 0.1: gmax 1.1e-02, starts differ by 0.004 sd, mean evaluations 163; Delta 0.2: gmax 4.7e-03, starts differ by 0.001 sd, mean evaluations 101; Delta 0.5: gmax 4.5e-03, starts differ by 0.003 sd, mean evaluations 76; Delta 1.0: gmax 7.6e-03, starts differ by 0.001 sd, mean evaluations 86
+    F120 Delta 0.1: gmax 1.7e-02, starts differ by 0.006 sd, mean evaluations 112; Delta 0.2: gmax 6.5e-03, starts differ by 0.005 sd, mean evaluations 100; Delta 0.5: gmax 4.6e-03, starts differ by 0.001 sd, mean evaluations 80; Delta 1.0: gmax 4.9e-03, starts differ by 4282.049 sd, mean evaluations 102
+    F30h Delta 0.1: gmax 5.0e+13, mean evaluations 280; Delta 0.2: gmax 5.0e-03, mean evaluations 198; Delta 0.5: gmax 4.8e-03, mean evaluations 82; Delta 1.0: gmax 5.0e-03, mean evaluations 86
+  log-log slope of sd(u) sqrt(T) against gamma at Delta 0.2: measured 0.284, table 0.792 -> FAIL
+
+== (B) bias against spread [not forced]
+  relative bias of u-hat (measured | hand prior +- slack | in units of its own sd), per cell and Delta
+  F15   Delta 0.1: +15491.067 (se 320.873) | prior -1.205 +- 0.200 OUT | +4.83 sd
+  F15   Delta 0.2: +3.586 (se 0.049) | prior -0.615 +- 0.200 OUT | +7.31 sd
+  F15   Delta 0.5: -0.144 (se 0.012) | prior -0.076 +- 0.200 in  | -1.22 sd
+  F15   Delta 1.0: -0.348 (se 0.020) | prior +0.119 +- 0.200 OUT | -1.70 sd
+  F30   Delta 0.1: +260.676 (se 124.311) | prior -0.726 +- 0.100 OUT | +0.21 sd
+  F30   Delta 0.2: +0.798 (se 0.016) | prior -0.309 +- 0.100 OUT | +4.98 sd
+  F30   Delta 0.5: -0.042 (se 0.014) | prior -0.033 +- 0.100 in  | -0.30 sd
+  F30   Delta 1.0: -0.135 (se 0.021) | prior +0.060 +- 0.100 OUT | -0.64 sd
+  F60   Delta 0.1: +1.277 (se 0.035) | prior -0.373 +- 0.050 OUT | +4.71 sd
+  F60   Delta 0.2: +0.273 (se 0.020) | prior -0.150 +- 0.050 OUT | +1.74 sd
+  F60   Delta 0.5: -0.031 (se 0.019) | prior -0.015 +- 0.050 in  | -0.21 sd
+  F60   Delta 1.0: -0.084 (se 0.031) | prior +0.030 +- 0.050 OUT | -0.34 sd
+  F120  Delta 0.1: +0.496 (se 0.056) | prior -0.184 +- 0.025 OUT | +1.39 sd
+  F120  Delta 0.2: +0.191 (se 0.048) | prior -0.074 +- 0.025 OUT | +0.62 sd
+  F120  Delta 0.5: +0.067 (se 0.052) | prior -0.007 +- 0.025 OUT | +0.20 sd
+  F120  Delta 1.0: +0.052 (se 0.105) | prior +0.015 +- 0.025 OUT | +0.08 sd
+  B1 bias rises with Delta over 0.1, 0.2, 0.5 at each gamma -> FAIL
+  -- added before reading (see plan): share with eta-hat at its bound, median of u-hat, relative bias of the median
+  F15   Delta 0.1: at bound 0.99 | median u 4262.5522 (IQR 3219.7083 to 4368.6611) | bias of median +17049.209 | prior -1.205  [BOUND-DRIVEN: mean and spread not interpreted]
+  F15   Delta 0.2: at bound 0.00 | median u 1.1306 (IQR 1.0765 to 1.2340) | bias of median +3.522 | prior -0.615
+  F15   Delta 0.5: at bound 0.00 | median u 0.2145 (IQR 0.1928 to 0.2366) | bias of median -0.142 | prior -0.076
+  F15   Delta 1.0: at bound 0.00 | median u 0.1644 (IQR 0.1180 to 0.1950) | bias of median -0.343 | prior +0.119
+  F30   Delta 0.1: at bound 0.04 | median u 2.3139 (IQR 2.0754 to 2.5419) | bias of median +8.256 | prior -0.726  [BOUND-DRIVEN: mean and spread not interpreted]
+  F30   Delta 0.2: at bound 0.00 | median u 0.4466 (IQR 0.4244 to 0.4735) | bias of median +0.786 | prior -0.309
+  F30   Delta 0.5: at bound 0.00 | median u 0.2399 (IQR 0.2132 to 0.2588) | bias of median -0.040 | prior -0.033
+  F30   Delta 1.0: at bound 0.00 | median u 0.2164 (IQR 0.1762 to 0.2560) | bias of median -0.135 | prior +0.060
+  F60   Delta 0.1: at bound 0.00 | median u 0.5678 (IQR 0.5135 to 0.6156) | bias of median +1.271 | prior -0.373
+  F60   Delta 0.2: at bound 0.00 | median u 0.3181 (IQR 0.2884 to 0.3455) | bias of median +0.272 | prior -0.150
+  F60   Delta 0.5: at bound 0.00 | median u 0.2352 (IQR 0.2156 to 0.2670) | bias of median -0.059 | prior -0.015
+  F60   Delta 1.0: at bound 0.00 | median u 0.2184 (IQR 0.1897 to 0.2727) | bias of median -0.126 | prior +0.030
+  F120  Delta 0.1: at bound 0.00 | median u 0.3604 (IQR 0.3236 to 0.4204) | bias of median +0.442 | prior -0.184
+  F120  Delta 0.2: at bound 0.00 | median u 0.2915 (IQR 0.2476 to 0.3396) | bias of median +0.166 | prior -0.074
+  F120  Delta 0.5: at bound 0.00 | median u 0.2529 (IQR 0.2133 to 0.3146) | bias of median +0.011 | prior -0.007
+  F120  Delta 1.0: at bound 0.00 | median u 0.2469 (IQR 0.1480 to 0.3213) | bias of median -0.013 | prior +0.015
+  B1 on medians -> FAIL | B4 on medians: 4 of 12 inside prior +- slack
+  B2 at Delta 0.2: negative everywhere False; magnitude falls with gamma True; exceeds one sd in F15, F30, F60 True -> FAIL
+  B3 at Delta 0.5: |bias| < 0.1 u for gamma >= 30 -> PASS
+  B4 cells with Delta <= 0.5 inside prior +- slack: 3 of 12 -> FAIL (hand model wrong)
+
+== time step: F30h (dt halved) against F30
+  Delta 0.2: mean u 0.4496 against 0.4559, difference +0.76 se -> PASS
+  Delta 0.5: mean u 0.2396 against 0.2484, difference +1.37 se -> PASS
+
+== (W) weak regime [not forced]
+  (a replicate whose eta-hat sits at its lower bound has u-hat = w-hat/eta-hat of order 1e3: the registered shape
+   statistics then pass because of the bound; the interior statistics below are descriptive, added before any row was read)
+  W30   interior 196 of 200 | u-hat quantiles 5/25/50/75/95%: [0.036 0.205 0.409 0.789 1.924] | tail ratio 4.06 | eta-hat/eta: median 0.71, sd 0.35, skewness +0.50
+  W60   interior 196 of 200 | u-hat quantiles 5/25/50/75/95%: [0.043 0.187 0.372 0.666 1.326] | tail ratio 2.90 | eta-hat/eta: median 0.81, sd 0.36, skewness +0.36
+  W30m  interior 120 of 120 | u-hat quantiles 5/25/50/75/95%: [0.294 0.386 0.488 0.574 0.774] | tail ratio 1.47 | eta-hat/eta: median 0.65, sd 0.12, skewness +0.31
+  F30   interior 100 of 100 | u-hat quantiles 5/25/50/75/95%: [0.382 0.424 0.447 0.473 0.52 ] | tail ratio 1.15 | eta-hat/eta: median 0.69, sd 0.03, skewness +0.29
+  W30   tail ratio 5.22, kurtosis 46.7, skewness +6.71, median u 0.417, share with u <= 0: 0.01, share with eta at its bound: 0.02, starts disagree in 0.39, best start {'truth': 75, 'ridge': 45, 'far': 80} -> PASS
+  W60   tail ratio 4.58, kurtosis 48.4, skewness +6.85, median u 0.385, share with u <= 0: 0.03, share with eta at its bound: 0.02, starts disagree in 0.04, best start {'truth': 60, 'ridge': 67, 'far': 73} -> FAIL
+  W30m  tail ratio 1.47, kurtosis 5.4, skewness +1.08, median u 0.488, share with u <= 0: 0.00, share with eta at its bound: 0.00
+  F30   tail ratio 1.15, kurtosis 3.2, skewness +0.13, median u 0.447, share with u <= 0: 0.00, share with eta at its bound: 0.00 -> PASS

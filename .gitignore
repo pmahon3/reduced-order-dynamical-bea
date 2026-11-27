@@ -8,3 +8,10 @@ paper/*.run.xml
 paper/*.toc
 paper/build.log
 paper/*.bak
+.venv_jax/
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.xdv
+__pycache__/
+# third-party papers kept locally for reading; not redistributed
+notes/literature/

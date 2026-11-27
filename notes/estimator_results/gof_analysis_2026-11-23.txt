@@ -1,0 +1,10 @@
+replicates: full 8, reference 30; T = 4.8e+06; gamma = 60; coarse table 20 x 20
+
+fit at lag 0.2: mean bias of u, full +42.0% (single-grid fit), reference +6.5%; worst final gradient full 4.7e-03, ref 3.8e-03
+  confronted at lag 0.2  (one-step fit): reference deviance mean 248 sd 28 max 304 (free cells 214) | full: [210. 204. 186. 214. 185. 189. 208. 247.] | z [-1.4 -1.6 -2.3 -1.2 -2.3 -2.1 -1.5 -0. ] | flagged 0 of 8
+  confronted at lag 0.4  (Chapman-Kolmogorov, 2 steps): reference deviance mean 278 sd 23 max 329 (free cells 240) | full: [283. 268. 258. 284. 276. 250. 258. 295.] | z [ 0.2 -0.4 -0.9  0.3 -0.1 -1.2 -0.9  0.8] | flagged 0 of 8
+  confronted at lag 1.0  (Chapman-Kolmogorov, 5 steps): reference deviance mean 330 sd 26 max 391 (free cells 302) | full: [311. 337. 343. 299. 307. 326. 350. 359.] | z [-0.7  0.3  0.5 -1.2 -0.9 -0.1  0.8  1.1] | flagged 0 of 8
+
+fit at lag 0.5: mean bias of u, full +10.8% (single-grid fit), reference +2.4%; worst final gradient full 3.3e-03, ref 4.9e-03
+  confronted at lag 0.5  (one-step fit): reference deviance mean 283 sd 30 max 331 (free cells 246) | full: [213. 290. 192. 248. 226. 224. 212. 300.] | z [-2.3  0.2 -3.  -1.2 -1.9 -2.  -2.3  0.6] | flagged 0 of 8
+  confronted at lag 1.0  (Chapman-Kolmogorov, 2 steps): reference deviance mean 329 sd 27 max 392 (free cells 302) | full: [306. 332. 330. 277. 293. 320. 336. 354.] | z [-0.9  0.1  0.  -2.  -1.4 -0.4  0.3  0.9] | flagged 0 of 8

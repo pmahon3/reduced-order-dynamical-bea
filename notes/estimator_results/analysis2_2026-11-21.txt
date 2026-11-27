@@ -1,0 +1,58 @@
+replicates: {'F30': 100, 'F60': 60, 'F120': 40, 'F60h': 40, 'G30': 60, 'G60': 40}
+
+== time step (registered: within 2.5 se at Delta 0.2 and 0.5)
+  F60d against F60, Delta 0.1: mean u 0.5853 against 0.5691; difference +0.0162 = +1.48 se = +6.5% of u
+  F60d against F60, Delta 0.2: mean u 0.3287 against 0.3182; difference +0.0105 = +1.58 se = +4.2% of u -> PASS
+  F60d against F60, Delta 0.5: mean u 0.2488 against 0.2422; difference +0.0066 = +0.91 se = +2.6% of u -> PASS
+  F60d against F60, Delta 1.0: mean u 0.2339 against 0.2291; difference +0.0048 = +0.39 se = +1.9% of u
+  F60h against F60, Delta 0.1: mean u 0.5817 against 0.5691; difference +0.0126 = +0.97 se = +5.0% of u
+  F60h against F60, Delta 0.2: mean u 0.3310 against 0.3182; difference +0.0128 = +1.73 se = +5.1% of u
+  F60h against F60, Delta 0.5: mean u 0.2518 against 0.2422; difference +0.0095 = +1.32 se = +3.8% of u
+  F60h against F60, Delta 1.0: mean u 0.2292 against 0.2291; difference +0.0001 = +0.01 se = +0.1% of u
+  F120d against F120, Delta 0.1: mean u 0.3801 against 0.3740; difference +0.0061 = +0.34 se = +2.5% of u
+  F120d against F120, Delta 0.2: mean u 0.2944 against 0.2977; difference -0.0032 = -0.20 se = -1.3% of u -> PASS
+  F120d against F120, Delta 0.5: mean u 0.2632 against 0.2667; difference -0.0035 = -0.22 se = -1.4% of u -> PASS
+  F120d against F120, Delta 1.0: mean u 0.2485 against 0.2631; difference -0.0146 = -0.46 se = -5.8% of u
+  F60 Delta 0.2: step error of the default cell if second order, e = (doubled - default)/3 = +1.4% of u (se 0.9%); order ratio (doubled - default)/(default - halved) = -0.8
+  F60 Delta 0.5: step error of the default cell if second order, e = (doubled - default)/3 = +0.9% of u (se 1.0%); order ratio (doubled - default)/(default - halved) = -0.7
+  F120 Delta 0.2: step error of the default cell if second order, e = (doubled - default)/3 = -0.4% of u (se 2.1%)
+  F120 Delta 0.5: step error of the default cell if second order, e = (doubled - default)/3 = -0.5% of u (se 2.2%)
+
+== replication (registered: within 2.5 se at Delta 0.2 and 0.5)
+  G30 against F30, Delta 0.2: mean u 0.4508 against 0.4496; difference +0.17 se -> PASS
+  G30 against F30, Delta 0.5: mean u 0.2386 against 0.2396; difference -0.19 se -> PASS
+  G60 against F60, Delta 0.2: mean u 0.3275 against 0.3182; difference +1.27 se -> PASS
+  G60 against F60, Delta 0.5: mean u 0.2484 against 0.2422; difference +0.97 se -> PASS
+
+== map of bias and spread against the sampling interval
+  G30 (gamma 30, T 1.54e+06, R 60)
+   Delta   at bound   median u   bias of median   mean bias (se)     sd(u)    rmse/u   eta-hat/eta   gmax
+   0.1     0.02       2.2202     +7.881           +114.159 (106.030)     205.3264   821.343    0.175         5.0e+13  [bound-driven]
+   0.2     0.00       0.4458     +0.783           +0.803 (0.024)     0.0472   0.806    0.688         4.8e-03
+   0.3     0.00       0.2950     +0.180           +0.206 (0.017)     0.0335   0.225    0.900         5.0e-03
+   0.4     0.00       0.2557     +0.023           +0.040 (0.017)     0.0321   0.130    0.983         4.5e-03
+   0.5     0.00       0.2384     -0.046           -0.046 (0.015)     0.0293   0.126    1.025         5.0e-03
+   0.6     0.00       0.2138     -0.145           -0.107 (0.021)     0.0411   0.219    1.079         5.0e-03
+   0.8     0.00       0.2076     -0.169           -0.146 (0.021)     0.0404   0.234    1.109         5.0e-03
+   1.0     0.00       0.2063     -0.175           -0.109 (0.027)     0.0531   0.275    1.117         4.9e-03
+   interval at which the bias of the median falls through +10% of u: 0.351
+   P1 bias of the median falls monotonically over 0.2 ... 0.6 -> PASS
+   P2 one sign change, between 0.3 and 0.6: sign changes at [('0.4', '0.5')] -> PASS
+   P4 interval of least root-mean-square error: 0.5 -> PASS
+  G60 (gamma 60, T 4.8e+06, R 40)
+   Delta   at bound   median u   bias of median   mean bias (se)     sd(u)    rmse/u   eta-hat/eta   gmax
+   0.1     0.00       0.5758     +1.303           +1.343 (0.036)     0.0565   1.323    0.572         5.9e-03
+   0.2     0.00       0.3202     +0.281           +0.310 (0.021)     0.0335   0.311    0.860         4.9e-03
+   0.3     0.00       0.2751     +0.100           +0.115 (0.020)     0.0320   0.163    0.944         4.9e-03
+   0.4     0.00       0.2525     +0.010           +0.037 (0.023)     0.0367   0.147    0.986         4.8e-03
+   0.5     0.00       0.2446     -0.022           -0.007 (0.017)     0.0270   0.110    1.004         3.9e-03
+   0.6     0.00       0.2428     -0.029           -0.030 (0.019)     0.0296   0.122    1.018         4.4e-03
+   0.8     0.00       0.2316     -0.074           -0.049 (0.027)     0.0427   0.186    1.031         4.9e-03
+   1.0     0.00       0.2406     -0.037           -0.050 (0.025)     0.0395   0.162    1.035         4.7e-03
+   interval at which the bias of the median falls through +10% of u: 0.301
+   P1 bias of the median falls monotonically over 0.2 ... 0.6 -> PASS
+   P2 one sign change, between 0.3 and 0.6: sign changes at [('0.4', '0.5')] -> PASS
+   P4 interval of least root-mean-square error: 0.5 -> PASS
+
+  P3 as re-registered (which scale): ratio of the +10% crossings, gamma 60 over gamma 30 = 0.86 (fast scale alone 0.5, slow scale alone 1) -> PASS
+  zero crossings (descriptive only): gamma 30 [('0.4', '0.5')], gamma 60 [('0.4', '0.5')]

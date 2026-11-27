@@ -153,16 +153,34 @@ a.axhline(0, color=GREY, lw=0.5)
 for xf in [-1, 0, 1]: a.plot(xf, 0, "o", color="k", ms=3)
 a.set_xlabel(r"$x$"); a.set_ylabel("slow drift"); a.set_title("(a) the leak", loc="left"); a.legend(frameon=False, fontsize=6.5)
 a = ax[1]
-g = 10.0
-f = x0dot * (1 + 2 * aA * bA * xs**2 / g) + 3 * aA * bA * sig**2 * xs / g      # O(1/gamma) effective drift (verified by MC)
-Dx = (sig**2 / 2) * (1 + 2 * aA * bA * xs**2 / g)**2                             # O(1/gamma) effective diffusion
-pot = cumulative_trapezoid(f / Dx, xs, initial=0.0)
-pi = np.exp(pot - pot.max()) / Dx; pi /= np.trapz(pi, xs)                        # pi ∝ (1/D) exp(∫ f/D)
-dfdg = -(2 * aA * bA * xs**2 * x0dot + 3 * aA * bA * sig**2 * xs) / g**2          # d f / d gamma
-info = dfdg**2 * pi / Dx; info /= np.trapz(info, xs)
-a.plot(xs, pi, color="k", lw=1.2, label=r"$\pi(x)$")
-a.plot(xs, info, color=C2, lw=1.2, label=r"$\propto(\partial_\gamma f)^2\,\pi/D$")
-a.set_xlabel(r"$x$"); a.set_title(r"(b) information about $\gamma$", loc="left"); a.legend(frameon=False, fontsize=6.5)
+g = 10.0; pA = aA * bA
+xb = np.linspace(-2.0, 2.0, 2001); xb0 = eps0 * xb - pA * xb**3                    # wider grid: both densities shown whole
+lagf = 1 + 2 * pA * xb**2 / g
+f = xb0 * lagf + 3 * pA * sig**2 * xb / g                                         # O(1/gamma) effective drift (verified by MC)
+Dx = (sig**2 / 2) * lagf**2                                                       # O(1/gamma) effective diffusion
+pot = cumulative_trapezoid(f / Dx, xb, initial=0.0)
+pi = np.exp(pot - pot.max()) / Dx; pi /= np.trapz(pi, xb)                        # pi ∝ (1/D) exp(∫ f/D)
+dfdg = -(2 * pA * xb**2 * xb0 + 3 * pA * sig**2 * xb) / g**2                      # d f / d gamma
+dfde = xb * lagf                                                                  # d f / d eps0
+dfdp = -xb**3 * lagf + xb0 * 2 * xb**2 / g + 3 * sig**2 * xb / g                  # d f / d (ab)
+w = pi / (2 * Dx)                                                                 # weight of the drift information
+ip = lambda u, v: np.trapz(u * v * w, xb)
+G = np.array([[ip(dfde, dfde), ip(dfde, dfdp)], [ip(dfdp, dfde), ip(dfdp, dfdp)]])
+coef = np.linalg.solve(G, np.array([ip(dfde, dfdg), ip(dfdp, dfdg)]))
+res = dfdg - coef[0] * dfde - coef[1] * dfdp                                      # d f / d gamma off the reduced scores
+ratio = ip(res, res) / ip(dfdg, dfdg)
+assert 0.070 < ratio < 0.080, ratio                                               # the 7.5% quoted in Section 3.3
+inner = lambda d: np.trapz(d * (np.abs(xb) < 0.7), xb) / np.trapz(d, xb)
+info = dfdg**2 * w; eff = res**2 * w
+print("A: efficient/diagonal drift information about gamma = %.3f; share at |x|<0.7: diagonal %.2f, efficient %.2f"
+      % (ratio, inner(info), inner(eff)))
+info = info / np.trapz(info, xb); eff = eff / np.trapz(eff, xb)
+a.plot(xb, pi, color="k", lw=1.2, label=r"$\pi(x)$")
+a.plot(xb, info, color=C2, lw=1.0, ls=(0, (4, 2)), label=r"$\propto(\partial_\gamma f)^2\,\pi/D$")
+a.plot(xb, eff, color=C1, lw=1.2, label=r"$\propto r^2\,\pi/D$")
+a.set_ylim(-0.03, 1.62); a.set_xlim(-2.05, 2.05)
+a.set_xlabel(r"$x$"); a.set_title(r"(b) information about $\gamma$", loc="left")
+a.legend(frameon=False, fontsize=6.5, loc="upper center", handlelength=1.8, borderaxespad=0.2, labelspacing=0.25)
 for axx in ax: tidy(axx)
 fig.savefig("fig_leak.pdf", bbox_inches="tight", pad_inches=0.02)
 print("C: reversible point delta=%.4f; slopes (A^-1)_11 at the five points:" % d_rev,

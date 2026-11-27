@@ -1,0 +1,329 @@
+<title>Slow–Fast Double Well</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one lab bench. Controls on top, the live traces and the phase plane side by side, the fit result underneath. */
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --rule: #dfe2e7;
+  --ink: #14171c;
+  --ink-2: #4f5560;
+  --ink-3: #848a95;
+  --fast: #2a78d6;      /* the hidden fast variable y */
+  --read: #eb6834;      /* the observer's readings of x */
+  --zero: #b9bec7;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --panel: #191c21; --rule: #2c3038; --ink: #eef0f3; --ink-2: #b4b9c2; --ink-3: #7d838e;
+    --fast: #3987e5; --read: #d95926; --zero: #464b55; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111317; --panel: #191c21; --rule: #2c3038; --ink: #eef0f3; --ink-2: #b4b9c2; --ink-3: #7d838e;
+  --fast: #3987e5; --read: #d95926; --zero: #464b55; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+h1 { font-size: 1.55rem; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.lede { margin: 4px 0 0; color: var(--ink-2); max-width: 70ch; }
+.eq { font-family: var(--mono); font-size: 0.86rem; color: var(--ink-2); margin-top: 6px; overflow-x: auto; white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+.ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lab { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 500; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: 500 0.85rem var(--mono); background: transparent; color: var(--ink-2); border: 0; border-right: 1px solid var(--rule); padding: 5px 9px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--fast); outline-offset: 2px; }
+.play { font: 600 0.85rem var(--sans); background: var(--ink); color: var(--panel); border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; min-width: 76px; }
+.toggle { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--ink-2); cursor: pointer; }
+input[type="range"] { width: 110px; accent-color: var(--ink); }
+.val { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-2); min-width: 4.5ch; font-variant-numeric: tabular-nums; }
+.bench { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 760px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.card h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 500; margin: 0 0 6px; }
+canvas { display: block; width: 100%; }
+#trace { height: 360px; }
+#phase { height: 300px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--ink-2); margin-top: 8px; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--read); }
+.scales { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-2); margin-top: 10px; display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+.fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .fit { grid-template-columns: minmax(0, 1fr); } }
+.big { font: 600 2.6rem/1.1 var(--mono); font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+.big.small { font-size: 1.3rem; color: var(--ink-2); }
+.readout p { margin: 6px 0; color: var(--ink-2); max-width: 52ch; }
+.chartbox { overflow-x: auto; }
+#chart { width: 100%; min-width: 300px; height: auto; display: block; }
+#chart text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+.notes { color: var(--ink-2); max-width: 75ch; display: grid; gap: 8px; }
+.notes p { margin: 0; }
+.notes b { color: var(--ink); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Slow–Fast Double Well</h1>
+    <p class="lede">A slow variable x rocks between two wells. A hidden fast variable y chases x² and pushes back on x. The observer keeps only x, read every Δ time units, and fits a model with no y in it.</p>
+    <div class="eq">dx = (x − x·y) dt + 0.45 dW₁ &nbsp;&nbsp; dy = −γ (y − x²) dt + 0.5·√(2γ) dW₂ &nbsp;&nbsp; hidden coupling c² = 0.25</div>
+  </header>
+
+  <div class="controls" role="group" aria-label="Simulation controls">
+    <button class="play" id="play" type="button">Pause</button>
+    <div class="ctl"><span class="lab" id="gl">Speed ratio γ</span><div class="seg" id="gseg" aria-labelledby="gl"></div></div>
+    <div class="ctl"><span class="lab" id="dl">Read every Δ</span><div class="seg" id="dseg" aria-labelledby="dl"></div></div>
+    <div class="ctl"><label class="lab" for="speed">Time units / s</label><input id="speed" type="range" min="1" max="20" step="1" value="4"><span class="val" id="speedv">4</span></div>
+    <label class="toggle" for="obs"><input id="obs" type="checkbox"> Observer's view (hide y)</label>
+  </div>
+
+  <div class="bench">
+    <div class="card">
+      <h2>Last 30 time units</h2>
+      <canvas id="trace" aria-label="Scrolling traces of the fast variable y above and the slow variable x below, with the observer's readings of x as dots"></canvas>
+      <div class="key">
+        <span><i class="sw" style="border-color: var(--fast)"></i>y, the fast variable</span>
+        <span><i class="sw" style="border-color: var(--ink-3); border-top-style: dashed"></i>x², where y is pulled</span>
+        <span><i class="sw" style="border-color: var(--ink)"></i>x, the slow variable</span>
+        <span><i class="dot"></i>readings the observer keeps</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Phase plane, x against y</h2>
+      <canvas id="phase" aria-label="Current state in the x–y plane with the parabola y = x squared"></canvas>
+      <div class="scales" id="scales"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What the fit reported on the tower</h2>
+    <div class="fit">
+      <div class="readout" id="readout"></div>
+      <div class="chartbox"><svg id="chart" viewBox="0 0 560 300" role="img" aria-label="Bias of the fitted c squared against the reading interval, for each speed ratio"></svg></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p><b>What you are watching.</b> y is pulled toward x² so hard that it is always near the dashed curve, jittering around it with spread 0.5. x feels y only through the term −x·y. Because y sits near x², x sees an average force x − x³, which makes the two wells at x ≈ ±1. The jitter of y shakes x a little more. That extra shaking is c², the thing the observer wants to learn.</p>
+    <p><b>Why Δ matters.</b> The model the observer fits treats y's push as instant noise. That is right only when you look at x over times long compared with y's relaxation time 1/γ. Read too often and the record still carries y's short-term behaviour, which the model has no slot for, and c² comes out too high. Read too rarely and it comes out too low. The chart shows where the fit was right.</p>
+    <p><b>Scope.</b> The animation is a live simulation in your browser, with the same equations and stepping method as the tower run. The fit numbers were not computed here: they are medians of maximum-likelihood fits to 40–100 simulated records, each 0.6 to 4.8 million time units long. At γ = 30 and 60 all eight intervals were run; at γ = 15 and 120 only four. One model, one estimator, a toy system.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---- fit results (medians of c² over replicates, as relative bias), from estimator_results/results.jsonl ----
+  const DELTAS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0];
+  const GAMMAS = [15, 30, 60, 120];
+  const FIT = {
+    15:  { n: 100, cell: "F15", b: { 0.1: null, 0.2: 3.522, 0.5: -0.142, 1.0: -0.343 } },
+    30:  { n: 60,  cell: "G30", b: { 0.1: 7.881, 0.2: 0.783, 0.3: 0.180, 0.4: 0.023, 0.5: -0.046, 0.6: -0.145, 0.8: -0.169, 1.0: -0.175 } },
+    60:  { n: 40,  cell: "G60", b: { 0.1: 1.303, 0.2: 0.281, 0.3: 0.100, 0.4: 0.010, 0.5: -0.022, 0.6: -0.029, 0.8: -0.074, 1.0: -0.037 } },
+    120: { n: 40,  cell: "F120", b: { 0.1: 0.442, 0.2: 0.166, 0.5: 0.011, 1.0: -0.013 } }
+  };
+  const C2 = 0.25;
+
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = { gamma: 60, delta: 0.5, speed: 4, observer: false, running: !reduce };
+
+  // ---- controls ----
+  const $ = (id) => document.getElementById(id);
+  function seg(el, values, fmt, key, onPick) {
+    values.forEach((v) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = fmt(v);
+      b.setAttribute("aria-pressed", String(v === state[key]));
+      b.addEventListener("click", () => { state[key] = v; [...el.children].forEach((c, i) => c.setAttribute("aria-pressed", String(values[i] === v))); onPick(); });
+      el.appendChild(b);
+    });
+  }
+  seg($("gseg"), GAMMAS, (v) => String(v), "gamma", () => { resetSim(); refreshFit(); });
+  seg($("dseg"), DELTAS, (v) => v.toFixed(1), "delta", () => { refreshFit(); });
+  $("speed").addEventListener("input", (e) => { state.speed = +e.target.value; $("speedv").textContent = e.target.value; });
+  $("obs").addEventListener("change", (e) => { state.observer = e.target.checked; });
+  const playBtn = $("play");
+  function setPlay() { playBtn.textContent = state.running ? "Pause" : "Play"; }
+  playBtn.addEventListener("click", () => { state.running = !state.running; setPlay(); });
+  setPlay();
+
+  // ---- simulation: symmetric splitting, exact OU half-steps for y, exact linear step for x at frozen y ----
+  const SIG = 0.45, S_FAST = 0.5, WIN = 30, STORE = 0.005;
+  let x, y, t, dt, eh, qh, buf, nextStore, spare = null;
+  function randn() {
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    let u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random();
+    const r = Math.sqrt(-2 * Math.log(u)); spare = r * Math.sin(2 * Math.PI * v); return r * Math.cos(2 * Math.PI * v);
+  }
+  function resetSim() {
+    x = 1; y = 1; t = 0; dt = Math.min(1e-3, 0.05 / state.gamma);
+    eh = Math.exp(-0.5 * state.gamma * dt); qh = S_FAST * Math.sqrt(1 - eh * eh);
+    buf = []; nextStore = 0; updateScales();
+  }
+  function step() {
+    let m = x * x;
+    const yh = m + (y - m) * eh + qh * randn();
+    const lam = 1 - yh, z = 2 * lam * dt;
+    const g = Math.abs(z) > 1e-6 ? Math.expm1(z) / z : 1 + 0.5 * z;
+    x = x * Math.exp(lam * dt) + Math.sqrt(SIG * SIG * dt * g) * randn();
+    m = x * x; y = m + (yh - m) * eh + qh * randn();
+    t += dt;
+    if (t >= nextStore) { buf.push([t, x, y]); nextStore += STORE; }
+  }
+  function updateScales() {
+    const relax = 1 / state.gamma;
+    $("scales").innerHTML =
+      "y relaxes in 1/γ = " + relax.toFixed(4) + " time units<br>" +
+      "readings every Δ = " + state.delta.toFixed(1) + " → " + (state.gamma * state.delta).toFixed(0) + " relaxation times apart<br>" +
+      "simulation step " + dt.toExponential(1);
+  }
+
+  // ---- drawing ----
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function fit(canvas) {
+    const r = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    const w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const c = canvas.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); return [c, r.width, r.height];
+  }
+  function drawTrace() {
+    const [c, W, H] = fit($("trace"));
+    const ink = css("--ink"), ink3 = css("--ink-3"), fast = css("--fast"), read = css("--read"), zero = css("--zero");
+    c.clearRect(0, 0, W, H);
+    const L = 34, R = W - 6, t1 = t, t0 = Math.max(0, t - WIN);
+    const X = (tt) => L + (tt - (t1 - WIN)) / WIN * (R - L);
+    const hideY = state.observer;
+    const yTop = 8, yBot = hideY ? 8 : H * 0.44, xTop = hideY ? 14 : H * 0.50, xBot = H - 22;
+    c.font = "11px " + css("--mono"); c.textBaseline = "middle";
+    // y strip: range -1 .. 3
+    if (!hideY) {
+      const Yy = (v) => yTop + (3 - v) / 4 * (yBot - yTop);
+      c.strokeStyle = zero; c.lineWidth = 1; c.beginPath(); c.moveTo(L, Yy(0)); c.lineTo(R, Yy(0)); c.stroke();
+      c.fillStyle = ink3; c.fillText("y", 6, Yy(2.4)); [0, 2].forEach((v) => c.fillText(String(v), 18, Yy(v)));
+      c.strokeStyle = fast; c.globalAlpha = 0.55; c.lineWidth = 1; c.beginPath();
+      buf.forEach((p, i) => { const px = X(p[0]), py = Yy(Math.max(-1, Math.min(3, p[2]))); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
+      c.globalAlpha = 1; c.setLineDash([4, 3]); c.strokeStyle = ink3; c.lineWidth = 1.2; c.beginPath();
+      buf.forEach((p, i) => { const px = X(p[0]), py = Yy(Math.min(3, p[1] * p[1])); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.setLineDash([]);
+    }
+    // x strip: range -2 .. 2
+    const Yx = (v) => xTop + (2 - v) / 4 * (xBot - xTop);
+    c.strokeStyle = zero; c.lineWidth = 1; c.beginPath(); c.moveTo(L, Yx(0)); c.lineTo(R, Yx(0)); c.stroke();
+    c.setLineDash([2, 4]); [1, -1].forEach((v) => { c.beginPath(); c.moveTo(L, Yx(v)); c.lineTo(R, Yx(v)); c.stroke(); }); c.setLineDash([]);
+    c.fillStyle = ink3; c.fillText("x", 6, Yx(1.6)); [-1, 0, 1].forEach((v) => c.fillText(String(v), v < 0 ? 14 : 18, Yx(v)));
+    if (!hideY) { c.strokeStyle = ink; c.lineWidth = 1.6; c.beginPath();
+      buf.forEach((p, i) => { const px = X(p[0]), py = Yx(Math.max(-2, Math.min(2, p[1]))); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); }
+    // readings at multiples of delta
+    const pts = []; const k0 = Math.ceil(t0 / state.delta); let j = 0;
+    for (let k = k0; k * state.delta <= t1; k++) {
+      const tk = k * state.delta; while (j < buf.length - 1 && buf[j + 1][0] <= tk) j++;
+      if (buf.length) pts.push([tk, buf[j][1]]);
+    }
+    if (hideY && pts.length > 1) { c.strokeStyle = read; c.globalAlpha = 0.6; c.lineWidth = 1.2; c.beginPath();
+      pts.forEach((p, i) => { const px = X(p[0]), py = Yx(p[1]); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke(); c.globalAlpha = 1; }
+    c.fillStyle = read; const rad = state.delta < 0.25 ? 2.2 : 3.2;
+    pts.forEach((p) => { c.beginPath(); c.arc(X(p[0]), Yx(Math.max(-2, Math.min(2, p[1]))), rad, 0, 2 * Math.PI); c.fill(); });
+    // time axis
+    c.fillStyle = ink3; c.textBaseline = "alphabetic";
+    for (let s = Math.ceil((t1 - WIN) / 5) * 5; s <= t1; s += 5) if (s >= 0) { const px = X(s); c.fillText(String(s), px - 6, H - 6); c.strokeStyle = zero; c.beginPath(); c.moveTo(px, xBot); c.lineTo(px, xBot + 4); c.stroke(); }
+    c.fillText("t", R - 8, H - 6);
+  }
+  function drawPhase() {
+    const [c, W, H] = fit($("phase"));
+    const ink = css("--ink"), ink3 = css("--ink-3"), fast = css("--fast"), zero = css("--zero"), read = css("--read");
+    c.clearRect(0, 0, W, H);
+    const L = 26, R = W - 8, T = 8, B = H - 20;
+    const PX = (v) => L + (v + 2) / 4 * (R - L), PY = (v) => T + (3.5 - v) / 4.5 * (B - T);
+    c.strokeStyle = zero; c.lineWidth = 1; c.beginPath(); c.moveTo(L, PY(0)); c.lineTo(R, PY(0)); c.moveTo(PX(0), T); c.lineTo(PX(0), B); c.stroke();
+    c.font = "11px " + css("--mono"); c.fillStyle = ink3;
+    [-1, 1].forEach((v) => c.fillText(String(v), PX(v) - 5, B + 14)); c.fillText("x", R - 8, B + 14); c.fillText("y", L - 18, T + 10); c.fillText("2", L - 14, PY(2) + 4);
+    c.setLineDash([4, 3]); c.strokeStyle = ink3; c.lineWidth = 1.2; c.beginPath();
+    for (let v = -1.87; v <= 1.87; v += 0.02) { const px = PX(v), py = PY(v * v); v === -1.87 ? c.moveTo(px, py) : c.lineTo(px, py); } c.stroke(); c.setLineDash([]);
+    if (state.observer) {
+      c.fillStyle = read; const n = buf.length; if (n) { c.beginPath(); c.arc(PX(buf[n - 1][1]), PY(0) , 4, 0, 2 * Math.PI); c.fill(); }
+      c.fillStyle = ink3; c.fillText("y hidden: only x is known", L + 6, T + 12); return;
+    }
+    const tail = Math.min(buf.length, 400);
+    for (let i = buf.length - tail; i < buf.length; i++) {
+      const p = buf[i], a = (i - (buf.length - tail)) / tail;
+      c.globalAlpha = 0.08 + 0.5 * a; c.fillStyle = fast; c.fillRect(PX(p[1]) - 1, PY(Math.max(-1, Math.min(3.5, p[2]))) - 1, 2, 2);
+    }
+    c.globalAlpha = 1;
+    if (buf.length) { const p = buf[buf.length - 1]; c.fillStyle = ink; c.beginPath(); c.arc(PX(p[1]), PY(Math.max(-1, Math.min(3.5, p[2]))), 4, 0, 2 * Math.PI); c.fill(); }
+  }
+
+  // ---- fit readout and chart ----
+  const pct = (b) => (b > 0 ? "+" : b < 0 ? "−" : "") + Math.abs(100 * b).toFixed(Math.abs(b) >= 1 ? 0 : 0) + "%";
+  function refreshFit() {
+    updateScales();
+    const g = state.gamma, d = state.delta, f = FIT[g], b = f.b[d];
+    const ro = $("readout");
+    if (b === undefined) {
+      ro.innerHTML = '<div class="lab">γ = ' + g + ', read every ' + d.toFixed(1) + '</div><div class="big small">not run</div><p>At γ = ' + g + ' the tower ran only Δ = 0.1, 0.2, 0.5 and 1.0. Pick γ = 30 or 60 for the full set of intervals.</p>';
+    } else if (b === null) {
+      ro.innerHTML = '<div class="lab">γ = ' + g + ', read every ' + d.toFixed(1) + '</div><div class="big small">fit failed</div><p>Here γΔ is only ' + (g * d).toFixed(1) + '. Most fits drove the estimated relaxation time to its lower bound, so no c² can be read off.</p>';
+    } else {
+      const est = C2 * (1 + b);
+      ro.innerHTML = '<div class="lab">γ = ' + g + ', read every ' + d.toFixed(1) + '</div>' +
+        '<div class="big">' + pct(b) + '</div>' +
+        '<p>The fitted c² came out ' + est.toFixed(3) + ' against the true 0.25. Median of ' + f.n + ' fits.</p>' +
+        '<p>' + (Math.abs(b) <= 0.05 ? "Within 5% of the truth." : b > 0 ? "Too high: readings this close together still carry y's short-term behaviour." : "Too low: readings this far apart lose part of the signal.") + '</p>';
+    }
+    drawChart();
+  }
+  function drawChart() {
+    const svg = $("chart"), NS = "http://www.w3.org/2000/svg";
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const L = 52, R = 540, T = 22, B = 262, ymin = -0.4, ymax = 1.0;
+    const X = (d) => L + (d - 0.1) / 0.9 * (R - L), Y = (b) => T + (ymax - b) / (ymax - ymin) * (B - T);
+    const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
+    [-0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach((v) => {
+      el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--ink-3)" : "var(--rule)", "stroke-width": v === 0 ? 1.2 : 1 });
+      el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(0) + "%");
+    });
+    DELTAS.forEach((d) => el("text", { x: X(d), y: B + 16, "text-anchor": "middle" }, d.toFixed(1)));
+    el("text", { x: (L + R) / 2, y: B + 34, "text-anchor": "middle" }, "read every Δ");
+    el("text", { x: L, y: 12 }, "bias of fitted c² (median)");
+    el("rect", { x: X(state.delta) - 9, y: T, width: 18, height: B - T, fill: "var(--rule)", opacity: 0.6 });
+    const order = GAMMAS.filter((g) => g !== state.gamma).concat([state.gamma]);
+    order.forEach((g) => {
+      const sel = g === state.gamma, col = sel ? "var(--ink)" : "var(--ink-3)";
+      const pts = DELTAS.filter((d) => FIT[g].b[d] !== undefined && FIT[g].b[d] !== null).map((d) => [d, FIT[g].b[d]]);
+      const path = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(Math.min(ymax, p[1])).toFixed(1)).join(" ");
+      el("path", { d: path, fill: "none", stroke: col, "stroke-width": sel ? 2 : 1, opacity: sel ? 1 : 0.5 });
+      pts.forEach((p) => {
+        const off = p[1] > ymax;
+        const c = el("circle", { cx: X(p[0]), cy: Y(Math.min(ymax, p[1])), r: sel ? 4.5 : 3, fill: off ? "var(--panel)" : col, stroke: col, "stroke-width": 1.5, opacity: sel ? 1 : 0.6 });
+        const tt = document.createElementNS(NS, "title"); tt.textContent = "γ = " + g + ", Δ = " + p[0].toFixed(1) + ": " + pct(p[1]); c.appendChild(tt);
+        if (off && sel) el("text", { x: X(p[0]) + 7, y: Y(ymax) + 12, fill: "var(--ink)" }, "↑ " + pct(p[1]));
+      });
+      const last = pts[pts.length - 1];
+      el("text", { x: X(last[0]) + 6 - 40, y: Y(last[1]) + (g === 15 ? 14 : g === 120 ? -8 : g === 30 ? 14 : -8), fill: sel ? "var(--ink)" : "var(--ink-3)", "font-weight": sel ? 600 : 400 }, "γ " + g);
+    });
+  }
+
+  // ---- loop ----
+  let last = performance.now();
+  function frame(now) {
+    const elapsed = Math.min(0.05, (now - last) / 1000); last = now;
+    if (state.running) { const target = t + state.speed * elapsed; while (t < target) step(); }
+    while (buf.length && buf[0][0] < t - WIN - 1) buf.shift();
+    drawTrace(); drawPhase(); requestAnimationFrame(frame);
+  }
+  resetSim();
+  if (!state.running) { const target = 30; while (t < target) step(); }  // reduced motion: show a filled still frame
+  refreshFit();
+  window.addEventListener("resize", () => { drawTrace(); drawPhase(); });
+  const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", drawChart);
+  requestAnimationFrame(frame);
+})();
+</script>
