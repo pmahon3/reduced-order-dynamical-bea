@@ -1280,3 +1280,6 @@ User: "lets use regularity instead of law".
 - Noted: in mathematics "regularity" usually means smoothness. The paper does not use the word in that sense
   anywhere, so there is no clash inside it; the delay-embedding notes do use it that way.
 - Builds, 17 pages. The README does not use either word. Not committed.
+- 13:18. User: "you don't need to backwards translate to law, just state what we mean". The clause "which probability
+  theory calls its law" is removed from §1.1; the definition now reads "its probability distribution". The word
+  "law" no longer appears in the paper. Not committed.
