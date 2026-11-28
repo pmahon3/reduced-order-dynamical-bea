@@ -1283,3 +1283,48 @@ User: "lets use regularity instead of law".
 - 13:18. User: "you don't need to backwards translate to law, just state what we mean". The clause "which probability
   theory calls its law" is removed from §1.1; the definition now reads "its probability distribution". The word
   "law" no longer appears in the paper. Not committed.
+
+## 2026-11-27 (13:37), back to the general treatment; hidden variables set aside
+
+User: "I think we maybe should go back to the more general treatment, it doesnt seem to cut us off from anything
+downstream right?"; then, on whether hidden variables need treating now: "ok lets do that" (to the option "not
+now"). Read as both: one kind of input, and no theory of hidden variables in the paper for now.
+
+- §1.1: the inputs are written θ and called parameters, "everything the model is given, the state it starts in
+  included"; the model is Ψ(θ) again; the record is "the time series the model is observed through". The citation
+  of Kantas et al. went with the three-letter convention. §1.2 keeps one sentence: the reduced model is a model in
+  the same sense, with the coefficients for its parameters. §1.4, Limits and Example A lose the sentences about a
+  starting state.
+- §2.3 gains one sentence, needed once a starting state counts as an input: the factor T is for parameters the
+  dynamics does not forget; where it forgets its start, the information about the start stops growing. Table 2
+  cites `notes/check_parameter_against_state.py` for it, with its scope (one stable linear system).
+- §2.5 is now "The fibre as a prediction": it keeps the robustness claim and its test. The definition of a change of
+  hidden coordinates, the Proposition on two kinds of fibre direction (so the paper has four Propositions), the
+  neighbours and the definition of "content" moved to the archive, with the Opening's paragraph, a Conclusion
+  sentence and two cross-references. The Opening now says in one paragraph what is set aside.
+- Both removals are kept verbatim with index entries: `archive/hidden_coordinates/` and
+  `archive/parameters_and_state/`. The interventions entry now points to the first for what it leans on.
+- Builds with no undefined reference; 16 pages; eight marks for unread sources (one moved with the neighbours).
+  README follows. Not committed.
+
+## 2026-11-27 (13:42), errors written as changes; κ for the condition number
+
+User: "i thought we adopted more aligned notation for to, FE, BE etc.?" and then "replace everything except tol.
+Isn't kappa cond?"
+
+- Answer given: κ is the usual letter for a condition number (Higham for a matrix; Arioli, Baboulin and Gratton write
+  κ_g for the condition number of a function g of the solution, read at the page). The paper could not use it while
+  Example C used κ and κ′ for its couplings.
+- Example C's couplings are now μ and μ′ (32 places, appendix only; μ was unused). The condition number is now κ,
+  κ_g (one macro).
+- FE and BE are gone. An error is written as a change, as Corless and Fillion write it (Δx for a backward error, Δy
+  for a forward error; read in the held copy): Δφ(θ) = φ(Ψ(θ)) − φ(y) is the forward error of a model against the
+  record; Δθ = θ′ − θ is the backward error between two models that both fit. The bounds read ‖Δπ‖ ≤ 2κ tol and
+  ‖Δg‖ ≤ 2κ_g tol for θ, θ′ in the compatible set, which is the same statement as before about a diameter. The grade
+  of a direction is ‖Δφ‖_v. tol is unchanged.
+- §1.1 says so in two sentences and no longer mentions η. Figures 1 and 2 carry the new symbols; looked at in the
+  built pages (labels ‖Δπ‖ ≤ 2κ tol on the parameter side, ‖Δφ‖ ≤ tol on the observable side; "Δθ along the fibre:
+  κ = ∞"). Figure 3 has none of the changed symbols.
+- The Laplacian in the appendix conjecture is still written Δ_x: one use, with its subscript.
+- The archived text keeps cond, FE, BE and Example C's κ; its index says so.
+- Builds with no undefined reference; 16 pages. Not committed.

@@ -1,0 +1,39 @@
+%% Parked 2026-11-27. Cut verbatim from paper/core.tex at commit fbd1b81 (17 pages).
+%% Does not compile on its own. Typeset version: paper/core.pdf at that commit.
+%% Index, dependencies and status: archive/README.md.
+
+%% ===== Opening, fourth paragraph =====
+
+Not every direction of a fibre is a fact about the system. Some only change the description of the hidden coordinates. Every recorded trajectory is then unchanged at every order and no experiment stated in recorded quantities sees the difference. The rest is the content of the many-to-one and is what a theory that calls the degeneracy a virtue is claiming. \NEW{What the record fixes about the response to an intervention is a separate question, set aside here (\path{archive/interventions/}).}
+
+%% ===== Section 1.1, the vocabulary sentence =====
+
+The \emph{record} is a function of some of the full model's coordinates: those are \emph{recorded} and the rest \emph{hidden}.
+
+%% ===== Section 1.7, a clause =====
+
+, as along a change of hidden coordinates (\S\ref{sec:content})
+
+%% ===== Section 2.5 'The fibre as content', from its second paragraph to the end =====
+
+Not every direction of the fibre is content. Some are changes in the description of the hidden coordinates.
+\begin{definition}
+A \emph{change of hidden coordinates} is a map $(x,z)\mapsto(x,\psi(z;\theta))$ of the full state that fixes the recorded coordinates and carries the model class into itself. It induces a map $\theta\mapsto\theta^{\psi}$ on parameters under which every trajectory of the recorded coordinates is unchanged. An action on the full state, an intervention, is \emph{covariant} if it commutes with every such map.
+\end{definition}
+\begin{proposition}[two kinds of fibre direction]\label{prop:kinds}
+Directions along changes of hidden coordinates lie in $\ker D\rho$ at every order in $\epsilon$: no statistic of the recorded path separates $\theta$ from $\theta^{\psi}$. An intervention stated in a hidden chart, one that moves a hidden coordinate by a fixed amount of that chart, is not covariant: the same symbol names a different action at $\theta$ and at $\theta^{\psi}$.
+\end{proposition}
+\begin{proof}
+The recorded path is the same function of the noise at $\theta$ and at $\theta^{\psi}$. The amount moved is a quantity of the chart by construction.
+\end{proof}
+Neighbours, not read in this note \CHECK{read}: the similarity-transformation approach to structural identifiability (Bellman and \AA{}str\"om 1970; Vajda, Godfrey and Rabitz 1989), Kalman's equivalence of minimal realisations, and the non-uniqueness of minimal stochastic realisations beyond similarity (Anderson 1969; Faurre 1973; Lindquist and Picci 1979), whose basic theorem is stated as such in \textcite[Thm~2]{willems1984}, read.
+
+The \emph{content} of the fibre is the fibre modulo these changes. Read this way the many-to-one is the theory's empirical content and not an embarrassment to it. Whether any theory of this kind has tested its robustness claim this way I have not checked.
+
+%% ===== Conclusion, one sentence =====
+
+Of the directions the record cannot see, changes of hidden coordinates are convention and the rest is the content of the many-to-one.
+
+%% ===== Appendix, Example A, two conditions: last sentence =====
+
+The direction the second condition removes is the rescaling of $z$, a change of hidden coordinates in the sense of \S\ref{sec:content}, and the input $u$ is stated in those coordinates: the condition calibrates the hidden unit, and the content direction $\gamma$ it does not touch.

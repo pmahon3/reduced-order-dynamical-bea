@@ -1,0 +1,23 @@
+%% Parked 2026-11-27. Cut verbatim from paper/core.tex at commit fbd1b81 (17 pages).
+%% Does not compile on its own. Typeset version: paper/core.pdf at that commit.
+%% Index, dependencies and status: archive/README.md.
+
+%% ===== Section 1.1, the paragraph on the two kinds of input =====
+
+\NEW{A model has two kinds of input. Its parameters $\theta\in\Theta$ are what its dynamics holds fixed. Its state $X=(x,z)\in\mathcal{X}$ is what the dynamics updates, with $x$ recorded and $z$ hidden. A record $y\in Y$ is a time series of $x$. These are the three letters of a state-space model: a static parameter, a state, an observation \parencite{kantas2015}. The model is a map $\Psi:\Theta\times\mathcal{X}\to\mathcal{P}(Y)$. It takes parameters and a starting state to the \emph{regularity} of the record they generate: its probability distribution. Unless said otherwise the record is long enough that its regularity does not depend on the starting state to within the tolerance, and $\Psi(\theta)$ stands for $\Psi(\theta,X)$.}
+
+%% ===== Section 1.2, after the factorisation =====
+
+\NEW{The reduced model is a model in the same sense. The coefficients are its parameters, and it has a state of its own, to which a reduction also sends each state of the full model. With the starting state suppressed as above only the map on parameters appears.}
+
+%% ===== Section 1.4, one sentence =====
+
+Its inputs are the parameters and the starting state and its solution is the regularity of the record.
+
+%% ===== Limits, one sentence =====
+
+\NEW{It also assumes a record whose regularity does not depend on the state the system started in.}
+
+%% ===== Appendix, Example A, information about the fibre: a clause =====
+
+\NEW{, and its regularity depends on where it started}
