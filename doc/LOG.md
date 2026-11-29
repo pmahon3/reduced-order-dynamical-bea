@@ -1328,3 +1328,23 @@ Isn't kappa cond?"
 - The Laplacian in the appendix conjecture is still written Δ_x: one use, with its subscript.
 - The archived text keeps cond, FE, BE and Example C's κ; its index says so.
 - Builds with no undefined reference; 16 pages. Not committed.
+
+## 2026-11-28 (19:44), Figure 1 redrawn with the reduction in between
+
+User, on the framing: "under a carnap explication, in base case of traditional backwards error should be
+'recoverable' or 'encapsulated' in this", and, after a sketch in chat of Higham's diagram stretched to three
+columns: "ok maybe lets replace the current Hingham style diagram we have with that one?"
+
+- Figure 1 is now three columns: full-model parameters, reduced coefficients, reduced observables. Two rows: the
+  system and the model. The backward error Δθ is marked on the left, Δc in the middle, the forward error Δφ on the
+  right; the two parameter points are drawn far apart and their reduced coefficients close together; a dashed arrow
+  from parameters to observables is the leak. Its caption says that between the middle and the right the diagram
+  is the usual one for the reduced model, and that between the left and the middle ρ sends a fibre to a point.
+- The earlier two-column version is in the previous commit (`8d42533`). Figure 2 is unchanged.
+- Said in chat and not yet written into the paper: the paper's Ψ is the whole solution (the regularity of the
+  record), not the differential system; its central equation compares solutions, so it is a forward-error
+  statement about the reduction, while the appendix gives the corrected equation for Example A, which is the
+  traditional backward-error picture (a shift of the cubic coefficient, plus a fifth-power term no change of
+  coefficients absorbs). The base case (no reduction, whole state recorded, a record computed by a numerical
+  method) is recoverable and is not stated. Open with the user: whether Ψ should mean the differential system.
+- Builds, 16 pages. Not committed.

@@ -102,21 +102,32 @@ where $J_\pi$ is the Jacobian of the binding function in those coordinates with 
 with $J$ the Jacobian of the binding function. At a point, $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$. That is a condition at one point. For the bound to hold near $\theta$ it must hold on a neighbourhood with $J$ of constant rank there: the binding function $\theta_1$ and the claim $g=\theta_2^{2}$ pass at $0$ and fail beside it. So there are three links. The data fix the observables to within $\tol$. That fixes the parameters to within $\Theta_{\tol}(y)$, which is long wherever $J$ is small. A claim is then fixed to within $2\cond_g\,\tol$, or not at all. Proposition~\ref{prop:forward} gives $\cond_g$ through a reduction.}
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth, font=\small]
-  \draw[rounded corners, gray!60] (-2.2,-2.2) rectangle (3.6,1.6);
-  \node[gray, anchor=north west] at (-2.2,1.6) {full-model parameters $\Theta$};
-  \draw[rounded corners, gray!60] (6.6,-2.2) rectangle (12.6,1.6);
-  \node[gray, anchor=north west] at (6.6,1.6) {reduced observables $\varphi$};
-  \node[circle,fill,inner sep=1.6pt,label=left:{$\theta^{*}$ (the system)}] (ts) at (1.8,0.8) {};
-  \node[circle,fill,inner sep=1.6pt,label=left:{$\hat\theta$ (the model)}] (th) at (1.8,-1.4) {};
-  \node[circle,fill,inner sep=1.6pt,label=right:{$\varphi(\Psi(\theta^{*}))$}] (ps) at (8.4,0.8) {};
-  \node[circle,fill,inner sep=1.6pt,label=right:{$\varphi(y)$ (the data)}] (py) at (8.4,-1.4) {};
-  \draw[->] (ts) -- node[above]{$\varphi\circ\Psi=\varphi'\circ\rho$} (ps);
-  \draw[->] (th) -- node[below]{$\varphi\circ\Psi=\varphi'\circ\rho$} (py);
-  \draw[thick, red!70!black] (ps) -- node[left, xshift=-5pt]{$\|\Delta\varphi\|\le\tol$} (py);
-  \draw[thick, blue!60!black] (ts) -- node[right, xshift=5pt]{$\|\Delta\pi\|\le 2\cond\,\tol$} (th);
-\end{tikzpicture}
-\caption{Forward and backward error for a model selected on reduced observables, in the layout of the commutative diagram of \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}). Left: full-model parameters, with the system's $\theta^{*}$ and the model's $\hat\theta$. Right: the values of a reduced observable, with the image of each under the binding function, which by \eqref{eq:flowobs} factors through the reduction $\rho$, and the observed value $\varphi(y)$. The red segment is the forward error $\Delta\varphi$ of \eqref{eq:beta}; the blue segment is the backward error $\Delta\theta$, bounded as in \eqref{eq:forward} by $2\cond\tol$ where $\cond$ is finite and not bounded along the kernel of $\rho$. \NEW{The arrows are the model's, and so are the names of the two errors.}}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Stealth, font=\small]
+  \draw[rounded corners, gray!60] (-2.8,-2.5) rectangle (2.6,2.7);
+  \node[gray, anchor=north west] at (-2.8,2.7) {full-model parameters $\Theta$};
+  \draw[rounded corners, gray!60] (4.2,-2.5) rectangle (8.4,2.7);
+  \node[gray, anchor=north west] at (4.2,2.7) {reduced coefficients $\mathcal{C}$};
+  \draw[rounded corners, gray!60] (10.0,-2.5) rectangle (15.4,2.7);
+  \node[gray, anchor=north west] at (10.0,2.7) {reduced observables $\varphi$};
+  \node[circle,fill,inner sep=1.6pt,label=left:{$\theta^{*}$ (the system)}] (ts) at (1.2,0.95) {};
+  \node[circle,fill,inner sep=1.6pt,label=left:{$\hat\theta$ (the model)}] (th) at (1.2,-1.45) {};
+  \node[circle,fill,inner sep=1.6pt,label=above:{$\rho(\theta^{*})$}] (cs) at (6.0,0.05) {};
+  \node[circle,fill,inner sep=1.6pt,label=below:{$\rho(\hat\theta)$}] (ch) at (6.0,-0.55) {};
+  \node[circle,fill,inner sep=1.6pt,label=above:{$\varphi(\Psi(\theta^{*}))$}] (ps) at (11.6,0.05) {};
+  \node[circle,fill,inner sep=1.6pt,label=below:{$\varphi(y)$ (the data)}] (py) at (11.6,-0.55) {};
+  \draw[->] (ts) -- node[above, sloped]{$\rho$} (cs);
+  \draw[->] (th) -- node[below, sloped]{$\rho$} (ch);
+  \draw[->] (cs) -- node[above]{$\varphi'$} (ps);
+  \draw[->] (ch) -- node[below]{$\varphi'$} (py);
+  \draw[->, dashed, gray] (ts) to[bend left=24] node[above, sloped, pos=0.77]{leak, $O(\epsilon)$} (ps);
+  \draw[thick, blue!60!black] (ts) -- node[right, xshift=3pt]{$\Delta\theta$} (th);
+  \draw[thick, blue!60!black] (cs) -- node[right, xshift=3pt]{$\Delta c$} (ch);
+  \draw[thick, red!70!black] (ps) -- node[right, xshift=7pt]{$\|\Delta\varphi\|\le\tol$} (py);
+  \node[blue!60!black, anchor=south] at (-0.1,-2.45) {backward error: free along a fibre};
+  \node[blue!60!black, anchor=south] at (6.3,-2.45) {bounded};
+  \node[red!70!black, anchor=south] at (12.7,-2.45) {forward error: small for a good fit};
+\end{tikzpicture}}
+\caption{\NEW{Forward and backward error through a reduction: the commutative diagram of \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}) with the reduced coefficients in between. Left: full-model parameters, with the system's $\theta^{*}$ and the model's $\hat\theta$. Middle: their reduced coefficients. Right: the values of a reduced observable for the system, and the data. By \eqref{eq:flowobs} the binding function runs through the middle, up to the leak (dashed). The red segment is the forward error $\Delta\varphi$ of \eqref{eq:beta}. Between the middle and the right the diagram is the usual one, for the reduced model: where the observables fix the reduced coefficients (\S\ref{sub:ex3}) a small forward error bounds $\Delta c$. Between the left and the middle $\rho$ sends a whole fibre to one point. So the backward error $\Delta\theta$ is bounded as in \eqref{eq:forward}, by $2\cond\tol$, only where $\cond$ is finite, and not at all along the kernel of $\rho$. A leak that reaches a direction makes its $\cond$ finite and of order $1/\epsilon$ (Proposition~\ref{prop:forward}).}}
 \label{fig:bf}
 \end{figure}
 
