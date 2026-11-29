@@ -1462,3 +1462,35 @@ claim enters the paper beyond the settled case and one restatement of the paper'
   equally; the check showed that θ̂ fits, not that it alone does). The Opening's list of "four things one rarely
   has" follows the new order of the sections. The whole built text was read after the move: Opening to §4 and §6 to
   the end in full; §5.2 and the appendix entries, which are unchanged text, for cross-references and row order.
+
+## 2026-11-28 (20:34), narration about the note's own design removed; page 10 broken up
+
+User: "page 10 is a wall of text. Also remove meta narration like that table for carnaps explication or any other
+meta narrative that speaks about the design of the narrative rather than the narrative itself".
+
+**Removed** (the standing rule is no metadiscourse; the additions of the reorganisation broke it):
+- The Opening's paragraph naming the form as Carnap's explication, and the table of steps.
+- The section "The four desiderata". One sentence of content from it moved to §2.3: a tolerance takes the place of
+  exact equality, and what matters is every backward error the record allows, not the smallest.
+- "Four features of the concept are used below" is now "The concept has four features".
+- The three sentences in §3.1 about where the examples live and how the body cites them: now one sentence.
+- "The one conjecture of the note belongs to this step" is now a plain statement that the corrected equation is a
+  conjecture.
+- The lead-in sentences of the appendix and of its two tables; their content is in the captions.
+- The two references that only that narration cited (Carnap 1950; the Stanford Encyclopedia entry). Eight marks for
+  unread sources again.
+- The paper keeps the order built up from the settled case; it no longer says so. README: the bullet on the four
+  desiderata is gone.
+
+**Page 10.** It held 982 words in five paragraphs. With no sentence reworded:
+- "None of this is new" is now a list of five items (the bound; the partial condition number; case (i); the focused
+  information criterion; a neighbour).
+- "Three limits" is now a list of three items, each with a short heading (the tolerance against the leak; a singular
+  L_⊥; which model is fitted).
+- The paragraph on the vocabulary of identifiability and the regimes is three paragraphs.
+- The page now holds about 800 words.
+- Other single paragraphs over 150 words, left as they are: the Opening's second paragraph (150) and Limits (156).
+
+Builds with no undefined reference; 18 pages. Not committed.
+- Afterwards: the forced page break before §1, added when the table of steps stranded its heading, is removed with
+  the table. The paper is 17 pages, not 18. README says 17.

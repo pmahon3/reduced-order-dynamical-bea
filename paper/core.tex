@@ -52,26 +52,8 @@ Stated about the full parameter the theorem proves too much. The parameter is a 
 
 \NEW{A theory that calls the degeneracy a virtue is making a claim about the directions a reduction forgets: that what the system does is the same along them. Which of those directions are facts about the system and which only relabel what is hidden, and what the record fixes about the response to an intervention, are separate questions, set aside here (\path{archive/}).}
 
-\NEW{The form is an explication in Carnap's sense: an existing concept, here backward error, is made exact for a new use. Four things are asked of the result: that it keep the intended uses of the old concept, that it be exact, that it be fruitful, and that it be simple \parencite[supplement D]{leitgeb2026}, after \textcite{carnap1950} \CHECK{the book unread}. So the note starts from the settled cases (\S\ref{sec:concept}), gives the definition and recovers one of them (\S\ref{sec:definition}), and then adds one thing at a time (Table~\ref{tab:steps}). \S\ref{sec:tests} returns to the four.
-\begin{table}[htbp]\centering\small
-\begin{tabular}{@{}clll@{}}
-\toprule
-step & what is added & what changes & where \\
-\midrule
-0 & nothing: the whole record, a computed solution & the settled case: one model nearby fits & \S\ref{sub:base} \\
-1 & a statistic and a tolerance & a set of models fits & \S\ref{sub:base} \\
-2 & a reduction & whole fibres fit; $\cond$ is infinite along them & \S\ref{sec:face} \\
-3 & several conditions, outside measurements & the fibres shrink & \S\ref{sub:ex4} \\
-4 & a leak & $\cond$ is finite, of order $1/\epsilon$ & \S\ref{sec:leak} \\
-\bottomrule
-\end{tabular}
-\caption{The steps. Each adds one thing to the settled case.}
-\label{tab:steps}
-\end{table}}
-
-\newpage
 \section{The concept and its settled cases}\label{sec:concept}
-\NEW{A problem takes an input to a solution. A method returns an approximate solution in its place. The \emph{forward error} is the difference between the two solutions. A \emph{backward error} is a change of the input after which the approximate solution is the exact one: the method has solved a nearby problem \parencite[\S2]{corless2016}. Figure~\ref{fig:classical} is the picture. Four features of the concept are used below. A backward error may not exist. There can be many, and the backward error is then the smallest \parencite{higham2020}. It can be put on one part of the input or on another, each measured against an allowance of its own \parencite{higham1992}. And to first order the forward error is at most the backward error times a condition number, the sensitivity of the solution to the input.
+\NEW{A problem takes an input to a solution. A method returns an approximate solution in its place. The \emph{forward error} is the difference between the two solutions. A \emph{backward error} is a change of the input after which the approximate solution is the exact one: the method has solved a nearby problem \parencite[\S2]{corless2016}. Figure~\ref{fig:classical} is the picture. The concept has four features. A backward error may not exist. There can be many, and the backward error is then the smallest \parencite{higham2020}. It can be put on one part of the input or on another, each measured against an allowance of its own \parencite{higham1992}. And to first order the forward error is at most the backward error times a condition number, the sensitivity of the solution to the input.
 
 Two cases are settled. For a linear system the backward error of an approximate solution is the smallest size of a pair of changes, one to the matrix and one to the right-hand side, after which that solution is exact. It equals the residual divided by a weighted size of the data \parencite[(1.1)--(1.2)]{higham1992}. For a differential equation $\dot x=F(x)$ solved by a numerical scheme the computed trajectory is the exact solution of a perturbed equation $\dot x=F(x)+r(t)$, where $r$ is the residual left when the computed trajectory is put into the equation \parencite{corless2025}. The backward error is then a change of the equation. It can be put on the starting condition instead, with the equation left alone, which is shadowing.}
 
@@ -134,7 +116,7 @@ The argument for \eqref{eq:forward} gives the bound in the settled form as well.
 \end{equation}
 which is \eqref{eq:forward} when $\theta$ fits too. At zero tolerance it says that the backward error is at most the forward error times the condition number of the fit. On the oscillator over twenty steps the two sides are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}).
 
-Now take one statistic in place of the whole record: the frequency of the oscillation. It does not depend on $\theta_1$. So every growth rate fits, and a claim about the growth rate has an infinite condition number. A statistic, before any reduction, already leaves a set of models that fit. And a record of a noisy system is one draw from its regularity, so a statistic of it is known only to within its sampling variability. That is the tolerance. A reduction is the case where every statistic in use depends on the parameters through the same few coefficients.}
+Now take one statistic in place of the whole record: the frequency of the oscillation. It does not depend on $\theta_1$. So every growth rate fits, and a claim about the growth rate has an infinite condition number. A statistic, before any reduction, already leaves a set of models that fit. And a record of a noisy system is one draw from its regularity, so a statistic of it is known only to within its sampling variability. That is the tolerance. So a tolerance takes the place of exact equality, and what matters is not the smallest backward error but every one the record allows, since a claim can differ among them. A reduction is the case where every statistic in use depends on the parameters through the same few coefficients.}
 
 \section{A reduction}\label{sec:face}
 \subsection{The reduction as a factorisation}
@@ -146,8 +128,8 @@ The \emph{full model} is the generative model as written with all its parameters
 \NEW{The reduced model is a model in the same sense, with the coefficients for its parameters.}
 The $O(\epsilon)$ term is the \emph{leak}, the defect of the reduced model as an approximation to the full one. An exact marginalisation has none, an asymptotic elimination leaks at the order of its small parameter and a truncation leaks what it truncated. How the coefficients arise makes no difference: eliminating fast variables \parencite{haken1980}, symmetry breaking \parencite{pillai2017}, a renormalisation flow, truncating a spectrum. Only \eqref{eq:factor} is used. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients; the theories that use reductions count it a virtue that they are large.
 
-Three examples recur below in a fixed order: a slow--fast system with a leak; an equilibrium marginalisation with none; a truncation of the kind practice uses.
-\NEW{Each is defined in Appendix~\ref{app:examples}: A in \S\ref{app:exA}, B in \S\ref{app:exB}, C in \S\ref{app:exC}. Table~\ref{tab:examples} sets them against the sections of the body, which cites them by letter.}
+
+Three examples are worked in Appendix~\ref{app:examples}: a slow--fast system with a leak (A), an equilibrium marginalisation with none (B) and a truncation of the kind practice uses (C).
 
 \subsection{Reduced observables}\label{sub:ex1}
 A statistic is a \emph{reduced observable} if it depends on the full parameters through the reduced coefficients alone: there is $\varphi':\mathcal{C}\to\mathbb{R}^k$ with
@@ -391,27 +373,34 @@ For a scalar $g$, $\cond_g$ is finite if and only if $Dg$ vanishes on $\ker J$. 
 \end{proof}
 For the whole record in the units above, $A=I_{\mathcal{C}}$ and $C$, $L$ are those of \eqref{eq:blocks}. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}). The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$. Their sum does not.
 
-None of this is new. The bound is the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set. For a linear function of a least-squares solution, with only the data vector perturbed, $\cond_g$ is the partial condition number of \textcite[\S2]{arioli2004}, for full column rank \CHECK{2007 journal version unread}. In case (i), finite against infinite is Proposition~\ref{prop:target}; the value is the reduced model's own condition number. The quadratic form \eqref{eq:split} is that of the focused information criterion of \textcite{claeskens2003}, as given in the authors' review \parencite[eqs.~(3)--(5) and \S3.1]{claeskens2026} \CHECK{the 2003 paper and the 2008 book unread}. Take the reduced coefficients for the parameters of their narrow model, the kernel coordinates for the further parameters of their wide model and the claim for their focus. Then the first term is their $\tau_0^{2}$ and the second their $\omega^{\top}Q\,\omega$, with $Q=\epsilon^{-2}L_\perp^{-1}$ and $\omega=-w^{\top}$. Theirs is the limiting mean squared error of an estimator and \eqref{eq:forwardrho} bounds the diameter of a set: the quadratic form is the same. A neighbour: \textcite[Thm~25]{maclaren2019} put identifiability as well-posedness and conditioning, with the condition number of the whole parameter and not of a claim.
+None of this is new.
+\begin{itemize}
+\item The bound is the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set.
+\item For a linear function of a least-squares solution, with only the data vector perturbed, $\cond_g$ is the partial condition number of \textcite[\S2]{arioli2004}, for full column rank \CHECK{2007 journal version unread}.
+\item In case (i), finite against infinite is Proposition~\ref{prop:target}; the value is the reduced model's own condition number.
+\item The quadratic form \eqref{eq:split} is that of the focused information criterion of \textcite{claeskens2003}, as given in the authors' review \parencite[eqs.~(3)--(5) and \S3.1]{claeskens2026} \CHECK{the 2003 paper and the 2008 book unread}. Take the reduced coefficients for the parameters of their narrow model, the kernel coordinates for the further parameters of their wide model and the claim for their focus. Then the first term is their $\tau_0^{2}$ and the second their $\omega^{\top}Q\,\omega$, with $Q=\epsilon^{-2}L_\perp^{-1}$ and $\omega=-w^{\top}$. Theirs is the limiting mean squared error of an estimator and \eqref{eq:forwardrho} bounds the diameter of a set: the quadratic form is the same.
+\item A neighbour: \textcite[Thm~25]{maclaren2019} put identifiability as well-posedness and conditioning, with the condition number of the whole parameter and not of a claim.
+\end{itemize}
 
-Three limits. First, the hypothesis on $\Theta_{\tol}(y)$ ties the tolerance to the leak. For $\epsilon>0$ it needs $\tol$ small compared with $\epsilon$ times the extent of the fibre. Otherwise $\Theta_{\tol}(y)$ runs the length of the fibre and (i) describes it. So the limits $\tol\to0$ and $\epsilon\to0$ do not commute. For a claim in $\mathcal{A}_\rho$ the value in (ii) exceeds that in (i) at every $\epsilon>0$, while at a fixed tolerance the backward error passes from one to the other without a jump. The regimes between are those of weak, semi-strong and strong identification, named below with their owner. Second, where $L_\perp$ is singular, $\cond_g$ is finite if and only if $w$ vanishes on the null space of $L_\perp$, and \eqref{eq:split} then holds with the inverse taken on the range. $L_\perp$ has two kinds of null direction $n$. Along one there is no leak: $C^{\top}n=0$, the condition is $D_{\ker}g\,n=0$, and every claim in $\mathcal{A}_\rho$ meets it. Along the other the leak imitates a change of the reduced coefficients: $C^{\top}n\neq0$, and a claim in $\mathcal{A}_\rho$ meets the condition only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}n=0$. Third, the Proposition concerns a fit of the full model. If the reduced model is fitted in its place the leak does more than raise the forward error. The part of it that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim. In the focused information criterion this is the bias $\omega^{\top}(\gamma-\gamma_0)$ of the narrow model, for a claim in $\mathcal{A}_\rho$ equal to $\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)$. That reading is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. Their asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not settled here \CHECK{an inference from the review; the 2003 paper unread}.}
+Three limits.
+\begin{itemize}
+\item \emph{The tolerance against the leak.} The hypothesis on $\Theta_{\tol}(y)$ ties the tolerance to the leak. For $\epsilon>0$ it needs $\tol$ small compared with $\epsilon$ times the extent of the fibre. Otherwise $\Theta_{\tol}(y)$ runs the length of the fibre and (i) describes it. So the limits $\tol\to0$ and $\epsilon\to0$ do not commute. For a claim in $\mathcal{A}_\rho$ the value in (ii) exceeds that in (i) at every $\epsilon>0$, while at a fixed tolerance the backward error passes from one to the other without a jump. The regimes between are those of weak, semi-strong and strong identification, named below with their owner.
+\item \emph{A singular $L_\perp$.} Where $L_\perp$ is singular, $\cond_g$ is finite if and only if $w$ vanishes on the null space of $L_\perp$, and \eqref{eq:split} then holds with the inverse taken on the range. $L_\perp$ has two kinds of null direction $n$. Along one there is no leak: $C^{\top}n=0$, the condition is $D_{\ker}g\,n=0$, and every claim in $\mathcal{A}_\rho$ meets it. Along the other the leak imitates a change of the reduced coefficients: $C^{\top}n\neq0$, and a claim in $\mathcal{A}_\rho$ meets the condition only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}n=0$.
+\item \emph{Which model is fitted.} The Proposition concerns a fit of the full model. If the reduced model is fitted in its place the leak does more than raise the forward error. The part of it that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim. In the focused information criterion this is the bias $\omega^{\top}(\gamma-\gamma_0)$ of the narrow model, for a claim in $\mathcal{A}_\rho$ equal to $\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)$. That reading is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. Their asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not settled here \CHECK{an inference from the review; the 2003 paper unread}.
+\end{itemize}}
 
-In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ practical. The distinction in Fisher terms is that of \textcite[\S II]{transtrum2014}; the profile-likelihood definitions are those of \textcite{raue2009} \CHECK{unread}, and identifiability of a prediction under a new stimulation is in \textcite{kreutz2012}. The regimes in $\epsilon\sqrt{T}$ have the form of weak, semi-strong and strong identification by the size of $\sqrt{n}\,\beta_n$ \parencite[Table~I, Thm~3.2]{andrews2012} \CHECK{numbering from the discussion-paper version}, with the leak as the parameter that sets the strength. Theirs is a theorem for extremum estimators under their assumptions. Equation \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score, valid when $\epsilon\sqrt{T}$ is large. This is the rate at which the identified algebra of \S\ref{sub:ex3} grows with the record. Where the information comes from matters more than the constant.
-Which statistics resolve the fibre in a long record depends on where $L_\perp$ accumulates, a property of the reduction (Figure~\ref{fig:leak}). \NEW{The one conjecture of the note belongs to this step: the equation of the slow variable corrected to first order in the leak (Conjecture~\ref{conj:leaky}, \S\ref{app:exA}).} Using this needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them \parencite{hashemi2024}; in the cases I know they are not reported. All three are the data metric scaled by $T$.
+In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ practical. The distinction in Fisher terms is that of \textcite[\S II]{transtrum2014}; the profile-likelihood definitions are those of \textcite{raue2009} \CHECK{unread}, and identifiability of a prediction under a new stimulation is in \textcite{kreutz2012}.
+
+The regimes in $\epsilon\sqrt{T}$ have the form of weak, semi-strong and strong identification by the size of $\sqrt{n}\,\beta_n$ \parencite[Table~I, Thm~3.2]{andrews2012} \CHECK{numbering from the discussion-paper version}, with the leak as the parameter that sets the strength. Theirs is a theorem for extremum estimators under their assumptions. Equation \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score, valid when $\epsilon\sqrt{T}$ is large.
+
+This is the rate at which the identified algebra of \S\ref{sub:ex3} grows with the record. Where the information comes from matters more than the constant.
+Which statistics resolve the fibre in a long record depends on where $L_\perp$ accumulates, a property of the reduction (Figure~\ref{fig:leak}). \NEW{The equation of the slow variable corrected to first order in the leak is a conjecture (Conjecture~\ref{conj:leaky}, \S\ref{app:exA}).} Using this needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them \parencite{hashemi2024}; in the cases I know they are not reported. All three are the data metric scaled by $T$.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.78\textwidth]{fig_leak.pdf}
 \caption{Example A's leak, from \eqref{eq:small} with $\varepsilon_0=a=b=1$. (a) The slow drift $\dot x_0$ and the corrected drift $\dot x_0(1+2abx^{2}/\gamma)$ of \eqref{eq:correction} for two values of $\gamma$; the three fixed points (dots) do not move. (b) The stationary density $\pi(x)$ of the effective equation \eqref{eq:leakynoise} with process noise $\sigma=0.45$ at $\gamma=10$, the density $\propto(\partial_\gamma f)^{2}\pi/D$ of the $\gamma\gamma$ entry of the drift's leak block from \S\ref{sub:ex5} (dashed), and the density $\propto r^{2}\pi/D$ of its efficient part in \eqref{eq:efficient}, where $r$ is $\partial_\gamma f$ minus its regression on $\partial_{\varepsilon_0}f$ and $\partial_{ab}f$ with weight $\pi/D$. Each is normalised to unit area.}
 \label{fig:leak}
 \end{figure}
-
-\section{The four desiderata}\label{sec:tests}
-\NEW{\emph{Similarity.} The intended uses of the old concept are to be kept. With the whole record for the statistic, no reduction and a computed record, a backward error in the sense of \S\ref{sub:bea} is the scheme's backward error, and \eqref{eq:settled} at zero tolerance is the settled rule read for the fit (\S\ref{sub:base}, in one linear case). The definition departs from the settled use in two ways, and data force both. The solution is a regularity known through one sample, so a tolerance takes the place of exact equality. And what matters is not the smallest backward error but every one the record allows, since a claim can differ among them.
-
-\emph{Exactness.} The objects are maps between stated spaces, and the statements hold to first order under the hypotheses given with them. What is assumed and not derived is listed under Limits.
-
-\emph{Fruitfulness.} With the definition in place four known statements are one rule with one thing added each time: the kernel of a reduction (Proposition~\ref{prop:kernel}), the sorting of claims (Proposition~\ref{prop:target}), the rank condition across conditions (Proposition~\ref{prop:rank}) and the condition number through a leak (Proposition~\ref{prop:forward}). Each is credited where it is stated. The order is the only thing added.
-
-\emph{Simplicity.} One definition serves every step: the forward error, the set of models that fit, and $\cond_g$ of \eqref{eq:forwardg}. The steps differ only in the Jacobian $J$ that enters it.}
 
 \section{Limits}
 Everything above assumes a reduction of the factorised form \eqref{eq:factor}. Where that fails the kernel fails with it and the full model becomes visible in the reduced observables. In practice the order parameters are often chosen rather than derived and the argument applies to whichever are used. Propositions~\ref{prop:kernel} to~\ref{prop:rank} are stated at $\epsilon=0$ under constant-rank hypotheses. \NEW{The bound of Proposition~\ref{prop:forward} is to first order, and with a leak it needs the tolerance small compared with the leak times the extent of the fibre.} The approximate grade rests on an expansion of the score in $\epsilon$ that is assumed and not derived, and its one worked rate on a conjectured generator. The bound \eqref{eq:leakrate} holds when $\epsilon\sqrt{T}$ is large. One estimator on one simulated system attains it at one sampling interval and is biased at a shorter one, still two dozen fast times long (\path{notes/estimator_plan.md}). Nothing here bears on the reduced claims themselves.
@@ -421,7 +410,6 @@ Statistics of a reduced model identify the functionals of the full model that fa
 
 \appendix
 \section{Examples}\label{app:examples}
-\NEW{The three examples are defined first. Table~\ref{tab:examples} then sets each against the sections of the body.}
 
 \subsection{Example A, a slow--fast pitchfork}\label{app:exA}
 The reduction eliminates a fast variable from a singularly perturbed system
@@ -492,7 +480,6 @@ S_{xx}(\omega)=\frac{\sigma_x^{2}\,\omega^{2}+\bigl(\delta^{2}\sigma_x^{2}+\mu^{
 so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\delta,\ \alpha\delta-\mu\mu',\ \sigma_x^{2},\ \delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)$ and the fibre is two-dimensional. It contains the scaling $(\mu,\mu',\sigma_z)\mapsto(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and a trade between $\alpha$ and $\delta$ at fixed sum and fixed $\alpha\delta-\mu\mu'$. When $z$ is fast the record is approximately a one-dimensional Markov process with rate $\alpha-\mu\mu'/\delta$ and noise $\sigma_x^{2}+\mu^{2}\sigma_z^{2}/\delta^{2}$, the reduction a practitioner would fit; its leak is the second pole of \eqref{eq:sxx}.
 
 \subsection{The examples against the body}\label{app:grid}
-\NEW{Table~\ref{tab:examples} has one row for each part of the body that the examples illustrate. Two entries for A are longer and are set out separately.}
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
 \toprule
@@ -515,7 +502,7 @@ The functions of the four spectral combinations: the two decay rates of the reco
 \S\ref{sub:ex5} Information about the fibre & See below. & The information about $(c,k)$ in a record of $m$ is zero at every temperature and record length, so the bound for a target that varies on the fibre is infinite: structural. & The full $x$-path carries no information about the two fibre directions. The Whittle information of \eqref{eq:sxx} has rank four at the checked point, and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole, and that is where any information about the discarded coordinate sits. \\
 \bottomrule
 \end{tabular}
-\caption{The three examples against the sections of the body.}
+\caption{The three examples against the sections of the body. Two entries for A are longer and follow the table.}
 \label{tab:examples}
 \end{table}
 
@@ -548,7 +535,7 @@ Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma
 \end{itemize}
 
 \subsection{Checks}\label{app:checks}
-\NEW{Table~\ref{tab:checks} lists what was checked by machine or by computation, and how far each check reaches. The Lean 4 statements (with Mathlib) are in a separate repository. The scripts are in \path{notes/}.}
+\NEW{The Lean 4 statements (with Mathlib) are in a separate repository. The scripts are in \path{notes/}.}
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
 \toprule
@@ -579,7 +566,7 @@ The factor $T$ in \eqref{eq:blocks} & \path{notes/check_parameter_against_state.
 The settled case (\S\ref{sub:base}) & \path{notes/check_settled_case_oscillator.py} & Euler's scheme on the linear oscillator, step $0.1$, 20 to 80 steps: the record reproduced at $\hat\theta$ to rounding; the forward error of the intended model $0.28$ over 20 steps and growing with the record; the two sides of \eqref{eq:settled} $0.0499$ and $0.0518$; the frequency's derivative in the growth rate zero \\
 \bottomrule
 \end{tabular}
-\caption{Machine and numerical checks.}
+\caption{Machine and numerical checks, and how far each reaches.}
 \label{tab:checks}
 \end{table}
 
