@@ -1348,3 +1348,117 @@ columns: "ok maybe lets replace the current Hingham style diagram we have with t
   coefficients absorbs). The base case (no reduction, whole state recorded, a record computed by a numerical
   method) is recoverable and is not stated. Open with the user: whether Ψ should mean the differential system.
 - Builds, 16 pages. Not committed.
+
+## 2026-11-28 (19:55), plan: the paper reorganised as an explication, built up from the settled case
+
+User: "The theory/conjectures should be built up from the base case? What would a Carnap explication organize?" and
+then "ya lets formulate an inplace editing plan to make this happen and excecute".
+
+**Held fixed.** Ψ stays the solution (the regularity of the record); the user has not chosen otherwise. Nothing
+about composing reductions or about nested scales. The four Propositions and their wording are not changed. No new
+claim enters the paper beyond the settled case and one restatement of the paper's own bound.
+
+**Target order.**
+1. Opening, with one paragraph naming the form (Carnap's explication) and a table of the steps.
+2. §1 *The concept and its settled cases* (new, short): backward and forward error as numerical analysis has them;
+   a linear system; a scheme for a differential equation.
+3. §2 *The definition*: objects; forward error, backward error, condition (existing text); the settled case
+   recovered on the oscillator with Euler's scheme (new); a statistic and a tolerance (existing text plus two
+   sentences on the same oscillator).
+4. §3 *A reduction*: the factorisation, reduced observables, Figure (three columns), the kernel, Proposition 1,
+   targets and Proposition 2, class-level claims, the fibre as a prediction (all existing).
+5. §4 *Several conditions*: admissible sets and families of reductions, Proposition 3 (existing).
+6. §5 *A leak*: the grades exact, approximate, none; finite-sample resolution; Proposition 4 (existing).
+7. §6 *The four requirements* (new, short): similarity, exactness, fruitfulness, simplicity.
+8. Limits, Conclusion, Appendix (existing; the rows of the examples table follow the new order).
+
+**Order of work.**
+1. This entry and the registration below.
+2. Run the registered check.
+3. Reorder as a pure move, no rewording: every existing block used exactly once (asserted); build with no
+   undefined reference, the same citations and check paths, eight marks for unread sources, four Propositions.
+4. Then the new text, short and marked as new; anchors that the move breaks ("the statement of §…", "the
+   Proposition is a statement about θ", "Fix a record and a reduced observable") pointed at what they meant.
+5. Read the whole built PDF. Update README, this log and the Compass line. No commit unless asked.
+
+**Registration: is the settled case recovered by the paper's definition as printed?**
+- *Case.* The oscillator dx/dt = A_θ x with A_θ = [[θ₁, −θ₂], [θ₂, θ₁]] (growth rate θ₁, frequency θ₂), intended
+  model θ₀ = (0, 1), whole state recorded at every step, Euler's scheme with step 0.1 for 20 steps from (1, 0).
+  The record is the scheme's output.
+- *Two readings.* R1, what the user was told twice: "with no reduction, the whole state recorded and a computed
+  record, the paper's Δθ is the scheme's ordinary backward error". R2: equation (4) as printed takes Δθ between two
+  models that *both fit*; the intended model θ₀ does not fit the computed record at zero tolerance, so R1 is false
+  as worded; the classical backward error is the distance from the intended model to the model that fits, and it
+  becomes a Δθ of (4) only when the tolerance is at least the scheme's forward error.
+- *Predictions.* (i) The scheme's record equals the exact record of the oscillator at
+  θ̂ = (ln(1+0.01)/0.2, arctan(0.1)/0.1) = (0.049752, 0.996687), to rounding. (ii) The misfit of θ̂ is zero and the
+  misfit of θ₀ is not: of order 0.1 to 0.5 in the Euclidean norm over the 20 recorded states. So R2, not R1.
+  (iii) The bound in its general form, ‖θ̂ − θ₀‖ ≤ κ · (misfit of θ₀) with κ = 1/σ_min of the Jacobian of the record
+  at θ₀, holds to first order: ratio of the two sides between 0.3 and 1.05. (iv) Doubling the record length
+  increases the misfit of θ₀ and leaves θ̂ − θ₀ unchanged. (v) With the frequency as the only statistic, the
+  statistic's derivative in θ₁ is zero.
+- *What would count against.* The record not reproduced at θ̂; θ₀ fitting at zero tolerance (then R1 stands as
+  worded); the ratio in (iii) above 1.05.
+- *Forcedness.* (i) is algebra (I + τA = e^{τA′} for a rotation-scaling); (iv) and (v) follow from it. The run is
+  a check of the wording against the definition, in one linear case, not evidence for anything general.
+- Script: `notes/check_settled_case_oscillator.py`.
+
+**Outcome of the registered check (same session).**
+
+| steps | misfit of θ̂ | misfit of θ₀ | ‖θ̂ − θ₀‖ | κ | κ × misfit of θ₀ | ratio |
+|---|---|---|---|---|---|---|
+| 20 | 6.5e-16 | 0.2776 | 0.049862 | 0.1867 | 0.051823 | 0.962 |
+| 40 | 1.7e-15 | 0.8013 | 0.049862 | 0.0672 | 0.053850 | 0.926 |
+| 80 | 4.8e-15 | 2.4297 | 0.049862 | 0.0240 | 0.058267 | 0.856 |
+
+- (i) met: θ̂ = (0.049752, 0.996687) reproduces the scheme's record to rounding.
+- (ii) met: the intended model θ₀ misses the record by 0.28 over 20 steps. **So R2 holds and R1, as I worded it to
+  the user twice, is false.** The scheme's ordinary backward error is θ̂ − θ₀, the distance from the intended model
+  to the model that fits. It is not a difference between two models that both fit, which is what equation (4) is
+  about, unless the tolerance is at least the scheme's forward error.
+- (iii) met: ratio 0.96, 0.93, 0.86. (iv) met. (v) met: the frequency's derivative in the growth rate is zero to the
+  accuracy of the finite difference (−5.6e-11).
+- Consequence for the paper. The definition is to be worded as the settled one: a backward error of a model is a
+  change to a model that fits. Equation (4) is then the case where the first model fits too. The bound in the
+  general form, ‖Δθ‖ ≤ κ(‖Δφ(θ)‖ + tol), is the same triangle-inequality argument as (4) and gives the settled case
+  at zero tolerance. Scope: one linear case; the argument is by hand.
+
+**Outcome of the reorganisation (19:59).**
+- *Pure move first.* Every existing block used exactly once; three header lines dropped and four added. Built with
+  no undefined reference, the same 28 citations, 19 check paths, eight marks for unread sources and four
+  Propositions.
+- *Then the new text*, all marked as new:
+  - Opening: one paragraph naming the form, and Table 1, the steps.
+  - §1 *The concept and its settled cases*: forward and backward error, four features (may not exist; many, the
+    smallest; attributable to parts; the rule with a condition number), the linear system, the scheme for a
+    differential equation. Figure 1 is the settled two-column picture, in words, with no symbols.
+  - §2.2: "a statistic" where the text said "a reduced observable"; a backward error of a model is now defined as a
+    change to a model that fits, which is the settled wording.
+  - §2.3 *The settled case recovered*: the oscillator with Euler's scheme; the bound in its settled form, eq.
+    (settled), of which (forward) is the case where the first model fits too; one statistic in place of the whole
+    record; the tolerance.
+  - §5.2: a pointer to the note's one conjecture, which belongs to the last step.
+  - §6 *The four desiderata*: similarity, exactness, fruitfulness, simplicity. Fruitfulness claims nothing: four
+    known statements in one order.
+  - Table 3 (checks): a row for the settled case. Table 2 (examples): rows in the new order.
+- *Anchors repaired.* "The Proposition is a statement about θ" and "The statement of §…" now name Proposition 1.
+  The vocabulary paragraph is split: the record stays in §2.1; full and reduced model open §3.1; two sentences that
+  the new sections make redundant are dropped ("The reduction is the map from the first to the second"; "A reduced
+  observable is a statistic…", defined in §3.2; "Forward error, backward error and condition number follow…").
+- *Sources.* Carnap's four desiderata as given in the Stanford Encyclopedia supplement on his methodology (read
+  today through a fetch; it calls them desiderata and says the list is not exhaustive); the 1950 book is marked
+  unread. Higham's 2020 page for "may not exist" and "many" (read 2026-11-26). Corless 2025 and Higham and Higham
+  1992 as read on 2026-11-27.
+- *Hand arguments, not machine-checked.* The general form of the bound (the triangle inequality in front of the
+  argument for (forward)); the statement that a statistic alone leaves a set of models (checked on the oscillator's
+  frequency only).
+- *Not asked for, and done:* the settled two-column picture is back as Figure 1 (the three-column figure the user
+  chose is now Figure 2, in §3); the date on the title is 28 November.
+- *Counts.* 18 pages (16 before; the body gained about two). Nine marks for unread sources (one new: Carnap's
+  book). Four Propositions. Builds with no undefined reference. README follows. Not committed.
+- *Still open with the user:* whether Ψ should mean the differential system. It still means the solution.
+- *After a last review.* The heading of §1 had been left alone at the foot of page 1; it now starts page 2. The
+  table of steps says "one model nearby fits" (a frequency shifted by 2π over the step reproduces the sampled record
+  equally; the check showed that θ̂ fits, not that it alone does). The Opening's list of "four things one rarely
+  has" follows the new order of the sections. The whole built text was read after the move: Opening to §4 and §6 to
+  the end in full; §5.2 and the appendix entries, which are unchanged text, for cross-references and row order.
