@@ -2449,3 +2449,7 @@ parameters of the oscillator displayed. Limits: the reach displayed.
 Propositions 2 and 3 and is defined nowhere in the paper; the link between the two parts of Proposition 3's proof
 rests on it. No statement was touched.
 *Measured:* 9017 words at the last commit, 9440 now. **19 pages** (was 18); README updated. Not committed.
+
+**Colouring of new text removed (21:08).** User: "can you remove all the new colouring please", then "commit and push
+when done". The macro that coloured new text now prints it plain; the marks stay in the source, so what was added
+since the user's last read can still be found there. The marks for unread sources are unchanged. 19 pages.
