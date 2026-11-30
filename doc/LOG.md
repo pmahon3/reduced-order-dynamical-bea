@@ -2453,3 +2453,147 @@ rests on it. No statement was touched.
 **Colouring of new text removed (21:08).** User: "can you remove all the new colouring please", then "commit and push
 when done". The macro that coloured new text now prints it plain; the marks stay in the source, so what was added
 since the user's last read can still be found there. The marks for unread sources are unchanged. 19 pages.
+
+**A gap the user found in the explication (21:12).** User: "i still dont see how standard error terms like the forward
+and backwards error are recovered from this … not at the level of x and y, like the state of the differential system
+and its output"; and, when I named it: "yes precisely and i think its an important one if the extension is to be
+coherent".
+*The gap.* The settled concept for a differential equation states its errors on the state and the rule: the forward
+error is the computed trajectory minus the true one, and the backward error is the residual
+r(t) = dx̂/dt − F(x̂(t)), with the computed trajectory solving ẋ = F(x) + r(t) (§1 says this in words, after Corless
+2025). The paper's definition (§2.2) states its backward error on the parameters, Δθ, and §2.3 recovers the settled
+case only in that form. The line that connects the two is not in the paper.
+*The connecting line* (⟦HAND⟧, not checked against a source): a change of parameters gives the residual
+r(t) = F_(θ+Δθ)(x̂(t)) − F_θ(x̂(t)); on the oscillator r(t) = (A_θ̂ − A_θ₀) x̂(t). The converse fails: a general residual
+is any function of time. So the paper's backward error is the settled one restricted to changes the model's own
+parameters can make, which is the structured backward error of Higham and Higham (2.1) (read at the page), whose
+remark that it "may be regarded as being infinite" covers the case where no parameter change fits. The forward error
+is recovered at the level of the state already, with the whole record as the statistic.
+*Bearing.* This is the question the user asked on 2026-11-28 and several times since (whether Ψ takes the state as
+an input). The paper's Ψ runs from parameters to whole records, so the state never appears as an input or output,
+and the rule has no symbol. Closing the gap needs the rule written (F_θ), which reopens the naming the user removed
+today as unnecessary. Nothing changed in the paper. To be worked by hand on the oscillator and on one nonlinear case
+before any drafting.
+
+**Registered before running (21:15): the connection on the state.** User: "lets try and formalize the connection, I
+want to finish this tonight so I can read it before bed". By hand first (⟦HAND⟧).
+*Statement.* Model: ẋ = F_θ(x) from a given start, F Lipschitz. For a differentiable curve x̂ through the record the
+residual in the model θ is r_θ(t) = dx̂/dt − F_θ(x̂(t)); x̂ solves ẋ = F_θ(x) + r_θ(t) exactly. For another model θ′,
+r_θ′ = r_θ − (F_θ′(x̂) − F_θ(x̂)). By uniqueness of solutions θ′ reproduces the curve exactly if and only if r_θ′ = 0,
+that is r_θ(t) = F_θ′(x̂(t)) − F_θ(x̂(t)) for all t; to first order ∂_θF_θ(x̂(t)) Δθ. So a parameter backward error is
+the settled one confined to the changes of the equation the parameters can make, the structured backward error of
+Higham and Higham (2.1); a residual of another form is matched by no Δθ.
+*Two cases.* Oscillator: r_θ₀(t) = (A_θ̂ − A_θ₀) x̂(t) with x̂(t) = e^(tA_θ̂) x(0). Nonlinear: Euler's scheme with step τ
+on ẋ = θx(1 − x) follows, to first order in τ, the modified equation ẋ = θx(1 − x) − (τ/2)θ²x(1 − x)(1 − 2x); the
+added term is not a multiple of x(1 − x), so no change of θ makes it.
+*Predictions for `notes/check_backward_error_on_state.py`* (θ = 1, start 0.1, τ = 0.1, 100 steps; prior 0.85 each):
+(1) oscillator: the residual of x̂ in θ₀, by finite differences, equals (A_θ̂ − A_θ₀)x̂ to 1e-6; (2) logistic: the best
+θ′ in the family leaves a root-mean-square misfit above 1e-4, between 2% and 90% of the misfit at θ; (3) the modified
+equation reproduces the Euler record at least five times better than the best θ′. Defeated by: an exact fit in the
+family, or the modified equation doing no better.
+
+**Outcome, and the passage written (21:16).** `notes/check_backward_error_on_state.py`, one run each (exact; no
+random numbers). (1) Oscillator: the curve e^(tA_θ̂)x(0) is the Euler record at the step times (gap 2e-17), and its
+residual in θ₀ equals (A_θ̂ − A_θ₀)x̂ at 21 times to 3.6e-11. Met. (2) Logistic, θ = 1, start 0.1, step 0.1, 100
+steps: root-mean-square misfit to the Euler record 5.36e-03 for θ and 3.30e-03 for the best model in the family,
+θ′ = 0.98692, which is 62% of the first. Met: no exact fit in the family. (3) The modified equation with the added
+term: 1.98e-04, 17 times better than the best θ′. Met.
+*Written into §2.3,* after the oscillator and before the bound: the residual of a curve through the record in a
+model (`eq:residual`); how it changes with the model (`eq:residualshift`); the condition for a model to reproduce
+the curve exactly (`eq:structured`), with its first-order form ∂_θF Δθ; the reading of Δθ as a structured backward
+error, credited to Higham and Higham (2.1); the two cases; and one sentence that the forward error needs no
+translation. One row added to the checks table. The rule is written F_θ, as §1 already writes F; no naming sentence.
+Scope as written: a deterministic rule from a given start. A rule with noise is not covered by this passage; its
+counterpart is a change of the generator, reported by the search and unread. 19 pages. Not committed.
+
+**Registered before running (21:18): the same connection with noise.** User: "this also has to fit in easily with the
+fact that for a stochastic differential system the result is a distribution of trajectories. In error analysis is
+this just a distribution of errors?" and "lets try and work it out formally and then figure out how this contributes
+to the central narrative/thesis and how to work this all in".
+*Read at the page* (downloaded copies): Kutoyants (arXiv:1504.01869), the likelihood ratio of an ergodic diffusion,
+exp{∫ S(ϑ,X)/σ² dX − ∫ S(ϑ,X)²/(2σ²) ds}. Dupuis, Katsoulakis, Pantazis and Plecháč (arXiv:1503.05136), A.3: for two
+diffusions with drifts a and b and the same σ, the relative entropy of the path laws on [0,T] is
+E_Q[½∫₀ᵀ|u(X_t)|²dt] plus the relative entropy of the starting laws (A.8), and its rate is E_ν[½‖a − b‖²_(Σ⁻¹)] (A.9),
+"from Girsanov". Strong and weak error of a numerical scheme: from memory, not read.
+*By hand* (⟦HAND⟧). Model dX = F_θ(X)dt + σ dW, σ known and invertible, Σ = σσᵀ. For a recorded path X:
+(1) residual process R_θ(t) = X(t) − X(0) − ∫₀ᵗ F_θ(X_s)ds; (2) shift, exact on every path:
+R_θ′(t) = R_θ(t) − ∫₀ᵗ (F_θ′ − F_θ)(X_s)ds; (3) under the law of the model θ′, R_θ′ = σW. So a model fits when its
+residual is its own noise, not when it is zero, and under the system θ* the residual in θ is noise plus the drift
+∫(F_θ* − F_θ)ds, the integrated structured residual of `eq:structured`. As σ → 0 this is the deterministic statement.
+(4) By the formula of Dupuis et al., the distance between the two distributions of whole records is
+(T/2) E_π|σ⁻¹(F_θ′ − F_θ)|², the mean square of the structured residual in units of the noise, times the record length;
+to first order (T/2) Δθᵀ I₁ Δθ with I₁ = E_π[∂_θFᵀ Σ⁻¹ ∂_θF], the paper's information per unit length. So for the whole
+record ‖JΔθ‖ is the root-mean-square structured residual in noise units.
+*Prediction for `notes/check_residual_with_noise.py`* (dX = −θX dt + σ dW, θ* = 1, θ = 1.3, σ = 0.5, T = 50, step
+0.005, 400 paths; prior 0.85 each): (a) mean of R_θ(T)/T over paths equals the mean of (θ − θ*)X̄ path by path
+exactly (the shift), and R_θ*(T)/√T has standard deviation σ within 10%; (b) the mean log likelihood ratio of θ*
+against θ is T(Δθ)²/(4θ*) = 1.125 within three standard errors. Defeated by: either failing.
+
+**Outcome (21:19).** `notes/check_residual_with_noise.py`, 400 paths. (a) The shift holds on every path to 1.8e-15,
+and the system's residual in its own model has standard deviation 0.521 per √T against σ = 0.5. Met. (b) Mean log
+likelihood ratio 1.179 ± 0.088 against 1.125 from the formula (0.6 standard errors). Met.
+*What it gives the paper's argument* (⟦HAND⟧ for the chain; the formula for the distance is Dupuis et al.'s): the
+settled residual on the state; its structured part ∂_θF Δθ; with noise, measured in units of the noise and averaged
+over the record, that part is ‖JΔθ‖ for the whole record. So the paper's Jacobian, condition number and tolerance are
+the settled concept's own quantities, reached in three steps and not introduced beside it. Scope: parameters of the
+drift, noise amplitude known, the whole state recorded. With a hidden variable the residual is defined only for the
+recorded coordinates; not worked here.
+Nothing written into the paper for the noisy case yet; a placement is put to the user.
+
+**A structural pass on §2, at the user's word (21:24).** User: "lets go ahead and do the reorder. Lets do the structural
+pass and work the material in appropriately". Plan, fixed before editing: §2.1 Objects as it is; §2.2 the settled
+errors on the state (the oscillator, the residual, the structured backward error, then the case with noise, new);
+§2.3 the definition, unchanged, followed by one joining paragraph and the bound in the settled form; §2.4 a statistic
+and a tolerance (the last paragraph of the old §2.3). Moves are verbatim with asserted anchors. Rewording is limited
+to the oscillator paragraph, which now comes before the notation Δφ and Δθ is defined and so says the same in words.
+Sections 3 to 5, the Propositions and the Definitions are not touched.
+
+**The structural pass on §2, as done (21:25).** New order: 2.1 Objects; 2.2 The settled errors, on the state; 2.3
+Forward error, backward error, condition; 2.4 A statistic and a tolerance. Sections 3 to 5 untouched; every
+proposition, definition, conjecture and proof byte-identical (checked by the script); braces balanced; 12 marks for
+unread sources.
+- *Moved verbatim:* the oscillator and the passage on the residual, from after the definition to before it; the
+  bound in the settled form, to the end of the definition; the paragraph on one statistic and the tolerance, under
+  its own heading.
+- *Reworded, one paragraph:* the oscillator now comes before Δφ and Δθ are defined, so it says in words what it said
+  in symbols; the symbols return in one joining paragraph after the definition, which also carries the sentence that
+  the forward error is the difference of trajectories.
+- *New:* the case with noise (`eq:residualnoise`, `eq:pathdistance`), credited to Dupuis et al. (A.8)–(A.9), read
+  at the page; one sentence in the joining paragraph identifying ‖JΔθ‖² for the whole record with the mean square
+  of the structured residual in units of the noise; one row in the checks table; one bibliography entry.
+- The wrapper that marked the old §2.3 as new text is dropped with the move; its text is now unmarked in the source.
+*Measured:* 20 pages (was 19); 10,036 words in the source (9,440 before tonight's two passages and this pass). README:
+20 pages and the bullet on the definition reworded. Not committed.
+
+**A pass for concision, coherence and presentation (21:28).** User: "alright lets do a pass for concision, coherence,
+and presentation". Audited first: displays nothing refers to, lines over the margin (two, both in the bibliography),
+words by section (Opening 432, §1 400, §2 1464, §3 2554, §4 539, §5 1581, Limits 500, Conclusion 145, Examples 2311).
+*Done.* Three displays added today that nothing refers to are no longer numbered. Figure 3's caption is cut to what
+the figure shows; the three interpreting clauses removed are in §3.3 and Proposition 1. The subsection headed "The
+Proposition" is now "Non-identification along the fibre", and its row in the examples table "Lines and fibres".
+Every proposition, definition, conjecture and proof is byte-identical; 12 marks for unread sources.
+*Measured.* 10,036 words before, 9,966 after. 20 pages before and after. The pass found little that is safe to cut:
+today's growth is two passages in §2 and the more explicit proofs, all asked for. A real cut would have to come from
+older material and is a decision for the user.
+*One coherence point found and not acted on.* §2.3 still says that for the fit "the names change places: the misfit
+is then a backward error". With §2.2 now giving the residual in the equation as the settled backward error, the paper
+uses "backward error" three ways within two pages. The sentence was kept on the user's earlier word; put to the user.
+Not committed.
+
+**The error terms fixed and their collisions removed (21:30).** User: "ya lets select the proper terminology, fix it,
+and remove collisions". Audited every use of "backward error" (34), "forward error" (23), "residual" (17), "misfit"
+(3), "defect" (1), "of the fit" (3). The terms as now used, each with one meaning:
+- *forward error*: a difference of solutions. Δφ(θ), the model's value of the statistic less the record's; with the
+  whole record, a difference of trajectories.
+- *residual*: what is left when a record is put into a model's equation. r_θ(t), or with noise the process R_θ(t).
+  A residual of the form F_θ′ − F_θ is *structured* (now defined where first used).
+- *backward error*: a change of the input after which the record is reproduced. On the state it is the residual; on
+  the parameters it is Δθ, the structured backward error.
+- *condition number of the fit*: κ, the condition number of the inverse map from the statistic to the parameters. It
+  appears because the paper's bound runs from the forward error to the backward error, the reverse of the settled
+  bound.
+*Removed.* The passage in §2.3 saying that for the fit "the names change places: the misfit is then a backward
+error" (with its citation of Higham and Higham, which is still cited four times elsewhere); replaced by three
+sentences that say which way each bound runs. "Misfit" (two other uses) is now "forward error". "Defect" for the
+leak in §3.1, which in numerical analysis means a residual, is now "error"; §5.1 already calls the leak the forward
+error of the reduction. No proposition, definition or proof changed. 20 pages. Not committed.

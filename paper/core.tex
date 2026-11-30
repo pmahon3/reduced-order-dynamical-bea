@@ -83,6 +83,44 @@ The \emph{record} is the time series the model is observed through. \NEW{An erro
 
 \NEW{The inputs of the model are written $\theta\in\Theta$ and called its parameters. They are everything the model is given, the state it starts in included. A record $y\in Y$ is a time series. The model is a map $\Psi:\Theta\to\mathcal{P}(Y)$. It takes the parameters to the \emph{regularity} of the record they generate: its probability distribution.} A \emph{statistic} is a measurable $\varphi:Y\to\mathbb{R}^k$. A model is \emph{selected} by the value $\varphi(y)$ of a single record $y$. Write $\pi:\Theta\to\Pi$ for the coordinates that say which full model one has; the rest tune it. The composite $\varphi\circ\Psi$ is the \emph{binding function} of econometric usage \parencite{koopmans1950,rothenberg1971} and is the object throughout.
 
+\subsection{The settled errors, on the state}\label{sub:base}
+Take for the record the output of a numerical scheme. The oscillator $\dot x=A_\theta x$ with $A_\theta=\bigl(\begin{smallmatrix}\theta_1&-\theta_2\\ \theta_2&\theta_1\end{smallmatrix}\bigr)$ has a growth rate $\theta_1$ and a frequency $\theta_2$. The intended model is $\theta_0=(0,1)$. Euler's scheme with step $\tau$ sends $x$ to $(I+\tau A_{\theta_0})x$, and
+\[
+I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}},\qquad \hat\theta=\Bigl(\frac{\ln(1+\tau^{2})}{2\tau},\ \frac{\arctan\tau}{\tau}\Bigr).
+\]
+So the computed record is the exact record of the model $\hat\theta$ at the times of the steps. The intended model does not reproduce it: the difference of the two trajectories is the scheme's forward error. And $\hat\theta-\theta_0$ is the scheme's backward error in the settled sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it.
+
+The settled case states its errors on the state. Let the model be a differential equation $\dot x=F_\theta(x)$ from a given start, with $F_\theta$ Lipschitz, and let $\hat x(t)$ be a differentiable curve through the record. Its \emph{residual} in the model $\theta$ is
+\[
+r_\theta(t)=\dot{\hat x}(t)-F_\theta\bigl(\hat x(t)\bigr),
+\]
+and $\hat x$ solves $\dot x=F_\theta(x)+r_\theta(t)$ exactly. That is the settled backward error of \S\ref{sec:concept}: a change of the equation. For another model $\theta'$,
+\begin{equation}
+r_{\theta'}(t)=r_\theta(t)-\bigl(F_{\theta'}(\hat x(t))-F_\theta(\hat x(t))\bigr).
+\label{eq:residualshift}
+\end{equation}
+Solutions are unique, so $\theta'$ reproduces the curve exactly if and only if $r_{\theta'}=0$:
+\begin{equation}
+r_\theta(t)=F_{\theta'}\bigl(\hat x(t)\bigr)-F_\theta\bigl(\hat x(t)\bigr)\quad\text{for all }t,
+\label{eq:structured}
+\end{equation}
+which to first order is $\partial_\theta F_\theta(\hat x(t))\,\Delta\theta$. A residual of this form is \emph{structured}. So a backward error $\Delta\theta$ is the settled one confined to the changes of the equation that the parameters can make. It is a structured backward error \parencite[(2.1)]{higham1992}. A residual that is not structured is matched by no $\Delta\theta$, and the structured backward error is then infinite. On the oscillator $\hat x(t)=e^{tA_{\hat\theta}}x(0)$ and
+\[
+r_{\theta_0}(t)=(A_{\hat\theta}-A_{\theta_0})\,\hat x(t),
+\]
+which has the form \eqref{eq:structured}. Euler's scheme on $\dot x=\theta x(1-x)$ follows, to first order in $\tau$, the equation $\dot x=\theta x(1-x)-\tfrac{\tau}{2}\theta^{2}x(1-x)(1-2x)$. No change of $\theta$ makes the added term, and the best model in the family leaves $62\%$ of the forward error (Table~\ref{tab:checks}).
+
+With noise the model is $dX=F_\theta(X)\,dt+\sigma\,dW$, with $\sigma$ known and invertible, and its solution is a distribution of trajectories. A computed trajectory driven by the same noise can be subtracted from the exact one, path by path. A record of a system cannot: its noise is not known, and what is left to compare is two distributions. The residual of a recorded path in the model $\theta$ is now a process,
+\[
+R_\theta(t)=X(t)-X(0)-\int_0^t F_\theta(X_s)\,ds,\qquad R_{\theta'}(t)=R_\theta(t)-\int_0^t\bigl(F_{\theta'}(X_s)-F_\theta(X_s)\bigr)\,ds,
+\]
+the second being \eqref{eq:residualshift} integrated along the path. Under the model $\theta'$ its own residual is its noise: $R_{\theta'}=\sigma W$. So a model fits when its residual is noise of the kind it says, and not when it is zero. For a stationary record of length $T$ the relative entropy of the distribution of records under $\theta$ from that under $\theta'$ is
+\begin{equation}
+\frac{T}{2}\,\mathbb{E}_\theta\Bigl|\sigma^{-1}\bigl(F_{\theta'}(X)-F_\theta(X)\bigr)\Bigr|^{2}\;=\;\frac{T}{2}\,\Delta\theta^{\top}I_1\,\Delta\theta+o(\|\Delta\theta\|^{2}),\qquad I_1=\mathbb{E}_\theta\bigl[\partial_\theta F_\theta^{\top}(\sigma\sigma^{\top})^{-1}\partial_\theta F_\theta\bigr],
+\label{eq:pathdistance}
+\end{equation}
+by Girsanov's theorem \parencite[(A.8)--(A.9)]{dupuis2015}. It is the mean square of the structured residual of \eqref{eq:structured}, in units of the noise, times the length of the record. This is for parameters of the drift with the whole state recorded.
+
 \subsection{Forward error, backward error, condition}\label{sub:bea}
 Fix a record $y$ and a statistic $\varphi$. The forward error of a model $\theta$ against the record, and the set of models compatible with the data at tolerance $\tol$, are
 \begin{equation}
@@ -100,7 +138,7 @@ where $J_\pi$ is the Jacobian of the binding function in those coordinates with 
 \[
 \sigma_{\min}(J_\pi)\,\|\Delta\pi\|\ \le\ \|(I-P)(J_1\Delta\pi+J_2\Delta t)\|\ \le\ \|\Delta\varphi(\theta')-\Delta\varphi(\theta)\|\ \le\ \|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\| .
 \]
-Each term on the right is at most $\tol$ when both models fit.} Backward error analysis reads \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes \parencite{fillion2014,fillion2018} \CHECK{bodies unread}: the data are the exact output of some nearby model and the conditioning says how far ``nearby'' extends (Figure~\ref{fig:classical}). \NEW{The two names are those of the model read forwards. Its inputs are the parameters and its solution is the regularity of the record. So $\Delta\varphi$ and $\tol$ are measured among regularities of records, through $\varphi$, and $\Delta\theta$ among parameters. For the fit, which runs the other way, the names change places: the misfit is then a backward error, as the residual of a linear system is \parencite{higham1992}, and \eqref{eq:forward} is the usual bound of a forward error by a condition number times a backward error. So $\cond$ is the condition number of the fit.}
+Each term on the right is at most $\tol$ when both models fit.} Backward error analysis reads \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes \parencite{fillion2014,fillion2018} \CHECK{bodies unread}: the data are the exact output of some nearby model and the conditioning says how far ``nearby'' extends (Figure~\ref{fig:classical}). \NEW{The model's input is the parameters and its solution is the regularity of the record. So the forward error $\Delta\varphi$ and the tolerance are measured among regularities of records, through $\varphi$, and the backward error $\Delta\theta$ among parameters. The settled bound runs from the backward error to the forward error, with the condition number of the problem (\S\ref{sec:concept}). The bound \eqref{eq:forward} runs the other way, from the forward error to the backward error. So $\cond$ is the condition number of the inverse map, from the statistic to the parameters: the \emph{condition number of the fit}.}
 
 \NEW{The same bound holds with the coordinates $\pi$ replaced by a claim. For a differentiable functional $g$ of the parameters with values in $\mathbb{R}^{q}$ and $\theta,\theta'\in\Theta_{\tol}(y)$, to first order
 \begin{equation}
@@ -110,12 +148,7 @@ Each term on the right is at most $\tol$ when both models fit.} Backward error a
 \end{equation}
 with $J$ the Jacobian of the binding function. At a point, $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$. That is a condition at one point. For the bound to hold near $\theta$ it must hold on a neighbourhood with $J$ of constant rank there: the binding function $\theta_1$ and the claim $g=\theta_2^{2}$ pass at $0$ and fail beside it. So there are three links. The data fix the observables to within $\tol$. That fixes the parameters to within $\Theta_{\tol}(y)$, which is long wherever $J$ is small. A claim is then fixed to within $2\cond_g\,\tol$, or not at all. Proposition~\ref{prop:forward} gives $\cond_g$ through a reduction.}
 
-\subsection{The settled case recovered}\label{sub:base}
-\NEW{Take the whole record for the statistic, no reduction, and for the record the output of a numerical scheme. The oscillator $\dot x=A_\theta x$ with $A_\theta=\bigl(\begin{smallmatrix}\theta_1&-\theta_2\\ \theta_2&\theta_1\end{smallmatrix}\bigr)$ has a growth rate $\theta_1$ and a frequency $\theta_2$. The intended model is $\theta_0=(0,1)$. Euler's scheme with step $\tau$ sends $x$ to $(I+\tau A_{\theta_0})x$, and
-\[
-I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}},\qquad \hat\theta=\Bigl(\frac{\ln(1+\tau^{2})}{2\tau},\ \frac{\arctan\tau}{\tau}\Bigr).
-\]
-So the computed record is the exact record of the model $\hat\theta$ at the times of the steps: $\Delta\varphi(\hat\theta)=0$. The intended model does not fit: $\Delta\varphi(\theta_0)$ is the scheme's forward error. And $\Delta\theta=\hat\theta-\theta_0$ is the scheme's backward error in the settled sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it.
+These are the settled errors of \S\ref{sub:base}. With the whole record for the statistic, $\Delta\varphi(\theta)$ is the trajectory of the model less the record, at the times of the record. On the oscillator $\Delta\varphi(\hat\theta)=0$, $\Delta\varphi(\theta_0)$ is the scheme's forward error and $\Delta\theta=\hat\theta-\theta_0$ its backward error. For a model with noise and the whole record in units of its sampling variability over a unit length, $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ by \eqref{eq:pathdistance}: the mean square of the structured residual in units of the noise.
 
 The argument for \eqref{eq:forward} gives the bound in the settled form as well. For a model $\theta$ that need not fit and a model $\theta'$ that does, to first order
 \begin{equation}
@@ -124,7 +157,8 @@ The argument for \eqref{eq:forward} gives the bound in the settled form as well.
 \end{equation}
 which is \eqref{eq:forward} when $\theta$ fits too. At zero tolerance it says that the backward error is at most the forward error times the condition number of the fit. On the oscillator over twenty steps the two sides are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}).
 
-Now take one statistic in place of the whole record: the frequency of the oscillation. It does not depend on $\theta_1$. So every growth rate fits, and a claim about the growth rate has an infinite condition number. A statistic, before any reduction, already leaves a set of models that fit. And a record of a noisy system is one draw from its regularity, so a statistic of it is known only to within its sampling variability. That is the tolerance. So a tolerance takes the place of exact equality, and what matters is not the smallest backward error but every one the record allows, since a claim can differ among them. A reduction is the case where every statistic in use depends on the parameters through the same few coefficients.}
+\subsection{A statistic and a tolerance}\label{sub:stat}
+Now take one statistic in place of the whole record: the frequency of the oscillation. It does not depend on $\theta_1$. So every growth rate fits, and a claim about the growth rate has an infinite condition number. A statistic, before any reduction, already leaves a set of models that fit. And a record of a noisy system is one draw from its regularity, so a statistic of it is known only to within its sampling variability. That is the tolerance. So a tolerance takes the place of exact equality, and what matters is not the smallest backward error but every one the record allows, since a claim can differ among them. A reduction is the case where every statistic in use depends on the parameters through the same few coefficients.
 
 \section{A reduction}\label{sec:face}
 \subsection{The reduction as a factorisation}
@@ -134,7 +168,7 @@ The \emph{full model} is the generative model as written with all its parameters
 \label{eq:factor}
 \end{equation}
 \NEW{The reduced model is a model in the same sense, with the coefficients for its parameters.}
-The $O(\epsilon)$ term is the \emph{leak}, the defect of the reduced model as an approximation to the full one. An exact marginalisation has none, an asymptotic elimination leaks at the order of its small parameter and a truncation leaks what it truncated. How the coefficients arise makes no difference: eliminating fast variables \parencite{haken1980}, symmetry breaking \parencite{pillai2017}, a renormalisation flow, truncating a spectrum. Only \eqref{eq:factor} is used. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients; the theories that use reductions count it a virtue that they are large.
+The $O(\epsilon)$ term is the \emph{leak}, the error of the reduced model as an approximation to the full one. An exact marginalisation has none, an asymptotic elimination leaks at the order of its small parameter and a truncation leaks what it truncated. How the coefficients arise makes no difference: eliminating fast variables \parencite{haken1980}, symmetry breaking \parencite{pillai2017}, a renormalisation flow, truncating a spectrum. Only \eqref{eq:factor} is used. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients; the theories that use reductions count it a virtue that they are large.
 
 Three examples are worked in Appendix~\ref{app:examples}: a slow--fast system with a leak (A), an equilibrium marginalisation with none (B) and a truncation of the kind practice uses (C).
 
@@ -189,7 +223,7 @@ I(\theta)=D\rho(\theta)^{\top}\,I_{\mathcal{C}}\bigl(\rho(\theta)\bigr)\,D\rho(\
 \end{equation}
 so its null space contains $\ker D\rho$ and its small eigenvalues lie along the directions the reduction nearly forgets. This is the stiff--sloppy picture with the directions named: stiff along $\mathcal{C}$, sloppy along $\ker D\rho$. \textcite{machta2013} observed that the sloppy directions of a microscopic model are the ones a renormalisation or continuum limit discards. Equation \eqref{eq:fisher} is that observation for a general reduction; in exact form it is the chain rule for Fisher information. \textcite{transtrum2016} make it for limiting approximations, the equilibrium and quasi-steady-state approximations among them: the parameters a limit removes are unidentifiable in the limit model.
 
-\subsection{The Proposition}\label{sub:ex2}
+\subsection{Non-identification along the fibre}\label{sub:ex2}
 \begin{proposition}[non-identification along the kernel of the reduction]\label{prop:kernel}
 Let $\epsilon=0$ and let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rho(\theta)$. Then $\theta'$ is observationally equivalent to $\theta$ with respect to every reduced observable; $\theta$ is not identified within its fibre by any of them, locally or globally; $v^{\top}I(\theta)v=0$ for every $v\in\ker D\rho(\theta)$; and if $\theta\in \Theta_{\tol}(y)$ then the whole fibre of $\theta$ lies in $\Theta_{\tol}(y)$.
 \end{proposition}
@@ -250,7 +284,7 @@ None of this is new. It is the invariant statistic and equivariant model of the 
   \draw[->, thick] (5.35,2.15) -- node[above]{$\rho$} node[below, font=\scriptsize, align=center, text width=1.5cm]{a fibre goes to a point} (6.85,2.15);
   \draw[->, thick] (9.75,2.15) -- node[above]{$\varphi\circ\Lambda$} node[below, font=\scriptsize, align=center, text width=1.6cm]{run the reduced model, read $\varphi$} (11.25,2.15);
 \end{tikzpicture}}
-\caption{The reduction $\rho$ and the sorting of claims. Left: full-model parameters $\Theta$ with the fibres of $\rho$ (solid), which are also the level sets of every functional in the identified algebra $\mathcal{A}_\rho$; the level sets of a functional outside $\mathcal{A}_\rho$ (dotted) cut across them; here the functional is a coordinate along the fibre, so they cut straight across. The angle is not meaningful, since $\theta$ is a coordinate and a reparametrisation tilts it, and the Fisher metric vanishes along the fibres; only the crossing is asserted. The model $\hat\theta$ and the system $\theta^{*}$ lie on one fibre, inside the shaded band of parameters whose record is within the tolerance $\tol$ of the data, the set $\Theta_{\tol}(y)$ of \eqref{eq:beta}; the backward error $\Delta\theta$ between them is not bounded by any reduced observable, which is $\cond=\infty$ in \eqref{eq:forward}. Middle: the reduced coefficients; $\rho$ sends the whole fibre to one point. Right: the values of a reduced observable; $\varphi\circ\Lambda$ sends that point to one value, within the tolerance $\tol$ of the data; the forward error $\Delta\varphi$ of \eqref{eq:beta} is the same at every point of the fibre.}
+\caption{The reduction $\rho$ and the sorting of claims. Left: full-model parameters $\Theta$ with the fibres of $\rho$ (solid), which are also the level sets of every functional in the identified algebra $\mathcal{A}_\rho$; the level sets of a functional outside $\mathcal{A}_\rho$ (dotted) cut across them. Only the crossing is meant, not the angle. The model $\hat\theta$ and the system $\theta^{*}$ lie on one fibre, inside the shaded band of parameters whose record is within the tolerance $\tol$ of the data, the set $\Theta_{\tol}(y)$ of \eqref{eq:beta}. Middle: the reduced coefficients; $\rho$ sends the whole fibre to one point. Right: the values of a reduced observable; $\varphi\circ\Lambda$ sends that point to one value, within the tolerance $\tol$ of the data.}
 \label{fig:reduction}
 \end{figure}
 
@@ -325,10 +359,9 @@ Read this way the many-to-one is the theory's empirical content and not an embar
 \label{eq:diam}
 \end{equation}
 for the diameter of $g$ over $S$. By \eqref{eq:algebra} it is zero over every fibre exactly when $g\in\mathcal{A}_\rho$. Over $\Theta_{\tol}(y)$ it is what \eqref{eq:forwardg} bounds, and at $\epsilon=0$ it is at least the diameter over the fibre of any $\theta$ in that set, by the last clause of Proposition~\ref{prop:kernel}. With no leak and $\Lambda$ injective the fibre is the set of parameters observationally equivalent to $\theta$ (Proposition~\ref{prop:target}), and $g$ of it is the identification region of the claim \parencite{molinari2020} \CHECK{stated there for parameters; the image under a claim is my reading}. That the details make no difference to $g$ is then a statement with a number in it: against an allowance $m$,
-\begin{equation}
+\[
 \operatorname{diam}\,g\bigl(\rho^{-1}(\rho(\theta))\bigr)\le m .
-\label{eq:classclaim}
-\end{equation}}
+\]}
 
 \section{Several conditions}\label{sub:ex4}
 In practice two things cut the fibre down.
@@ -566,7 +599,7 @@ so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\d
 \midrule
 \S\ref{sub:ex1} Reduced observables & The number and position of the fixed points of the slow equation are reduced observables and so are the long-run distribution of $x$ and the sequence of basins visited. The relaxation onto the manifold and the speed along orbits are not. & Every statistic of $m$ is a reduced observable because the reduction is exact. & For the four-coefficient reduction every statistic of the $x$-path; for the Markov reduction the variance and leading decay rate of $x$ but not the second pole. \\
 \addlinespace
-\S\ref{sub:ex2} The Proposition: lines and fibres & $v=(0,a,-b,0)$ lies in $\ker D\rho$ but $(a+ta)(b-tb)=ab(1-t^{2})$ and the line leaves the fibre. & The fibre $\{(c,k)\}$ is a coordinate plane and lines in it stay in it. & The scaling direction is a curve $(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and not a line. \\
+\S\ref{sub:ex2} Lines and fibres & $v=(0,a,-b,0)$ lies in $\ker D\rho$ but $(a+ta)(b-tb)=ab(1-t^{2})$ and the line leaves the fibre. & The fibre $\{(c,k)\}$ is a coordinate plane and lines in it stay in it. & The scaling direction is a curve $(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and not a line. \\
 \addlinespace
 \S\ref{sub:ex3} The identified algebra $\mathcal{A}_\rho$ consists of & The functions of $(\varepsilon_0,ab)$, so, away from $ab=0$ where the fibre fails to be a manifold, $\operatorname{sgn}\varepsilon_0$, $ab$ and $x_*^2=\varepsilon_0/ab$ are identified; $\gamma$, $a$ and $b$ are not. &
 The functions of $(a,b)$: whether the system orders ($\operatorname{sgn}a$), the equilibrium $m_*^{2}=-a/b$, the susceptibility to a field on $m$; not $c$, not $k$, not the strain $z$ at equilibrium. &
@@ -627,6 +660,10 @@ Proposition~\ref{prop:target}, local form & Lean: \path{ReductionExamples.const_
 Proposition~\ref{prop:rank} & Lean: \path{IdentifiedAlgebra.identifiedOn_iff_factorsOn} & the global statement behind it: $g$ is identified on $\Theta_{\mathrm{adm}}$ across the conditions iff it factors there through the joint reduction $\theta\mapsto(\rho_k(\theta))_k$. The rank form uses the constant rank theorem for the stacked map and the same two lemmas \\
 \addlinespace
 Proposition~\ref{prop:forward} & \path{notes/check_forward_error_through_reduction.py} & \eqref{eq:split} and its match with the focused information criterion on random blocks; the singular case on random blocks with both kinds of null direction; the first and third limits in a two-parameter case \\
+\addlinespace
+The settled backward error on the state (\S\ref{sub:base}) & \path{notes/check_backward_error_on_state.py} & oscillator: the residual of the curve in $\theta_0$ equals $(A_{\hat\theta}-A_{\theta_0})\hat x$ at 21 times, to $4\times10^{-11}$. Euler's scheme on $\dot x=\theta x(1-x)$, $\theta=1$, start $0.1$, step $0.1$, 100 steps: root-mean-square forward error $5.4\times10^{-3}$ for $\theta$, $3.3\times10^{-3}$ for the best $\theta'=0.987$ in the family, $2.0\times10^{-4}$ for the equation with the added term \\
+\addlinespace
+The residual with noise (\S\ref{sub:base}) & \path{notes/check_residual_with_noise.py} & $dX=-\theta X\,dt+\sigma\,dW$, 400 paths of length 50: the shift of the residual holds on every path to rounding; the system's residual in its own model has the spread of its noise ($0.52$ against $0.5$); the mean log likelihood ratio between two models is $1.18\pm0.09$ against $1.125$ from \eqref{eq:pathdistance} \\
 \addlinespace
 \NEW{The reach in the first limit (Limits)} & \NEW{\path{notes/check_reach_along_fibre.py}} & \NEW{200 random blocks of \eqref{eq:blocksJ}: the largest displacement along a fibre direction inside the ellipsoid of the compatible set, with the reduced coefficients free, is given by $L_\perp$ to rounding; with $L$ in its place it is off by up to $0.76$} \\
 \addlinespace
