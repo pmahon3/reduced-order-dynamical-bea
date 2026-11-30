@@ -2381,3 +2381,41 @@ notes as a source. Private notes are not quoted in a public log. Nothing else in
 Committed: the paper (source, PDF, bibliography), the README, `.gitignore`, this log, and today's notes and check
 scripts under `notes/`. Held back and put to the user: `reports/` and `research_notes/` (a machine-drafted report
 and the search notes behind it). Never staged: `notes/PROGRAM_PRIOR_ART_2026-11-23.md`.
+
+**The lists at the end of §5 (20:31).** User, after losing the thread: the "laundry list at the end" of the paper "is a
+bit overwhelming"; then "lets move the limits, lets try and explicate anything needed where needed, in notation and
+formally where possible". Done as moves, with every anchor asserted by the edit script and the paper's source checked
+untouched after a first failed run:
+- *Moved.* The three limits of Proposition 4, from after the Proposition into the Limits section, where they replace
+  the one sentence that already repeated the first of them. The two paragraphs that speak of `eq:leakrate` (the
+  regimes in ε√T; where the information comes from) and Figure 4, verbatim, back beside that equation, before the
+  Proposition.
+- *Shrunk in place.* The five owner bullets became one paragraph and one displayed identity (`eq:fic`):
+  κ_g² = τ₀² + ωᵀQω with τ₀² = D_𝒞g A⁻¹ D_𝒞gᵀ, Q = ε⁻²L_⊥⁻¹, ω = −wᵀ. The bullet on case (i) is cut; its content is
+  in Proposition 4 (i) and in §3.5.
+- *Referents repaired* after the move: "(i)" as "Proposition 4(i)", "The Proposition" as "Proposition 4", "named
+  below" as a pointer to §5.2, "Their asymptotics" as "The criterion's asymptotics", and γ glossed as their further
+  parameters, written k here. "Exceeds" became "is at least … with equality if and only if D_𝒞g A⁻¹Cᵀ = 0", as the
+  Proposition states it.
+- *One formula added* (⟦HAND⟧, first order, marked as new text), in place of the undefined "extent of the fibre":
+  two models of the compatible set differ along the fibres by Δk with ε‖L_⊥^(1/2)Δk‖ ≤ 2 tol. It is the projection
+  of the ellipsoid of the compatible set onto the fibre coordinates with the reduced coefficients free to
+  compensate, which is why the matrix is L_⊥ and not L. Checked on 200 random cases: agreement with the L_⊥ form to
+  3.5e-15; the L form is off by up to 0.76. It joins the first two limits: a null direction of L_⊥ is unbounded
+  reach.
+*Invariants:* the same 52 citations in the same multiset before and after; 12 marks for unread sources before and
+after; braces balanced; the statement and proof of Proposition 4 untouched. *Measured:* from the start of §5.2 to
+the end of Limits, 1761 words before and 1732 after. 18 pages. Not committed.
+
+**Lean, and the commit (20:41).** User: "alright any lean formalization required? commit and push".
+*Lean.* None is required by the paper's own standard, and none of the existing receipts is affected: the statements
+of the four Propositions and the Definitions were not changed today, so no read of a Lean statement is voided.
+Today's additions are of three kinds. (1) Definitional or one line from set inclusion: the diameter of a claim over
+a set; zero over every fibre exactly when the claim is in the identified algebra; smaller over an intersection. (2)
+A restatement in other letters: `eq:fic` is `eq:split`. (3) One formula with content, the reach along the fibres;
+it is checked numerically, as Proposition 4 itself is, and the check is now saved as
+`notes/check_reach_along_fibre.py` and listed in the checks table. If machine-checked receipts are wanted later,
+the candidates in order of value are the block identity behind `eq:split` and the reach, then the three lines
+under (1). Not started; what Mathlib offers for block inverses was not looked up.
+*Committed and pushed:* the paper (source and PDF), this log and the new check script. Still held back: `reports/`
+and `research_notes/`. Never staged: `notes/PROGRAM_PRIOR_ART_2026-11-23.md`.
