@@ -4,7 +4,7 @@ An exposition note. When a full dynamical model is fitted through statistics tha
 
 **Status:** a working note, not peer reviewed. Every result in it is credited to its owner and nothing is claimed as new. Much of the text is machine-drafted under the author's direction.
 
-The note: [`paper/core.pdf`](paper/core.pdf) (17 pages).
+The note: [`paper/core.pdf`](paper/core.pdf) (18 pages).
 
 ## The question, on one case
 
@@ -27,7 +27,7 @@ The note sharpens one concept, backward error, for one new use, and builds up fr
 
 - **The settled concept.** Forward error, backward error and condition number as numerical analysis has them, with two settled cases: a linear system, and a numerical scheme for a differential equation.
 - **The definition** for a model fitted through a statistic of its record, and the settled case recovered from it on a small example: an oscillator solved by Euler's method.
-- **A reduction.** Which claims about the full model a record fixes: those that depend on the parameters only through the reduced coefficients. Also the claim that degeneracy gives robustness, read as a prediction.
+- **A reduction.** Which claims about the full model a record fixes: those that depend on the parameters only through the reduced coefficients. Also the claim that degeneracy gives robustness, read as a prediction, with a measure of how much a claim varies across the full models a record cannot tell apart.
 - **Several conditions.** More conditions and independent measurements enlarge what is fixed.
 - **A leak.** What a small departure from the reduction adds, and at what record length, with one statement of the bound on a claim's backward error (Proposition 4).
 - **Three worked examples** in the appendix, set against the sections of the body in one table: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.

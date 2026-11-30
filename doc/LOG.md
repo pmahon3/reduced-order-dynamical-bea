@@ -1494,3 +1494,890 @@ meta narrative that speaks about the design of the narrative rather than the nar
 Builds with no undefined reference; 18 pages. Not committed.
 - Afterwards: the forced page break before §1, added when the table of steps stranded its heading, is removed with
   the table. The paper is 17 pages, not 18. README says 17.
+
+## 2026-11-29 (11:18), what θ should mean: a look at the renormalisation group, registered before it is run
+
+User, on whether θ covers parameters and state: "this is actually a pretty critical decision, everything down stream
+as a program from non reductive hypothesis testing of order reducing parameters/critical exponents matters here. It
+might be worth seeing if, from the view of renormalization theory, there are any formal connections that naturally
+elucidate/triangulate the notation and construction."
+
+**The two options on the table** (told to the user): (1) θ is the unknowns, whatever the record's regularity depends
+on, a starting state included if unknown; (2) θ is the constants of the equations only, and the starting state is a
+separate input, given or forgotten.
+
+**Nothing in the paper changes in this round.** Evidence and a recommendation only.
+
+**Already on file.**
+- The archived intervention text says that in statistical mechanics "the fibre of a reduction is a universality class
+  and the identified algebra the algebra of universal quantities", citing Machta et al. 2013, which the paper cites
+  with no record of how far it was read.
+- The delay-embedding log of 2026-11-26 has a hand reading that names the renormalisation group as the likely owner
+  of the chain of scales, with two reciprocal condition numbers. That question stays set aside.
+- Held and read today: Transtrum et al. 2015 (the perspective), §V: many microscopic theories "collapse onto one
+  coarse-grained model, with the complex microscopics being summarized into just a few 'relevant' coarse-grained
+  parameters"; and its remark that the renormalisation group "operates on field theories with a scale invariance".
+  Batterman and Rice 2014, §3: "construct a space of possible systems … on this space one induces a transformation
+  that has the effect … of eliminating certain degrees of freedom by some kind of averaging rule … By rescaling, one
+  takes the original system to a new … system/model in the space of systems"; systems that flow to the same fixed
+  point "are in the same universality class".
+- `notes/PROGRAM_PRIOR_ART_2026-11-23.md` (the programme question) was run once; it did not search this theory.
+
+**Questions that discriminate, with what I expect (all from memory) and what each would favour.**
+1. *What is summed over and what is held fixed?* Expect: configurations (fields, spins) are summed over; couplings
+   are held fixed. If so, the "state" of that theory is the configuration, which is the paper's record y and is
+   never an input. That favours neither option by itself; it says the pair to keep apart is record against input.
+2. *How is the map on couplings defined?* Expect: it is induced from a map on configurations (keep some, or average
+   blocks) by pushing the distribution forward. If so the paper already has both maps, the statistic φ on records and
+   ρ on parameters, and the last search's "no standard name for the pair" is overturned: the pair is a
+   renormalisation-group transformation.
+3. *What happens to starting data in a dynamical setting?* Three possibilities: (i) a coupling with its own scaling,
+   which would favour option 1; (ii) the reduced model's own variable, as when the constants of integration are
+   renormalised into slowly varying amplitudes, which would favour keeping state apart from θ (option 2) or a
+   level-relative split; (iii) absent, because only stationary measures are treated. Expect (i) in critical dynamics
+   and (ii) in the renormalisation-group treatment of differential equations.
+4. *What is a critical exponent a property of?* Expect: of the linearised map on couplings at a fixed point. If so,
+   the user's programme needs the reduced model to live in the same space as the full one, so that the map can be
+   applied again. That may matter more than the choice about θ.
+- *Null outcome allowed:* "this theory does not discriminate between the two options".
+
+**One worked case, one step, registered before it is computed.**
+- *Case.* A ring of ten spins ±1 with couplings K₁ on the bonds to the left of the odd sites and K₂ on the bonds to
+  their right. Record: the five even spins. Statistic: drop the odd spins.
+- *Predictions.* (i) The distribution of the five kept spins under (K₁, K₂) equals, to rounding, that of a ring of
+  five spins with one coupling K′ where tanh K′ = tanh K₁ · tanh K₂. (ii) Moving (K₁, K₂) along the curve
+  tanh K₁ · tanh K₂ = constant leaves that distribution unchanged; moving across it changes it. (iii) The Jacobian of
+  the kept spins' distribution in (K₁, K₂) has rank one.
+- *What would count against.* A difference in (i) above rounding; a change along the curve in (ii); rank two in (iii).
+- *Forcedness.* (i) is the textbook sum over one spin between two neighbours; (ii) and (iii) follow. One step only:
+  the map is not iterated, since how conditioning multiplies along a chain is set aside on the user's word.
+- Script: `notes/check_decimation_one_step.py`.
+
+**Outcome of the worked case (same session).** K₁ = 0.8, K₂ = 0.5.
+- (i) met: K′ = 0.317078; the two distributions of the five kept spins differ by at most 5.6e-17.
+- (ii) met: along the curve to (1.2, 0.386216) the largest change is 8.3e-17; across it to (1.0, 0.5) it is 0.022.
+- (iii) met: singular values of the Jacobian 0.3844 and 4.5e-12; the forgotten direction is (−0.896, +0.443).
+- In the paper's terms: the spins are the record, the two couplings are θ, "drop the odd spins" is the statistic,
+  K′ = artanh(tanh K₁ tanh K₂) is ρ, the ring of five with K′ is the reduced model, and the curve
+  tanh K₁ tanh K₂ = constant is a fibre. The reduction is exact. The map on the couplings is *induced* by the map on
+  the spins: it is whatever makes the kept spins' distribution come out the same.
+- One step only. A textbook computation, checked here by enumeration; an illustration of the correspondence, not
+  evidence for anything general.
+
+**Outcome of the search (11:23).** Report saved verbatim with what was read at the page:
+`notes/SCOUT_renormalisation_group_2026-11-29.md`.
+
+| Question | Found | Read at the page here? | Against the expectation |
+|---|---|---|---|
+| 1. Summed over / held fixed | Micro-states are summed over; parameters θ index the distribution, "P_θ(x) is the probability that a … model with parameters θ would produce observables x" (Machta et al.) | yes | met. The "state" of that theory is the configuration, which is the paper's record. It is never an input |
+| 2. The map on couplings | Induced: a map C from micro-states to coarse states, then "the renormalized Hamiltonian has the same form as the old one with renormalized parameters" (Raju et al.). Machta et al. coarsen the *observables* and keep the original parameters: "the distribution is still drawn from the ensemble defined by the original Hamiltonian" | yes | met, and stronger: Machta's construction is the paper's own (full-model parameters, a coarser statistic of the record). The last search's "no standard name for the pair" is overturned: a map on records with the induced map on parameters is a renormalisation-group transformation |
+| 3. Starting data | Two answers. Critical dynamics: the initial magnetisation enters with "a new independent exponent" and "can be considered as a coupling"; its effect lasts a time that depends on it (Zheng). Differential equations: the constants of integration "are no longer constants of motion", are renormalised, and their flow equation "is the RG equation", the amplitude equation (Chen, Goldenfeld and Oono) | yes, both | met: both (i) and (ii), each in its setting |
+| 4. What an exponent belongs to | Fixed points of a transformation on "the space of systems", reached "by rescaling" so that the image is again in that space (Batterman and Rice, held). The eigenvalue statement itself was found printed only by example, in a source not read here | partly | met in substance; the eigenvalue wording is not verified |
+
+**What it says about θ.**
+- Neither tradition lumps starting data in with the constants of the equations. One gives them their own exponent
+  and calls them a coupling; the other turns them into the reduced model's own variable. In both they carry their own
+  label.
+- So the evidence favours a separate symbol for starting data (the notation of option 2), without option 2's
+  restriction: when the start is unknown and not forgotten it is fitted like any coupling (the substance of
+  option 1). The paragraph archived on 2026-11-27 (`archive/parameters_and_state/`) is close to this; its
+  assumption that the record forgets the start would become the usual case, not a requirement.
+- The pair to keep apart first is not parameter against starting state but *input against record*: what the
+  regularity depends on, against what it is a distribution over.
+
+**What it says beyond θ.**
+- An exponent belongs to a map that can be applied again. The paper's reduction goes from Θ to a different, smaller
+  space. The user's programme (tests on critical exponents) needs either the reduced model placed in the same space
+  as the full one, or Machta's device: keep the full parameters and coarsen the statistic in levels, reading the
+  exponents from how the information about each direction changes with the level. The second stays inside the
+  paper's objects. A lead only; their supplementary analysis is unread.
+- Owners for how conditioning multiplies along a chain of scales: Machta et al. 2013; Raju et al. 2018. That
+  question stays set aside on the user's word of 2026-11-26.
+
+**The gap.** The held perspective says this theory "operates on field theories with a scale invariance". The paper's
+reductions are single steps with no scale invariance assumed. The correspondence above is of construction and
+notation; no result of that theory is imported.
+
+**Not done.** Hypothesis tests on critical exponents were not searched. Bény and Osborne, and Berman et al., on the
+renormalisation group as statistical inference, are reported by the search and not read here.
+No change to the paper. Not committed.
+
+**After a review requested by the user (11:27): the recommendation on θ is withdrawn.**
+User: "lets get the fable advisor on all of this first".
+- *Correction.* I told the user that neither tradition lumps starting data in with the constants and recommended a
+  separate symbol. That does not follow. Zheng says the initial magnetisation "can be considered as a coupling";
+  having its own exponent does not make it a different kind of thing, since every coupling has one. Chen, Goldenfeld
+  and Oono renormalise the constants of integration in the way bare couplings are renormalised. In both, starting
+  data are on the input side. The registered null outcome is the outcome: on θ, this theory does not discriminate.
+  This was a fourth position on θ in three days (starting state inside θ; a separate X; back inside; separate again).
+- *The reviewer's point.* θ cannot be settled alone. It follows from what Ψ is. If Ψ is the whole solution, as in
+  the paper now, the state over time is the record and only the start is an input, one more coupling inside θ; one
+  sentence of §2.1 is reworded and no symbol is added. If Ψ is the rule (the derivative at a state, or the next
+  step), the state is an input at every step and needs its own symbol. The question "can the map be applied again"
+  is the same question.
+- *One check, done.* The downloaded copy of Machta et al. contains its supplement. Read at the page: "In the usual RG
+  picture a new effective Hamiltonian is constructed that describes the observable behavior at these lattice sites.
+  Here we instead calculate the Fisher Information Matrix in the original parameters, but only using information
+  remaining at the new, coarsened level." The eigenvalue of the information along the i-th scaling direction changes
+  by a fixed factor at each level of coarsening, set by that direction's exponent y_i (their eq. 41; main text:
+  "Further eigenvalues shrink by a factor of 2^(−d−y_i) in each step, where y_i is the ith RG eigenvalue"). So
+  exponents can be read with Ψ kept as the solution and the statistic coarsened in levels; a rule that is applied
+  again is not needed for that. Their derivation uses scaling theory near a critical point. Not searched: tests of
+  hypotheses on exponents.
+- No change to the paper. Not committed. The decision put to the user: Ψ as the solution (reword one sentence),
+  Ψ as the rule, or pause.
+
+**A weighing asked for by the user (11:37).** "from the perspective of (i) a carnap explication as we have stated and
+with relevance to (ii) the proper coherence/harmonization of non reductive mechanistic theory, how can we weigh
+this?" Machine reading by hand (⟦HAND⟧); sources as marked.
+- *(i) The explication.* Similarity asks that the settled uses be kept. Both settled cases take the problem as a
+  solution map (data to solution). In the differential-equation case the input has two named parts, the equation
+  and the starting condition, and the backward error is put on one or the other (Corless 2025, read: a residual in
+  the equation, or shadowing). The residual is computed at the level of the rule. So similarity asks for Ψ as the
+  solution, with the rule and the start both nameable on the input side. Exactness asks that the paper say which
+  object Ψ is. Fruitfulness: Propositions 1 to 4 are statements about solutions. Simplicity: no restructuring.
+- *(ii) Mechanism without reduction.* The mechanist criterion (Kaplan and Craver 2011, 3M, read at the page) puts
+  the explanatory content in the model's variables and the dependencies among them, which is the rule. The
+  possibility-space paper (read) defines constraints as "relatively fixed compared to other explanatory factors"
+  that "structure or guide the system", which is the role of the constants. Batterman and Rice (read) put the
+  non-reductive content in which details do not matter, which is the fibre. Harmonising the three needs a map from
+  the rule to the behaviour; that map is Ψ as the solution.
+- *Where the two agree.* Not an either/or. Ψ stays the solution; the rule gets a name of its own as the thing Ψ is
+  applied to. θ is then the constants of the rule, and the start is the solution map's other input. This reaches the
+  "separate symbol" conclusion that was withdrawn earlier today, on different grounds (the settled case and the
+  mechanist criterion, not the renormalisation group). Stated to the user as a reading, not as a recommendation to
+  act. No change to the paper.
+
+**A list of what has to cohere across the domains (11:43).** Written at the user's request, as the brief for a wider
+literature study on how to frame the work: `notes/COHERENCE_LIST_2026-11-29.md`. Seventeen rows in five groups
+(the objects; the errors and their sizes; sensitivities and what data fix; across levels; what the theory is for),
+each with its name in each domain and where the project stands. Put to the user for correction before any search
+is launched. Not committed.
+
+**A wider literature study launched (12:01).** User: "looks good. do deep research". Question: how the theory should be
+framed so that the rows of `notes/COHERENCE_LIST_2026-11-29.md` cohere. Six searches run in parallel, one per
+domain: backward error analysis and its extensions; the renormalisation group, including its reading as inference
+and tests on exponents; perturbation theory and model reduction, including estimation across scales; information
+geometry and identification; the philosophy (explication, mechanism, minimal models, constraints, causal
+abstraction); order parameters inferred from data, with and without a model class. Notes go to
+`research_notes/Framing order reduced model theory/`; one report follows in `reports/`. This departs from the
+standing one-search rule on the user's explicit word.
+
+*Expectations, written after launch and before any result was seen* (machine priors, ⟦HAND⟧):
+1. Every row's pieces are owned (0.9). No single source already frames a fit made through a reduced model as
+   backward error analysis across these domains (0.6). Defeated by: one source that does; the note then becomes a
+   pointer to it.
+2. For rows 1, 2, 5, 12: the domains take the solution as the problem's output and name the rule and the start as
+   separate parts of the input (0.7). Defeated by: two or more domains putting the errors on a map from state to
+   next state.
+3. For rows 6 to 9: one common distance exists, an information distance between distributions of whole records,
+   with tolerance as its sampling scale (0.5).
+4. For row 16: "determined up to" statements exist for coordinates learned from a record (conjugacy; classes in
+   representation learning), and none is stated as a condition number or a backward error (0.6).
+What would count as no answer: sources that do not discriminate between the framings. That is to be reported as
+such. Reports from searches are "reported", not read, until checked at the page.
+
+**The wider study: searches returned (13:24).** Eight notes files in
+`research_notes/Framing order reduced model theory/`: the six registered lines, and one extra round of two (allowed
+once): indirect inference with Simon's work on aggregation, and tests that discriminate between universality
+classes. The extra round was added because no search in this project had ever covered indirect inference (checked:
+no "Gouri", "auxiliary model", "method of moments" in `doc/LOG.md` or `notes/`), and because tests on exponents,
+the user's stated programme, had been left thin twice. The report is being written from the notes.
+
+*Checked at the page in the main session* (identifier and title on the first page, then the quoted sentence), saved
+as `verified_at_the_page_and_scoring_brief.md` in the same folder:
+- Bény and Osborne 2014 (arXiv:1402.4949v4): relevance of a feature is a singular value of the observation map in
+  the metric at a state, for one application of the map; "the ill-posed inverse problem of inverting a quantum
+  channel"; "indistinguishable within a threshold" printed as not an equivalence relation.
+- Drmač 2026 (arXiv:2607.25086v2): "the first backward stability result" for extended dynamic mode decomposition.
+- Kumar et al. 2026 (arXiv:2610.30084v4): a fast-only parameter reaches the record through three channels; the one
+  that carries information is the shift of the point where the trajectory lands on the slow manifold.
+- Ganguly and Kang 2026 (arXiv:2603.19577v1): the reduced parameter is "a (deterministic) dimension-reducing
+  transformation of the full parameter vector"; consistency "for any κ∗ ∈ T⁻¹(θ∗)". Their θ is the reduced
+  parameter and κ the full one.
+- Higham and Higham 1992, (2.1), held copy: one input in two named parts (parameters p of the matrix; right-hand
+  side b), separate tolerance weights g and f, one ε.
+
+*Corrections.*
+- I told the user the paper does not cite the source of "binding function". The paper credits the term to Koopmans
+  1950 and Rothenberg 1971 (`paper/core.tex` line 84). The indirect-inference search found no source supporting
+  that and reports the term as coined by Gouriéroux, Monfort and Renault 1993, on the word of later authors (the
+  1993 paper was not obtained). The paper is not changed.
+- A table given to the user earlier today said "universality class = a fibre". Strictly a universality class is
+  the basin of a fixed point of a repeated map; a fibre of one reduction is an observational-equivalence class.
+- The shelf folder `notes/literature/transtrum_qiu_2014/` holds Transtrum, Hart and Qiu, "Information topology
+  identifies emergent model classes" (arXiv:1409.6203v2), confirmed on its first page. Not relabelled.
+
+*Conduct of the searches.*
+- One search sent a request with a browser user-agent string, against the standing rule. The permission system
+  blocked it; nothing was fetched that way. The two later searches were told to set no such header.
+- Several searches kept cookie files while following redirects on public sites. Checked by site and cookie name
+  only: anonymous session cookies (Springer, HAL, Zenodo, a university repository, a US agency archive); no login,
+  proxy or library host. All 43 deleted, with seven folders that held only blocked-page responses.
+- One search read Feigenbaum 1983 from a course-page copy.
+- `research_notes/*/downloads/` (271 folders, about 400 MB, other people's papers) is now git-ignored.
+
+Scores against the four registered expectations follow when the report is in. No change to the paper. Not
+committed.
+
+**The wider study: report in, expectations scored (16:21).** Report: `reports/Framing order reduced model theory.md`
+(about 15,800 words, machine-drafted, `reviewed: false`; the first run was cut off when the computer slept and was
+resumed). Every claim in it carries a read level. Read here in full: the summary, sections 1 to 4 and 6 to 8.
+
+| Registered expectation | Outcome |
+|---|---|
+| 1a. Every row's pieces are owned (0.9) | Met at the depth searched. Weakest: no name for the pair of maps; the term "model-relative" not found |
+| 1b. No single source frames a fit through a reduced model as backward error analysis across these domains (0.6) | No such source found (seven queries under error-analysis names, four under indirect-inference names, a word search of about twenty papers). Not secured: the body of Fillion and Moir 2018 is unread, and it is the nearest candidate |
+| 2. Solution as output; rule and start named apart (0.7) | Both halves met in every domain read. The defeat condition turned out ambiguous as I wrote it ("a map from state to next state"): on the strict reading it is not triggered, on the loose reading it collides with the expectation itself. A fault in my registration, not in the sources |
+| 3. One common distance, with tolerance as its sampling scale (0.5) | Not met as worded. Printed in two domains (information geometry; renormalisation read as inference), for stochastic models and parameters whose information grows with record length. It reaches error analysis and indirect inference only by a hand step |
+| 4. "Determined up to" statements exist, none as a condition number or backward error (0.6) | First half met (identifiability classes; conjugacy; causal states). Second half depends on the reading: nothing attaches such a quantity to the choice of coarse variable (thin search), but Drmač 2026 attaches a backward error to learned eigenfunctions |
+
+*What the report says the sources decide, and do not.*
+- The rule needs a name whichever way Ψ is read, since three domains put a perturbation on it. The sources do not
+  choose between errors on the solution and errors on the rule; both are printed conventions.
+- Once an error is attributed to a part of the input, every domain read names the starting state apart from the
+  rule's constants. The sources do not choose between "a named part of one input" (Higham and Higham's settled case)
+  and "a state outside θ"; statistics prints both.
+- The reduction on parameters needs a companion that sends the full start to the reduced start, or a stated
+  assumption that the record forgets its start (Cox and Roberts 1994; Kumar et al. 2026; Chen, Goldenfeld and Oono).
+- "Repeat the reduction" has two printed meanings: the same map again on one space with a rescaling (needed for
+  exponents and universality classes), and nesting across different spaces (printed to n levels, errors add). One
+  reduction has neither exponents nor classes.
+- The paper's κ is an absolute sensitivity; the neighbouring "condition numbers" are ratios. Its equality with the
+  sensitivity of Andrews, Gentzkow and Shapiro (full-rank case) and its relation to Bény and Osborne's relevance
+  are hand identities, printed nowhere.
+- No general statistical theory for telling named universality classes apart was found (about forty queries, with
+  controls). The pieces found are all relative to a library of simulated models.
+
+*Corrections the report lists for the paper* (none applied): the origin and sense of "binding function" (line 84);
+the indirect-inference family uncited; κ stated as absolute; the scope of tol = T^(−1/2) (parameters whose
+information grows with T); the leak-against-record-length regimes kept as an analogy; named parts of θ in §2.1.
+
+*Still unread and able to change the scores:* the body of Fillion and Moir 2018; Gouriéroux, Monfort and Renault
+1993; Simon and Ando 1961. Library requests are the user's.
+
+*Bearing on the why.* The sources say when a coarse view is consistent with a named whole, and what it cannot
+split. They give no general account of when a record could tell two named wholes apart. Stated as not found at a
+known depth, not as a finding.
+
+No change to the paper. Not committed.
+
+**Corrections to the entry above, after a review (16:24).**
+- Expectation 2: I wrote that both halves are met in every domain read. The report says the first half (the
+  solution as the output) is met in every domain read; the second half (rule and start named apart) is met in
+  three and is a matter of convention in statistics, which prints four conventions for the start.
+- I told the user the negative on tests between universality classes rested on "about 130 queries". On that
+  question it was about 40 (32 listing queries, 5 web searches, 4 earlier); 126 was that search's total across all
+  its questions.
+- The report's summary paragraph says every domain that looks at the start treats it apart from the rule's
+  constants, citing Zheng and Chen, Goldenfeld and Oono. I withdrew that reading of those two sources this morning
+  (Zheng calls the start "a coupling"). The report's own section 3 is the accurate statement: keeping the start
+  unnamed inside θ is a printed convention and is not ruled out; "a named part of one input" against "a state
+  outside θ" is not discriminated. What is new and checked at the page is narrower: Higham and Higham (2.1), and
+  the landing point in Kumar et al.
+- *One gap found in the paper itself.* θ includes the starting state (line 84). The reduction is "a map ρ to a
+  finite set of coefficients" and Λ "runs the reduced model" (before `eq:factor`). The paper does not say where
+  the reduced model starts, and states no assumption there that the record forgets its start. Line 335 says only
+  that information about a forgotten start stops growing.
+- *Four indirect-inference quotes checked at the page* (Smith's definition of the binding function; "a term coined
+  in the indirect inference article of Gouriéroux, Monfort and Renault"; Frazier et al., Theorem 2(i), the uniform
+  posterior over an ellipsoid at large tolerance, under a full-rank assumption; Andrews, Gentzkow and Shapiro's
+  sensitivity). Recorded in Part 4 of `verified_at_the_page_and_scoring_brief.md`. The rest of that search stays
+  "reported".
+- *The start shift in the slow-fast example* kept as `notes/check_slowfast_start_shift.py` and rerun: the
+  difference left after the predicted shift is −5.18e-04, −1.27e-04, −3.16e-05, −7.86e-06 at γ = 50, 100, 200,
+  400. One parameter set, no noise. ⟦HAND⟧ for the formula −b x₀(z₀ − a x₀²)/γ.
+- Not read by me: the report's section 5 (vocabulary and notation).
+`reports/` and `research_notes/` are untracked in a public repository; the report is a machine draft. Not
+committed.
+
+**A wrong reading of the user's aim, found by the user (16:57).** User: "i'm not clear on the fact that that was my
+downstream aim, testing hypotheses about exponents. I was interested in testing non reductive mechanistic
+hypotheses. Are you equating the two?" Yes. The user's earlier sentence was "non reductive hypothesis testing of
+order reducing parameters/critical exponents". I read the exponents as the thing tested. I then wrote that reading
+into the briefs: the extra search was aimed at tests between universality classes, and the report writer was told
+the downstream aim was "testing hypotheses about order parameters and critical exponents".
+- *Affected:* the report's closing claim about the downstream aim; the row "Downstream aim" in its scope table;
+  section 7's answer on universality-class tests (true as far as it goes, but about a question the user did not
+  ask); my two summaries to the user.
+- *Not affected:* sections 1 to 6.
+- *What the report does hold on the aim as the user states it:* row 15 (the sources keep apart what explains and
+  what a record supports; only two machine-learning papers, read as abstracts, state the second as
+  identifiability), and the cell "within reach: tests of an identified function of the full parameters".
+- *Not done:* no search took "a test of a hypothesis about the mechanism, made through reduced quantities" as its
+  target. My restatement of the aim is put to the user for correction before anything is built on it.
+
+**Second correction on the aim (17:00).** User: "i mean non reductive in the sense of reductive vs non reductive
+science". My restatement in the entry above put the hypothesis at the level of the full model, with the reduced
+quantities as the instrument. That is the reductive direction, so it was wrong again. Three kinds of hypothesis on
+the slow–fast example were put to the user to choose from or correct: about a component (a alone); about the
+coarse model in its own right (the cubic law for x); across levels (only ε₀ and ab matter, whatever a, b and γ
+are). No further restatement is to be built on until the user says which.
+
+**The aim, in the user's words (17:05).** "the third kind is closer. that is, operationally, I believe what I was
+intending to capture in by defining a metric corresponding to empirical adequacy. I see how this may line up with
+paritioning/defining universality classes." So the hypothesis is the across-levels one (only the reduced quantities
+matter, whatever the fine parameters are), and its operational form is a distance that measures empirical adequacy.
+What I told the user in reply, with read levels:
+- Checked at the page (Bény and Osborne 2014): "within a threshold" is not an equivalence relation. A distance of
+  zero partitions; a tolerance gives overlapping sets, not classes. In the paper these are the fibre and the
+  compatible set.
+- Reported (Berman et al., section read by a search): "universality class" printed as "the set of all
+  models/theories which yield equivalent predictions below a threshold", which is the user's sense.
+- Reported second-hand (Bény and Osborne 2012): two states "converge to the same fixed point" when their distance
+  after coarse-graining goes to zero as the level grows. ⟦HAND⟧: so the strict class is the zero-distance class of
+  a family of adequacy distances in the limit; one distance at one level gives fibres only.
+- From the user's own archived essay: adequacy is relative to the chosen observables. ⟦HAND⟧: so the across-levels
+  claim has content only when the distance is taken over more than the record used for the fit (other conditions,
+  interventions).
+- In the mathematics notes empirical adequacy is exact agreement of views on overlaps, with no distance.
+No change to the paper. Not committed.
+
+**What the tolerance is (17:09).** User: "ontologically this is the only thorn in a nice coherent picture, the
+tolerance. What *is* that tolerance … is it a type of dimensionless number? Is it a prior? what is it?" My answer,
+⟦HAND⟧ except where a read level is given:
+- It is a resolution: the smallest difference between two distributions of the record that counts as a difference.
+  It belongs to the observation, not to the system or the model.
+- Dimensionless once measured in units of the record's own sampling variability (the paper's convention at line
+  347, tol = T^(−1/2) per unit length). The numbers that carry meaning are ratios against it: leak × √T in the
+  paper; tolerance × rate of the statistic in approximate Bayesian computation (Frazier et al., checked at the
+  page); perturbation over data uncertainty in the settled case (Higham and Higham, held).
+- Not a prior. Nearer an assumed error of measurement. With a large tolerance the posterior "behaves like the prior
+  distribution over" the compatible set (Frazier et al., checked at the page). Its one chosen part is a convention
+  on error rates (Balasubramanian, reported).
+- Two things share the symbol. (1) The resolution of the record: set by the amount of data, shrinking as the
+  record grows. This is the paper's tol, and it is the faithful counterpart of the settled case, where a backward
+  error "can be compared with the size of any uncertainty in the data". (2) A margin: how large a difference would
+  count as the details making a difference. It is part of the hypothesis and does not shrink with data. The
+  across-levels claim is testable only when (1) is finer than (2). The paper has only (1). The statistics of
+  testing for sameness against a margin (equivalence testing) is recalled from memory and was not searched.
+- How renormalisation avoids choosing a number: it classifies by how the distance changes as the description is
+  coarsened. Bény and Osborne, checked at the page: "The choice of threshold n then amounts to choosing the type of
+  asymptotic behaviour that we deem negligible." A rate takes the place of a threshold. The paper's counterpart is
+  leak × √T.
+No change to the paper. Not committed.
+
+**Tolerance, entropy at a resolution, and multiscale entropy (17:13).** User: "there is a tension here between
+renormalization and entropy? the smallest difference between distributions of the record that counts as a
+difference? Multi scale entropy?" Shelf first: the user's own notes record multiscale entropy as a measure in use in their lab (private notes, not
+quoted here), and the user's own seed note of
+2026-05-02 (`~/Research/Mathematics/Resolvent_Framework/notes/unsorted/finite_sample/observational_resolution/`,
+first 30 lines read) defines a resolution exponent D_Λ = limsup H(𝒢_k)/Λ(k): the entropy of a finite observable
+refinement over a valuation of its depth. Today's search notes contain nothing on multiscale entropy.
+What I told the user, ⟦HAND⟧ and from memory unless marked:
+- In sample entropy two stretches of a record match when they agree within r. That r is a tolerance on *values of
+  the record*, so it is the grain of the observable: a third home for a tolerance, beside the resolution of the
+  record and the margin of the hypothesis. Multiscale entropy adds a second grain, the averaging window.
+- The tension: averaging shrinks the spread of the record; with r held fixed, more stretches match at coarse scales
+  for that reason alone. Renormalisation has a rescaling step for exactly this; multiscale entropy as usually
+  computed does not. A published criticism of this kind exists (recalled, not searched, not read).
+- With the tolerance inside the observable, equality of distributions of the coarse observable is an equivalence
+  relation, so classes exist with no threshold on a distance. Bény and Osborne put the precision σ inside the
+  observation map (checked at the page).
+- Entropy at a resolution grows without bound as the resolution refines, for a continuous signal; what is intrinsic
+  is how it grows. That is the user's D_Λ: a rate in place of a threshold.
+Not searched. Asked the user before any search. No change to the paper. Not committed.
+
+**Registered before running (17:21): one literature search on multiscale entropy, rescaling and entropy at a
+resolution.** User: "proceed with 1. following results check against work example towards reflective equilibrium of
+theory and praxis." One search (sonnet), report returned in its reply and saved verbatim as
+`notes/SCOUT_multiscale_entropy_2026-11-29.md`. Then a worked example, registered separately before it is run.
+What I told the user from memory, with what would defeat each:
+1. *A published criticism says that holding the tolerance r fixed while averaging mixes a loss of variance with a
+   loss of structure* (prior 0.85; recalled as a 2004 comment on the original paper, and a 2020 paper from a
+   lifespan-neuroscience group). Defeated by: no such criticism in print, or the original authors' reply showing the
+   fixed r is the principled choice. Either way the reply's argument is to be reported, not only the criticism.
+2. *Sample entropy is an estimate of an entropy at resolution r, and for a Gaussian process it has a closed form in
+   which r enters as −log r* (prior 0.8). Defeated by: the printed analytic results having a different dependence
+   on r.
+3. *For a continuous signal the entropy at resolution ε grows without bound as ε → 0, and the way it grows is used
+   to classify signals* (prior 0.85; recalled as ε-entropy and (ε, τ)-entropy). Defeated by: the primary
+   definitions saying otherwise.
+4. *Someone has already tied multiscale entropy, or entropy at a resolution, to the rescaling step of the
+   renormalisation group* (prior 0.5). No defeat condition: this is a question. "Not found" is to be reported with
+   its depth and is not "new".
+5. *What multiscale entropy can and cannot tell apart about a generating model has been studied* (prior 0.7: its
+   relation to the power spectrum; its use as a summary statistic in fitting brain models). A question.
+Also asked: the lab's own published sources (McIntosh 2018 review; Shen et al. 2021; Solomon
+et al. 2026 preprint), for how they set r and read the fine and coarse scales.
+
+**Registered before running (17:26): the worked case for the tolerance.** Nothing is run until the search returns.
+The settings of praxis (template length m, tolerance r as a fraction of the spread, how r is set across scales,
+sampling interval and record length) are *to be filled from the search* and written here before the run.
+
+*The case.* Example C of the paper (Appendix A.3): a two-variable linear process with one variable recorded. Chosen
+over the two cases offered to the user because the spin ring has no time series to average, and Example C has its
+reduction and its leak already written down and is exactly solvable (the record is Gaussian; its spectrum
+`eq:sxx` is fixed by four combinations of the six parameters; with a fast hidden variable the record is close to a
+one-variable process, and the leak is the second pole). The spin ring carries one claim by hand, below.
+
+*Two independent routes.* Theory: the population value of sample entropy at each window, from the exact
+autocovariance of the window means (probabilities that Gaussian differences fall in a box). Praxis: the published
+algorithm run on simulated records. No standard implementation is installed (checked: antropy, nolds, EntropyHub,
+neurokit2 absent), so the algorithm is my own implementation of the published definition, checked against a
+brute-force count on a short series. It stays a hypothesis about the lab's actual code. Laptop rules: memory
+estimated first, smallest size first, one step at a time, a timeout, `python3 -I`.
+
+*Forced, so not evidence* (stated in advance):
+- Any statistic of a stationary Gaussian record depends only on its spectrum, so multiscale entropy is constant on
+  the fibre of Example C. Run only as a check of the code.
+- Multiplying the record by a constant changes nothing when r is a fraction of the record's spread. So of the four
+  combinations the record fixes, multiscale entropy can see at most three.
+
+*The three things I told the user, each with what would defeat it.*
+1. "A fixed r mixes a change of spread with a change of structure." Open part: at the lab's r, is the gap between
+   the curve with r fixed and the curve with r reset at each window accounted for by the change of spread alone
+   (the ratio of the spread of the window means to the spread of the record)? Prior 0.6 that it is, to within
+   0.05 nats, at windows where r is below the one-step prediction error; prior 0.8 that it is *not* once r exceeds
+   that error (the −log r form fails there). Defeated by: a gap that the spread ratio does not account for at
+   small r.
+2. "With the tolerance inside the observable the thorn is removed." By hand this is only half true, and I expect
+   to have to withdraw the word "removed" (prior 0.97). The classes are exact in population; which class a system
+   is in is known from a finite record only to sampling error. Carried by the spin ring by hand: ⟦HAND⟧ the Fisher
+   information about the reduced coupling in one draw of the five kept spins, at K′ = 0.317, is about 4.98, so
+   1000 draws give a standard error of about 0.014 on K′, and classes closer than about 0.03 cannot be told apart.
+   Defeat of "removed": two models in different classes that cannot be told apart at the record length in hand.
+   If so, the user is to be told "relocated, not removed".
+3. "The intrinsic content is a rate." Example C is a stable linear process. Prior 0.9: at windows much longer than
+   its slowest time, the window means are close to independent, and with r reset at each window the entropy tends
+   to one number for every parameter value (⟦HAND⟧ −ln erf(c/2) for r = c × spread; 2.47 nats at c = 0.15). If so,
+   the long-window rate says nothing about the parameters here, and "the details make no difference" is true there
+   for a trivial reason. The informative windows are then those between the fast and the slow time. There:
+   prior 0.7 that the sensitivity of the entropy to the fast pole, at fixed reduced coefficients, dies away with
+   the window when r is reset at each window, and does *not* die away when r is fixed from the record (the fast
+   variable changes the record's total spread, and a fixed r carries that to every window). Defeated by: the same
+   decay under both ways of setting r.
+
+*One batch:* one search, one case. Anything further is recorded as a lead. Nothing goes into the paper.
+
+**Outcome of the search on multiscale entropy (17:30), and the settings of the worked case filled in before the run.**
+Report to be saved verbatim as `notes/SCOUT_multiscale_entropy_2026-11-29.md` with what was checked at the page.
+The search read excerpts through a fetch tool; the five sources marked "page" below were then downloaded as full
+text from Europe PMC (`notes/literature/`, local only) and the quotes found in them.
+
+| Recalled claim (registered) | Outcome |
+|---|---|
+| 1. A published criticism of the fixed r | **Supported, at one remove.** Page: Kosciessa, Kloosterman and Garrett 2020: "in 'Original' applications, the similarity bound is calculated only once from the original broadband signal. As a result of filtering, the scale-wise signal SD decreases relative to the global, scale-invariant similarity bound"; "the similarity bound becomes increasingly liberal towards pattern similarity at coarser scales, thereby reducing entropy estimates"; "With global similarity bounds, coarse-scale entropy strongly reflects high frequency power"; "We therefore recommend the MSE field to abandon global similarity bounds in favor of scale-specific bounds." They cite the 2004 comment of Nikulin and Brismar and the original authors' reply. **Neither of those two was obtained, so the original authors' defence of the fixed r is unread.** I recalled the 2004 comment and the 2020 paper correctly; I could not confirm what the reply argues |
+| 2. Sample entropy as an entropy at resolution r, with r entering as −log r | **Supported as an asymptotic form.** Page: Gao, Hu, Liu and Cao 2015: "(22) K₂(ε) ~ −ln ε". The exact forms for white noise and autoregressive processes are reported as probability integrals in r; unread |
+| 3. Entropy at resolution ε diverges as ε → 0 for continuous stochastic signals; its scaling classifies signals | **Supported for one case, reported only** (Cencini et al. 2000; Boffetta et al. 2002: h ∝ 1/ε² for a spectrum ∝ ω⁻²). The primary definitions were not obtained |
+| 4. Has anyone tied this to the rescaling step? | **The rescaling relation is in print, without the word.** Page: Gao et al. 2015: "(10) var(X^(bs)) = σ² b_s^(2H−2). Equation (10) states that the scale ε for the original data is transformed to a smaller scale b_s^(H−1) ε for the smoothed data … (11) K₂^(bs)(b_s^(H−1) ε) = K₂(ε)" and "(23) K₂^(bs)(ε) ~ (H − 1) ln b_s − ln ε", their "bi-scaling law … one for the scale in phase space, the other for the block size used for smoothing". So what I called the hand decomposition (entropy with r fixed = entropy with r reset + log of the spread ratio) is theirs for fractal noise. No source found names the renormalisation group (about eight queries; thin) |
+| 5. What multiscale entropy can tell apart | Page: Kosciessa et al. as above; Solomon et al. 2026 (the lab): Kosciessa et al. "demonstrated that standard MSE largely reflects spectral power at the time scales defined by coarse graining". No source read states that for a linear Gaussian record it is a function of the spectrum alone. No use as a fitting target for whole-brain models found (two queries; thin) |
+
+*The lab's settings, at the page.* McIntosh, Kovacevic and Itier 2008: "using the algorithm available at
+www.physionet.org/physiotools/mse/ with parameter values m = 2, r = 0.5". Shen, McFadden and McIntosh 2021:
+m = 2, "≤ 50% of the standard deviation of the time series (r = 0.5)". Solomon et al. 2026 (Imaging Neuroscience;
+preprint bioRxiv 10.64898/2026.04.09.717268): "m = 2 … a threshold r = 0.5 × S.D.". None says in the part read
+whether the spread is taken once or at each window; that the PhysioNet algorithm takes it once from the original
+record is Kosciessa et al.'s description of the original algorithm, not a statement by the lab.
+
+*Settings of the worked case, fixed now:* m = 2; r = 0.5 × spread; two ways of setting r: once from the record
+(the original algorithm) and reset at each window (Kosciessa et al.'s recommendation). Windows 1 to 20 samples
+(the range the lab's papers use: scales above 14 were dropped in 2008; "fine" 1–5 and "coarse" 16–20 in Vakorin
+et al. 2011, reported), and longer windows up to 1024 to reach the slow time. Model units: sampling interval
+0.01, fast time 1/δ = 0.05 (five samples), slow time 1 (a hundred samples). The hand value registered above for
+independent window means with r reset becomes −ln erf(0.25) = 1.286 nats at r = 0.5 × spread (it was quoted at
+0.15, which is not the lab's value). The priors stand as registered.
+
+**Outcome of the worked case (17:38).** Script: `notes/check_tolerance_multiscale_entropy.py`. Settings as registered:
+m = 2, r = 0.5 × spread, sampling interval 0.01, slow time 1, fast time 1/δ. Entropies in nats.
+*Runs behind each value.* Theory route: exact population values (no runs). Algorithm route at δ = 20: 4 runs of
+4,000,000 samples each, at most 20,000 window means per window; at δ = 5: 4 runs, five windows; the three shortest
+windows again with 3 runs of 200,000 points each. The pair count was checked against a brute-force count on three
+short series (identical counts).
+*The two routes agree.* At δ = 20 the algorithm's mean is within 0.005 of the population value at every window
+from 3 to 1024 (standard errors 0.001 to 0.006). At windows 1 and 2 it was low by 0.007 and 0.009 with 20,000
+points (a stretch of 200 to 400 slow times) and by 0.0009 and 0.0006 with 200,000 points. So that shortfall is an
+effect of record length. At δ = 5 the largest difference is 0.006 (window 512).
+*Not run:* the two forced checks (same entropy along the exact fibre; no change under rescaling the record). They
+follow from the argument and were not needed to check the code once the two routes agreed.
+
+Population values at δ = 20 (window in samples; spread of window means over spread of record):
+
+| window | spread ratio | r fixed | r reset | gap | ln(spread ratio) | d/d ln δ, r fixed | d/d ln δ, r reset |
+|---|---|---|---|---|---|---|---|
+| 1 | 1.000 | 0.100 | 0.100 | 0.000 | 0.000 | 0.005 | 0.005 |
+| 5 | 0.995 | 0.289 | 0.290 | −0.002 | −0.005 | 0.033 | 0.034 |
+| 12 | 0.986 | 0.496 | 0.504 | −0.008 | −0.014 | 0.037 | 0.039 |
+| 20 | 0.975 | 0.638 | 0.656 | −0.017 | −0.025 | 0.030 | 0.033 |
+| 64 | 0.914 | 0.930 | 1.009 | −0.079 | −0.090 | 0.003 | 0.011 |
+| 128 | 0.836 | 1.002 | 1.167 | −0.165 | −0.179 | −0.007 | 0.005 |
+| 256 | 0.717 | 0.941 | 1.252 | −0.311 | −0.333 | −0.012 | 0.002 |
+| 512 | 0.570 | 0.760 | 1.279 | −0.520 | −0.563 | −0.015 | 0.000 |
+| 1024 | 0.427 | 0.522 | 1.285 | −0.763 | −0.852 | −0.015 | 0.000 |
+
+*Against the registration.*
+1. "A fixed r mixes a change of spread with a change of structure."
+   - In the range of windows the lab's papers use (1 to 20 samples) the two curves differ by at most 0.017. The
+     spread of the window means has fallen by only 2.5% at window 20, because in this case the record's variance
+     sits in the slow part. **Here the published criticism has almost no bite in that range.** I had not expected
+     that and did not register it.
+   - Beyond the slow time the gap grows to −0.76 at window 1024.
+   - The gap equals the log of the spread ratio to within 0.05 up to window 512 (differences 0.008 to 0.043) and
+     not at 1024 (0.089), where the fixed r is 1.17 times the spread of the window means. As registered (priors 0.6
+     and 0.8).
+   - ⟦HAND⟧ For independent window means the gap is ln erf(c/2) − ln erf(c/(2 × spread ratio)): a function of the
+     spread ratio alone, through erf and not through the log. At window 1024 this gives 0.523 for the fixed-r
+     entropy against 0.522. A hand argument explains the result, so it is withdrawn as evidence for the general
+     case. The small-r form is Gao et al.'s equation (23).
+2. "With the tolerance inside the observable the thorn is removed." **Withdrawn as worded: relocated, not
+   removed.** By enumeration on the ring, the Fisher information about K′ in one draw of the five kept spins is
+   4.976 (hand: 4.98). So 100, 1000 and 10,000 draws give standard errors 0.045, 0.014 and 0.0045 on K′, and
+   classes closer than about two of those cannot be told apart. The classes are exact; which class a system is in
+   is known to the resolution of the record. The case added a second instance: with a short record the algorithm's
+   own value is biased (window 1: 0.094 at 200 slow times, 0.099 at 2000, population 0.100).
+3. "The intrinsic content is a rate."
+   - With r reset, the entropy at the longest window is 1.285, 1.284 and 1.285 for δ = 20, 5 and 80 (hand value
+     for independent window means: 1.286); the algorithm gives 1.280 ± 0.006 and 1.283 ± 0.005. As registered
+     (prior 0.9). **So at long windows every stable setting of Example C gives the same number.** The whole
+     parameter space is one class there, and "the details make no difference" is true for a trivial reason: the
+     window means of any record with a finite memory become independent. Explained by hand; not evidence.
+   - Sensitivity to the fast variable at fixed reduced coefficients. With r reset it peaks at windows of two to
+     three fast times (0.039 per unit of ln δ at δ = 20) and dies away (0.0001 at window 1024). With r fixed it is
+     the same within the lab's range of windows, but at long windows it tends to a value that is not zero: −0.015
+     at δ = 20, −0.099 at δ = 5, −0.003 at δ = 80. Through the algorithm, at window 1024: r fixed 0.584 ± 0.004
+     (δ = 5) against 0.521 ± 0.002 (δ = 20); r reset 1.283 ± 0.005 against 1.280 ± 0.006. As registered (prior
+     0.7). ⟦HAND⟧ At long windows the fixed-r entropy is −ln erf(c × spread of record / (2 × spread of window
+     means)). The spread of the window means there depends only on the long-run variance, D/λ², which the reduced
+     coefficients fix. The spread of the record is the total variance, which the fast variable changes. So a fixed
+     r carries the leak to every window. Explained by hand; withdrawn as evidence for the general case.
+
+*Theory against praxis.*
+- The three homes of a tolerance survive the case. "Removed" becomes "relocated".
+- "A rate in place of a threshold" holds and is empty here: the long-window value is the same for every parameter
+  value. What the entropy says about the model sits at the windows between the fast and the slow time, and its size
+  there (0.03 to 0.04 per e-fold of δ) has to be set against the resolution of the record.
+- The published criticism of the fixed r bites when the spread changes within the windows used. In this case that
+  is at and beyond the slow time, outside the lab's usual range.
+- Nothing is recorded in the paper.
+
+*Leads, not pursued (one batch).* A record with much of its variance in the fast part, to see the criticism inside
+the lab's range of windows. Records of the lab's length (hundreds to thousands of points): bias and sampling error.
+A nonlinear case (Example A), where the entropy is not a function of the spectrum. The original authors' reply of
+2004, unread.
+
+**Corrections to the outcome entry above, after a review (17:41).**
+- *Praxis was matched in m and r only.* The sampling interval was my choice. It puts the lab's 1 to 20 windows at
+  under a fifth of the slow time. So "the criticism has almost no bite in the lab's range" is a fact about that
+  choice and not about the lab's data; Kosciessa et al. report the opposite on real recordings. Restated in units
+  of the slow time, from the same table: the gap between the two curves is under 0.02 below a fifth of the slow
+  time, 0.08 to 0.17 at 0.6 to 1.3 slow times, and 0.76 at ten slow times.
+- *Record length was not matched.* The case used up to 20,000 window means per window. Shen et al. 2021 (at the
+  page): "Thus scale 1 represents the original time series, with 1000 data points", coarse-grained "into 20
+  scales", so 50 points at the longest window.
+- *How the lab sets r across windows: not stated.* Searched the full texts of McIntosh et al. 2008, Shen et al.
+  2021 and Solomon et al. 2026 for "scale-specific", "each scale", "global", "recomput", "refined", "similarity
+  bound/criterion", "normaliz": nothing on this. The 2008 and 2026 papers say they use the PhysioNet algorithm
+  (2026: "translated into python from the algorithm available at www.physionet.org/physiotools/mse/"), which
+  Kosciessa et al. describe as taking the bound once from the original signal. That link is an inference.
+- *No side is taken between a fixed and a reset r.* The original authors' reply is unread. The table cuts both
+  ways: with r reset the long windows give one number for every setting; with r fixed the long-window value still
+  depends on the model (0.584 against 0.521). I logged that as "carries the leak to every window". It is equally
+  "the only one of the two that still sees the model at long windows". "A tension with renormalisation" is my
+  reading; no source found names it (about eight queries), and the rescaling relation is Gao et al.'s.
+- *Scoring of claim 1.* I wrote "as registered", but the registered condition (r below the one-step prediction
+  error) was never computed. The condition was not evaluated; the numbers stand as observed.
+- The chart shown to the user is of population values (no runs), at nine of the fifteen windows.
+
+**Triage: what can go into the paper now (17:55).** User: "lets try and figure out what we can confidently bring into
+the paper now". Nothing applied. The test used, all four parts: the item attaches to a sentence already in the
+paper; its support was read at the page in this session at the level it will be cited; it presupposes no decision
+the user has not made; it adds no new concept.
+*Passes (five).*
+1. Line 84, the credit for "binding function". Definition read in Smith's Palgrave entry; the attribution to
+   Gouriéroux, Monfort and Renault 1993 read in Halbleib et al.; the 1993 paper not obtained (to be marked). The
+   paper already says φ(Ψ(θ)) is "a fixed functional … such as its mean", so its sense needs no change.
+2. Lines 49 and 99: Fillion and Corless 2014 and Fillion and Moir 2018 are cited for the reading "what a fit
+   establishes" with no mark, and no record shows either was read here (no copy held; the search could not open
+   either body). To be marked. Read support exists in the held Corless and Fillion 2016: "BEA interprets the
+   computed solution z as the exact solution to just as good a model."
+3. Higham and Higham 1992, (2.1), read as a page image today (p. 164): "A = A[p] where p ∈ ℝ^t … Given nonnegative
+   vectors of tolerances g ∈ ℝ^t and f ∈ ℝ^n, we define the structured componentwise backward error (2.1) μ(y) =
+   min{ε : (A + ΔA)y = b + Δb, A + ΔA = A[p + Δp], |Δp| ≤ εg, |Δb| ≤ εf}"; p. 165: with no solution, μ(y) "may be
+   regarded as being infinite". A precedent for a backward error on the rule's parameters with tolerance weights,
+   and no more: theirs is a minimum and the paper's Δθ is not; "infinite" there means no member of the family
+   fits, not an infinite κ along a fibre.
+4. Line 99, "κ is the condition number of the fit": one clause from the paper's own definition, that κ is an
+   absolute quantity in units of the tolerance and not a ratio of largest to smallest.
+5. At eq:beta, the compatible set: one clause that it is not a class (being within a tolerance of one another is
+   not transitive) and that the classes are the fibres; cf. Bény and Osborne 2014, whose relation is stated on
+   relative entropy.
+*One step short* (a sentence was found in each; the paper was not read, so each supports "prints this", not "owns
+this"; to be offered as "cf." with scope and a mark): Ganguly and Kang 2026 at the reduction and its fibres;
+Kumar et al. 2026 at Example A's regimes; Andrews, Gentzkow and Shapiro 2017 at κ_g (the identity κ_g = ‖Dg J⁺‖ =
+‖CΛ‖ for W = I and full column rank is hand algebra, checked numerically today on 200 random cases to 1e-12; it
+does not cover a rank-deficient J, which is the paper's case); Frazier et al. 2018 at the compatible set (their
+theorem assumes full column rank, which excludes fibres).
+*Not now:* the three homes of the tolerance and the margin (hand reasoning, one case, the margin from memory); the
+multiscale-entropy case (it belongs to the application); renormalisation vocabulary; Drmač 2026 (attaches to no
+sentence); the philosophy sources (reported only).
+*The user's decisions, not mine:* where the reduced model starts (the paper is silent); whether the rule gets a
+name.
+*Noticed, not acted on:* `refs.bib` has both `higham1992` and `highamhigham1992`; other citations may also lack
+a reading record. A sweep of the citations against the reading record would be a separate pass.
+
+**The two open decisions, put to the user (17:57).** User: "we have to deal with decisions first". Nothing applied.
+*Counted in `paper/core.tex`:* Ψ occurs 19 times (12 as Ψ(θ…)), ρ(θ) 29 times, Θ 26 times. §2.3 (the oscillator)
+does not mention the start; its backward error is on the growth rate and frequency only. Page check today in the
+held Corless and Fillion 2016: "our reference problem ϕ"; "how similar the reference problem ϕ and the modified
+problems ϕ̂ are".
+1. *Where the reduced model starts.* Options: (A) keep θ as every input and add one sentence of scope: the start
+   is known, or the record forgets it, so a reduction returns coefficients only; where neither holds the reduced
+   start is a further output that depends on the full parameters (cf. Kumar et al.). About 1 place. (B) name the
+   start as a part of θ and give the reduction a second output. About 4 places. (C) a separate symbol, Ψ(θ, x₀).
+   About 50 places, and it reverses the user's decision of 2026-11-27 to return to the general treatment.
+   Evidence does not choose between them (report, section 3). My estimate, not a validated figure: probability
+   0.6 that the start must later be treated explicitly (nested scales; records as short as the lab's; transients).
+   Places touched now plus expected later: A 1 + 0.6 × 5 = 4.0; B 4 + 0.6 × 2 = 5.2; C about 50. A stays cheaper
+   than B for any probability below 1. Worst case for A: about five places of rework. Recommendation: A.
+2. *Whether the rule gets a name.* Options: leave it unnamed; or name it once in §2.1 (1 to 3 places). Naming is
+   needed as soon as the paper says a backward error sits on the rule's parameters (the Higham and Higham
+   precedent in the triage). Recommendation: name it once; Ψ stays the solution. The word is the user's choice.
+The scope of the paper (as now, against also inferring order parameters) is not needed for either and is left.
+
+**The two decisions taken and applied (18:04).** User: "alright go with recommended". Applied to `paper/core.tex`,
+marked as new text; nothing else from the triage is applied.
+1. *The rule is named* (§2.1, after the sentence that defines Ψ): "The equations that generate the record are the
+   model's rule. Ψ is not the rule. It gives what the rule produces from θ." The word is the paper's own and a
+   placeholder; no source is cited for it. It is used once more, in the passage below.
+2. *Where the reduced model starts* (§3.1, after "The reduced model is a model in the same sense, with the
+   coefficients for its parameters"): "Its start is among them. Where the start is known, or the record is long
+   enough to forget it, the start drops out and ρ returns the coefficients of the reduced rule alone. Otherwise the
+   reduced start is one more output of ρ. It can depend on the full parameters: in Example A it is the recorded
+   start shifted at the order of the leak (Table 2; cf. Kumar et al. 2026, Lemma 1 [marked: the lemma's statement
+   and its discussion read, not the paper])." One row added to the checks table for
+   `notes/check_slowfast_start_shift.py` (one parameter set, no noise). One entry added to `refs.bib`
+   (`kumar2026`, fields from the first page confirmed today).
+Build: XeLaTeX, no undefined references, **18 pages** (was 17). The public `README.md` still says 17; not edited.
+
+*Corrections to what I told the user before the decision.*
+- I said Corless and Fillion call the rule the "reference problem". Wrong. In the passage I checked, their reference
+  problem ϕ is the map from data to solution in their diagram, which the paper's Figure 1 follows; it corresponds
+  to Ψ, not to the rule.
+- I said the paper "never says where the reduced model starts". Too strong. Lines 84 and 128 together already put
+  the reduced start among the reduced model's coefficients. The new passage spells out the cases; it is not a
+  global assumption, which would have contradicted the archive index, line 335 and Example A's first regime.
+- The sentence I showed the user said the reduced start "depends on the full parameters". As written it says "can
+  depend", and for Example A "at the order of the leak": the shift is −b x₀(z₀ − a x₀²)/γ, which vanishes in the
+  limit the paper calls ε = 0. ⟦HAND⟧ for the formula; checked numerically on one parameter set.
+- Kumar et al. was on the list of sources "one step short", which the user has not approved. It comes in only as
+  "cf." in support of the approved sentence, with a mark.
+Compass: one line under Decided in `~/Compass/areas/inn-science/STATUS.md`, `reviewed: false`. Not committed.
+
+**Both passages removed on the user's word (18:12).**
+- User, on the sentence naming the rule: "i don't think we need to do this explicitly if its obvious how it is
+  defined". Removed.
+- User, on the passage about where the reduced model starts: "wait why does this matter?" My answer: for the paper
+  as it stands it barely matters. Every proposition is about long records, which forget their start; the paper
+  already says a model's parameters include its start and that the reduced model is a model in the same sense; and
+  Example A already says γ "enters the record through the initial transient". I had overstated the gap when I put
+  it as a decision. User: "remove it". Removed, with its row in the checks table and the `kumar2026` entry.
+- `paper/core.tex` and `paper/refs.bib` are back to the committed text. Rebuilt.
+- Kept on disk, not in the paper: `notes/check_slowfast_start_shift.py`.
+- **Where the two decisions now stand:** θ stays every input, the start included, with nothing added; the equations
+  get no name; Ψ stays the map to the record's distribution. So both decisions are settled as "no change to the
+  paper".
+- The Compass line written earlier today says the two passages were applied. That is now wrong. An edit to correct
+  it was declined by the user and has not been retried.
+
+**Correction and a change of footing (18:12).** The removal left `refs.bib` without its final newline; restored, and
+`paper/core.tex` and `paper/refs.bib` are now identical to the committed versions (checked with git). 17 pages.
+User, while that was running: "we need to talk about the theory choices, thats what we are trying to work out".
+So the "decisions" the user meant were choices about the theory, not the two sentences I turned them into. No
+further edits to the paper until those are talked through. The choices as I put them to the user: what question
+the theory answers (what a fit establishes about the full model, against whether the details make no difference);
+what makes two models the same (one statistic, the whole record, or a family of coarser observables); where the
+tolerance sits (observable, record, hypothesis); whether the reduction is given or found; one step or many.
+
+**The theory choices, stated generally and accepted as the list (18:20).** User: "that sounds good", to five choices
+put in general terms (not on one example, at the user's request): (1) what a hypothesis is about: one member of a
+class of fine descriptions, the class as a whole, or the coarse description itself; (2) relative to what set of
+observations two fine descriptions are the same; (3) whether sameness is exact or carries a margin; (4) whether
+the coarse description is given relative to a class of models or found from the record; (5) two levels, many
+nested, or one map repeated. The paper takes the first option under each. Agreed to start with (1).
+*My reading put to the user on (1),* ⟦HAND⟧ from the paper's own objects: the three options are three uses of one
+statement, that the record depends on the fine description only through the coarse one. Checking the coarse
+description tests whether it fits. The member-level reading takes the statement as a premise and asks what follows
+about the fine description (the paper: "Everything above assumes a reduction of the factorised form"). The
+class-level reading makes the statement the hypothesis and extends it beyond the record. The member-level results
+are not lost under the class-level reading: they say what a fit cannot see, which is what the class-level
+hypothesis is a claim about. No change to the paper.
+
+**On the first choice: the user's position (18:26).** User: "perhaps this is where the explication needs to expand
+beyond a strict reductive vs non reductive (complexity) view point. We need tools to navigate that space … starting
+with looking at non-reductive mechanistic hypotheses was the right approach. Universality classes do seem like a
+good balance between the two approaches, I'm not sure. But … renormalization group theory operates on very strict
+settings where the fine scale structure is easily isolatable in some abstract way from the coarse/order reduced
+description (e.g. an infinite ising model can always be coarsened and the levels between each structure are easily
+defineable)."
+My reply, ⟦HAND⟧ unless marked: the two positions are the ends of one scale, how much a behaviour depends on the
+fine description beyond its dependence through the coarse one. The user's reservation about universality matches
+what the study reported: exponents and classes need one space, a repeated map and a rescaling (reported, section
+level). What one step keeps is the induced map, what is unseen, and how strongly each direction is seen; relevance
+for a single coarse-graining is in Bény and Osborne (checked at the page). So universality is the idealised end of
+the middle ground, not the middle ground. Candidate tools for the middle, all already objects of the paper: the
+class a set of observations cannot split; the graded visibility of each fine direction; the size of the
+reduction's failure and the record length at which it shows; the set of conditions; the margin. A likely owner of
+"levels that are nearly but not cleanly separable", unread here: Simon's near-decomposability (Simon 1962 read by a
+search; Simon and Ando 1961 not obtained). No change to the paper.
+
+**A read-only map of what the paper already carries (18:39).** User: "maybe we have all the pieces we need but its
+just about weaving together the various elements that appeared disparate. Like the story of the seven blind mice,
+but without one 'global' view or truth, but rather a set of methodological relations that hang together nicely and
+a mapping of those connections. I don't want this meta narrative to be made introduced explicitly, but we do need
+to be precise about where and how these elements are incorporated at a formal and notational level in a way in
+which they can be read off cleanly and transparently." The first theory choice is **not** decided; the user did
+not rank the readings, and my earlier "the member-level results become the instrument" is withdrawn as a ranking.
+Read in `paper/core.tex` today (formal statements of §3 to §5). Four findings, each checked in the text:
+- *Premise and prediction are one formula.* `eq:kernel` (derived from the factorisation) and the first half of
+  `eq:kernelprediction` (posed as a prediction in "The fibre as a prediction") are the same statement: along a
+  direction the reduction ignores, the reduced observables do not change, up to the leak.
+- *One symbol, two tolerances.* §5.1 grades a direction exact, approximate or none with tol as the threshold; the
+  next sentence defines tol as "the sampling variability of φ" that "decides whether a leak of that size counts".
+- *Variation of a claim over a class.* The paper has a yes/no (membership of 𝒜_ρ), a derivative (D_ker g in
+  Proposition 4) and a finite grade for the fit's own observable (`eq:betav`). For a target functional over a
+  fibre there are only the words "the extent of the fibre" (Limits). A likely owner of the missing quantity: the
+  identified set of a functional in partial identification (reported in the information-geometry notes; unread).
+- *Conditions.* Proposition 3 with g taken as a further condition's reduction: that condition leaves the joint
+  fibre uncut exactly when its differential lies in the row span of the others. So one rank statement reads both
+  ways: a condition that adds rank tells members apart; one that adds none is one under which the class stays whole.
+Gaps named to the user, none filled: tol doing two jobs; no finite measure of how much a claim varies over a class;
+no index of coarseness on the observable (needed only for several levels). No new definition is proposed until it
+has been worked by hand on a case. No change to the paper.
+
+**Gaps 1 and 2 taken up (18:49).** User: "leave 3 for later but make sure we dont adopt anything that closes off being
+able to answer it. Adress 1. then go on to 2". Established methods read at the page first; then one case by hand.
+*Read at the page.*
+- Higham and Higham 1992, Introduction (held): "Backward error has two distinct uses. First, it can be compared with
+  the size of any uncertainty in the data A and b to ascertain whether y solves a problem sufficiently close to the
+  original one. Second, by invoking perturbation results a bound can be obtained on the forward error"; in (1.1)
+  "the matrix E and the vector f are arbitrary"; in (1.4) "E ≥ 0 and f ≥ 0 contain arbitrary tolerances". So the
+  settled concept already keeps a stated allowance apart from the uncertainty of the data.
+- Lakens 2017, "Equivalence tests: a practical primer…" (Europe PMC, PMC5502906; local copy in
+  `notes/literature/`): "an upper (Δ_U) and lower (−Δ_L) equivalence bound is specified based on the smallest
+  effect size of interest … Two composite null hypotheses are tested: H0₁: Δ ≤ −Δ_L and H0₂: Δ ≥ Δ_U. When both
+  these one-sided tests can be statistically rejected, we can conclude that −Δ_L < Δ < Δ_U"; "four possible
+  outcomes … or undetermined (neither statistically different from zero nor statistically equivalent)". The
+  procedure is credited there to Schuirmann 1987, unread.
+- Molinari 2020 (arXiv:2004.11751v1, first page confirmed): "the set of values for the parameters of interest that
+  can generate the same distribution of observables as the one in the data … the set of observationally equivalent
+  values, which henceforth I refer to as the parameters' sharp identification region"; adding assumptions
+  "modifies and possibly shrinks the sharp identification region. Point identification may result … but it is not
+  the goal in itself." That the region for a claim is the image of that set under the claim is my reading; I did
+  not find the sentence.
+*Hand values registered before an enumeration on the ring of ten spins* (⟦HAND⟧; t₁ = tanh K₁, t₂ = tanh K₂,
+t = t₁t₂ = 0.30687 at K₁ = 0.8, K₂ = 0.5): correlation of two neighbouring spins across a K₁ bond
+(t₁ + t⁵/t₁)/(1 + t⁵) = 0.6663; correlation of two neighbouring kept spins (t + t⁴)/(1 + t⁵) = 0.3149. At another
+point of the same class, K₁ = 1.2 and K₂ = artanh(t/tanh 1.2) = 0.3863: the first becomes 0.8346 and the second
+stays 0.3149. Over the whole class the first ranges from 0.315 to 1 (spread 0.685), the second has spread 0, and
+K₁ itself ranges over (0.317, ∞). Defeated by: enumeration disagreeing in the third decimal.
+
+**Outcome (18:49).** Enumeration on the ring agrees with the hand values to four decimals: across a K₁ bond 0.6663
+(K₁ = 0.8), 0.8346 (1.2), 0.3435 (0.35), 0.9951 (3.0); neighbouring kept spins 0.3149 at all four points of the
+class.
+*Gap 1, what the formal layer would need* (nothing applied; ⟦HAND⟧ for the arithmetic):
+- Keep tol as defined: the resolution of the record. Add an *allowance* (the paper's own word at line 56): a
+  stated bound m on a difference, in the units of whatever is compared, an observable or a claim.
+- It enters at the grades of §5.1, whose thresholds are now tol, and at the prediction of §3.7, whose "= O(ε)"
+  would read "at most m". Setting m = tol gives back the paper as it is. In the settled case the tolerances are
+  "arbitrary" and the backward error "can be compared with the size of any uncertainty in the data" (page), so the
+  settled concept already has both.
+- Read off from a difference, m and tol: same within the allowance; different beyond it; undetermined (the owned
+  logic of equivalence tests, page). On the ring, comparing two systems of 1000 draws each, the difference in K′
+  has standard error √(2/(4.976 × 1000)) = 0.020 and a 90% interval of half-width 0.033. "Same within m" can be
+  concluded only if that interval fits inside ±m, which needs more than about 1.09/m² draws: 435 for m = 0.05,
+  10,900 for m = 0.01.
+- Gap 3 left open: the allowance belongs to the quantity compared and not to one fixed observable, so a family of
+  observables would carry a family of allowances or a rule for them. Nothing is fixed now.
+*Gap 2, what the formal layer would need:*
+- One quantity: the set of values a claim takes over the class the observations cannot split, and its size (its
+  spread). Owner of the set for parameters: the sharp identification region (Molinari, page); for a claim, its
+  image (my reading). On the ring: spread 0 for the correlation of kept spins, 0.685 for the correlation across a
+  K₁ bond, unbounded above for K₁ itself with a sharp lower end at 0.317.
+- Read off: spread zero exactly when the claim is in the identified algebra (Proposition 2); a further condition
+  can only shrink it, since the joint fibre is an intersection (Proposition 3; "possibly shrinks", Molinari, page);
+  over the compatible set a claim ranges over at least this spread, plus 2κ_g tol when the spread is zero
+  (Proposition 4; "the extent of the fibre" in Limits is this quantity for the fit's observable).
+- With gap 1 the class-level statement is one line: the spread of the claim over the class is at most m.
+- Gap 3 left open: the quantity is defined for whatever class the observations in use cannot split. A coarser
+  observable gives a larger class, so the spread can only grow; its dependence on coarseness is then well defined.
+- A limit that stays: the class is the fibre inside the declared set of fine descriptions. The spread says nothing
+  about descriptions outside it.
+
+**A trial in the paper, registered (18:54).** User: "lets try it out for size, I think this is in the right direction."
+To be applied as marked new text, as a trial: the spread of a claim over a set (a standard diameter, defined on a
+set and not on ρ, so that a coarser observable later just means a larger set); one allowance m, introduced where
+the class statement sits; one sentence at the grades of §5.1; one sentence in §4. Left out of the paper on review:
+the three-outcome reading of an estimated difference (the primer's test is for one difference, a spread is a
+supremum over a class, and the paper says a single record never tests the prediction), and any change to tol.
+*Correction to what I told the user:* "the extent of the fibre" in Limits is multiplied there by the leak. It is
+the fibre's size in parameter terms, not the spread of a claim. Limits is left alone.
+*A case in a paper example, by hand before writing* (⟦HAND⟧): in Example C the steady displacement of x under a
+steady unit push on x is δ/(αδ − μμ′) (solve A(x̄, z̄) = (1, 0)). The record fixes α + δ, αδ − μμ′, σ_x² and
+δ²σ_x² + μ²σ_z², not δ. So along the trade the claim moves. With both rates positive δ lies in (0, α + δ), so the
+spread is not zero and is at most (α + δ)/(αδ − μμ′). Registered prediction for a numerical check: take
+θ = (α, δ, μ, μ′, σ_x, σ_z) = (1.2, 20, 2, 2, 1, 10) and θ′ with δ′ = 5 on the same fibre, that is
+α′ = 16.2, μ = 2, μ′ = (16.2 × 5 − 20)/2 = 30.5, σ_z = √(800 − 25)/2 = 13.92. The x-autocovariance agrees at all
+lags to rounding, and the claim is 1.0 at θ and 0.25 at θ′. Defeated by: autocovariances that differ, or other
+values of the claim.
+
+**Outcome of the check and the trial as applied (18:56).**
+*Check:* the two parameter sets of Example C have the same x-autocovariance at six lags (largest difference 1e-15)
+and the claim is 1.0 and 0.25, as registered.
+*Applied to `paper/core.tex` as marked new text (a trial; not committed):*
+- §3.7, a new paragraph after the existing one: the first half of `eq:kernelprediction` is `eq:kernel` for the
+  reduced observables, so the prediction has content only for a claim that is not one of them; the spread of a
+  claim over a set S, diam g(S) (`eq:spread`); zero over every fibre exactly when g is in the identified algebra,
+  by the algebra's definition; with no leak and Λ injective the fibre is the set the record cannot split
+  (Proposition 2) and g of it is the identification region of the claim (Molinari 2020, marked: stated there for
+  parameters); the class statement with one allowance m, diam g(ρ⁻¹(ρ(θ))) ≤ m (`eq:classclaim`); the Example C
+  instance (spread not zero, at most (α + δ)/(αδ − μμ′) with both rates positive).
+- §4, one sentence after the joint fibre: the spread over the joint fibre is at most the spread over any one
+  fibre; a further condition or constraint can only shrink it.
+- §5.1, one sentence after the grades: they take tol for the allowance; they say what this record resolves.
+- `refs.bib`: `molinari2020`.
+Build: no undefined references, **18 pages** (was 17). The public `README.md` says 17; not edited.
+*Why gap 3 stays open:* the spread is defined on a set, not on the reduction, and the allowance belongs to the
+claim. A family of coarser observables would give a growing family of sets and nothing here would need undoing.
+*Not in the paper:* the three-outcome reading (same within the allowance, different beyond it, undetermined); the
+ring values; any change to tol or to Limits. The Example C instance has no row in the checks table yet.
+*Still wrong and not retried:* the Compass line of this morning (an edit to it was declined).
+
+**An alignment, concision and coherence pass on the paper (19:05).** User: "lets do an alignment, concision, and
+coherence pass on the paper, then update README and compass line if needed". The whole source was read first, and
+`~/Research/Philosophy/WRITING.md`. Done inline and kept small; the written rules say to delegate a general
+editorial pass to the editorial agent, which was not run (a standing rule says to ask before restarting agents).
+The statements of the four Propositions and the Definitions are untouched. No backup file (the newer rule).
+*Measured:* 9043 words in `core.tex` before the pass, 8992 after (8806 at the last commit, so the trial still adds
+about 190). 18 pages before and after.
+*Moved.* The Example C response instance out of §3.7 into the examples table (the §3.7 row, column C), cut to
+"its diameter over the fibre is not zero". The claim already had a home in that table's §5.2 row, and the script the
+checks table names for C (`notes/check_efficient_information.py`) already computes the part of its differential
+along the fibre, so no new check row. The upper bound I had added is dropped: it is a statement about the response to
+an intervention, which the Opening says is set aside.
+*Merged.* "Spread" is gone: the paper already called the left side of `eq:forwardrho` a diameter of a set, so the
+trial now uses "diameter" (`eq:diam`), with no new term. One sentence ties the three places: over the compatible
+set the diameter is what `eq:forwardg` bounds, and with no leak it is at least the diameter over the fibre, by the
+last clause of Proposition 1. "The set the record cannot split" is now the paper's "observationally equivalent".
+"Allowance" is used as §1 already uses it and is no longer set as a new term.
+*Cut.* The second definition of the tolerance in §5.1 (it is defined in §2.3; §5.1 keeps "The tolerance decides
+whether a leak of that size counts"). My sentence in §5.1 tying the grades to the allowance: the grades are for the
+fit's observable along a line, the class statement is over a fibre, and the paper says a line leaves the fibre.
+Three interpreting sentences at the end of Figure 2's caption; their content is in §3.3, §3.5 and Proposition 4. One
+stray blank line.
+*Added, one clause each.* Opening: a pointer to §3.7 after the sentence on degeneracy. Conclusion: "How much such a
+claim varies over a fibre is its diameter there (§3.7)."
+*Marked* (the paper's own convention; one of the five triage items): the two Fillion papers at their three sites, as
+bodies unread, the quotation in §3.4 as from the abstract.
+*Seen and left:* the other four triage items (the credit for "binding function", the Higham and Higham precedent, κ
+as an absolute number, the compatible set not being a class); the subsection heading "The Proposition"; Figure 3's
+long caption; `fillion2021` (no reading record found); `refs.bib` holding one paper under two keys.
+*README:* 18 pages; one clause on the measure of how much a claim varies. *Compass:* today's line rewritten to what
+is true (inputs unchanged; both sentences removed; the trial in the paper not yet decided; the first theory choice
+open), `reviewed: false`. Not committed.
+
+**Before publishing (19:43).** User: "commit and push". Two lines of today's log were reworded before the commit: one
+quoted a sentence from the user's private notes of a lab meeting and gave the path to them, the other named those
+notes as a source. Private notes are not quoted in a public log. Nothing else in earlier entries was changed.
+Committed: the paper (source, PDF, bibliography), the README, `.gitignore`, this log, and today's notes and check
+scripts under `notes/`. Held back and put to the user: `reports/` and `research_notes/` (a machine-drafted report
+and the search notes behind it). Never staged: `notes/PROGRAM_PRIOR_ART_2026-11-23.md`.

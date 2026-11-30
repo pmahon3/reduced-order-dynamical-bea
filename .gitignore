@@ -15,3 +15,4 @@ paper/*.xdv
 __pycache__/
 # third-party papers kept locally for reading; not redistributed
 notes/literature/
+research_notes/*/downloads/
