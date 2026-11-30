@@ -2419,3 +2419,33 @@ the candidates in order of value are the block identity behind `eq:split` and th
 under (1). Not started; what Mathlib offers for block inverses was not looked up.
 *Committed and pushed:* the paper (source and PDF), this log and the new check script. Still held back: `reports/`
 and `research_notes/`. Never staged: `notes/PROGRAM_PRIOR_ART_2026-11-23.md`.
+
+**Proofs and mathematics one notch more explicit (20:50).** User: "for all proofs can we just dial the explication
+explicitness up one notch?" and "just in general bring out the math exposition one more notch explicit, using
+presentation mode where appropriate". Rule used: every "so" or "hence" names what it uses, and every inline chain of
+two or more steps becomes a display ("presentation mode" read as displayed equations). Steps are added as
+mathematics, with italic run-ins and no lists. Read first: the full Lean statements behind Propositions 2 and 3
+(`IdentifiedAlgebra.lean`; the local lemma in `ReductionExamples.lean`); the Lean repository was not edited.
+*Invariants, checked by the edit script and after:* every proposition, definition and conjecture environment is
+byte-identical; the citation multiset is unchanged; 12 marks for unread sources before and after; the existing
+check for Proposition 4 reruns clean.
+*The four proofs* (all added steps ⟦HAND⟧):
+- Proposition 1, in four run-ins. **The route of the Fisher clause changed.** The old proof took a curve in the
+  fibre with velocity v; that needs constant rank, which the statement does not assume, and the next line of the
+  paper says a line leaves the fibre. The explicit proof uses `eq:fisher` at ε = 0 alone:
+  vᵀIv = (Dρ v)ᵀ I_𝒞 (Dρ v) = 0.
+- Proposition 2, as If / Only if / Locally, following the Lean proof: the "only if" is now direct (identified gives
+  constant on fibres, then g′ is built on the image of ρ and set arbitrarily off it), where the old text argued by
+  contraposition. The local part names a parametrisation of a piece of the fibre, as the Lean lemma does.
+- Proposition 3, in two labelled parts that the old proof ran together: the level-set argument, and the metric
+  argument for why non-singular reduced information is what is needed, now with its one-line computation.
+- Proposition 4: the supremum by the Cauchy–Schwarz inequality; the block inverse written out; the expansion that
+  gives `eq:split`; and the step the old proof did not give, "at least that of (i), with equality if and only if".
+*Three other sites.* §2.2: the argument for `eq:forward`, which §2.3 refers to and §2.2 did not contain, as one
+display that yields `eq:forward` and `eq:settled`. It reads "the tuning coordinates projected out" as
+J_π = (I − P)J₁ with P the projection onto the range of the tuning columns; that reading is mine. §2.3: the modified
+parameters of the oscillator displayed. Limits: the reach displayed.
+*Gaps the unpacking exposed, reported and not repaired:* "locally identified" is used in the statements of
+Propositions 2 and 3 and is defined nowhere in the paper; the link between the two parts of Proposition 3's proof
+rests on it. No statement was touched.
+*Measured:* 9017 words at the last commit, 9440 now. **19 pages** (was 18); README updated. Not committed.

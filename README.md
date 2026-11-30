@@ -4,7 +4,7 @@ An exposition note. When a full dynamical model is fitted through statistics tha
 
 **Status:** a working note, not peer reviewed. Every result in it is credited to its owner and nothing is claimed as new. Much of the text is machine-drafted under the author's direction.
 
-The note: [`paper/core.pdf`](paper/core.pdf) (18 pages).
+The note: [`paper/core.pdf`](paper/core.pdf) (19 pages).
 
 ## The question, on one case
 

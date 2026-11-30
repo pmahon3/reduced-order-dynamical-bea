@@ -96,7 +96,11 @@ where $\varphi(\Psi(\theta))$ is a fixed functional of the regularity of $\varph
 \cond=1\big/\sigma_{\min}\!\bigl(J_\pi\bigr),
 \label{eq:forward}
 \end{equation}
-where $J_\pi$ is the Jacobian of the binding function in those coordinates with the tuning coordinates projected out. Backward error analysis reads \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes \parencite{fillion2014,fillion2018} \CHECK{bodies unread}: the data are the exact output of some nearby model and the conditioning says how far ``nearby'' extends (Figure~\ref{fig:classical}). \NEW{The two names are those of the model read forwards. Its inputs are the parameters and its solution is the regularity of the record. So $\Delta\varphi$ and $\tol$ are measured among regularities of records, through $\varphi$, and $\Delta\theta$ among parameters. For the fit, which runs the other way, the names change places: the misfit is then a backward error, as the residual of a linear system is \parencite{higham1992}, and \eqref{eq:forward} is the usual bound of a forward error by a condition number times a backward error. So $\cond$ is the condition number of the fit.}
+where $J_\pi$ is the Jacobian of the binding function in those coordinates with the tuning coordinates projected out. \NEW{In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ project onto the range of $J_2$, so that $J_\pi=(I-P)J_1$. To first order $\varphi(\Psi(\theta'))-\varphi(\Psi(\theta))=J_1\Delta\pi+J_2\Delta t$, and $(I-P)J_2=0$, so
+\[
+\sigma_{\min}(J_\pi)\,\|\Delta\pi\|\ \le\ \|(I-P)(J_1\Delta\pi+J_2\Delta t)\|\ \le\ \|\Delta\varphi(\theta')-\Delta\varphi(\theta)\|\ \le\ \|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\| .
+\]
+Each term on the right is at most $\tol$ when both models fit.} Backward error analysis reads \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes \parencite{fillion2014,fillion2018} \CHECK{bodies unread}: the data are the exact output of some nearby model and the conditioning says how far ``nearby'' extends (Figure~\ref{fig:classical}). \NEW{The two names are those of the model read forwards. Its inputs are the parameters and its solution is the regularity of the record. So $\Delta\varphi$ and $\tol$ are measured among regularities of records, through $\varphi$, and $\Delta\theta$ among parameters. For the fit, which runs the other way, the names change places: the misfit is then a backward error, as the residual of a linear system is \parencite{higham1992}, and \eqref{eq:forward} is the usual bound of a forward error by a condition number times a backward error. So $\cond$ is the condition number of the fit.}
 
 \NEW{The same bound holds with the coordinates $\pi$ replaced by a claim. For a differentiable functional $g$ of the parameters with values in $\mathbb{R}^{q}$ and $\theta,\theta'\in\Theta_{\tol}(y)$, to first order
 \begin{equation}
@@ -107,7 +111,11 @@ where $J_\pi$ is the Jacobian of the binding function in those coordinates with 
 with $J$ the Jacobian of the binding function. At a point, $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$. That is a condition at one point. For the bound to hold near $\theta$ it must hold on a neighbourhood with $J$ of constant rank there: the binding function $\theta_1$ and the claim $g=\theta_2^{2}$ pass at $0$ and fail beside it. So there are three links. The data fix the observables to within $\tol$. That fixes the parameters to within $\Theta_{\tol}(y)$, which is long wherever $J$ is small. A claim is then fixed to within $2\cond_g\,\tol$, or not at all. Proposition~\ref{prop:forward} gives $\cond_g$ through a reduction.}
 
 \subsection{The settled case recovered}\label{sub:base}
-\NEW{Take the whole record for the statistic, no reduction, and for the record the output of a numerical scheme. The oscillator $\dot x=A_\theta x$ with $A_\theta=\bigl(\begin{smallmatrix}\theta_1&-\theta_2\\ \theta_2&\theta_1\end{smallmatrix}\bigr)$ has a growth rate $\theta_1$ and a frequency $\theta_2$. The intended model is $\theta_0=(0,1)$. Euler's scheme with step $\tau$ sends $x$ to $(I+\tau A_{\theta_0})x$, and $I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}}$ with $\hat\theta=\bigl(\ln(1+\tau^{2})/2\tau,\ \arctan(\tau)/\tau\bigr)$. So the computed record is the exact record of the model $\hat\theta$ at the times of the steps: $\Delta\varphi(\hat\theta)=0$. The intended model does not fit: $\Delta\varphi(\theta_0)$ is the scheme's forward error. And $\Delta\theta=\hat\theta-\theta_0$ is the scheme's backward error in the settled sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it.
+\NEW{Take the whole record for the statistic, no reduction, and for the record the output of a numerical scheme. The oscillator $\dot x=A_\theta x$ with $A_\theta=\bigl(\begin{smallmatrix}\theta_1&-\theta_2\\ \theta_2&\theta_1\end{smallmatrix}\bigr)$ has a growth rate $\theta_1$ and a frequency $\theta_2$. The intended model is $\theta_0=(0,1)$. Euler's scheme with step $\tau$ sends $x$ to $(I+\tau A_{\theta_0})x$, and
+\[
+I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}},\qquad \hat\theta=\Bigl(\frac{\ln(1+\tau^{2})}{2\tau},\ \frac{\arctan\tau}{\tau}\Bigr).
+\]
+So the computed record is the exact record of the model $\hat\theta$ at the times of the steps: $\Delta\varphi(\hat\theta)=0$. The intended model does not fit: $\Delta\varphi(\theta_0)$ is the scheme's forward error. And $\Delta\theta=\hat\theta-\theta_0$ is the scheme's backward error in the settled sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it.
 
 The argument for \eqref{eq:forward} gives the bound in the settled form as well. For a model $\theta$ that need not fit and a model $\theta'$ that does, to first order
 \begin{equation}
@@ -186,7 +194,20 @@ so its null space contains $\ker D\rho$ and its small eigenvalues lie along the 
 Let $\epsilon=0$ and let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rho(\theta)$. Then $\theta'$ is observationally equivalent to $\theta$ with respect to every reduced observable; $\theta$ is not identified within its fibre by any of them, locally or globally; $v^{\top}I(\theta)v=0$ for every $v\in\ker D\rho(\theta)$; and if $\theta\in \Theta_{\tol}(y)$ then the whole fibre of $\theta$ lies in $\Theta_{\tol}(y)$.
 \end{proposition}
 \begin{proof}
-At $\epsilon=0$, $\Psi(\theta')=\Lambda(\rho(\theta'))=\Lambda(\rho(\theta))=\Psi(\theta)$, so the regularity of every $\varphi$ is the same at every point of the fibre: observational equivalence, hence non-identification, local and global. For $v\in\ker D\rho(\theta)$ and a curve in the fibre with velocity $v$, differentiability in quadratic mean gives a vanishing score along it, which is $v^{\top}I(\theta)v=0$ and is \eqref{eq:fisher} at $\epsilon=0$. The last clause is \eqref{eq:beta} with a left-hand side constant on the fibre.
+\NEW{\emph{Equivalence.} At $\epsilon=0$, \eqref{eq:factor} is $\Psi=\Lambda\circ\rho$, so
+\[
+\Psi(\theta')=\Lambda(\rho(\theta'))=\Lambda(\rho(\theta))=\Psi(\theta).
+\]
+The record has the same regularity at $\theta'$ and at $\theta$, and so does every statistic of it. That is observational equivalence with respect to every statistic, the reduced observables among them.
+
+\emph{Non-identification.} By the first step every point of the fibre is equivalent to $\theta$, the near ones and the far ones. So no reduced observable identifies $\theta$ within its fibre, locally or globally.
+
+\emph{Fisher information.} At $\epsilon=0$, \eqref{eq:fisher} is $I(\theta)=D\rho(\theta)^{\top}I_{\mathcal{C}}(\rho(\theta))\,D\rho(\theta)$, the chain rule for the Fisher information of $\Lambda\circ\rho$. For $v\in\ker D\rho(\theta)$,
+\[
+v^{\top}I(\theta)\,v=(D\rho\,v)^{\top}I_{\mathcal{C}}\,(D\rho\,v)=0 .
+\]
+
+\emph{The compatible set.} By the first step $\varphi(\Psi(\theta'))=\varphi(\Psi(\theta))$, so $\Delta\varphi(\theta')=\Delta\varphi(\theta)$ in \eqref{eq:beta}. If $\|\Delta\varphi(\theta)\|\le\tol$ then $\|\Delta\varphi(\theta')\|\le\tol$.}
 \end{proof}
 The statement concerns the whole fibre: a line $\theta+\mathbb{R}v$ with $D\rho\,v=0$ at $\theta$ will in general leave it.
 None of this is new. It is the invariant statistic and equivariant model of the theory of invariance \parencite[ch.~6]{lehmann2005}, in the vocabulary of Koopmans and Reiers{\o}l and of Rothenberg. The group is generated by the maps that carry one point of a fibre to another. What is particular to reductions is that the reduction supplies the fibres (Figure~\ref{fig:reduction}).
@@ -248,8 +269,18 @@ the functionals that factor through the reduction.
 Let $\epsilon=0$ and let $\Lambda$ be injective (at $\epsilon=0$ every statistic is a reduced observable, so this is the whole hypothesis). Then $g$ is identified by reduced observables if and only if $g\in\mathcal{A}_\rho$. Locally: at a point near which $D\rho$ and $[D\rho;\,Dg]$ have constant rank, $g$ is locally identified if and only if $Dg\,v=0$ for every $v\in\ker D\rho$ on a neighbourhood.
 \end{proposition}
 \begin{proof}
-If $g=g'\circ\rho$ and $\theta,\theta'$ are observationally equivalent, then $\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))$, so by injectivity $\rho(\theta)=\rho(\theta')$ and $g(\theta)=g(\theta')$. Conversely, if $g\notin\mathcal{A}_\rho$ there are $\theta,\theta'$ in one fibre with $g(\theta)\neq g(\theta')$; then $\Psi(\theta)=\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))=\Psi(\theta')$, the regularities of the record are equal, so $\theta,\theta'$ are observationally equivalent with respect to every statistic and $g$ is not identified. For the local form, constant rank of $D\rho$ makes the fibre through $\theta$ locally a connected submanifold with tangent space $\ker D\rho$ \parencite[Thm 4.12]{lee2012}, and $g$ is constant on it iff $Dg$ annihilates $\ker D\rho$ along it; the pointwise condition does not suffice ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).
+\NEW{\emph{If.} Let $g=g'\circ\rho$ and let $\theta,\theta'$ be observationally equivalent. At $\epsilon=0$ every statistic is a reduced observable, so the regularities of the record are equal: $\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))$. $\Lambda$ is injective, so $\rho(\theta)=\rho(\theta')$ and
+\[
+g(\theta)=g'(\rho(\theta))=g'(\rho(\theta'))=g(\theta').
+\]
 
+\emph{Only if.} Let $g$ be identified. Two points $\theta,\theta'$ of one fibre have $\Psi(\theta)=\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))=\Psi(\theta')$. So they are observationally equivalent with respect to every statistic and $g(\theta)=g(\theta')$: $g$ is constant on each fibre. Put $g'(c)=g(\theta)$ for any $\theta$ with $\rho(\theta)=c$, and any value where $c$ is not in the image of $\rho$. Then $g=g'\circ\rho$.
+
+\emph{Locally.} Constant rank of $D\rho$ makes the fibre through $\theta$ locally a connected submanifold with tangent space $\ker D\rho$ \parencite[Thm 4.12]{lee2012}. Parametrise a piece of it by $\chi:W\to\Theta$ with $W$ open and connected, so that the range of $D\chi(x)$ is $\ker D\rho(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
+\[
+g\circ\chi\ \text{is constant on }W\iff Dg(\chi(x))\,D\chi(x)=0\ \text{for every }x\in W .
+\]
+The right side says that $Dg$ annihilates $\ker D\rho$ along the piece. The condition at the one point does not suffice ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).}
 \end{proof}
 With $\Lambda$ injective Proposition~\ref{prop:target} says only that an identified functional is constant on the fibres of $\Psi$, which is standard. What it adds is a computation: a claim with functional $g$ is
 \begin{equation}
@@ -318,7 +349,19 @@ Dg\in\operatorname{rowspan}\begin{bmatrix}D\rho_1\\ \vdots\\ D\rho_K\\ Dh\end{bm
 \end{equation}
 \end{proposition}
 \begin{proof}
-Under constant rank, $\mathcal{F}$ is locally a connected submanifold with tangent space $\ker R$, and $g$ is locally constant on it iff $Dg$ annihilates $\ker R$ along it, iff $Dg$ lies in the row span of $R$ there; the ``only if'' needs constant rank of $R$ alone. Observational equivalence here is joint: the same $\theta'$ equivalent to $\theta$ in every condition. Nonsingularity of the $I_{\mathcal{C},k}$ is what lets $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ be replaced by the stacked $D\rho_k$, since the two then have the same row span; injectivity of $\Lambda_k$ does not give this ($c\mapsto$ a distribution with parameter $c^3$). The condition is of Rothenberg's type \parencite{rothenberg1971}; his theorems concern $\theta$ itself, and the row-span form for a functional is the estimability criterion. \CHECK{confirm whether Rothenberg 1971 states the functional form}
+\NEW{\emph{The fibre.} $\mathcal{F}(\theta)$ is the level set through $\theta$ of the map $(\rho_1,\dots,\rho_K,h)$, whose differential is $R$. Under constant rank it is locally a connected submanifold with tangent space $\ker R$, and $g$ is locally constant on it if and only if $Dg$ annihilates $\ker R$ along it, as in the proof of Proposition~\ref{prop:target}. By linear algebra
+\[
+Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
+\]
+The ``only if'' needs constant rank of $R$ alone.
+
+\emph{Joint equivalence.} Observational equivalence here is joint: the same $\theta'$ equivalent to $\theta$ in every condition. The data metric of the joint experiment is \eqref{eq:jointmetric}, and for any $v$
+\[
+v^{\top}\Bigl(\sum_{k}D\rho_k^{\top}I_{\mathcal{C},k}\,D\rho_k\Bigr)v=\sum_{k}(D\rho_k v)^{\top}I_{\mathcal{C},k}\,(D\rho_k v).
+\]
+Each term is non-negative, and with $I_{\mathcal{C},k}$ nonsingular it vanishes only when $D\rho_k v=0$. So the metric and the stacked $D\rho_k$ have the same null space, hence the same row span. Injectivity of $\Lambda_k$ does not give this ($c\mapsto$ a distribution with parameter $c^3$).
+
+\emph{Owner.} The condition is of Rothenberg's type \parencite{rothenberg1971}; his theorems concern $\theta$ itself, and the row-span form for a functional is the estimability criterion. \CHECK{confirm whether Rothenberg 1971 states the functional form}}
 \end{proof}
 A family of conditions cuts the fibre in every direction that enters some reduced model and in no other. A coordinate that enters none of the $\rho_k$ is reached only by an independent measurement, a row of $Dh$, or by a statistic that reads the leak. So the parts can warrant the full model and \eqref{eq:rank} says which parts under which conditions warrant which functionals. Applying it needs the $\rho_k$, $Dh$ and a way to decide when a family of conditions spans the directions a claim requires. That is experimental design for identifiability. It has a literature for ordinary differential equation models \CHECK{structural identifiability, Chis et al.\ 2011; Villaverde}; for reduced models the nearest thing is the quasi-steady-state literature on enzyme kinetics, where the equilibrium approximation leaves only $K_d=k_r/k_f$ identifiable \parencite{transtrum2016} \CHECK{the rest of that literature unread}. The data metric of the joint experiment is
 \begin{equation}
@@ -390,7 +433,29 @@ Let $J$ have constant rank and $Dg$ vanish on $\ker J$ near $\theta$. Where $\Th
 with $\cond_g$ its largest value on that neighbourhood.
 \end{proposition}
 \begin{proof}
-For a scalar $g$, $\cond_g$ is finite if and only if $Dg$ vanishes on $\ker J$. At $\epsilon=0$, $\ker J$ is the fibre direction because $A$ is positive definite, and the supremum in \eqref{eq:forwardg} is that of $D_{\mathcal{C}}g\,u$ over $u^{\top}Au\le1$. For $\epsilon>0$ with $L_\perp$ positive definite $J^{\top}J$ is invertible, $\cond_g^{2}=Dg\,(J^{\top}J)^{-1}Dg^{\top}$, and \eqref{eq:split} is the block inverse with Schur complement $\epsilon^{2}L_\perp$. With $D_{\ker}g=0$ the two terms sum to the $\mathcal{C}$ block of the inverse, $(A-C^{\top}L^{-1}C)^{-1}=A^{-1}+A^{-1}C^{\top}L_\perp^{-1}C\,A^{-1}$. For \eqref{eq:forwardrho}: the constant rank theorem \parencite[Thm 4.12]{lee2012} gives a neighbourhood on which the level sets of the binding function are connected, with tangent space $\ker J$, and its image is a piece of an embedded submanifold. There $g$ is a function of the value of the binding function, with a differential of norm $\cond_g$, and two points of $\Theta_{\tol}(y)$ have values within $2\tol$ of each other. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
+\emph{Finite or infinite.} By \eqref{eq:forwardg}, $\cond_g=\sup\{|Dg\,v|:\|Jv\|\le1\}$. If $Dg\,n\neq0$ for some $n\in\ker J$ then $v=tn$ is allowed for every $t$ and $|Dg\,v|=t\,|Dg\,n|$ is unbounded. If $Dg$ vanishes on $\ker J$ the supremum is over a complement of $\ker J$, where $\|Jv\|$ bounds $\|v\|$. So for a scalar $g$, $\cond_g$ is finite if and only if $Dg$ vanishes on $\ker J$. Where $M=J^{\top}J$ is invertible the Cauchy--Schwarz inequality in the inner product of $M$ gives
+\[
+|Dg\,v|=\bigl|(M^{-1}Dg^{\top})^{\top}Mv\bigr|\le\bigl(Dg\,M^{-1}Dg^{\top}\bigr)^{1/2}\bigl(v^{\top}Mv\bigr)^{1/2},
+\]
+with equality at $v\propto M^{-1}Dg^{\top}$. So $\cond_g^{2}=Dg\,M^{-1}Dg^{\top}$.
+
+\emph{Case (i).} At $\epsilon=0$, \eqref{eq:blocksJ} gives $\|Jv\|^{2}=u^{\top}Au$ for $v=(u,k)$. $A$ is positive definite, so $\ker J$ is the fibre direction $u=0$. If $D_{\ker}g\neq0$ then $\cond_g=\infty$ by the first step. If $D_{\ker}g=0$ then $Dg\,v=D_{\mathcal{C}}g\,u$, and the same inequality with $A$ for $M$ gives $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$.
+
+\emph{Case (ii).} The Schur complement of $A$ in $J^{\top}J$ is $\epsilon^{2}L-\epsilon^{2}CA^{-1}C^{\top}=\epsilon^{2}L_\perp$. With $A$ and $L_\perp$ positive definite $J^{\top}J$ is invertible and
+\[
+(J^{\top}J)^{-1}=\begin{pmatrix}A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1} & -\epsilon^{-1}A^{-1}C^{\top}L_\perp^{-1}\\[2pt] -\epsilon^{-1}L_\perp^{-1}CA^{-1} & \epsilon^{-2}L_\perp^{-1}\end{pmatrix}.
+\]
+With $Dg=(D_{\mathcal{C}}g,\,D_{\ker}g)$ the quadratic form $Dg\,(J^{\top}J)^{-1}Dg^{\top}$ is
+\[
+D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+\epsilon^{-2}\bigl(D_{\ker}g-\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}\bigr)L_\perp^{-1}\bigl(D_{\ker}g-\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}\bigr)^{\top},
+\]
+which is \eqref{eq:split}. With $D_{\ker}g=0$ the two terms sum to
+\[
+D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathcal{C}}g^{\top}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},
+\]
+the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
+
+\emph{The bound.} The constant rank theorem \parencite[Thm 4.12]{lee2012} gives a neighbourhood on which the level sets of the binding function are connected, with tangent space $\ker J$, and its image is a piece of an embedded submanifold. $Dg$ vanishes on $\ker J$ there, so $g$ is constant on those level sets: it is a function of the value of the binding function, with a differential of norm $\cond_g$. Two points of $\Theta_{\tol}(y)$ have values within $\tol$ of $\varphi(y)$, so within $2\tol$ of each other. That is \eqref{eq:forwardrho}. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
 \end{proof}
 For the whole record in the units above, $A=I_{\mathcal{C}}$ and $C$, $L$ are those of \eqref{eq:blocks}. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}). The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$. Their sum does not.
 
@@ -408,7 +473,11 @@ Everything above assumes a reduction of the factorised form \eqref{eq:factor}. W
 
 \NEW{Proposition~\ref{prop:forward} is to first order and has three limits.
 \begin{itemize}
-\item \emph{The tolerance against the leak.} The bound \eqref{eq:forwardrho} needs $\Theta_{\tol}(y)$ inside one neighbourhood of constant rank. To first order two of its models differ along the fibres by $\Delta k$ with $\epsilon\,\|L_\perp^{1/2}\Delta k\|\le2\tol$. Where that reach is not small against the fibre, $\Theta_{\tol}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\tol\to0$ and $\epsilon\to0$ do not commute. For a claim in $\mathcal{A}_\rho$ the value in (ii) is at least that in (i) at every $\epsilon>0$, with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$, while at a fixed tolerance the backward error passes from one to the other without a jump. The regimes between are those of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
+\item \emph{The tolerance against the leak.} The bound \eqref{eq:forwardrho} needs $\Theta_{\tol}(y)$ inside one neighbourhood of constant rank. To first order two of its models differ along the fibres by $\Delta k$ with
+\[
+\epsilon\,\bigl\|L_\perp^{1/2}\Delta k\bigr\|\le2\tol .
+\]
+Where that reach is not small against the fibre, $\Theta_{\tol}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\tol\to0$ and $\epsilon\to0$ do not commute. For a claim in $\mathcal{A}_\rho$ the value in (ii) is at least that in (i) at every $\epsilon>0$, with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$, while at a fixed tolerance the backward error passes from one to the other without a jump. The regimes between are those of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
 \item \emph{A singular $L_\perp$.} Where $L_\perp$ is singular that reach is unbounded along its null space. Then $\cond_g$ is finite if and only if $w$ vanishes on the null space, and \eqref{eq:split} then holds with the inverse taken on the range. $L_\perp$ has two kinds of null direction $n$. Along one there is no leak: $C^{\top}n=0$, the condition is $D_{\ker}g\,n=0$, and every claim in $\mathcal{A}_\rho$ meets it. Along the other the leak imitates a change of the reduced coefficients: $C^{\top}n\neq0$, and a claim in $\mathcal{A}_\rho$ meets the condition only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}n=0$.
 \item \emph{Which model is fitted.} Proposition~\ref{prop:forward} concerns a fit of the full model. If the reduced model is fitted in its place the leak does more than raise the forward error. The part of it that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim. In the focused information criterion \eqref{eq:fic} this is the bias $\omega^{\top}(\gamma-\gamma_0)$ of the narrow model, with $k$ for their further parameters $\gamma$, for a claim in $\mathcal{A}_\rho$ equal to $\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)$. That reading is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. The criterion's asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not settled here \CHECK{an inference from the review; the 2003 paper unread}.
 \end{itemize}}
