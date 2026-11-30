@@ -23,14 +23,14 @@ Numerical analysis has words for this. A model that reproduces the data has a sm
 
 ## What the note contains
 
-The note sharpens one concept, backward error, for one new use, and builds up from the case where the concept is already settled.
+The note sharpens one concept, backward error, for one new use, and builds up from the case where the concept is already standard.
 
-- **The settled concept.** Forward error, backward error and condition number as numerical analysis has them, with two settled cases: a linear system, and a numerical scheme for a differential equation.
-- **The definition** for a model fitted through a statistic of its record, reached from the settled errors on the state of a differential equation, without noise and with it. The worked case is an oscillator solved by Euler's method.
+- **The concept in numerical analysis.** Forward error, backward error and condition number, with two standard cases: a linear system, and a numerical scheme for a differential equation.
+- **The definition** for a model fitted through a statistic of its record, reached from those errors stated on the state of a differential equation, without noise and with it.
 - **A reduction.** Which claims about the full model a record fixes: those that depend on the parameters only through the reduced coefficients. Also the claim that degeneracy gives robustness, read as a prediction, with a measure of how much a claim varies across the full models a record cannot tell apart.
 - **Several conditions.** More conditions and independent measurements enlarge what is fixed.
 - **A leak.** What a small departure from the reduction adds, and at what record length, with one statement of the bound on a claim's backward error (Proposition 4).
-- **Three worked examples** in the appendix, set against the sections of the body in one table: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.
+- **Worked examples** in the appendix. The arguments in the body are general; the particulars are here. One example of a numerical scheme: an oscillator and a logistic equation solved by Euler's method. Three for reductions, set against the sections of the body in one table: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.
 
 The results are assembled from known ones: invariance and identification in statistics and econometrics, backward error analysis, sloppy models, and others. The note names the owner beside each. A `[CHECK: …]` mark in the text flags a source not yet read at the level cited.
 

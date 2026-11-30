@@ -2597,3 +2597,83 @@ error" (with its citation of Higham and Higham, which is still cited four times 
 sentences that say which way each bound runs. "Misfit" (two other uses) is now "forward error". "Defect" for the
 leak in §3.1, which in numerical analysis means a residual, is now "error"; §5.1 already calls the leak the forward
 error of the reduction. No proposition, definition or proof changed. 20 pages. Not committed.
+
+**Figure 1 redrawn (21:38).** User: "what is 'the problem' in the diagram. That diagram might not be suitable for the
+generality of the treatment? Or now that we have fixed the terminology and recovered the original error analysis
+terms it needs to be reevaluated?"; then "sure lets try it". My assessment: the old figure hid the equation inside an
+arrow labelled "the problem", could not show a backward error confined to the model's parameters against one that is
+not, and drew a distribution and a single record as like points. Redrawn with the same two boxes: the left box is
+"inputs: an equation and its start" and holds a curve, the equations the parameters can make, with the intended
+equation θ₀ and a model θ′ on it (both placed by the curve's own formula) and the equation the record solves beside
+it; the backward error is the segment from θ₀ to that equation, labelled as the residual; Δθ runs along the curve;
+the arrows are "solve" and, dashed, "the method"; the right box has the exact solution, the record and the forward
+error. The caption describes. Rendered at 170 and 220 dpi and checked: one label collision found and moved; none
+left. The third point (a distribution against one record) is not addressed by the figure. 20 pages. Not committed.
+
+**Figure 1 in the paper's notation (21:41).** User: "is there a way to rely on the notation we use in the paper a
+little more and less on words?" The labels are now symbols: θ₀ and θ′ on the curve; the curve labelled
+ẋ = F_θ(x), θ ∈ Θ; the equation the record solves written ẋ = F_θ₀(x) + r_θ₀(t); the backward error labelled r_θ₀;
+Δθ along the curve; Ψ on the arrow to Ψ(θ₀); the record y; the forward error Δφ(θ₀). The only words left in the
+drawing are the two box titles and "the method". Because it now uses the notation of §2, the figure is moved from §1
+to §2.2, after the passage on the residual; §1's pointer to it stays. The caption is shorter and reads the symbols
+once. Rendered and checked: nothing overlaps; points on the curve placed by its formula. 20 pages. Not committed.
+
+**§2.4 written as an argument (21:45).** User, quoting the paragraph on one statistic and the tolerance: "this might do
+for a little more careful explication … we should be able to make a formal argument where its relevance unfolds
+naturally". The paragraph is now four steps with italic run-ins and three displays (⟦HAND⟧; each step is a definition
+or one line): (1) a statistic: the models that reproduce its value are a level set Θ₀(y) with tangent space ker J,
+so every Δθ in ker J is a backward error to first order; on the oscillator the frequency gives J = (0, 1) and an
+infinite condition number for the growth rate; (2) a tolerance: the record is one draw from Ψ(θ*), the tolerance
+bounds ‖φ(y) − φ(Ψ(θ*))‖ at a stated confidence, which is θ* ∈ Θ_tol(y), so equality cannot be the test and Θ_tol
+replaces Θ₀; (3) every backward error and not the smallest: the record says only that θ* is in Θ_tol(y), so
+‖g(θ̂) − g(θ*)‖ ≤ sup over the set ≤ 2κ_g tol by `eq:forwardg`; (4) the sentence on a reduction, kept, with a pointer
+to §3. The system's θ* now appears in the text; before it was only in Figures 2 and 3. Nothing else changed.
+
+**§2.4: the argument made generic (21:46).** User: "we are explicating in the context of a specific example, is it
+possible to make the argument generically?" The oscillator is taken out of the first step, which now ends with the
+general statement (a claim is the same across the backward errors exactly when Dg vanishes on ker J; otherwise its
+condition number is infinite). The three steps run with no example. The oscillator follows as one instance under
+its own run-in. What the generic argument assumes, stated to the user: the system is a member of the model's family
+(a θ* exists); J has constant rank where tangent spaces are used; the last inequality is first order. Not committed.
+
+**Arguments generic, details in the examples (21:48).** User: "ya lets make all the arguments generically and keep
+specific details in the examples". Plan fixed before editing: §2 loses the oscillator and the logistic case, which
+go, verbatim where possible, into a new appendix example for the settled case; §2 keeps the general statements with
+pointers; Figure 4, which shows Example A, moves beside Example A. Sections 3 and 4 are already generic. Proofs and
+statements are not touched.
+
+**Done (21:48).** §2 is general throughout. Moved into a new appendix example, "Example S, the settled case: Euler's
+scheme on two equations" (A.1): the oscillator paragraph and its display, verbatim; the oscillator's residual; the
+two sides of the bound (0.0499 and 0.0518); the frequency as a statistic; the logistic equation and its 62%. In
+their place §2 has three pointers and two general sentences: in §2.2 that in the settled case the record is the
+output of a numerical scheme for an intended model, and that both kinds of residual occur for Euler's scheme; in
+§2.3 what Δφ(θ₀) and Δθ are for the record of a scheme. Figure 4 (Example A's leak) now sits beside Example A in the
+appendix; §5 still refers to it. The two check rows for the oscillator point at the new example. The one remaining
+mention of the oscillator in the body is that pointer in §2.2. Left as they are: the tags (A), (B), (C) in §3.5,
+which point at examples; the two-line counterexample inside the proof of Proposition 2; the sentence in Limits on
+one simulated estimator. Every proposition, definition, conjecture and proof byte-identical; 12 marks for unread
+sources. 20 pages; 10,321 words in the source. README: the bullets on the definition and the examples reworded.
+Not committed.
+
+**A pass for narration about the paper itself (21:51).** User: "do a meta narration pass please". Standard used, from
+the user's earlier word: text that speaks about the design of the narrative and not the narrative. Scanned every
+sentence of the body and appendix for about fifty markers (this section, here, below, above, now, we, I, the reader,
+in what follows, to summarise, important, and so on) and read each hit.
+*Removed (one):* "in the notation of this section" in the caption of Figure 1.
+*Read and kept, as content, pointers, credits or scope:* "Figure 1 is the picture"; "These are the settled errors of
+§2.2"; "This is the statement of §2.2 that…"; "None of this is new" (twice); "What it adds is a computation";
+"Everything above assumes…"; "All of this is assembled from known pieces"; "set aside here"; the pointers to the
+appendix. *Borderline, kept and named to the user:* "Whether any theory of this kind has tested its robustness claim
+this way I have not checked" (the author on what was checked); "See below" twice in the examples table with its
+caption's "follow the table" (layout); the path to the archive in the Opening. No ceremonial or normative wording
+found. 20 pages. Not committed.
+
+**"Settled" replaced (21:56).** User, on the narration pass: "what about 'The settled picture'"; then "please" to
+replacing the word throughout. I had missed it: the word labels numerical analysis's own concept by the role it
+plays in the argument, which is the explication frame surviving in one word. The caption of Figure 1 now opens with
+what the figure shows ("Forward and backward error for a differential equation"). Fourteen replacements in the
+paper: §1 is "The concept in numerical analysis"; §2.2 is "The errors on the state"; "the settled bound / question /
+form / sense" are "the standard …"; "the settled backward error of §1" is "the backward error of §1"; Example S is
+"a numerical scheme"; and one ordinary use ("not settled here") is "not decided here". Left: the label
+`eq:settled` and the file name `check_settled_case_oscillator.py`, neither of which prints. README: four uses
+replaced likewise. No proposition, definition or proof changed. 20 pages. Not committed.

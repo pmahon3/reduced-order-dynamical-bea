@@ -52,30 +52,10 @@ Stated about the full parameter the theorem proves too much. The parameter is a 
 
 \NEW{A theory that calls the degeneracy a virtue is making a claim about the directions a reduction forgets: that what the system does is the same along them (\S\ref{sub:ex7}). Which of those directions are facts about the system and which only relabel what is hidden, and what the record fixes about the response to an intervention, are separate questions, set aside here (\path{archive/}).}
 
-\section{The concept and its settled cases}\label{sec:concept}
+\section{The concept in numerical analysis}\label{sec:concept}
 \NEW{A problem takes an input to a solution. A method returns an approximate solution in its place. The \emph{forward error} is the difference between the two solutions. A \emph{backward error} is a change of the input after which the approximate solution is the exact one: the method has solved a nearby problem \parencite[\S2]{corless2016}. Figure~\ref{fig:classical} is the picture. The concept has four features. A backward error may not exist. There can be many, and the backward error is then the smallest \parencite{higham2020}. It can be put on one part of the input or on another, each measured against an allowance of its own \parencite{higham1992}. And to first order the forward error is at most the backward error times a condition number, the sensitivity of the solution to the input.
 
-Two cases are settled. For a linear system the backward error of an approximate solution is the smallest size of a pair of changes, one to the matrix and one to the right-hand side, after which that solution is exact. It equals the residual divided by a weighted size of the data \parencite[(1.1)--(1.2)]{higham1992}. For a differential equation $\dot x=F(x)$ solved by a numerical scheme the computed trajectory is the exact solution of a perturbed equation $\dot x=F(x)+r(t)$, where $r$ is the residual left when the computed trajectory is put into the equation \parencite{corless2025}. The backward error is then a change of the equation. It can be put on the starting condition instead, with the equation left alone, which is shadowing.}
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth, font=\small]
-  \draw[rounded corners, gray!60] (-1.8,-2.0) rectangle (3.2,1.7);
-  \node[gray, anchor=north west] at (-1.8,1.7) {inputs};
-  \draw[rounded corners, gray!60] (6.0,-2.0) rectangle (11.0,1.7);
-  \node[gray, anchor=north west] at (6.0,1.7) {solutions};
-  \node[circle,fill,inner sep=1.6pt,label=above left:{the input}] (xi) at (2.0,0.5) {};
-  \node[circle,fill,inner sep=1.6pt,label=below left:{a nearby input}] (xh) at (2.0,-1.0) {};
-  \node[circle,fill,inner sep=1.6pt,label=above right:{its exact solution}] (yi) at (7.2,0.5) {};
-  \node[circle,fill,inner sep=1.6pt,label=below right:{the approximate solution}] (yh) at (7.2,-1.0) {};
-  \draw[->] (xi) -- node[above, pos=0.45]{the problem} (yi);
-  \draw[->] (xh) -- node[below, pos=0.45]{the problem} (yh);
-  \draw[->, dashed] (xi) -- node[above, sloped, pos=0.5]{the method} (yh);
-  \draw[thick, blue!60!black] (xi) -- node[left, xshift=-3pt]{backward error} (xh);
-  \draw[thick, red!70!black] (yi) -- node[right, xshift=3pt]{forward error} (yh);
-\end{tikzpicture}
-\caption{\NEW{The settled picture, after \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}). The method takes the input to an approximate solution (dashed). The forward error is its difference from the exact solution. A backward error is a change of input after which the approximate solution is exact.}}
-\label{fig:classical}
-\end{figure}
+Two cases are standard. For a linear system the backward error of an approximate solution is the smallest size of a pair of changes, one to the matrix and one to the right-hand side, after which that solution is exact. It equals the residual divided by a weighted size of the data \parencite[(1.1)--(1.2)]{higham1992}. For a differential equation $\dot x=F(x)$ solved by a numerical scheme the computed trajectory is the exact solution of a perturbed equation $\dot x=F(x)+r(t)$, where $r$ is the residual left when the computed trajectory is put into the equation \parencite{corless2025}. The backward error is then a change of the equation. It can be put on the starting condition instead, with the equation left alone, which is shadowing.}
 
 \section{The definition}\label{sec:definition}
 \subsection{Objects}
@@ -83,18 +63,12 @@ The \emph{record} is the time series the model is observed through. \NEW{An erro
 
 \NEW{The inputs of the model are written $\theta\in\Theta$ and called its parameters. They are everything the model is given, the state it starts in included. A record $y\in Y$ is a time series. The model is a map $\Psi:\Theta\to\mathcal{P}(Y)$. It takes the parameters to the \emph{regularity} of the record they generate: its probability distribution.} A \emph{statistic} is a measurable $\varphi:Y\to\mathbb{R}^k$. A model is \emph{selected} by the value $\varphi(y)$ of a single record $y$. Write $\pi:\Theta\to\Pi$ for the coordinates that say which full model one has; the rest tune it. The composite $\varphi\circ\Psi$ is the \emph{binding function} of econometric usage \parencite{koopmans1950,rothenberg1971} and is the object throughout.
 
-\subsection{The settled errors, on the state}\label{sub:base}
-Take for the record the output of a numerical scheme. The oscillator $\dot x=A_\theta x$ with $A_\theta=\bigl(\begin{smallmatrix}\theta_1&-\theta_2\\ \theta_2&\theta_1\end{smallmatrix}\bigr)$ has a growth rate $\theta_1$ and a frequency $\theta_2$. The intended model is $\theta_0=(0,1)$. Euler's scheme with step $\tau$ sends $x$ to $(I+\tau A_{\theta_0})x$, and
-\[
-I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}},\qquad \hat\theta=\Bigl(\frac{\ln(1+\tau^{2})}{2\tau},\ \frac{\arctan\tau}{\tau}\Bigr).
-\]
-So the computed record is the exact record of the model $\hat\theta$ at the times of the steps. The intended model does not reproduce it: the difference of the two trajectories is the scheme's forward error. And $\hat\theta-\theta_0$ is the scheme's backward error in the settled sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it.
-
-The settled case states its errors on the state. Let the model be a differential equation $\dot x=F_\theta(x)$ from a given start, with $F_\theta$ Lipschitz, and let $\hat x(t)$ be a differentiable curve through the record. Its \emph{residual} in the model $\theta$ is
+\subsection{The errors on the state}\label{sub:base}
+Numerical analysis states these errors on the state. Let the model be a differential equation $\dot x=F_\theta(x)$ from a given start, with $F_\theta$ Lipschitz, and let $\hat x(t)$ be a differentiable curve through the record. In numerical analysis the record is the output of a numerical scheme for an intended model $\theta_0$. Its \emph{residual} in the model $\theta$ is
 \[
 r_\theta(t)=\dot{\hat x}(t)-F_\theta\bigl(\hat x(t)\bigr),
 \]
-and $\hat x$ solves $\dot x=F_\theta(x)+r_\theta(t)$ exactly. That is the settled backward error of \S\ref{sec:concept}: a change of the equation. For another model $\theta'$,
+and $\hat x$ solves $\dot x=F_\theta(x)+r_\theta(t)$ exactly. That is the backward error of \S\ref{sec:concept}: a change of the equation. For another model $\theta'$,
 \begin{equation}
 r_{\theta'}(t)=r_\theta(t)-\bigl(F_{\theta'}(\hat x(t))-F_\theta(\hat x(t))\bigr).
 \label{eq:residualshift}
@@ -104,11 +78,34 @@ Solutions are unique, so $\theta'$ reproduces the curve exactly if and only if $
 r_\theta(t)=F_{\theta'}\bigl(\hat x(t)\bigr)-F_\theta\bigl(\hat x(t)\bigr)\quad\text{for all }t,
 \label{eq:structured}
 \end{equation}
-which to first order is $\partial_\theta F_\theta(\hat x(t))\,\Delta\theta$. A residual of this form is \emph{structured}. So a backward error $\Delta\theta$ is the settled one confined to the changes of the equation that the parameters can make. It is a structured backward error \parencite[(2.1)]{higham1992}. A residual that is not structured is matched by no $\Delta\theta$, and the structured backward error is then infinite. On the oscillator $\hat x(t)=e^{tA_{\hat\theta}}x(0)$ and
-\[
-r_{\theta_0}(t)=(A_{\hat\theta}-A_{\theta_0})\,\hat x(t),
-\]
-which has the form \eqref{eq:structured}. Euler's scheme on $\dot x=\theta x(1-x)$ follows, to first order in $\tau$, the equation $\dot x=\theta x(1-x)-\tfrac{\tau}{2}\theta^{2}x(1-x)(1-2x)$. No change of $\theta$ makes the added term, and the best model in the family leaves $62\%$ of the forward error (Table~\ref{tab:checks}).
+which to first order is $\partial_\theta F_\theta(\hat x(t))\,\Delta\theta$. A residual of this form is \emph{structured}. So a backward error $\Delta\theta$ is that backward error confined to the changes of the equation that the parameters can make. It is a structured backward error \parencite[(2.1)]{higham1992}. A residual that is not structured is matched by no $\Delta\theta$, and the structured backward error is then infinite. Both cases occur for Euler's scheme: on a linear oscillator its residual is structured, and on the logistic equation it is not (Appendix~\ref{app:exS}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \draw[rounded corners, gray!60] (-3.0,-2.3) rectangle (3.6,2.1);
+  \node[gray, anchor=north west] at (-3.0,2.1) {inputs};
+  \draw[rounded corners, gray!60] (6.4,-2.3) rectangle (11.4,2.1);
+  \node[gray, anchor=north west] at (6.4,2.1) {solutions};
+  % the family: one curve, and points placed on it by the same formula
+  \draw[gray!75, thick] plot[domain=-2.6:3.1, samples=60] (\x,{0.45*\x-0.3+0.25*sin(deg(\x))});
+  \node[gray!75!black, font=\scriptsize, anchor=west] at (-2.85,-0.25) {$\dot x=F_\theta(x),\ \theta\in\Theta$};
+  \draw[blue!60!black, very thick] plot[domain=0.3:1.5, samples=30] (\x,{0.45*\x-0.3+0.25*sin(deg(\x))});
+  \node[circle,fill,inner sep=1.6pt,label={above left:{$\theta_0$}}] (a) at (1.5,{0.45*1.5-0.3+0.25*sin(deg(1.5))}) {};
+  \node[circle,fill,inner sep=1.6pt,label={left:{$\theta'$}}] (c) at (0.3,{0.45*0.3-0.3+0.25*sin(deg(0.3))}) {};
+  \node[circle,fill,inner sep=1.6pt,label={below:{$\dot x=F_{\theta_0}(x)+r_{\theta_0}(t)$}}] (b) at (1.35,-1.05) {};
+  \node[blue!60!black, anchor=south east] at (0.9,0.3) {$\Delta\theta$};
+  \draw[thick, blue!60!black] (a) -- node[right, xshift=2pt]{$r_{\theta_0}$} (b);
+  \draw[gray, densely dotted] (c) -- (b);
+  \node[circle,fill,inner sep=1.6pt,label=above right:{$\Psi(\theta_0)$}] (yi) at (7.6,{0.45*1.5-0.3+0.25*sin(deg(1.5))}) {};
+  \node[circle,fill,inner sep=1.6pt,label=below right:{$y$}] (yh) at (7.6,-1.05) {};
+  \draw[->] (a) -- node[above, pos=0.55]{$\Psi$} (yi);
+  \draw[->] (b) -- (yh);
+  \draw[->, dashed] (a) -- node[above, sloped, pos=0.62]{the method} (yh);
+  \draw[thick, red!70!black] (yi) -- node[right, xshift=3pt]{$\Delta\varphi(\theta_0)$} (yh);
+\end{tikzpicture}
+\caption{Forward and backward error for a differential equation, after \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}). An input is an equation with its start, and the curve is the model's family. The method (dashed) takes $\theta_0$ to the record $y$. $\Delta\varphi(\theta_0)$ is the forward error. The residual $r_{\theta_0}$ is the backward error: the record solves $\dot x=F_{\theta_0}(x)+r_{\theta_0}(t)$ exactly. $\Delta\theta$ moves along the curve, and is a backward error when that equation lies on it.}
+\label{fig:classical}
+\end{figure}
 
 With noise the model is $dX=F_\theta(X)\,dt+\sigma\,dW$, with $\sigma$ known and invertible, and its solution is a distribution of trajectories. A computed trajectory driven by the same noise can be subtracted from the exact one, path by path. A record of a system cannot: its noise is not known, and what is left to compare is two distributions. The residual of a recorded path in the model $\theta$ is now a process,
 \[
@@ -138,7 +135,7 @@ where $J_\pi$ is the Jacobian of the binding function in those coordinates with 
 \[
 \sigma_{\min}(J_\pi)\,\|\Delta\pi\|\ \le\ \|(I-P)(J_1\Delta\pi+J_2\Delta t)\|\ \le\ \|\Delta\varphi(\theta')-\Delta\varphi(\theta)\|\ \le\ \|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\| .
 \]
-Each term on the right is at most $\tol$ when both models fit.} Backward error analysis reads \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes \parencite{fillion2014,fillion2018} \CHECK{bodies unread}: the data are the exact output of some nearby model and the conditioning says how far ``nearby'' extends (Figure~\ref{fig:classical}). \NEW{The model's input is the parameters and its solution is the regularity of the record. So the forward error $\Delta\varphi$ and the tolerance are measured among regularities of records, through $\varphi$, and the backward error $\Delta\theta$ among parameters. The settled bound runs from the backward error to the forward error, with the condition number of the problem (\S\ref{sec:concept}). The bound \eqref{eq:forward} runs the other way, from the forward error to the backward error. So $\cond$ is the condition number of the inverse map, from the statistic to the parameters: the \emph{condition number of the fit}.}
+Each term on the right is at most $\tol$ when both models fit.} Backward error analysis reads \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes \parencite{fillion2014,fillion2018} \CHECK{bodies unread}: the data are the exact output of some nearby model and the conditioning says how far ``nearby'' extends (Figure~\ref{fig:classical}). \NEW{The model's input is the parameters and its solution is the regularity of the record. So the forward error $\Delta\varphi$ and the tolerance are measured among regularities of records, through $\varphi$, and the backward error $\Delta\theta$ among parameters. The standard bound runs from the backward error to the forward error, with the condition number of the problem (\S\ref{sec:concept}). The bound \eqref{eq:forward} runs the other way, from the forward error to the backward error. So $\cond$ is the condition number of the inverse map, from the statistic to the parameters: the \emph{condition number of the fit}.}
 
 \NEW{The same bound holds with the coordinates $\pi$ replaced by a claim. For a differentiable functional $g$ of the parameters with values in $\mathbb{R}^{q}$ and $\theta,\theta'\in\Theta_{\tol}(y)$, to first order
 \begin{equation}
@@ -148,17 +145,35 @@ Each term on the right is at most $\tol$ when both models fit.} Backward error a
 \end{equation}
 with $J$ the Jacobian of the binding function. At a point, $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$. That is a condition at one point. For the bound to hold near $\theta$ it must hold on a neighbourhood with $J$ of constant rank there: the binding function $\theta_1$ and the claim $g=\theta_2^{2}$ pass at $0$ and fail beside it. So there are three links. The data fix the observables to within $\tol$. That fixes the parameters to within $\Theta_{\tol}(y)$, which is long wherever $J$ is small. A claim is then fixed to within $2\cond_g\,\tol$, or not at all. Proposition~\ref{prop:forward} gives $\cond_g$ through a reduction.}
 
-These are the settled errors of \S\ref{sub:base}. With the whole record for the statistic, $\Delta\varphi(\theta)$ is the trajectory of the model less the record, at the times of the record. On the oscillator $\Delta\varphi(\hat\theta)=0$, $\Delta\varphi(\theta_0)$ is the scheme's forward error and $\Delta\theta=\hat\theta-\theta_0$ its backward error. For a model with noise and the whole record in units of its sampling variability over a unit length, $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ by \eqref{eq:pathdistance}: the mean square of the structured residual in units of the noise.
+These are the errors of \S\ref{sub:base}. With the whole record for the statistic, $\Delta\varphi(\theta)$ is the trajectory of the model less the record, at the times of the record. For the record of a scheme, $\Delta\varphi(\theta_0)$ is the scheme's forward error, and $\Delta\theta=\theta'-\theta_0$ is its backward error when $\theta'$ reproduces the record. For a model with noise and the whole record in units of its sampling variability over a unit length, $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ by \eqref{eq:pathdistance}: the mean square of the structured residual in units of the noise.
 
-The argument for \eqref{eq:forward} gives the bound in the settled form as well. For a model $\theta$ that need not fit and a model $\theta'$ that does, to first order
+The argument for \eqref{eq:forward} gives the bound in the standard form as well. For a model $\theta$ that need not fit and a model $\theta'$ that does, to first order
 \begin{equation}
 \|\Delta\pi\|\ \le\ \cond\,\bigl(\|\Delta\varphi(\theta)\|+\tol\bigr),
 \label{eq:settled}
 \end{equation}
-which is \eqref{eq:forward} when $\theta$ fits too. At zero tolerance it says that the backward error is at most the forward error times the condition number of the fit. On the oscillator over twenty steps the two sides are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}).
+which is \eqref{eq:forward} when $\theta$ fits too. At zero tolerance it says that the backward error is at most the forward error times the condition number of the fit. Appendix~\ref{app:exS} gives the two sides in one case.
 
 \subsection{A statistic and a tolerance}\label{sub:stat}
-Now take one statistic in place of the whole record: the frequency of the oscillation. It does not depend on $\theta_1$. So every growth rate fits, and a claim about the growth rate has an infinite condition number. A statistic, before any reduction, already leaves a set of models that fit. And a record of a noisy system is one draw from its regularity, so a statistic of it is known only to within its sampling variability. That is the tolerance. So a tolerance takes the place of exact equality, and what matters is not the smallest backward error but every one the record allows, since a claim can differ among them. A reduction is the case where every statistic in use depends on the parameters through the same few coefficients.
+\emph{A statistic.} Take one statistic in place of the whole record. The models that reproduce its value form a level set of the binding function,
+\[
+\Theta_0(y)=\bigl\{\theta:\ \varphi(\Psi(\theta))=\varphi(y)\bigr\},
+\]
+whose tangent space, where $J$ has constant rank, is $\ker J$. So a backward error is no longer one change. To first order every $\Delta\theta\in\ker J$ is one. A claim $g$ is the same across them exactly when $Dg$ vanishes on $\ker J$. Otherwise its condition number in \eqref{eq:forwardg} is infinite.
+
+\emph{A tolerance.} A record of a system with noise is one draw from its regularity $\Psi(\theta^{*})$. Its statistic differs from the system's own value by the sampling variability. The tolerance is a bound on that difference at a stated level of confidence:
+\[
+\bigl\|\varphi(y)-\varphi(\Psi(\theta^{*}))\bigr\|\le\tol,\qquad\text{that is,}\qquad\theta^{*}\in\Theta_{\tol}(y).
+\]
+The system itself does not reproduce the statistic exactly, so equality cannot be the test of a fit, and $\Theta_{\tol}(y)$ of \eqref{eq:beta} takes the place of $\Theta_0(y)$. This is the statement of \S\ref{sub:base} that a model fits when its residual is its own noise.
+
+\emph{Every backward error, not the smallest.} The standard question is whether some nearby input is solved exactly, and the smallest backward error answers it. Here the question is about the system, and all the record says of it is that $\theta^{*}\in\Theta_{\tol}(y)$. So for a model $\hat\theta$ that fits and a claim $g$,
+\[
+\bigl\|g(\hat\theta)-g(\theta^{*})\bigr\|\ \le\ \sup\bigl\{\|g(\theta)-g(\theta')\|:\ \theta,\theta'\in\Theta_{\tol}(y)\bigr\}\ \le\ 2\cond_g\,\tol,
+\]
+the second step being \eqref{eq:forwardg}. What matters is the whole set, since a claim can differ across it.
+
+A reduction is the case where every statistic in use depends on the parameters through the same few coefficients (\S\ref{sec:face}).
 
 \section{A reduction}\label{sec:face}
 \subsection{The reduction as a factorisation}
@@ -435,12 +450,6 @@ The regimes in $\epsilon\sqrt{T}$ have the form of weak, semi-strong and strong 
 This is the rate at which the identified algebra of \S\ref{sub:ex3} grows with the record. Where the information comes from matters more than the constant.
 Which statistics resolve the fibre in a long record depends on where $L_\perp$ accumulates, a property of the reduction (Figure~\ref{fig:leak}). \NEW{The equation of the slow variable corrected to first order in the leak is a conjecture (Conjecture~\ref{conj:leaky}, \S\ref{app:exA}).} Using this needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them \parencite{hashemi2024}; in the cases I know they are not reported. All three are the data metric scaled by $T$.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=0.78\textwidth]{fig_leak.pdf}
-\caption{Example A's leak, from \eqref{eq:small} with $\varepsilon_0=a=b=1$. (a) The slow drift $\dot x_0$ and the corrected drift $\dot x_0(1+2abx^{2}/\gamma)$ of \eqref{eq:correction} for two values of $\gamma$; the three fixed points (dots) do not move. (b) The stationary density $\pi(x)$ of the effective equation \eqref{eq:leakynoise} with process noise $\sigma=0.45$ at $\gamma=10$, the density $\propto(\partial_\gamma f)^{2}\pi/D$ of the $\gamma\gamma$ entry of the drift's leak block from \S\ref{sub:ex5} (dashed), and the density $\propto r^{2}\pi/D$ of its efficient part in \eqref{eq:efficient}, where $r$ is $\partial_\gamma f$ minus its regression on $\partial_{\varepsilon_0}f$ and $\partial_{ab}f$ with weight $\pi/D$. Each is normalised to unit area.}
-\label{fig:leak}
-\end{figure}
-
 \NEW{In \eqref{eq:forwardg} take for the observable the whole record, not a reduced one, in units of its sampling variability over a unit length, so that $J^{\top}J=I_1=I_T/T$ and $\tol=T^{-1/2}$. For a scalar $g$, $\cond_g^{2}=Dg\,I_1^{-1}Dg^{\top}$ and the right side of \eqref{eq:leakrate} is $(\cond_g\,\tol)^{2}$ to leading order in $\epsilon$. One expression bounds a variance from below, the other a diameter from above. With and without a leak, for the whole record or for reduced observables, the cases of $\cond_g$ make one statement.
 \begin{proposition}[backward error of a claim through a reduction]\label{prop:forward}
 Let $g$ be a scalar claim, differentiable near $\theta$, and $J$ the Jacobian of the binding function of the observables in use. In coordinates $(c,k)$ near $\theta$, with $c=\rho(\theta)$ the reduced coefficients and $k$ along the fibres, write
@@ -512,7 +521,7 @@ Everything above assumes a reduction of the factorised form \eqref{eq:factor}. W
 \]
 Where that reach is not small against the fibre, $\Theta_{\tol}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\tol\to0$ and $\epsilon\to0$ do not commute. For a claim in $\mathcal{A}_\rho$ the value in (ii) is at least that in (i) at every $\epsilon>0$, with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$, while at a fixed tolerance the backward error passes from one to the other without a jump. The regimes between are those of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
 \item \emph{A singular $L_\perp$.} Where $L_\perp$ is singular that reach is unbounded along its null space. Then $\cond_g$ is finite if and only if $w$ vanishes on the null space, and \eqref{eq:split} then holds with the inverse taken on the range. $L_\perp$ has two kinds of null direction $n$. Along one there is no leak: $C^{\top}n=0$, the condition is $D_{\ker}g\,n=0$, and every claim in $\mathcal{A}_\rho$ meets it. Along the other the leak imitates a change of the reduced coefficients: $C^{\top}n\neq0$, and a claim in $\mathcal{A}_\rho$ meets the condition only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}n=0$.
-\item \emph{Which model is fitted.} Proposition~\ref{prop:forward} concerns a fit of the full model. If the reduced model is fitted in its place the leak does more than raise the forward error. The part of it that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim. In the focused information criterion \eqref{eq:fic} this is the bias $\omega^{\top}(\gamma-\gamma_0)$ of the narrow model, with $k$ for their further parameters $\gamma$, for a claim in $\mathcal{A}_\rho$ equal to $\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)$. That reading is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. The criterion's asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not settled here \CHECK{an inference from the review; the 2003 paper unread}.
+\item \emph{Which model is fitted.} Proposition~\ref{prop:forward} concerns a fit of the full model. If the reduced model is fitted in its place the leak does more than raise the forward error. The part of it that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim. In the focused information criterion \eqref{eq:fic} this is the bias $\omega^{\top}(\gamma-\gamma_0)$ of the narrow model, with $k$ for their further parameters $\gamma$, for a claim in $\mathcal{A}_\rho$ equal to $\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)$. That reading is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. The criterion's asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not decided here \CHECK{an inference from the review; the 2003 paper unread}.
 \end{itemize}}
 
 The approximate grade rests on an expansion of the score in $\epsilon$ that is assumed and not derived, and its one worked rate on a conjectured generator. The bound \eqref{eq:leakrate} holds when $\epsilon\sqrt{T}$ is large. One estimator on one simulated system attains it at one sampling interval and is biased at a shorter one, still two dozen fast times long (\path{notes/estimator_plan.md}). Nothing here bears on the reduced claims themselves.
@@ -522,6 +531,21 @@ Statistics of a reduced model identify the functionals of the full model that fa
 
 \appendix
 \section{Examples}\label{app:examples}
+
+\subsection{Example S, a numerical scheme: Euler's scheme on two equations}\label{app:exS}
+Take for the record the output of a numerical scheme. The oscillator $\dot x=A_\theta x$ with $A_\theta=\bigl(\begin{smallmatrix}\theta_1&-\theta_2\\ \theta_2&\theta_1\end{smallmatrix}\bigr)$ has a growth rate $\theta_1$ and a frequency $\theta_2$. The intended model is $\theta_0=(0,1)$. Euler's scheme with step $\tau$ sends $x$ to $(I+\tau A_{\theta_0})x$, and
+\[
+I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}},\qquad \hat\theta=\Bigl(\frac{\ln(1+\tau^{2})}{2\tau},\ \frac{\arctan\tau}{\tau}\Bigr).
+\]
+So the computed record is the exact record of the model $\hat\theta$ at the times of the steps. The intended model does not reproduce it: the difference of the two trajectories is the scheme's forward error. And $\hat\theta-\theta_0$ is the scheme's backward error in the standard sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it.
+
+In the notation of \S\ref{sub:bea}, $\Delta\varphi(\hat\theta)=0$, $\Delta\varphi(\theta_0)$ is the scheme's forward error and $\Delta\theta=\hat\theta-\theta_0$ its backward error. The curve $\hat x(t)=e^{tA_{\hat\theta}}x(0)$ passes through the record, and its residual in the intended model is
+\[
+r_{\theta_0}(t)=(A_{\hat\theta}-A_{\theta_0})\,\hat x(t),
+\]
+which is structured \eqref{eq:structured}. Over twenty steps the two sides of \eqref{eq:settled} are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}). With the frequency of the oscillation for the statistic, the binding function is $\theta_2$, so $J=(0,\ 1)$ and $\ker J$ is the direction of the growth rate. Every growth rate fits, and the claim $g=\theta_1$ has $Dg\neq0$ on $\ker J$: its condition number is infinite (\S\ref{sub:stat}).
+
+Euler's scheme on $\dot x=\theta x(1-x)$ follows, to first order in $\tau$, the equation $\dot x=\theta x(1-x)-\tfrac{\tau}{2}\theta^{2}x(1-x)(1-2x)$. No change of $\theta$ makes the added term. The residual is not structured, and the best model in the family leaves $62\%$ of the forward error (Table~\ref{tab:checks}).
 
 \subsection{Example A, a slow--fast pitchfork}\label{app:exA}
 The reduction eliminates a fast variable from a singularly perturbed system
@@ -646,6 +670,12 @@ Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma
 \item near one fixed point the information arrives through the relaxation rate $2\varepsilon_0(1+2\varepsilon_0/\gamma)$ and is confounded with $\varepsilon_0$. $\gamma$ separates only on excursions over which the speed factor varies and transitions between basins are the largest of these.
 \end{itemize}
 
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{fig_leak.pdf}
+\caption{Example A's leak, from \eqref{eq:small} with $\varepsilon_0=a=b=1$. (a) The slow drift $\dot x_0$ and the corrected drift $\dot x_0(1+2abx^{2}/\gamma)$ of \eqref{eq:correction} for two values of $\gamma$; the three fixed points (dots) do not move. (b) The stationary density $\pi(x)$ of the effective equation \eqref{eq:leakynoise} with process noise $\sigma=0.45$ at $\gamma=10$, the density $\propto(\partial_\gamma f)^{2}\pi/D$ of the $\gamma\gamma$ entry of the drift's leak block from \S\ref{sub:ex5} (dashed), and the density $\propto r^{2}\pi/D$ of its efficient part in \eqref{eq:efficient}, where $r$ is $\partial_\gamma f$ minus its regression on $\partial_{\varepsilon_0}f$ and $\partial_{ab}f$ with weight $\pi/D$. Each is normalised to unit area.}
+\label{fig:leak}
+\end{figure}
+
 \subsection{Checks}\label{app:checks}
 \NEW{The Lean 4 statements (with Mathlib) are in a separate repository. The scripts are in \path{notes/}.}
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -661,7 +691,7 @@ Proposition~\ref{prop:rank} & Lean: \path{IdentifiedAlgebra.identifiedOn_iff_fac
 \addlinespace
 Proposition~\ref{prop:forward} & \path{notes/check_forward_error_through_reduction.py} & \eqref{eq:split} and its match with the focused information criterion on random blocks; the singular case on random blocks with both kinds of null direction; the first and third limits in a two-parameter case \\
 \addlinespace
-The settled backward error on the state (\S\ref{sub:base}) & \path{notes/check_backward_error_on_state.py} & oscillator: the residual of the curve in $\theta_0$ equals $(A_{\hat\theta}-A_{\theta_0})\hat x$ at 21 times, to $4\times10^{-11}$. Euler's scheme on $\dot x=\theta x(1-x)$, $\theta=1$, start $0.1$, step $0.1$, 100 steps: root-mean-square forward error $5.4\times10^{-3}$ for $\theta$, $3.3\times10^{-3}$ for the best $\theta'=0.987$ in the family, $2.0\times10^{-4}$ for the equation with the added term \\
+S, the residual on the state (\S\ref{app:exS}) & \path{notes/check_backward_error_on_state.py} & oscillator: the residual of the curve in $\theta_0$ equals $(A_{\hat\theta}-A_{\theta_0})\hat x$ at 21 times, to $4\times10^{-11}$. Euler's scheme on $\dot x=\theta x(1-x)$, $\theta=1$, start $0.1$, step $0.1$, 100 steps: root-mean-square forward error $5.4\times10^{-3}$ for $\theta$, $3.3\times10^{-3}$ for the best $\theta'=0.987$ in the family, $2.0\times10^{-4}$ for the equation with the added term \\
 \addlinespace
 The residual with noise (\S\ref{sub:base}) & \path{notes/check_residual_with_noise.py} & $dX=-\theta X\,dt+\sigma\,dW$, 400 paths of length 50: the shift of the residual holds on every path to rounding; the system's residual in its own model has the spread of its noise ($0.52$ against $0.5$); the mean log likelihood ratio between two models is $1.18\pm0.09$ against $1.125$ from \eqref{eq:pathdistance} \\
 \addlinespace
@@ -681,7 +711,7 @@ C, the four combinations & Lean: \path{ReductionExamples.exampleC_scaling_invari
 \addlinespace
 The factor $T$ in \eqref{eq:blocks} & \path{notes/check_parameter_against_state.py} & one stable linear system with a hidden driver, exact likelihood: the information about a rate constant doubles when the record doubles, and about the hidden starting state it is flat \\
 \addlinespace
-The settled case (\S\ref{sub:base}) & \path{notes/check_settled_case_oscillator.py} & Euler's scheme on the linear oscillator, step $0.1$, 20 to 80 steps: the record reproduced at $\hat\theta$ to rounding; the forward error of the intended model $0.28$ over 20 steps and growing with the record; the two sides of \eqref{eq:settled} $0.0499$ and $0.0518$; the frequency's derivative in the growth rate zero \\
+S, the oscillator (\S\ref{app:exS}) & \path{notes/check_settled_case_oscillator.py} & Euler's scheme on the linear oscillator, step $0.1$, 20 to 80 steps: the record reproduced at $\hat\theta$ to rounding; the forward error of the intended model $0.28$ over 20 steps and growing with the record; the two sides of \eqref{eq:settled} $0.0499$ and $0.0518$; the frequency's derivative in the growth rate zero \\
 \bottomrule
 \end{tabular}
 \caption{Machine and numerical checks, and how far each reaches.}
