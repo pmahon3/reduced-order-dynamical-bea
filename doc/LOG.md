@@ -3409,3 +3409,29 @@ the whole-record setting is not shown to hold in Examples A or C (they record pa
   Conjecture 1).
 Verified by an independent agent (`notes/REPAIRS_VERIFY_2_2026-12-01.md`): edit 1 accepted, edits 2 and 3 with the
 fixes above, applied. Builds, 22 pages. Uncommitted.
+
+## 2026-12-01 (), appendix examples checked against the repaired hypotheses
+
+reviewed: false. Uncommitted. User: "proceed with 1" (the appendix examples).
+
+**Check** (`notes/APPENDIX_HYPOTHESES_CHECK_2026-12-01.md`): 56 uses of body results across Examples S, A, B, C and the
+two tables. 34 meet their hypotheses, 14 meet them with an exception the text should name, 7 uncheckable here
+(Conjecture 1; Monte Carlo and Lean not rerun), 1 fails. Every rerun appendix number reproduces.
+**Verification** (`notes/APPENDIX_VERIFY_2026-12-01.md`, independent): 12 repairs accepted, 2 with fixes, none rejected.
+All 14, with the fixes, applied; the body is byte-identical; builds, 22 pages.
+
+**False as worded:** Example C, "with μ known the four spectral combinations give μ′ and σ_z as well". The α–δ trade
+moves μ′ and σ_z: (α,δ,μ,μ′,σ_x,σ_z) = (1,2,1,0.5,1,1) and (1.2,1.8,1,0.66,1,√1.76) have the same x-autocovariance (to
+3e-16) and the same push response. μ is identified; μ′ and σ_z are not. Reproduced independently.
+
+**Exceptions now named:** C: the common-root set of (eq:sxx) (μ = 0 among it), where the record has one pole and
+Proposition 2 does not apply; stability α+δ > 0, αδ−μμ′ > 0, σ_x > 0, σ_z > 0 (the verifier found an extra rank drop at
+δ = 0, σ_z = 0, which σ_z > 0 excludes); the frequency cutoff behind the rank-4 information. A: the exact rescaling
+(a,b,z) ↦ (λa, b/λ, λz) makes L_⊥ singular everywhere; domain ab > 0, γ > 0; γ, a and b unidentified at ε = 0, a and b
+at any ε in a stationary record. B: the record is equal-time draws of m, with k > 0, b > 0; two temperatures need
+a₀(T₁−T₂) ≠ 0. S: the stacked Euclidean norm behind 0.0499 and 0.0518. Checks table: χ for the slice map.
+
+**Open, for the user:** §2.1 counts the start among the parameters; if z(0) is one, Example A's rescaling makes a and b
+unidentified in a deterministic record too, against A's first bullet ("O(1) information … about every parameter").
+
+*Decided by me (09:58), per the user's \"Can't you just intuit the vision\": Example A's bullet qualified (\"except along the rescaling (a,b,z(0)) ↦ (λa,b/λ,λz(0))\"), keeping §2.1's start-as-parameter. Uncommitted.*

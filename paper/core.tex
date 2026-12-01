@@ -664,9 +664,9 @@ In the notation of \S\ref{sub:bea}, $\Delta\varphi(\hat\theta)=0$, $\Delta\varph
 \[
 r_{\theta_0}(t)=(A_{\hat\theta}-A_{\theta_0})\,\hat x(t),
 \]
-which is structured \eqref{eq:structured}. Over twenty steps the two sides of \eqref{eq:settled} are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}). With the frequency of the oscillation for the statistic, the binding function is $\theta_2$, so $J=(0,\ 1)$ and $\ker J$ is the direction of the growth rate. Every growth rate fits, and the claim $g=\theta_1$ has $Dg\neq0$ on $\ker J$: its condition number is infinite (\S\ref{sub:stat}). The frequency, read as the advance of the phase angle over the record, does not see the radial part of the forward error.
+which is structured \eqref{eq:structured}. With the twenty recorded states stacked into one vector and Euclidean norms, the two sides of \eqref{eq:settled} are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}). With the frequency of the oscillation for the statistic, the binding function is $\theta_2$, so $J=(0,\ 1)$ and $\ker J$ is the direction of the growth rate. Every growth rate fits, and the claim $g=\theta_1$ has $Dg\neq0$ on $\ker J$: its condition number is infinite (\S\ref{sub:stat}). The frequency, read as the advance of the phase angle over the record, does not see the radial part of the forward error.
 
-Euler's scheme on $\dot x=\theta x(1-x)$ follows, to first order in $\tau$, the equation $\dot x=\theta x(1-x)-\tfrac{\tau}{2}\theta^{2}x(1-x)(1-2x)$. No change of $\theta$ makes the added term. The residual is not structured, and the best model in the family leaves $62\%$ of the forward error (Table~\ref{tab:checks}). Equation \eqref{eq:carried} holds for it all the same: it asks nothing of the form of the residual.
+Euler's scheme on $\dot x=\theta x(1-x)$ follows, to first order in $\tau$, the equation $\dot x=\theta x(1-x)-\tfrac{\tau}{2}\theta^{2}x(1-x)(1-2x)$. No change of $\theta$ makes the added term. The residual is not structured, and the best model in the family leaves $62\%$ of the forward error (Table~\ref{tab:checks}). Equation \eqref{eq:carried} holds for it all the same, for a continuously differentiable curve through the record and numerically for the polygon (Table~\ref{tab:checks}): it asks nothing of the form of the residual.
 
 \subsection{Example A, a slow--fast pitchfork}\label{app:exA}
 The reduction eliminates a fast variable from a singularly perturbed system
@@ -679,7 +679,7 @@ with $x$ the recorded slow variables and $z$ the hidden fast ones. When the fast
 \dot x=\varepsilon_0 x-b\,xz,\qquad \dot z=-\gamma\,(z-a x^2),\qquad \gamma\gg1,
 \label{eq:small}
 \end{equation}
-with $\theta=(\varepsilon_0,a,b,\gamma)$. The fast variable relaxes to $z\approx ax^2$ and the slow equation closes as the pitchfork $\dot x\approx\varepsilon_0x-ab\,x^3$. The record is $x$. The reduction, its fibres and the small parameter are
+with $\theta=(\varepsilon_0,a,b,\gamma)$, $ab>0$ and $\gamma>0$. The fast variable relaxes to $z\approx ax^2$ and the slow equation closes as the pitchfork $\dot x\approx\varepsilon_0x-ab\,x^3$. The record is $x$. The reduction, its fibres and the small parameter are
 \begin{equation}
 \rho(\theta)=(\varepsilon_0,\;ab),\qquad
 \mathcal{F}(\theta)=\{\theta'\,:\ \varepsilon_0'=\varepsilon_0,\ a'b'=ab\},\qquad
@@ -721,7 +721,7 @@ Take an order parameter $m$ and a secondary variable $z$ with free energy
 F(m,z)=\tfrac{a}{2}m^{2}+\tfrac{b}{4}m^{4}+\tfrac{k}{2}\bigl(z-cm^{2}\bigr)^{2},\qquad \theta=(a,b,c,k),
 \label{eq:landau}
 \end{equation}
-stationary distribution $\propto e^{-\beta_{\mathrm{th}}F}$ at inverse temperature $\beta_{\mathrm{th}}$ and record $m$. Integrating out $z$ gives a factor independent of $m$, so the regularity of the record is $\propto e^{-\beta_{\mathrm{th}}(am^{2}/2+bm^{4}/4)}$: $\rho(\theta)=(a,b)$, the fibre is the pair $(c,k)$ and the reduction is exact. Across temperatures $a=a_0(T-T_c)$, which will serve as a family of conditions.
+stationary distribution $\propto e^{-\beta_{\mathrm{th}}F}$ at a known inverse temperature $\beta_{\mathrm{th}}$, with $b>0$ and $k>0$, and record $m$ drawn independently at equilibrium. Integrating out $z$ gives a factor independent of $m$, so the regularity of the record is $\propto e^{-\beta_{\mathrm{th}}(am^{2}/2+bm^{4}/4)}$: $\rho(\theta)=(a,b)$, the fibre is the pair $(c,k)$ and the reduction is exact. Across temperatures $a=a_0(T-T_c)$, which will serve as a family of conditions.
 
 \subsection{Example C, a linear Gaussian process with one coordinate recorded}\label{app:exC}
 Take the two-dimensional Ornstein--Uhlenbeck process
@@ -729,12 +729,12 @@ Take the two-dimensional Ornstein--Uhlenbeck process
 d\begin{pmatrix}x\\ z\end{pmatrix}=-\begin{pmatrix}\alpha&\mu\\ \mu'&\delta\end{pmatrix}\begin{pmatrix}x\\ z\end{pmatrix}dt+\begin{pmatrix}\sigma_x\,dW_1\\ \sigma_z\,dW_2\end{pmatrix},\qquad \theta=(\alpha,\delta,\mu,\mu',\sigma_x,\sigma_z),
 \label{eq:ou}
 \end{equation}
-with record $x$. The stationary $x$-process is Gaussian with spectral density
+with record $x$, $\alpha+\delta>0$, $\alpha\delta-\mu\mu'>0$, $\sigma_x>0$ and $\sigma_z>0$. The stationary $x$-process is Gaussian with spectral density
 \begin{equation}
 S_{xx}(\omega)=\frac{\sigma_x^{2}\,\omega^{2}+\bigl(\delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)}{\bigl(\alpha\delta-\mu\mu'-\omega^{2}\bigr)^{2}+\omega^{2}(\alpha+\delta)^{2}},
 \label{eq:sxx}
 \end{equation}
-so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\delta,\ \alpha\delta-\mu\mu',\ \sigma_x^{2},\ \delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)$ and the fibre is two-dimensional. It contains the scaling $(\mu,\mu',\sigma_z)\mapsto(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and a trade between $\alpha$ and $\delta$ at fixed sum and fixed $\alpha\delta-\mu\mu'$. When $z$ is fast the record is approximately a one-dimensional Markov process with rate $\alpha-\mu\mu'/\delta$ and noise $\sigma_x^{2}+\mu^{2}\sigma_z^{2}/\delta^{2}$, the reduction a practitioner would fit; its leak is the second pole of \eqref{eq:sxx}.
+so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\delta,\ \alpha\delta-\mu\mu',\ \sigma_x^{2},\ \delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)$ and the fibre is two-dimensional. Where the numerator and the denominator of \eqref{eq:sxx} share a root, as at $\mu=0$, the record has one pole and does not determine $\rho(\theta)$. Proposition~\ref{prop:target} applies off that set. It contains the scaling $(\mu,\mu',\sigma_z)\mapsto(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and a trade between $\alpha$ and $\delta$ at fixed sum and fixed $\alpha\delta-\mu\mu'$. When $z$ is fast the record is approximately a one-dimensional Markov process with rate $\alpha-\mu\mu'/\delta$ and noise $\sigma_x^{2}+\mu^{2}\sigma_z^{2}/\delta^{2}$, the reduction a practitioner would fit; its leak is the second pole of \eqref{eq:sxx}.
 
 \subsection{The examples against the body}\label{app:grid}
 \begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -746,7 +746,7 @@ so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\d
 \addlinespace
 \S\ref{sub:ex2} Lines and fibres & $v=(0,a,-b,0)$ lies in $\ker D\rho$ but $(a+ta)(b-tb)=ab(1-t^{2})$ and the line leaves the fibre. & The fibre $\{(c,k)\}$ is a coordinate plane and lines in it stay in it. & The scaling direction is a curve $(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and not a line. \\
 \addlinespace
-\S\ref{sub:ex3} The identified algebra $\mathcal{A}_\rho$ consists of & The functions of $(\varepsilon_0,ab)$, so, away from $ab=0$ where the fibre fails to be a manifold, $\operatorname{sgn}\varepsilon_0$, $ab$ and $x_*^2=\varepsilon_0/ab$ are identified; $\gamma$, $a$ and $b$ are not. &
+\S\ref{sub:ex3} The identified algebra $\mathcal{A}_\rho$ consists of & The functions of $(\varepsilon_0,ab)$, so $\operatorname{sgn}\varepsilon_0$, $ab$ and $x_*^2=\varepsilon_0/ab$ are identified; $\gamma$, $a$ and $b$ are not at $\epsilon=0$; in a stationary record $a$ and $b$ are not at any $\epsilon$. &
 The functions of $(a,b)$: whether the system orders ($\operatorname{sgn}a$), the equilibrium $m_*^{2}=-a/b$, the susceptibility to a field on $m$; not $c$, not $k$, not the strain $z$ at equilibrium. &
 The functions of the four spectral combinations: the two decay rates of the record's autocorrelation, its variance; not $\mu$ alone, not $\delta$ alone, not the coupling direction. \\
 \addlinespace
@@ -754,9 +754,9 @@ The functions of the four spectral combinations: the two decay rates of the reco
 \addlinespace
 \S\ref{sub:ex7} The fibre as a prediction & Changing $\gamma$ leaves the long-run distribution of $x$ unchanged to leading order in $1/\gamma$; changing $a$ at fixed $b$ does not. & Changing $c$ or $k$ leaves the regularity of $m$ exactly unchanged. & The scaling $(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ leaves the record's autocovariance unchanged. So does the trade between $\alpha$ and $\delta$, and along it the response $\delta/(\alpha\delta-\mu\mu')$ of $x$ to a steady push on $x$ changes: its diameter over the fibre is not zero. \\
 \addlinespace
-\S\ref{sub:ex4} Two conditions & See below. & Temperatures are conditions with $\rho_T(\theta)=(a_0(T-T_c),\,b)$. Two temperatures identify $a_0$ and $T_c$ and no single temperature does. No family of temperatures reaches $(c,k)$ because the marginal is exact at every $T$. & A known constant push $u$ on the hidden coordinate is a condition. It shifts the mean of $x$ by $-\mu u/(\alpha\delta-\mu\mu')$ and so adds $\mu$ to the identified algebra. With $\mu$ known the four spectral combinations give $\mu'$ and $\sigma_z$ as well. One interventional condition therefore cuts the scaling direction of the fibre entirely. The trade between $\alpha$ and $\delta$ survives it. \\
+\S\ref{sub:ex4} Two conditions & See below. & Temperatures are conditions with $\theta=(a_0,T_c,b,c,k)$ and $\rho_T(\theta)=(a_0(T-T_c),\,b)$. Two temperatures identify $a_0$ and $T_c$ where $a_0\neq0$, and no single temperature does. No family of temperatures reaches $(c,k)$ because the marginal is exact at every $T$. & A known constant push $u$ on the hidden coordinate is a condition. It shifts the mean of $x$ by $-\mu u/(\alpha\delta-\mu\mu')$ and so adds $\mu$ to the identified algebra. With $\mu$ known the scaling is fixed. One interventional condition therefore cuts the scaling direction of the fibre entirely. The trade between $\alpha$ and $\delta$ survives it, and along it $\mu'$ and $\sigma_z$ still vary. \\
 \addlinespace
-\S\ref{sub:ex5} Information about the fibre & See below. & The information about $(c,k)$ in a record of $m$ is zero at every temperature and record length, so the bound for a target that varies on the fibre is infinite: structural. & The full $x$-path carries no information about the two fibre directions. The Whittle information of \eqref{eq:sxx} has rank four at the checked point, and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole, and that is where any information about the discarded coordinate sits. \\
+\S\ref{sub:ex5} Information about the fibre & See below. & The information about $(c,k)$ in a record of $m$ is zero at every temperature and record length, so the bound for a target that varies on the fibre is infinite: structural. & The full $x$-path carries no information about the two fibre directions. A continuous record fixes $\sigma_x$ exactly by its quadratic variation. The Whittle information of \eqref{eq:sxx} on $|\omega|\le50$ has rank four at the checked point, and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole, and that is where any information about the discarded coordinate sits. \\
 \bottomrule
 \end{tabular}
 \caption{The three examples against the sections of the body. Two entries for A are longer and follow the table.}
@@ -782,12 +782,12 @@ linearly and with sign. This presumes the reduced observables recover both coeff
 \paragraph{A, information about the fibre (\S\ref{sub:ex5}).}
 $\gamma$ enters the record through the initial transient and through the change of slow speed in \eqref{eq:correction}. Three regimes:
 \begin{itemize}
-\item a deterministic record that settles at a fixed point carries $O(1)$ information about $\gamma$, as about every parameter;
+\item a deterministic record that settles at a fixed point carries $O(1)$ information about $\gamma$, as about every parameter except along the rescaling $(a,b,z(0))\mapsto(\lambda a,b/\lambda,\lambda z(0))$;
 \item a stationary record with process noise $\sigma$ on $x$ carries $O(T)$. The Fisher information of a drift parameter is $T$ times the stationary mean of the squared $\gamma$-derivative of the drift over the squared noise amplitude \parencite{kutoyants2004}, and for \eqref{eq:leakynoise} that derivative is $-(2abx^{2}\dot x_0+3ab\sigma^{2}x)/\gamma^{2}$, so the $\gamma\gamma$ entry of the leak block is
 \[
 I_{\gamma\gamma}(T)\;\approx\;\frac{T}{\gamma^{4}}\;\mathbb{E}_\pi\!\left[\frac{\bigl(2ab\,x^{2}\dot x_0+3ab\,\sigma^{2}x\bigr)^{2}}{\sigma^{2}(1+2abx^{2}/\gamma)^{2}}\right].
 \]
-Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma$, the scaling of \eqref{eq:blocks}. For small $\sigma$ its density is $\propto x^{4}\dot x_0^{2}\pi$, which vanishes at the fixed points and is largest where the slow flow is fast, and the $\sigma^{2}$ term fills in near the fixed points. With $\varepsilon_0$ and $ab$ unknown and $\sigma$ known only $L_\perp$ counts. Their scores are $x$ and $-x^{3}$ to leading order and $-\gamma^{2}\partial_\gamma f=3ab\sigma^{2}x+2ab\varepsilon_0x^{3}-2a^{2}b^{2}x^{5}$, so what remains is the part of $x^{5}$ off their span. At $\gamma=10$ with the values of Figure~\ref{fig:leak} it is $7.5\%$ of the display, and $40\%$ of it lies at $|x|<0.7$ between the wells against $6\%$ for the display. This counts the drift. The noise amplitude in \eqref{eq:leakynoise} also depends on $\gamma$, and how much of that a record resolves depends on its time resolution; a record finer than $1/\gamma$ sees the filtered fast fluctuations directly;
+Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma$, the scaling of \eqref{eq:blocks}. For small $\sigma$ its density is $\propto x^{4}\dot x_0^{2}\pi$, which vanishes at the fixed points and is largest where the slow flow is fast, and the $\sigma^{2}$ term fills in near the fixed points. The rescaling $(a,b,z)\mapsto(\lambda a,b/\lambda,\lambda z)$ leaves the law of $x$ exactly unchanged, so $L_\perp$ vanishes along it and only $\gamma$ is left (Limits). With $\varepsilon_0$ and $ab$ unknown and $\sigma$ known only $L_\perp$ counts. Their scores are $x$ and $-x^{3}$ to leading order and $-\gamma^{2}\partial_\gamma f=3ab\sigma^{2}x+2ab\varepsilon_0x^{3}-2a^{2}b^{2}x^{5}$, so what remains is the part of $x^{5}$ off their span. At $\gamma=10$ with the values of Figure~\ref{fig:leak} it is $7.5\%$ of the display, and $40\%$ of it lies at $|x|<0.7$ between the wells against $6\%$ for the display. This counts the drift. The noise amplitude in \eqref{eq:leakynoise} also depends on $\gamma$, and how much of that a record resolves depends on its time resolution; a record finer than $1/\gamma$ sees the filtered fast fluctuations directly;
 \item near one fixed point the information arrives through the relaxation rate $2\varepsilon_0(1+2\varepsilon_0/\gamma)$ and is confounded with $\varepsilon_0$. $\gamma$ separates only on excursions over which the speed factor varies and transitions between basins are the largest of these.
 \end{itemize}
 
@@ -806,7 +806,7 @@ statement & check & reach \\
 \midrule
 Proposition~\ref{prop:target}, global form & Lean: \path{IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra} & axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
 \addlinespace
-Proposition~\ref{prop:target}, local form & Lean: \path{ReductionExamples.const_on_fibre_iff_fderiv_comp_zero} and \path{ReductionExamples.comp_eq_zero_iff_range} & the two steps around the constant rank theorem, which is cited: $g\circ\gamma$ is constant on the piece iff $Dg\circ D\gamma=0$ on it; $Dg\circ D\gamma=0$ iff $Dg$ kills the range of $D\gamma$ \\
+Proposition~\ref{prop:target}, local form & Lean: \path{ReductionExamples.const_on_fibre_iff_fderiv_comp_zero} and \path{ReductionExamples.comp_eq_zero_iff_range} & the two steps around the constant rank theorem, which is cited: $g\circ\chi$ is constant on the piece iff $Dg\circ D\chi=0$ on it; $Dg\circ D\chi=0$ iff $Dg$ kills the range of $D\chi$ \\
 \addlinespace
 Proposition~\ref{prop:rank} & Lean: \path{IdentifiedAlgebra.identifiedOn_iff_factorsOn} & the global statement behind it, assuming every $\Lambda_k$ injective: $g$ is identified on $\Theta_{\mathrm{adm}}$ across the conditions iff it factors there through the joint reduction $\theta\mapsto(\rho_k(\theta))_k$. The rank form uses the constant rank theorem for the stacked map and the same two lemmas \\
 \addlinespace
@@ -834,7 +834,7 @@ C, the four combinations & Lean: \path{ReductionExamples.exampleC_scaling_invari
 \addlinespace
 The factor $T$ in \eqref{eq:blocks} & \path{notes/check_parameter_against_state.py} & one stable linear system with a hidden driver, exact likelihood: the information about a rate constant doubles when the record doubles, and about the hidden starting state it is flat \\
 \addlinespace
-S, the oscillator (\S\ref{app:exS}) & \path{notes/check_settled_case_oscillator.py} & Euler's scheme on the linear oscillator, step $0.1$, 20 to 80 steps: the record reproduced at $\hat\theta$ to rounding; the forward error of the intended model $0.28$ over 20 steps and growing with the record; the two sides of \eqref{eq:settled} $0.0499$ and $0.0518$; the frequency's derivative in the growth rate zero \\
+S, the oscillator (\S\ref{app:exS}) & \path{notes/check_settled_case_oscillator.py} & Euler's scheme on the linear oscillator, step $0.1$, 20 to 80 steps: the record reproduced at $\hat\theta$ to rounding; the forward error of the intended model $0.28$ over 20 steps, stacked and growing with the record; the two sides of \eqref{eq:settled} $0.0499$ and $0.0518$; the frequency's derivative in the growth rate zero \\
 \bottomrule
 \end{tabular}
 \caption{Machine and numerical checks, and how far each reaches.}
