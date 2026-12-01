@@ -1,0 +1,83 @@
+== Coordinates (R9, R4): rho = theta1^3 is not a chart at 0; rho = theta1 is
+  rho = theta1^3: det d(c,k)/d(theta) at 0 = 0.000
+  rho = theta1: det d(c,k)/d(theta) at 0 = 1.000
+== 'largest value' (R12): binding = theta (J = 1), g = theta^2 on (-1/2, 1/2): kappa_g = |g'| = 2|theta|
+  sup kappa_g on the open interval = 0.999980 -> 1, attained at no point of it
+  g = x^2 sin(1/x^2), differentiable on R: |g'| at x -> 0: [35.4491 50.1326 61.3996 70.8982 79.2665]  (unbounded, so no largest value)
+== mean-value step (R14): binding phi(theta) = (theta1, theta1^2), ker J = e2; g = sin(3 theta1) + theta1
+  data off the image by 0.5*tol, tol 1e-01: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.71464
+  data off the image by 0.0*tol, tol 1e-01: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.78099
+  data off the image by 0.5*tol, tol 1e-02: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.84764
+  data off the image by 0.0*tol, tol 1e-02: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.97211
+  data off the image by 0.5*tol, tol 1e-03: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.86414
+  data off the image by 0.0*tol, tol 1e-03: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.99713
+  data off the image by 0.5*tol, tol 1e-04: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.86583
+  data off the image by 0.0*tol, tol 1e-04: diam g(Theta_tol) / (2 sup kappa_g tol) = 0.99971
+== Grid (R17). Theta = R^2, rho = theta1, c = theta1, k = theta2. kappa from the definition, kernel push up to R
+   eps = 0: observable phi = theta1, J = (1, 0), A = 1.  eps > 0: phi = (theta1 + eps*theta2, eps*theta2), A=1, C=1, L=2, L_perp=1
+  g = 3 theta1         (in A_rho, D_ker g = 0): eps=0 kappa (R=1e1..1e4) [3. 3. 3. 3.]; eps=0.1: 4.243 (eps*kappa 0.424); eps=0.01: 4.243 (eps*kappa 0.042)
+  g = theta2           (not in A_rho, D_ker g != 0): eps=0 kappa (R=1e1..1e4) [   10.   100.  1000. 10000.]; eps=0.1: 10.000 (eps*kappa 1.000); eps=0.01: 100.000 (eps*kappa 1.000)
+  g = theta2^2 at 0    (not in A_rho, D_ker g = 0): eps=0 kappa (R=1e1..1e4) [0. 0. 0. 0.]; eps=0.1: 0.000 (eps*kappa 0.000); eps=0.01: 0.000 (eps*kappa 0.000)
+  g = theta1+theta2^2 at 0 (not in A_rho, D_ker g = 0): eps=0 kappa (R=1e1..1e4) [1. 1. 1. 1.]; eps=0.1: 1.414 (eps*kappa 0.141); eps=0.01: 1.414 (eps*kappa 0.014)
+  closed forms: reduced model's own for 3 theta1 = 3; (ii) with D_ker g=0: |D_C g| sqrt(L/(A L - C^2)) = 3 sqrt2 = 4.243; theta1+theta2^2: sqrt2 = 1.414; theta2: c_g = (L_perp)^(-1/2) = 1
+  off the point: theta2^2 at theta2 = 0.1, eps = 0: [   2.   20.  200. 2000.] (infinite)
+== Opening (R1). Observables that do not fix c: rho = (theta1, theta2) on R^3, phi = theta1, g = theta2 (constant on fibres)
+  kappa_g (R=1e1..1e4): [   10.   100.  1000. 10000.]
+  Leak imitating c: one observable phi = theta1 + eps*theta2 (A=1, C=1, L=1, L_perp=0), g = theta1 in A_rho, eps=0.1: [  2.   10.9 100.5 996. ]
+  With the hypotheses (A=1, L_perp=1, eps=0.1), g = theta1: 1.414
+== Conclusion S1 (R16). Lambda(c) = N(c^2, 1) not injective, rho = theta1, g = theta1 in A_rho:
+  theta=(1,0) and (-1,0): means 1.0 1.0 -> same law; g = 1.0 -1.0 -> g not identified
+== (i) gloss: at eps = 0 every observable is reduced. rho = theta1 + theta2^2, phi = phi'(rho), phi'(c) = (c, c^3)
+  J in (c,k): [1.     0.     2.3763 0.    ]  A = 6.646801689999998  Dphi'^T Dphi' = 6.646801689999998
+  kappa_g from the definition 0.24413; in the reduced model |cos c|/|Dphi'| = 0.24413
+== Whole-record setting (R8). OU dX = -a X dt + dW, a = 1: I_T/T from a fixed start X0 = 0 against I_1 = 1/(2a)
+  T=    1: I_T/T closed 0.2838, Monte Carlo 0.2854, stationary I_1 = 0.5
+  T=   10: I_T/T closed 0.4750, Monte Carlo 0.4747, stationary I_1 = 0.5
+  T=  100: I_T/T closed 0.4975, Monte Carlo 0.5021, stationary I_1 = 0.5
+  tolerance at 95%: tol = 1.96 T^-1/2, so (kappa tol)^2 = 3.84 c_g^2/(eps^2 T), not equal
+== gather* counterexample (R8): A = 1, C = 0, L = diag(1, 0), eps = 0.1, g = k2
+  kappa_g (R=1e1..1e4): [   10.   100.  1000. 10000.] ; c_g^2 with the inverse on the range: 0.0
+  D_ker g = 0 case, g = c: c_g = 0 but kappa_g = 1.0
+== s and l (R4). Unit record y ~ N(c + eps k, 1 + eps k) at k = 0: s = z, l = z + (z^2-1)/2, z = y - c
+  eps=0.1: exact Fisher [1.    0.1   0.1   0.015] ; blocks from E[s s], eps E[l s], eps^2 E[l l] [0.9992 0.0997 0.0997 0.0149]
+  eps=0.01: exact Fisher [1.     0.01   0.01   0.0002] ; blocks from E[s s], eps E[l s], eps^2 E[l l] [0.9992 0.01   0.01   0.0001]
+  C = 0.997, L = 1.494, L_perp = 0.500  (exact 1, 1.5, 0.5)
+  eq:efficient: kernel block of I_T^-1 = 4.0000, 1/(T eps^2 L_perp) = 4.0000
+== eq:efficient with L_perp singular (R5, R6). c 1-dim, k 2-dim
+  eigenvalues of L_perp: [0. 1.] ; I_T invertible? False
+  kernel block of pinv(I_T):
+ [[49.9064 49.9999]
+ [49.9999 50.0938]] 
+  pinv(L_perp)/(T eps^2):
+ [[50. 50.]
+ [50. 50.]]
+  quadratic form on the range: sup (h.v)^2/(v I_T v) by search 40.500000; d pinv(L_perp) d/(T eps^2) 40.500000
+== Proof (ii), L invertible (R13): 1000 random blocks, min eig(L) >= min eig(L_perp) > 0
+  min over cases of [min eig L - min eig L_perp] = 7.01e-09 (>= 0)
+== Limits item 1 (R15): linear model, fibre |k| <= K = 1, phi = (u + eps k, eps k) about 0, tol = 0.01, g = u
+  eps= 0.0000: diam g / tol = 2.0000
+  eps= 0.0001: diam g / tol = 2.0199
+  eps= 0.0010: diam g / tol = 2.1900
+  eps= 0.0030: diam g / tol = 2.5079
+  eps= 0.0100: diam g / tol = 2.8284
+  eps= 0.0300: diam g / tol = 2.8284
+  eps= 0.1000: diam g / tol = 2.8284
+  eps= 1.0000: diam g / tol = 2.8284
+  (i) value 2*1 = 2; (ii) value 2*sqrt(L/(A L - C^2)) = 2*sqrt2 = 2.8284
+== Limits item 1, G5 not repaired: dim c = 2, dim k = 2, L_perp singular; equality iff D_C g A^-1 C^T = 0 (g in A_rho)
+  equality <-> D_C g A^-1 C^T = 0 held in 300/300 cases (rank-1 L_perp, kappa from the definition)
+== §5.1 (R3): Example A, eps=0, eps0=a=b=1, v=(0,a,-b,0) in ker Drho; phi = x*^2 = eps0/(ab)
+  t=0.25: |Delta phi| = 0.067
+  t=0.5: |Delta phi| = 0.333
+  t=0.9: |Delta phi| = 4.263
+  t=0.99: |Delta phi| = 49.251
+  along v = e_gamma (stays in the fibre): Delta phi = 0 for every t
+== §3.7 (R2) and §2.4 (not repaired): rho = theta1, phi = theta1, g = theta2^2, theta = 0, phi(y) = 0
+  fibre segment |theta2| <= 1.0: diam g = 1; 2 kappa_g(theta) tol = 0 (Dg(0) = 0)
+  fibre segment |theta2| <= 10.0: diam g = 100; 2 kappa_g(theta) tol = 0 (Dg(0) = 0)
+  fibre segment |theta2| <= 100.0: diam g = 10000; 2 kappa_g(theta) tol = 0 (Dg(0) = 0)
+== G5 rerun, non-degenerate: L_perp = n n^T, C = n r^T (C != 0, w in range L_perp), dim c = dim k = 2, eps = 0.05
+  kappa finite in every case: True; equality cases (C != 0, D_C g A^-1 C^T = 0) equal to (i): 150/150 (rel. 1e-6); other cases strictly larger: 150/150
+== R16 S2: rho = theta1^2 on theta1 != 0, g = theta1: Dg in rowspan Drho at theta1 = 1 (local), but global?
+  Drho(1) = 2.0, Dg = 1 -> rank [Drho; Dg] = 1 = rank Drho; rho(1) = rho(-1) = 1, g = 1 vs -1 -> g not in A_rho
+== R7: unit-record toy at eps = 0.1: I_1 = [1.    0.1   0.1   0.015] ; data metric I_0 = Drho^T I_C Drho = [1. 0. 0. 0.]

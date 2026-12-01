@@ -3363,3 +3363,49 @@ lake is not on PATH. Use `PATH=$HOME/.elan/bin:$PATH perl -e 'alarm shift; exec 
 - Builds, 22 pages. Uncommitted. The Lean cards for Propositions 1 and 3 predate these statement changes: T1 and T2
   still match (neither uses the information hypothesis), but the cards' citing sentences must be re-read against the
   current text.
+
+## 2026-12-01 (), Proposition 4, §5, the Conclusion and §2 repaired
+
+reviewed: false. Uncommitted. User: "proceed with 1 and 2" (Proposition 4 gaps; Conclusion and §2 gaps).
+
+**Method.** Two drafting agents (`notes/PROP4_CONCLUSION_REPAIRS_2026-12-01.md`, 17 pairs;
+`notes/S2_REPAIRS_2026-12-01.md`, 13 pairs), each with hand arguments and small computed checks; one independent
+verifier (`notes/REPAIRS_VERIFY_2026-12-01.md`) re-derived every counterexample with its own code and examples: 22
+accepted, 8 accepted with fixes, none rejected. All 30, with the 8 fixes, are in `paper/core.tex`. Labels, citations
+and marks intact; one citation added, `\textcite[Thm~1.1]{hudde2024}` in §2's notes. Builds, 22 pages. Scripts in
+`notes/repair_checks_2026-12-01/`.
+
+**Statements found false as worded (each counterexample confirmed independently):**
+- §2.2: (eq:carried) "along each path" with noise holds with U the derivative of the noisy flow, not the noiseless
+  one; now cited to Hudde et al. Thm 1.1 with its hypotheses (sufficient, not necessary).
+- (eq:pathdistance) omitted the relative entropy of the starting laws; now "given X(0)" (OU check: the gap equals
+  the starting-law term at every T).
+- §2.4: "g is the same across them exactly when Dg vanishes on ker J" holds to first order only (g = θ₁ + θ₂²).
+- §2.4: the "Every backward error" display failed without first order and Proposition 4's neighbourhood; repaired.
+- §5.1: the grades along ker Dρ took a supremum over lines that leave the fibre (Example A); now along the fibre.
+- Proposition 4: "its largest value on that neighbourhood" may not exist; now "its supremum".
+- Conclusion grid: sorted by g ∈ A_ρ, false for g = θ₁ + θ₂² at θ₂ = 0 (κ_g = 1, grid said ∞); rows now split on
+  D_ker g, with A and L_⊥ positive definite stated.
+
+**Hypotheses and definitions added:** Dρ onto for the (c, k) coordinates; a smooth binding function; Λ injective and
+"locally, under constant rank" in the Conclusion; the whole-record setting before Proposition 4 (drift parameters,
+stationary record of the whole state given X(0)); an unbiased estimator for the information bound; the scores s and ℓ
+defined (per unit length of record); L invertible and the mean-value step written in the proof.
+
+**For the user (not decided):** §3.7's diameter step now reads 0 under Proposition 4's hypotheses, so keep or cut it;
+the whole-record setting is not shown to hold in Examples A or C (they record part of the state); the ε > 0 row of
+§5.1 needs the leak O(ε) uniformly along the fibre: (eq:factor) could say "uniformly", or t could be bounded.
+**Not checked:** the Dupuis (A.8)–(A.9) locator against "given X(0)" (not on the shelf); Lee Thm 4.12 (unread).
+
+**Three further changes ().** User: "alright lets proceed with the reccomended!" after asking about three open points.
+- §3.7: the chain diam g(fibre) ≤ diam g(Θ_tol) ≤ 2κ_g·tol cut (under Proposition 4's hypotheses the left side is 0).
+- §5.2: I₁ = lim I_T/T, the information per unit length of what is recorded at its sampling, where finite; to leading
+  order in ε the bracket of (eq:blocks); (eq:pathdistance) gives it in closed form for a whole-state record. So Examples
+  A and C (part of the state recorded) fall under §5.2. Check: a 2-D OU process with x recorded has I_T/T = 1.37, 0.74,
+  0.588 at T = 1, 5, 160, limit 0.583 (Whittle value 0.58333), against 0.609 for the whole state.
+- §5.1: grades local, over a bounded neighbourhood U on which the leak and the O(ε) of (eq:flowobs) are uniform; the
+  grade depends on U as well as on tol. The example N(c + εk, 1) now grades ε·r on a ball of radius r (was ∞).
+- Appendix grid, §3.7 row, Example A: "unchanged to leading order in 1/γ" (γ·TV ≈ 0.45 at γ = 10, 30, 100; rests on
+  Conjecture 1).
+Verified by an independent agent (`notes/REPAIRS_VERIFY_2_2026-12-01.md`): edit 1 accepted, edits 2 and 3 with the
+fixes above, applied. Builds, 22 pages. Uncommitted.
