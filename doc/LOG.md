@@ -2677,3 +2677,645 @@ form / sense" are "the standard …"; "the settled backward error of §1" is "th
 "a numerical scheme"; and one ordinary use ("not settled here") is "not decided here". Left: the label
 `eq:settled` and the file name `check_settled_case_oscillator.py`, neither of which prints. README: four uses
 replaced likewise. No proposition, definition or proof changed. 20 pages. Not committed.
+
+## 2026-11-30 (10:20), records first: three options laid out; the user chose the first
+
+reviewed: false. Machine-drafted record of a discussion. All mathematics here is by hand ⟦HAND, unverified⟧: no
+script was run and no source was read for it. Nothing is written into the paper.
+
+**The user's questions, in order.** Whether "the distinction for empirical adequacy is colinearity of the partial
+derivatives of the reducing statistics"; whether the object is "the kernel of the Jacobian of the statistic with
+respect to the model"; whether angle-preserving transformations "provide partitions of empirically adequate
+classes"; "give me the consequences for theory"; then "if we were to make this coherent from a records/observations
+first perspective, what are the options?"
+
+**What was said, by hand.**
+- Adequacy is a condition on values, ‖Δφ(θ)‖ ≤ tol. The object behind it is the binding function φ∘Ψ; its level
+  sets are the classes; ker J is their tangent space (§2.4) and ‖Jv‖ the size of what the statistics see along v.
+- Maps on the parameters are of three kinds. One leaves φ∘Ψ unchanged: its orbits lie inside classes (Example A:
+  units of the hidden variable, (a, b) ↦ (a/λ, λb), γ fixed, exact at every γ if the hidden start is rescaled). One
+  carries classes to classes (units of the recorded variable, a ↦ μ²a, so ab ↦ μ²ab). The γ direction of Example A's
+  fibre is neither: no relabelling produces it and the record changes at order 1/γ. The first kind is the archived
+  "change of hidden coordinates" (`archive/hidden_coordinates/`, definition and the proposition on two kinds of
+  fibre direction). A symmetry preserves JᵀJ; the converse fails.
+- Maps on the statistics, by where the norm comes from. Norm fixed by hand: an invertible re-expression keeps the
+  classes and changes the sizes; an angle-preserving one also keeps the ratios of the singular values of J, and its
+  factor λ is a change of tolerance (κ_g ↦ κ_g/λ, tol ↦ λ tol). Norm equal to the statistic's own sampling
+  variability: the norm transforms with the statistic and cancels to first order (delta method), so only a
+  re-expression that is not invertible changes anything, by merging classes. κ_g of a scalar claim is unchanged by
+  reparametrising the model; κ of the parameters is not.
+- A correction made in the same exchange: my first table mixed the two sides and its "but not the sizes" assumed a
+  norm fixed by hand.
+
+**Three consequences stated.**
+1. Propositions 1 to 3 use only the classes and no norm. Proposition 4 uses the norm of (eq:beta), which the paper
+   leaves unspecified except for a noisy model with the whole record (§2.3). The allowance m of §3.7 sits on a third
+   space, the values of the claim.
+2. On Example A the diameter of a claim over the exact fibre is 0 for ab and infinite for both a and γ. For a it
+   stays infinite at every record length (a depends on the units of the hidden variable); for γ it becomes finite
+   over Θ_tol with a leak. So the diameter of (eq:diam) does not say which kind of direction caused the variation.
+   The archived proposition is about interventions; a version for claims would be new hand work.
+3. In noise units the one operation left on the statistics is discarding something. Left open, nothing built on it.
+
+**The options, from model-relative to model-free.** (1) Records lead and models are kept: the record
+distributions, sorted by the statistic, are primary and a model class maps into them; the backward error on
+parameters stays as the pull-back; a change of description and a forgotten fact are not separated without the
+archived definition. (2) A model is its records under a stated set of conditions; parameters are labels; changes of
+description vanish, and with one condition and no leak a forgotten fact vanishes with them. (3) No fine model:
+records at two grains; needs an answer to the coarseness question to be stated. Not listed as an option: making the
+fit the problem, which would undo the exchange of names of 2026-11-27 (13:04) and the recovery of the errors on the
+state in §2.2; the paper states that bound once in §2.3.
+
+**The user's choice.** "i think 1 is the way to go". Option 1 keeps the paper's objects and terms. It does not
+decide the first theory choice (what a hypothesis is about), the trial paragraph of §3.7, or the coarseness
+question.
+
+**Owners.** For option 1 the identification region of Molinari 2020 runs from the observables to the parameters
+(read for parameters only). For options 2 and 3 no owner has been read. The cancellation of the norm in noise units
+is standard; no owner looked up. Not tested against the tolerance result of Example C.
+
+### 2026-11-30 (after 10:20; clock not read): three corrections to the entry above; review of the paper; plan for option 1
+
+reviewed: false. User: "lets do a review of the paper and make an seamless integration plan with reallignment of
+narrative/intro/arc if needed". Read for it: the body and the examples in full; of the two appendix tables only the
+rows cited below. No edit to the paper.
+
+**Corrections to what I told the user this morning.**
+1. "Propositions 1 to 3 use only the classes and no norm" is too strong. Proposition 1's last clause is about
+   Θ_tol, and Proposition 3 assumes nonsingular information matrices. What holds: they are true whatever norm is
+   put on the statistics. Proposition 4, κ and κ_g are stated in that norm.
+2. "Orbit" was used for two groups. The Opening and §3.4 mean the group generated by every map that carries one
+   point of a fibre to another, at an exact reduction: its orbits are the fibres. This morning's "orbits do not
+   fill the fibre" was about the smaller group of changes of description. The two statements do not conflict; the
+   plan uses "orbit" only in the paper's sense.
+3. "The tolerance is a count of sampling deviations" does not match the paper's convention. §2.3 and §5.2 measure
+   the whole record in units of its sampling variability over a unit length, with tol = T^(−1/2). In that
+   convention the count of sampling deviations is tol·√T, and the tolerance still falls with the record.
+
+**What the review found.** Most of option 1 is already in the paper, in pieces: the Opening's question runs from
+the data ("What do such data determine about the full model?"); §2.2 computes the residual from the record; §2.3
+says the forward error and the tolerance are measured among regularities of records and the backward error among
+parameters; §2.4 gives the tolerance as a bound on sampling variability; §3.5 requires a claim to be "fixed by
+something other than the model's own chart". What is missing or out of order: §2.1 names Δθ and Δφ before θ and φ
+are defined, and introduces the inputs before the record's regularity and the statistic; the norm of (eq:beta) has
+no stated source, while noise units are given three times as special cases (§2.2 at eq:pathdistance, the recovery
+paragraph of §2.3, §5.2); the level set of §2.4 is introduced on the parameters with no mention that the sorting is
+on the record side. The arc (concept, definition, reduction, conditions, leak, limits) needs no change, because
+the direction of the problem is unchanged; the figures keep their direction for the same reason.
+
+**The plan, in paper order.** Each move is a reorder, a pointer to text already there, or a convention. None is a
+new claim.
+1. §2.1, reorder: record and its regularity; the statistic; the model as a map into the regularities, with its
+   parameters; the binding function; the notation sentence last. Net length zero.
+2. §2.3 at (eq:beta), convention and pointers: where the record has noise the norm is the statistic's sampling
+   variability over a unit length, so the tolerance falls as T^(−1/2); without noise it is chosen and stated.
+   Propositions 1 to 3 hold whatever the norm; κ, κ_g and Proposition 4 are in its units. This is the one home for
+   noise units; the recovery paragraph of §2.3 and §5.2 keep their formulas and point here. Net about two lines.
+3. §2.4, first run-in, one sentence: the statistic sorts the regularities by its value, and Θ₀(y) is the set of
+   models whose regularity is sorted with the record. Net one line.
+4. §3.7, only if the trial paragraph stays (the user's decision): one sentence of scope pointing at §3.5: the
+   diameter statement is for a claim fixed outside the model's chart. Net one line.
+
+**Assessment only, no move.** The Opening's "Its backward error is the distance to the true full model" does not
+match §2.4, where every change to a model that fits is a backward error and the system's own is one of them.
+
+**Left out.** This morning's table of transformations (new claims by hand, no check registered, no owner read);
+the archived split between a change of description and a forgotten fact; options 2 and 3; coarsening. Two pending
+triage items sit on lines the plan touches (the credit for "binding function" in §2.1; κ as absolute and not a
+ratio in §2.3) and ride along only on the user's word.
+
+**Carried out (later the same day; clock not read).** User: "excecute". The four moves are in `paper/core.tex`.
+1. §2.1 reordered into three paragraphs: the record, its regularity and the statistic; the model as a map into
+   the regularities, its parameters, selection, π and the binding function; the notation sentence last. One
+   sentence is new ("A record is drawn from a probability distribution on Y, its regularity, a point of P(Y)"); it
+   replaces "A record y ∈ Y is a time series" and the clause that defined regularity inside the model's sentence.
+2. After (eq:beta), five sentences: the norm is on the values of the statistic; with noise its unit is the
+   statistic's sampling variability over a unit length of record, as at (eq:pathdistance), and the tolerance is
+   then of order T^(−1/2) for a stationary record; without noise it is chosen and stated; Propositions 1 to 3 hold
+   whatever the norm; the condition numbers and Proposition 4 are in its units. The recovery paragraph of §2.3 and
+   the paragraph of §5.2 now say "in the units of (eq:beta)" where each restated the units.
+3. §2.4, first run-in: "It sorts the regularities of records into classes by its value, and φ(y) names one
+   class. The models whose regularity is in that class form a level set of the binding function".
+4. §3.7, after the display of the trial paragraph: "It is a statement about a claim whose meaning is fixed outside
+   the model's own chart (§3.5)." Done because the trial paragraph is in the paper today; whether it stays is
+   still the user's decision, and the sentence goes with it.
+Not done: the Opening sentence (assessment only); the two triage items. Verified: all seven statements
+(propositions, definitions, the conjecture) byte-identical by hash before and after; the paper builds with no
+undefined reference; 20 pages; pages 2 to 4 looked at in the built PDF. README unchanged (nothing in it refers to
+the order of §2.1). Not committed.
+
+**One clause withdrawn (after that; clock not read).** The sentence after (eq:beta) first also said that the tolerance is "of order
+T^(−1/2) for a stationary record of length T". The paper has that rate only for the whole record (§5.2), so for a
+general statistic it was a claim, and the plan had none. Removed; §5.2 carries the rate. Then swept every line
+that uses the tolerance, a unit or a norm (33 lines for the tolerance, none in the appendix; 3 for a norm) against
+the new sentence about units: no place holds a noisy record to a tolerance in other units. Rebuilt: statements
+byte-identical again, no undefined reference, 20 pages; the sentences of §3.7 and §5.2 read in the built text.
+(The three times first written in this entry, 11:05, 11:30 and 11:45, were not read from a clock; replaced at
+19:02 by "clock not read".)
+
+## 2026-11-30 (19:02), the forward error on the state against Dφ·DΨ: registered before it runs
+
+reviewed: false. User: "we should be able to define the relation between the fundamental forward error and D\phi D
+\psi no?", then "lets fill this in a little more formally in the abstract from a specific example, and in the
+deterministic and more general stochastic case". Nothing is in the paper.
+
+**The statement, by hand ⟦HAND⟧.** Sign as in the paper: an error of θ is model minus record.
+- *Without noise.* ẋ = F_θ(x) from a start that may depend on θ. Write Φ_θ(t, s, ξ) for the derivative, with
+  respect to ξ, of the solution at time t that passes through ξ at time s. For a curve x̂ with residual
+  r_θ = dx̂/dt − F_θ(x̂) and the model's start: x̂(t) − x_θ(t) = ∫₀ᵗ Φ_θ(t, s, x̂(s)) r_θ(s) ds, exactly. This is
+  the Gröbner–Alexeev formula; read as Corless 2025, equation (4). For a structured residual, to first order,
+  DΨ(θ)Δθ = S(t)Δθ with S(t) = ∫₀ᵗ Φ(t, s) ∂_θF_θ(x_θ(s)) ds + Φ(t, 0) ∂_θx₀ (the sensitivity equation), and
+  J = Dφ·S. So J = Dφ ∘ G ∘ ∂_θF, with G the map from a residual to a forward error on the state.
+- *With noise, additive, the same on both sides, fixed start.* dX = F_θ(X)dt + σ dW. Path by path the noise
+  cancels in the difference and the formula above holds along the noisy path, so
+  J = D(E_θ φ) = E[Dφ(X)·S] (pathwise form). Where σ is invertible on every equation a parameter moves,
+  J = Cov(φ(X), ℓ) with ℓ = ∫₀ᵀ (σ⁻¹ ∂_θF_θ(X_s))ᵀ dW_s (score form; Girsanov). Owners at the level the audit of
+  2026-11-21 recorded: Glynn and Olvera-Cravioto 2019 for the covariance with the score; the pathwise method
+  unread.
+- *A hidden variable without noise* (Example A). No score of the full state exists along a parameter of the
+  hidden equation. The record's own score does: with Z_t[x; θ] the hidden variable as a functional of the recorded
+  path, ℓ = ∫ σ_x⁻¹ [∂_θF¹ + D_zF¹ · δZ]ᵀ dW, where δZ solves d(δZ)/dt = D_zF² δZ + ∂_θF² along the recorded path
+  held fixed. So the integration step re-enters through the hidden equation. By hand, along the relabelling
+  (a, b) ↦ (a(1+t), b/(1+t)) of Example A this integrand is b x z₀ e^(−γt): zero when the hidden start is rescaled
+  too. No owner read for this form.
+- *The two condition numbers.* κ = 1/σ_min(J_π) ≥ 1/‖J‖ ≥ 1/(‖Dφ‖·‖G‖·‖∂_θF‖), by the product of operator norms.
+  ‖G‖ is the condition number of the forward problem (residual to forward error). So a forward problem that damps
+  residuals forces an ill-conditioned fit; the converse does not follow.
+
+**Checks registered** (`notes/check_forward_error_chain_rule.py`; laptop, well under 1 GB, timeout 300 s).
+1. Example S, oscillator, Euler, τ = 0.1, 20 steps. Prior: the formula with x̂(t) = e^(tA_θ̂)x₀ reproduces
+   x̂ − x_θ₀ to 1e-10; the first-order form t(Δθ₁I + Δθ₂R)x_θ₀(t) is within 6% at t = 2.
+   Defeated if the exact form misses by more than 1e-8 or the first-order form by more than 10%.
+2. Example S, the frequency as a statistic, defined as the unwrapped advance of the phase angle over the record
+   divided by its length. Prior: its derivative applied to the radial error is 0 and to the tangential error is
+   Δθ₂, so J = (0, 1), each to 1e-5. Defeated if the radial part exceeds 1e-4.
+3. Logistic, θ = 1, start 0.1, Euler, τ = 0.1, 100 steps, x̂ the piecewise-linear curve through the record, Φ
+   from the closed-form solution. Prior: the integral reproduces the record minus the exact solution at every
+   step to 1e-8. Defeated if the largest gap exceeds 1e-6: the exact formula as I wrote it would be wrong for a
+   nonlinear equation or a curve with corners.
+4. With noise, whole state recorded: dX = (θX − X³)dt + σ dW, θ = 1, σ = 0.5, X₀ = 0.5 fixed, T = 1, Euler–Maruyama
+   with dt = 0.005, 400,000 paths. Statistics: X_T² and the time average of X². Three estimates of the derivative
+   of the discretised chain's own mean: central difference with common random numbers (h = 1e-3), pathwise,
+   score. Prior: pathwise and the difference agree to 1e-4 relative; the score agrees with them within 3 of its
+   own standard errors. Defeated if the score differs by more than 4 standard errors for either statistic. A
+   linear drift is not used: its propagator is not random and it would not test the pathwise form.
+5. With noise on the recorded variable only: Example A, ε₀ = a = b = 1, γ = 10, σ = 0.3, x₀ = 0.5, z₀ = a x₀²,
+   T = 2, dt = 0.002, 200,000 paths; the parameter γ; statistic the time average of x². Estimates: central
+   difference with common random numbers, pathwise on (x, z), and the record's score with the hidden sensitivity.
+   Prior: as in 4. Defeated if the score form differs by more than 4 standard errors: the hand formula for a
+   hidden variable without noise would be wrong.
+
+**Outcomes (19:04; run once, 9 seconds).** All five priors met; no defeat condition reached.
+1. Oscillator: the integral reproduces the record minus the model to 2.1e-16 at every step. At t = 2 the forward
+   error is 0.1049 and the first-order size t·|Δθ|·|x| is 0.0997; the first-order vector is off by 4.9%.
+2. Frequency: its derivative applied to the radial error is 0 to the digits printed and to the tangential error
+   1.000000; J by differences in θ is (0, 1.000000).
+3. Logistic: largest forward error over the record 1.280e-2; largest gap between it and the integral 3.5e-16.
+4. Whole state recorded, 400,000 paths. X_T²: difference 0.63943, pathwise 0.63943 (s.e. 0.00050), score 0.64080
+   (s.e. 0.00163), 0.84 standard errors apart. Time average of X²: 0.34183, 0.34183 (s.e. 0.00025), 0.34194
+   (s.e. 0.00099), 0.11 standard errors apart. Pathwise against the difference: 3e-8 and 4e-8 relative.
+5. Example A, noise on x only, parameter γ, 200,000 paths: difference −0.00290, pathwise −0.00290, score with the
+   hidden sensitivity −0.00288 (s.e. 0.00002), 0.87 standard errors apart.
+
+**Explained by hand.** 1 and 3 are the formula itself: d/ds of the model's solution through x̂(s) is Φ·r, and
+integrating from 0 to t gives x̂(t) − x_θ(t); nothing in that uses linearity or smoothness at the steps, which is
+what 3 shows. In 2 the phase angle does not see a change of radius, and the radial error t·v₁·x(t) is one. 4 is
+two standard estimators of one derivative. 5 is the only one resting on hand work with no owner read: the record's
+score when the hidden equation has no noise. One run, one parameter, one statistic stand behind it.
+
+**A slip in the reply before this one.** I wrote that DΨ is "the middle two steps". It is the first two:
+parameters to residual, and residual to forward error on the state.
+
+## 2026-11-30 (19:19), Lean targets for the chain: fixed before any Lean is written
+
+reviewed: false. User: "alright lets check formally what we can". Read as: machine-check in Lean what Mathlib
+allows. Developed as one file in the scratchpad, compiled alone against the shared project's Mathlib (Lean 4.29.0);
+moved into `QuerySystem/` only with no `sorry`; no existing Lean file touched; nothing committed. A statement that
+has to be weakened to compile is recorded here as a change. Compiling is not the statement audit: the cards and
+the user's read are owed before any of this is cited as formalised.
+
+**Searched in this Mathlib, not recalled.** No Girsanov theorem, no stochastic integral and no Brownian motion
+(no file mentions any of the three). `Analysis/ODE` has existence, uniqueness, Grönwall and smoothness of a
+solution in time; nothing on the derivative of a solution with respect to its starting state. A fundamental
+theorem that allows countably many corners exists: `MeasureTheory.integral_eq_of_hasDerivAt_off_countable_of_le`.
+
+**Targets, each beside the sentence it is for.**
+- T1 `forward_error_eq_integral_of_flow`. Sentence: x̂(t) − x_θ(t) = ∫₀ᵗ Φ(t, s, x̂(s)) r(s) ds for a curve from
+  the model's start. Lean: for ψ(s, ξ) (the model's solution at the final time through ξ at time s) with
+  derivative (ds, dξ) ↦ −ds·Φ_s F(x̂ s) + Φ_s dξ at the points of the curve off a countable set, x̂ differentiable
+  off that set, s ↦ ψ(s, x̂ s) continuous on [0, t], ψ(t, x̂ t) = x̂ t and the integrand interval-integrable:
+  x̂ t − ψ(0, x̂ 0) = ∫₀ᵗ Φ_s(x̂′ s − F(x̂ s)) ds. The differentiability of the flow is a hypothesis, not proved.
+- T1b `flow_time_derivative_of_invariance`. Sentence: ∂ₛx(t; s, ξ) = −Φ F(ξ). Lean: if ψ has derivative
+  (ds, dξ) ↦ ds·a + Φ dξ at (s, x s), x has derivative F(x s) at s, and u ↦ ψ(u, x u) has derivative 0 at s, then
+  a = −Φ(F(x s)).
+- T1c `linear_forward_error`. A witness that T1's hypotheses hold together, with no hypothesis on a flow: for
+  ẋ = θx on the line and any curve with a continuous derivative,
+  x̂ t − e^(θt) x̂ 0 = ∫₀ᵗ e^(θ(t−s)) (x̂′ s − θ x̂ s) ds.
+- T2 `hidden_update_sensitivity` and `recorded_mean_sensitivity`. Sentences: along a fixed recorded path the
+  hidden sensitivity obeys δZ′ = δZ + dt(∂_θF² + D_zF² δZ) step by step, and the mean of the recorded step has
+  derivative dt(∂_θF¹ + D_zF¹ δZ). Lean: one parameter, the hidden variable in a normed space.
+- T2c `gaussian_step_score`. Sentence: the score of one Gaussian step is (x′ − m)/v times the derivative of its
+  mean. Lean: the derivative in θ of −(x′ − m(θ))²/(2v).
+- T2e `exampleA_relabelling_transient`. Sentence: along the relabelling of Example A with the hidden start not
+  rescaled, the hidden sensitivity is z − z₀e^(−γt) and the integrand of the record's score is b x z₀ e^(−γt).
+- T3 `fit_condition_lower_bound`. Sentence: κ ≥ 1/(‖Dφ‖‖G‖‖∂_θF‖) for the paper's κ = 1/σ_min(J_π). Lean: for
+  J_π = Q∘Dφ∘G∘∂F∘ι with ‖Q‖ ≤ 1 and ‖ι‖ ≤ 1, a nonzero u and c‖u‖ ≤ ‖J_π u‖: c ≤ ‖Dφ‖‖G‖‖∂F‖, and for c > 0
+  the reciprocals in the other order.
+
+**Not targets.** The chain rule J = Dφ·S and the kernel of a composite are Mathlib's own (`HasFDerivAt.comp`,
+`LinearMap.ker_comp`); restating them would add cards and no check. The relabelling with the start rescaled is
+already `ReductionExamples.exampleA_hidden_rescaling`. Not attempted: the score form J = Cov(φ, ℓ) in continuous
+time (nothing to state it with); for the discretised chain it is differentiation under the integral
+(`hasDerivAt_integral_of_dominated_loc_of_deriv_le`, the pattern of `tilt_integral_hasDerivAt`), not
+instantiated here.
+
+**Outcome (19:24).** `~/Research/Mathematics/Resolvent_Framework/formalization/QuerySystem/QuerySystem/ForwardErrorChain.lean`,
+a new file, compiled alone with `lake env lean` against the project's Mathlib: no error, no warning (so no unused
+hypothesis reported), no `sorry`. Each of the eight cited declarations depends on `propext`, `Classical.choice` and
+`Quot.sound` only, pinned in the file with `#guard_msgs`. Two compile errors on the way, both in proofs and neither
+in a statement (a rewrite under a lambda in T1; a unification in T1c). No target statement was weakened. Additions
+to the targets as fixed above: T1 is stated for 0 ≤ t on a complete space; two helper lemmas
+(`along_curve_hasDerivAt`, `step_sensitivity`) carry the chain rule; T2c takes v ≠ 0 as a hypothesis, though with
+Lean's division by zero the statement would also hold at v = 0, both sides being 0.
+
+What the compile does and does not show.
+- T1 checks the chain rule and the fundamental theorem, given the derivative of the flow. That derivative is
+  assumed. T1b derives its time part from invariance along a solution. T1c discharges every hypothesis for one
+  linear equation on the line, so the hypotheses are not vacuous; no nonlinear instance is proved.
+- T2 and T2c are the three steps behind the record's score with a hidden variable that has no noise, for one
+  step of a discretised model and one parameter. That these steps add up to "the derivative of a mean is its
+  covariance with the score" is not checked.
+- T3 is the bound for a general product of maps, stated so that it reaches the paper's κ = 1/σ_min(J_π) with
+  J_π = Q∘J∘ι, ‖Q‖ ≤ 1, ‖ι‖ ≤ 1. That the paper's projection and embedding have norm at most 1 is not checked.
+- Not done, and owed before any of this is cited as formalised: the cards, the pins of the statement texts, the
+  cold pre-read and the user's read (the statement audit). The file is not committed. The two other Lean files
+  for this note show as modified in that repository from before this session; I did not touch them.
+
+**A change to target T2e (19:27).** As first compiled, the statement showed only that z − z₀e^(−γt) satisfies the
+sensitivity equation at t, while its sentence says it *is* the hidden sensitivity. A third conjunct now gives its
+value at time 0, z(0) − z₀, which is zero when z₀ = z(0). Uniqueness of the solution with that start is still not
+in the statement. Recompiled alone: no error, no warning, no `sorry`.
+
+**Before the formula goes into the paper.** §2.2 assumes F_θ Lipschitz. The exact formula needs the solution to
+be differentiable in its starting state, which Lipschitz does not give; the hypothesis there has to be raised or
+the formula scoped. The Lean statement T1 is also for a curve from the model's own start: the start term is not
+in it.
+
+## 2026-11-30 (19:32), plan for bringing the chain into the paper; one statement to the user corrected
+
+reviewed: false. User: "alright lets review the paper and plan how to include this material". No edit to the paper.
+Read for it today: the body, the examples, the checks-table rows for Example S and for the residual with noise,
+and the paragraph of Example A on two conditions.
+
+**Correction.** I told the user twice that dynamics which damp residuals make the parameters hard to recover,
+from κ ≥ 1/(‖Dφ‖‖G‖‖∂_θF‖). That holds only without noise and from a fixed start, and needs norms on residuals
+and on state errors that the paper does not have. With noise and the whole state recorded the paper's eq. (3)
+gives JᵀJ = I₁ from ∂_θF and σ alone, with no integration step, so the moral does not carry over. No owner read,
+no instance computed. It stays in this log and out of the plan.
+
+**Symbols.** Every letter used in chat is taken in the paper: S (the set in eq:diam; Example S), G (codomain of
+a claim), Φ (the Poisson solution of Conjecture 1), ℓ (the leak score of §5.2). For the paper: U_θ(t, s) for the
+derivative of the solution at time t with respect to its state at time s (U is free); the sensitivity written
+∂_θx_θ(t), with no letter; no name for the map from residual to forward error. A collision already in the paper:
+t is time in §2.2 and the tuning coordinates in §2.3 (and the step along v in eq:betav). ζ is free.
+
+**The core, in paper order.** The arc, the Opening, the Conclusion and the figures do not change.
+1. §2.2, a short paragraph and one display after the structured residual. For F_θ continuously differentiable
+   and a curve from the model's start: x̂(t) − x_θ(t) = ∫₀ᵗ U_θ(t, s) r_θ(s) ds, and to first order
+   ∂_θx_θ(t) = ∫₀ᵗ U_θ(t, s) ∂_θF_θ(x_θ(s)) ds + U_θ(t, 0) ∂_θx₀. One clause in the noisy passage: with the same
+   additive noise the formula holds along each path. Behind it: Corless 2025 (4), read, which says "there exists
+   a function G" and "in essence G = ∂y/∂y₀" for two disturbed systems from one start (his source unread, to be
+   marked); the explicit form along the curve is by hand, checked to 2e-16 (oscillator) and 3.5e-16 (logistic,
+   a curve with corners). §2.2's "F_θ Lipschitz" stays; the formula is scoped to continuously differentiable.
+   About six lines. It supplies the step §1 gives only in words.
+2. §2.3, the paragraph "These are the errors of §2.2": without noise J = Dφ·∂_θx_θ. The chain rule on move 1.
+   About two lines. It replaces a bare assertion.
+3. §3.3 at (eq:kernel), one sentence: a direction the reduction forgets has a structured residual and a forward
+   error on the state, and (eq:kernel) says the reduced observables do not see it, up to the leak. A
+   substitution. About two lines.
+4. Example S: the first-order forward error t(Δθ₁x + Δθ₂Rx), 0.100 against 0.105 at t = 2; the frequency
+   discards the radial part; the formula on the logistic record. One new row in the checks table, for
+   `notes/check_forward_error_chain_rule.py`. About three lines and the row. No Lean row: the statement audit is
+   owed.
+Net about thirteen lines; the paper may go from 20 to 21 pages.
+
+**Not in the core.** The score form J = Cov(φ, score): the source read at equation level (Glynn and
+Olvera-Cravioto 2019) is discrete-time and stationary; the finite-horizon form is at title and abstract only;
+"score" is used in §5.2 without a definition and its letter is taken. The record's score with a hidden variable
+that has no noise: no owner read, one run. The condition-number inequality: see the correction above.
+
+**Carried out (19:34).** User: "excecute". The four moves are in `paper/core.tex`.
+1. §2.2: a paragraph after the structured residual with two displays, (eq:carried) and (eq:sensitivity), in the
+   symbols fixed above (U_θ(t, s); ∂_θx_θ(t)); scoped to F_θ continuously differentiable and a curve from the
+   model's start; credited to Corless 2025 (4) with a mark that he states it as the existence of such a function
+   and that his source is unread. In the noisy passage: "and (eq:carried) holds along each path with r_θ what is
+   left after the noise".
+2. §2.3, the paragraph "These are the errors of §2.2": the forward error for the whole record is minus the
+   residual carried forward; without noise J = Dφ ∂_θx_θ.
+3. §3.3 after (eq:kernel): a direction the reduction forgets "need not leave the state alone"; it has a structured
+   residual and a forward error on the state, and the reduced observables do not see that error, up to the leak.
+4. Example S: the first-order forward error t(Δθ₁x + Δθ₂Rx), 0.100 against 0.105 at t = 2; the frequency does not
+   see the radial part; (eq:carried) holds on the logistic record though its residual is not structured. One new
+   row in the checks table for `notes/check_forward_error_chain_rule.py` (the two checks with noise in that script
+   are not cited: the score form is not in the paper).
+Not done: the tuning coordinates keep the letter t; no Lean row. Verified: the seven statements byte-identical by
+hash; builds with no undefined reference; pages 2 and 3 looked at as built, the other new sentences read in the
+built text. The paper is now 21 pages; the README's page count changed to match. Equation numbers moved: the
+relative entropy of the whole record, "(3)" in the entries above, is now (5). Not committed.
+
+## 2026-11-30 (19:48), unread sources: a search run; a plan to put the mathematics in statements
+
+reviewed: false. No edit to the paper in this entry.
+
+**Unread sources.** User: "alright lets track down unread sources". One machine search for lawful open copies of
+thirteen sources (ten marked unread in the paper, three from the notes). Its report is saved, unverified, as
+`notes/SCOUT_unread_sources_2026-11-30.md`. As reported: open full text for seven (Andrews and Cheng as the
+discussion paper; Arioli and others as the technical report; Claeskens and Hjort 2003; Raue and others; Chis and
+others with Villaverde and others; the Gröbner–Alexeev formula in Hudde and others; Glynn 1990), none for six
+(Fillion and Corless 2014; Fillion and Moir 2018; Rothenberg 1971; Gouriéroux, Monfort and Renault 1993; Simon and
+Ando 1961; the Nikulin–Brismar comment and its reply). From the shelf, read by me: the source Corless 2025 cites
+for his equation (4) is Hairer, Nørsett and Wanner, *Solving Ordinary Differential Equations I* (1993). No mark
+changes until each found copy is downloaded and re-read at the page.
+
+**The prose.** User: "is it typical to have so much prose ... shouldnt their presentation speak for itself?", then
+"lets plan it". Measured on the body: about 5,700 words of prose, 51 displays, six numbered statements (four
+propositions, two definitions), about 600 of the words inside proofs; 45 citations and 13 unread marks in the
+running text. §2, "The definition", has about 1,400 words, 15 displays and no numbered statement.
+A correction: I told the user this pass "would shorten the paper". That is unmeasured. Statement environments and
+a table take vertical space, so the word count can fall while the page count stays level.
+
+**The plan.** Each conversion is a *wrap* (the prose already is a statement with a displayed argument; only the
+environment changes) or a *draft* (a statement has to be written; its target is fixed here before drafting).
+Lemmas get their own counter, so Propositions 1 to 4 keep their numbers; no existing statement changes.
+- §2 in full, as a trial. §2.1: a Definition of the setting (wrap). §2.2: a Definition of the residual and the
+  structured residual (wrap); Lemma (a model reproduces the curve iff the residual is structured; wrap); Lemma
+  (the residual carried forward, with its two-line proof; draft, after the open statement of the formula is
+  re-read); Lemma (with noise; wrap, but its scope sentence becomes hypotheses). §2.3: a Definition of the forward
+  error, the compatible set, the backward error and the norm (wrap); a Definition of the two condition numbers
+  (wrap); Lemma (the bound in its three forms; draft: "to first order" is kept as Proposition 4 words it, and
+  "when θ fits too" and constant rank become hypotheses); the recovery paragraph as a Remark; the paragraph on
+  which way the bound runs and the "three links" cut to two sentences. §2.4 stays prose: it argues for a choice.
+- §3 to §5 in outline only, to be planned after the trial is measured. §3.1–3.2 a Definition (wrap); §3.3 a Lemma
+  (wrap); after Proposition 2 a Corollary for (eq:sort) (wrap) and a Lemma for the kernels at ε = 0 (draft); §5.1 a
+  Definition of the grades (wrap); §5.2 an Assumption for the score expansion (draft; it moves a sentence of
+  Limits into a hypothesis) and a Lemma for the information bound (wrap). Unchanged: Propositions 1 to 4 and their
+  proofs, the Opening, §1, §2.4, §3.6, the trial paragraph of §3.7 (numbering it would decide that it stays),
+  Limits, the Conclusion.
+- Order: the source re-reads first; then §2; then the user looks at the measured result; then the rest.
+- The user's to rule: whether credit moves to one table of owners keyed to statements (the README says owners are
+  named beside each result and unread marks sit in the text; a read-level column needs the re-reads first); the
+  two triage items that a Definition in §2.1 and §2.3 would put on display (the credit for "binding function"; κ
+  as absolute); whether "locally identified" gets a Definition.
+
+## 2026-11-30 (19:55), after a cut-off: what survived; one source re-read
+
+reviewed: false. No edit to the paper in this entry.
+
+**The cut-off.** The session ended at about 19:51 while downloading and re-reading the open copies found by the search.
+Saved: the 19:48 entry above (the prose plan and the three rulings), `notes/SCOUT_unread_sources_2026-11-30.md`, and six
+downloads in `notes/literature/` (Hudde and others; Claeskens and Hjort 2003; Chis and others 2011; Villaverde and
+others 2016; Glynn 1990; the Andrews and Cheng discussion paper was already there). Not saved: any re-read. Raue and
+others 2009 returned 403 at the publisher. `paper/core.tex` was modified at 19:50, after the last build (19:34); the
+uncommitted diff matches the 19:33 moves, so the source of the 19:50 timestamp is unknown. Nothing is committed.
+
+**Re-read at the page: Hudde, Hutzenthaler, Jentzen and Mazzonetto,** arXiv:1812.09857v2 (27 May 2024), pp. 1–2.
+- Eq. (2), p. 1, credited to Alekseev and Gröbner, "cf., e.g., Hairer et al. [21, Theorem I.14.5]". Hypotheses:
+  μ ∈ C^{0,1}([0,T]×ℝ^d, ℝ^d), Y ∈ C¹([0,T], ℝ^d), and a continuous flow X^x_{s,t} = x + ∫_s^t μ(r, X^x_{s,r}) dr
+  for all 0 ≤ s ≤ t ≤ T. Statement: X^{Y₀}_{0,T} − Y_T = ∫₀^T (∂/∂x X^{Y_r}_{r,T})(μ(r,Y_r) − (d/dr)Y_r) dr.
+- Against (eq:carried) in §2.2: the same formula with x̂ = Y, x_θ = X^{Y₀}, U_θ(t,s) = ∂/∂x X^{x̂(s)}_{s,t}, and
+  r_θ = dx̂/dt − F_θ(x̂) (the sign agrees). One hypothesis differs: the paper says x̂ is "a differentiable curve"; (2)
+  asks for C¹.
+- Theorem 1.1, p. 2, is the stochastic version (the Itô–Alekseev–Gröbner formula, eq. (8)), under moment hypotheses
+  (5)–(6), p ∈ (4,∞), and a test function f with growth bound (7). ⟦HAND, unverified⟧ With f the identity and the Itô
+  process driven by the same additive noise (B_r = σ), the Skorohod term and the second-order term vanish, leaving
+  (2) path by path with the drift defect μ(r,Y_r) − A_r. That is the sentence in §2.2 that (eq:carried) "holds along
+  each path"; it has no citation now.
+- Hairer, Nørsett and Wanner, Theorem I.14.5, and Alekseev and Gröbner themselves stay unread.
+
+**Not yet re-read** (downloaded): Claeskens and Hjort 2003; Chis and others; Villaverde and others; Glynn 1990; the
+Andrews and Cheng numbering (the bib note says Theorem 3.2 was read 2026-11-20 in the discussion paper; the search
+reported the weak-identification limit as Theorem 3.1). Paused at the user's return to the prose question.
+
+## 2026-11-30 (20:06), rulings; the Opening repaired; the marker for new text removed
+
+reviewed: false.
+
+**Correction to the entry above.** It said the uncommitted diff of `paper/core.tex` "matches the 19:33 moves". It
+does not. It holds the moves carried out at 11:17 (the records-first integration: §2.1, the norm in §2.3, the
+classes in §2.4) and those at 19:33, plus two deletions in the Opening made outside any session tool at about 19:50
+(the file carries an editor's last-used stamp): the `}` closing the first group after "establishes." and the word
+"one." after "Many full models share". The first stopped the paper from building. Both are restored. With them
+restored the build's text matches the 19:34 `core.pdf` exactly.
+
+**Rulings (user).** "keep the owners in the text. 2. not sure. 3. lets add a definition if it helps". So: no table
+of owners; the credit for "binding function" and κ as absolute stay as they are for now; a Definition of "locally
+identified" if it helps.
+
+**The marker removed.** User: "remove all new environments". Read as the `\NEW{…}` wrapper (an identity macro since
+the colour was dropped). All 42 removed, the macro and its comment line deleted. The built text is unchanged, 21
+pages. No Definition or Lemma has been added: the trial of §2 waits on whether "environments" also meant those.
+
+**Baseline for the §2 trial** (measured before any conversion): body 5,673 words of prose, 51 displays, 2 definitions,
+4 propositions; §2 has 1,385 words, 15 displays, no numbered statement.
+
+**"Locally identified": what a Definition shows.** ⟦HAND, unverified⟧ Two standard forms exist. *At a point*
+(Rothenberg's for a parameter, primary unread): equivalent points near θ have the value at θ. *On a neighbourhood*:
+the paper's Definition restricted to some neighbourhood U, which is Lean's `IdentifiedOn U`. Set against the three
+uses:
+- Proposition 2, local part. On a neighbourhood: true as stated; the hypothesis that [Dρ; Dg] has constant rank is
+  not used. At a point: true, and that hypothesis is what carries the condition from the fibre through θ to a
+  neighbourhood (ρ = θ₁, g = θ₁θ₂ at 0: g is constant on the fibre through 0, the condition fails beside it, and
+  [Dρ; Dg] changes rank at 0). Either way the proof as written stops at the fibre through θ ("along the piece"),
+  while the statement says "on a neighbourhood"; one sentence is missing.
+- Proposition 3: the same, with R in place of Dρ, on Θ_adm.
+- Proposition 1, "not identified … locally": false when θ is isolated in its fibre (ρ(θ) = θ² at θ = 1: the fibre is
+  {−1, 1}). It needs a hypothesis such as Dρ of constant rank near θ with a nonzero kernel.
+These touch existing statements and proofs; nothing is changed. The user rules.
+
+## 2026-11-30 (20:12), §2 put into statements; a Definition of local identification; one credit dropped
+
+reviewed: false. Nothing committed.
+
+**Rulings (user).** "no just remove the environment markers" (the Definition and Lemma blocks may go in). On the
+credit for "binding function": "Just leave it as uncredited in general and we can go back and validate later. Maybe
+just drop the binding function remark altogether for now".
+
+**Done in `paper/core.tex`.**
+- §2.1: Definition 1 (the setting). It now holds the binding function as a defined term, the sentence that
+  φ(Ψ(θ)) is a fixed functional such as the mean, and observational equivalence (both moved from §2.3). The credit
+  to Koopmans 1950 and Rothenberg 1971 and "is the object throughout" are dropped; `koopmans1950` is now uncited.
+- §2.2: Definition 2 (residual, structured residual); Lemma 1 (the residual shift; reproduction of the curve);
+  Lemma 2 (the residual carried forward); Lemma 3 (the residual with noise). (eq:sensitivity) stays in running
+  text, "to first order", as before: no source for it has been read.
+- §2.3: Definition 3 (forward error, compatible set, backward error); Definition 4 (the two condition numbers; the
+  display for κ_g now has its own label, eq:condg, and the five places that meant κ_g and not the bound point to
+  it); Lemma 4 (the bound: (eq:settled), (eq:forward), (eq:forwardg), and κ_g finite iff Dg vanishes on ker J);
+  the paragraph "These are the errors of §2.2" as a Remark. Cut: the "three links" sentences; the paragraph on
+  which way the bound runs shortened to the reason for the name "condition number of the fit".
+- §3.4, before Proposition 1: Definition 5 (identification on a set; locally identified at θ = identified on A ∩ U
+  for a neighbourhood U). This is the neighbourhood form; it matches the existing Definition (now 6) and Lean's
+  `IdentifiedOn`. The existing Definitions are now 6 and 7; no file outside the paper cites them by number.
+- `refs.bib`: `hudde2024` added with its read level.
+- `\newtheorem{lemma}{Lemma}` added; Propositions 1 to 4 keep their numbers and wording, except that Proposition 4
+  now refers to κ_g by (eq:condg).
+
+**Hypotheses made explicit** (each was implicit in the prose): in Lemma 1, that θ′ starts at x̂(0); in Lemma 2,
+that F_θ is C¹ and the curve C¹ except at finitely many corners (Hudde and others state C¹); in Definition 4, that
+the norms come from inner products and P is the orthogonal projection (the bound uses ‖I − P‖ ≤ 1); in Lemma 3,
+drift parameters, the whole state recorded, a stationary record (the prose's scope sentence).
+
+**New proof text** ⟦HAND, unverified⟧: the proof of Lemma 1; the corner step in the proof of Lemma 2 (telescoping the
+solution from x̂(s) at s; it is the route of the Lean statement T1 in `ForwardErrorChain.lean`, which compiles and
+whose statement audit is owed); in Lemma 4, the two lines for (eq:forwardg) and the finiteness of κ_g.
+
+**Measured.** 21 pages before and after. §2: 1,385 words before, all running prose; 1,454 after, of which 604 are
+in the statements, proofs and the Remark and 850 are running prose. Displays in §2: 15 to 18. Body: 5,673 to 5,816
+words; statements 6 to 15 (7 definitions, 4 lemmas, 4 propositions). The total did not fall: proofs that were
+implicit are now written, and new hypotheses take words. Running prose in §2 fell by 535 words.
+
+**Still owed.** The user's ruling on Propositions 1 and 2 (entry above); §3 to §5 on the same pattern, after the user
+has looked at §2; the re-reads of Claeskens and Hjort 2003, Chis and others, Villaverde and others, Glynn 1990; the
+Andrews and Cheng theorem number.
+
+*Two corrections before reporting (same session).* (1) Lemma 2 claimed corners "piece by piece" from Hudde and
+others' (2). That formula puts the final time at the end of the interval, so it does not give the piece [a, b] for
+b < t; the step needs the derivative of the solution in its starting time and state, which no read source gives
+(Lean T1 assumes it). Lemma 2 is now stated for a C¹ curve, as read, with the citation after it; a sentence says the
+polygon of Euler's scheme is checked numerically and not derived. (2) Definition 4 had made "claim" a defined term
+(a differentiable map into ℝ^q), which collides with Definition 6 and the discrete claims of §3.6. Restored to "for
+a differentiable functional g …". Measured after these: §2 1,425 words, 536 in statements, proofs and the Remark,
+889 running prose; body 5,787 words; 21 pages.
+*Statement-audit cards* (`notes/STATEMENT_AUDIT_2026-11-25.md`): the user's reads were already owed; the cards set the
+Lean statements beside the old wording of §2.1 and §3. Definition 5 and the move of observational equivalence into
+Definition 1 sit under Propositions 1 to 3, so the cards must be read against the current text.
+
+## 2026-11-30 (), §2 back to a mathematical essay; four blocks kept; end of §2.3 cut
+
+reviewed: false. Nothing committed.
+
+User: "i just meant i dont want \NEW{ } wrapped around any text", then asked whether papers of this kind give this
+material Lemma or Definition status. Assessment given: numerical analysis papers mostly define in numbered displays
+(Higham and Higham 1992, (2.1), read); a block is earned by a central concept, a later reference by number, or a
+claim with hypotheses that matter. User: "please", and "also end of 2.3 has way to much prose".
+- Back to sentences around displays, the stated hypotheses kept: the setting (§2.1), the residual, the residual
+  shift (its proof now one sentence), the residual carried forward (citation unchanged), the noise case, the Remark.
+- Kept as blocks: Definition 1 (forward and backward error), Definition 2 (the condition numbers), Lemma 1 (the
+  bound, with its proof), Definition 3 (identification on a set, before Proposition 1). The existing Definitions are
+  now 4 and 5.
+- End of §2.3: three paragraphs now. The neighbourhood caveat in one sentence; the name "condition number of the
+  fit", the zero-tolerance reading and the Fillion credit in one paragraph; the link to §2.2 as one display
+  (Δφ = −∫ U r ds at the record's times; J = Dφ ∂_θx_θ) with the noise identity. Cut: the sentence on where each error
+  is measured, "Proposition 4 gives κ_g through a reduction", and "A good fit shows that ‖Δφ‖ is small".
+- Measured: §2 1,249 words (1,385 before the rewrite), 171 of them in the blocks; body 5,611; 21 pages.
+
+## 2026-11-30 (), a prose cut of the whole body; pre-existing gaps the cut surfaced
+
+reviewed: false. Nothing committed.
+
+User: "theres just way to much prose exposition in general. If that much explanation needs to be done then the math
+isnt doing a very good job speaking for itself"; then "adopt the strategy best suited, fan out, scouts, etc. ... Yes
+opening and limits cut by the same standards".
+
+**Method.** Six drafting agents, one per section (Opening and §1; §2; §3; §4; §5; Limits and Conclusion), each
+writing a replacement file under one brief: a sentence stays only if it states a condition, gives credit, argues
+for a choice or states a needed claim no display states; arguments in words become displays; glosses, signposts and
+duplicates of the appendix go; statements, figures, tables, labels, citations and \CHECK marks untouched. Then a
+mechanical check (no label lost, no undefined ref, every citation and mark kept, every proposition, definition,
+lemma, conjecture, figure and table byte-identical) and one fresh hostile agent comparing old and new: 7 must-fix
+and 15 should-fix findings, all 22 repaired as it proposed. Records: `notes/prose_pass_2026-11-30/` (the brief, each
+section's cuts with its flags, the hostile check).
+
+**Measured.** Running prose of the body (outside displays, statements, proofs, figures) 4,385 to 3,435 words (−22%);
+body words including proofs 5,611 to 4,634; displays 55 to 72; 21 pages before and after. Each section came down
+20–36%, not half: what remains is mostly credit, conditions and arguments for choices, which the standard keeps.
+
+**Pre-existing gaps the cutters flagged** (not fixed; the user rules):
+- Proposition 1: no hypothesis makes the fibre non-trivial (also found by hand, entry above).
+- Proposition 2: the constant-rank hypothesis on [Dρ; Dg] is unused; the proof treats only the fibre through θ; the
+  "if" step assumes the statistics separate regularities.
+- Proposition 3: the proof does not show that jointly equivalent points near θ lie in 𝓕(θ) (needs each Λ_k locally
+  injective; nonsingular I_{𝒞,k} is assumed only at the point); eq:jointmetric is used before it is displayed; the
+  identified algebra is defined twice (constant on 𝓕 vs factoring through ρ).
+- §2: σ names the noise matrix and a singular value; the §2.4 display lacks "to first order" and the constant-rank
+  neighbourhood; (pathdistance) omits the initial-law term (O(1) against O(T)); (carried) along each noisy path has
+  no source.
+- §3: κ = ∞ along ker Dρ needs ker Dρ to move π; "along a fibre the posterior equals the prior" holds conditionally
+  on ρ(θ); the Chernoff exponent is uncited.
+- §4: the estimability criterion is uncited.
+- §5: the score s and the vector ℓ are used without definition; "data metric" stretched to ε > 0.
+- Limits and Conclusion: the ε > 0 cell omits L_⊥ positive definite; "and no others" needs Λ injective; n and γ clash
+  with other uses.
+
+## 2026-11-30 (), credit into per-section notes; standing assumptions; gaps surfaced
+
+reviewed: false. Nothing committed.
+
+User asked how credit and scope are usually handled; answer (from general knowledge, unverified here): credit compact at
+the point of use or in per-section "Notes and references" (Higham's book does this); scope as standing assumptions,
+numbered assumptions, or O(·) in displays. User: "proceed, its good to surfaces gaps".
+
+**Done.** Six section agents under one brief (`notes/prose_pass_2026-11-30/pass2/BRIEF.md`; records beside it). Credit
+moved from running text to a "Notes and references" paragraph at the end of the Opening, §2, §3, §4 and §5 (§1 is
+itself the survey and keeps its citations inline; Limits and the Conclusion carry none). Citations inside proofs,
+captions and statements stay. No standing assumption was written: no condition holds uniformly over a whole section
+or subsection, and one that would (ε = 0 and Λ injective at the head of §3.6) would change what statements mean, so
+it is listed as a gap. One order-notation change (+o(‖Δθ‖) in §2.2). Mechanical check: every citation with its
+locator, every \CHECK mark and every label kept; statements, figures and tables byte-identical; builds, 21 pages.
+Measured: running prose outside the notes 3,435 to 3,077 words (4,385 before the first cut today); notes about 425.
+
+**Gaps.** The agents list about 50, each with a proposed repair, in the six record files. The statement-level ones:
+- Proposition 1: "locally" needs θ not isolated in its fibre (confirmed by two independent reads).
+- Proposition 2: the constant rank of [Dρ; Dg] is stated and unused; the local proof treats one fibre (the step via
+  the constant-rank chart is missing); smoothness for Lee's Thm 4.12 is stated nowhere. The "if" step needs only
+  that indicators are statistics (they are, by §2.1).
+- Proposition 3: the "if" direction reported false as worded (K = 1, Λ(c) = N(f(c), 1), f(c) = c + c² sin(1/c):
+  information nonsingular at 0, yet Λ not locally injective). A hostile check is running:
+  `notes/PROPOSITION3_REVERSAL_CHECK.md`. The Lean receipt assumes every Λ_k injective; the checks table does not say so.
+- Proposition 4: (c, k) coordinates need ρ a submersion; "largest value on that neighbourhood" need not exist; parts
+  (i) and (ii) rely on settings stated only after the proof.
+- Lemma 1 (the bound): g is not introduced in its statement; no norm on the parameters is fixed.
+- §2: the start term of (eq:sensitivity) does not follow from (eq:carried) as stated; (pathdistance) omits the
+  initial-law term; the §2.4 display lacks first order, the confidence level and the constant-rank neighbourhood.
+- Conclusion: its grid sorts by g ∈ A_ρ while Proposition 4 splits on D_ker g at θ (ρ = θ₁, g = θ₂² at θ₂ = 0).
+
+**Proposition 3 hostile check (): CONFIRMED false as worded** (`notes/PROPOSITION3_REVERSAL_CHECK.md`, reviewed: false).
+The "if" direction fails with K = 1, no constraint, ρ = g = id. Reading "nonsingular there" as at θ: Λ(c) = N(f(c), 1),
+f(c) = c + c² sin(1/c), f′(0) = 1, f′ < 0 at points tending to 0, so f is not injective near 0 (numerics to 1e-50 and
+the monotonicity argument). Reading it as on a neighbourhood: a 2-D curve γ(t) = (t + 2t² sin(1/t), 2t² cos(1/t)) with
+I_C(t) ≥ 1 that crosses itself at every scale (by hand plus numerics; not independently checked). The missing step is
+local injectivity of each Λ_k; the Lean receipt assumes it (hΛ, used only in the ← direction) and the checks-table row
+omits it. Proposed repair, not applied (the statement changes only on the user's word): assume each Λ_k injective near
+ρ_k(θ); as a remark, that C¹ regularity of c ↦ √p_c with nonsingular I_{𝒞,k} implies it (Rothenberg 1971 Thm 1,
+recalled, primary unread). Proposition 2 is saved by its global injectivity of Λ; its proof still omits the
+constant-rank-chart step.
+
+## 2026-11-30 (), Propositions 1 to 3 repaired
+
+reviewed: false. Nothing committed. User: "go with recommeneded".
+- Proposition 1: hypothesis added, "let θ not be an isolated point of its fibre"; the non-identification step now
+  argues through Definition 3 (every neighbourhood holds a second point of the fibre).
+- Proposition 2: statement unchanged (the constant rank of [Dρ; Dg] kept, though the proof does not use it). The
+  proof's local step now takes U a cube in constant-rank coordinates, so every fibre meets U in one connected slice
+  and, with Λ injective, equivalence in U is lying on one slice; then Dg annihilates ker Dρ on U iff g is identified
+  on U.
+- Proposition 3: hypothesis added, "let each Λ_k be injective near ρ_k(θ)". Proof rewritten: equivalence near θ
+  puts jointly equivalent points of U ∩ Θ_adm on one slice; the constant rank of [R; Dg] carries the row-span
+  condition from Θ_adm to a neighbourhood (this is where that hypothesis is used). The remark "the only if needs
+  constant rank of R alone" is removed. A paragraph after the proof gives the counterexample and the C¹ condition
+  under which nonsingular information gives local injectivity; §4 notes credit Rothenberg 1971 with a mark (Theorem 1
+  recalled, primary unread). Checks-table row: "assuming every Λ_k injective" added, matching the Lean hypothesis hΛ.
+- New proof text ⟦HAND, unverified⟧: the three proof steps above and the C¹ implication.
+- Still open: smoothness of ρ for the constant rank theorem stated nowhere; Proposition 4 gaps; the §2 and
+  Conclusion gaps in the entry above. The statement-audit cards for Propositions 2 and 3 are void for these changes.
+- 22 pages (was 21).
+
+*Corrections ().* (1) Two entries above say no standing assumption was written. One was: "A claim g is scalar" at
+the head of §5.2 (written by the §5 agent; Proposition 4 and (eq:leakrate) are scalar already, so nothing below it is
+narrowed). (2) Proposition 2's proof ended "the condition at the one point does not suffice (ρ = θ₁, g = θ₂²)". That
+example violates the constant rank of [Dρ; Dg], and with both ranks constant the condition at the point does suffice.
+The sentence now says both, which is where the hypothesis is used. The user's choice, not made: keep the hypothesis
+(and the statement could then be put at the point) or drop it (the statement as worded, with the neighbourhood
+condition). (3) In Proposition 3 the nonsingular I_{𝒞,k} and the proof's "Joint equivalence" paragraph no longer
+carry the identification claim; they give the data metric (eq:jointmetric) its null space. (4) Not checked: whether
+each appendix example that applies (eq:rank) has Λ_k injective near the point. (5) No fresh comparison of old and new
+text ran on the second pass. README: 22 pages; credit sentence updated to the per-section notes.

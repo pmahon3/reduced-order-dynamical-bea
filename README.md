@@ -4,7 +4,7 @@ An exposition note. When a full dynamical model is fitted through statistics tha
 
 **Status:** a working note, not peer reviewed. Every result in it is credited to its owner and nothing is claimed as new. Much of the text is machine-drafted under the author's direction.
 
-The note: [`paper/core.pdf`](paper/core.pdf) (20 pages).
+The note: [`paper/core.pdf`](paper/core.pdf) (22 pages).
 
 ## The question, on one case
 
@@ -32,7 +32,7 @@ The note sharpens one concept, backward error, for one new use, and builds up fr
 - **A leak.** What a small departure from the reduction adds, and at what record length, with one statement of the bound on a claim's backward error (Proposition 4).
 - **Worked examples** in the appendix. The arguments in the body are general; the particulars are here. One example of a numerical scheme: an oscillator and a logistic equation solved by Euler's method. Three for reductions, set against the sections of the body in one table: the slow–fast system above, a Landau free energy with a slaved variable, and a two-variable linear Gaussian process with one variable recorded.
 
-The results are assembled from known ones: invariance and identification in statistics and econometrics, backward error analysis, sloppy models, and others. The note names the owner beside each. A `[CHECK: …]` mark in the text flags a source not yet read at the level cited.
+The results are assembled from known ones: invariance and identification in statistics and econometrics, backward error analysis, sloppy models, and others. Each section ends with notes naming the owners. A `[CHECK: …]` mark flags a source not yet read at the level cited.
 
 ## Layout
 
