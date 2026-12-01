@@ -35,7 +35,7 @@
 \newcommand{\PRO}[1]{\textcolor{blue!55!black}{\textbf{[PRO: #1]}}}
 % error-analysis symbols, written as words so that they clash with no model parameter
 \newcommand{\cond}{\kappa}
-\newcommand{\tol}{\mathrm{tol}}
+\newcommand{\unc}{U}
 \title{Backward Error Analysis of Reduced-Order Dynamical Models}
 \author{P.~Mahon \\ \small Exposition note. Every result is credited to its owner; nothing is claimed. \\ \small An application to a whole-brain model fit: \texttt{github.com/pmahon3/tvb-error-analysis}.}
 \date{28 November 2026}
@@ -67,7 +67,7 @@ with residual $r$ \parencite{corless2025}. The backward error is then a change o
 \subsection{Objects}
 The \emph{record} $y\in Y$ is the time series the model is observed through. It is drawn from a probability distribution on $Y$, its \emph{regularity}, a point of $\mathcal{P}(Y)$. A \emph{statistic} is a measurable $\varphi:Y\to\mathbb{R}^k$. The \emph{model} $\Psi:\Theta\to\mathcal{P}(Y)$ takes the parameters $\theta\in\Theta$ to the regularity of the record they generate. The parameters are everything the model is given, the starting state included. The \emph{binding function} is $\varphi\circ\Psi$, with Jacobian $J$, where $\varphi(\Psi(\theta))$ is a fixed functional of the regularity of $\varphi(Y)$ such as its mean. Two parameters are \emph{observationally equivalent} with respect to $\varphi$ if the regularities of $\varphi(Y)$ under them are equal. A model is \emph{selected} by the value $\varphi(y)$ of a single record $y$. Write $\pi:\Theta\to\Pi$ for the coordinates that say which full model one has; the rest tune it.
 
-An error is written as a change: $\Delta\theta$ for a change of the parameters, a backward error, and $\Delta\varphi$ for the change it makes in a statistic, a forward error. A condition number is written $\kappa$. $\tol$ is this note's abbreviation.
+An error is written as a change: $\Delta\theta$ for a change of the parameters, a backward error, and $\Delta\varphi$ for the change it makes in a statistic, a forward error. A condition number is written $\kappa$.
 
 \subsection{The errors on the state}\label{sub:base}
 In numerical analysis the record is the output of a numerical scheme for an intended model $\theta_0$.
@@ -92,18 +92,18 @@ For $\theta'$ started at $\hat x(0)$,
 \]
 the first by uniqueness of the solution of the Lipschitz equation $\dot x=F_{\theta'}(x)$, the second by \eqref{eq:residualshift}. The right side of \eqref{eq:structured} is $\partial_\theta F_\theta(\hat x(t))\,\Delta\theta+o(\|\Delta\theta\|)$. So $\Delta\theta$ is the backward error confined to the changes of the equation the parameters can make: a structured backward error. A residual that is not structured is matched by no $\Delta\theta$, and its structured backward error is infinite (Appendix~\ref{app:exS}).
 
-Let $F_\theta$ and the curve be continuously differentiable, let $x_\theta$ be the model's solution, and let $\hat x(0)=x_\theta(0)$. Write $U_\theta(t,s)$ for the derivative of the model's solution at time $t$ with respect to its state at time $s$, taken where the curve is at time $s$. Then
+Let $F_\theta$ and the curve be continuously differentiable, let $x_\theta$ be the model's solution, and let $\hat x(0)=x_\theta(0)$. Write $\Phi_\theta(t,s)$ for the derivative of the model's solution at time $t$ with respect to its state at time $s$, taken where the curve is at time $s$. Then
 \begin{equation}
-\hat x(t)-x_\theta(t)=\int_0^t U_\theta(t,s)\,r_\theta(s)\,ds .
+\hat x(t)-x_\theta(t)=\int_0^t \Phi_\theta(t,s)\,r_\theta(s)\,ds .
 \label{eq:carried}
 \end{equation}
 This is the nonlinear variation-of-constants formula. For a curve with corners, such as the polygon of Euler's scheme (Appendix~\ref{app:exS}), \eqref{eq:carried} is checked numerically (Table~\ref{tab:checks}), not derived.
-Let $F_\theta$ and the start be continuously differentiable in $\theta$ too, and take for $\hat x$ the solution of $\dot x=F_{\theta'}(x)$ from $x_\theta(0)$. The residual of $\hat x$ is structured \eqref{eq:structured}, and \eqref{eq:carried} gives the integral below to first order in $\Delta\theta$. A change of the start is carried forward by $U_\theta(t,0)$. So
+Let $F_\theta$ and the start be continuously differentiable in $\theta$ too, and take for $\hat x$ the solution of $\dot x=F_{\theta'}(x)$ from $x_\theta(0)$. The residual of $\hat x$ is structured \eqref{eq:structured}, and \eqref{eq:carried} gives the integral below to first order in $\Delta\theta$. A change of the start is carried forward by $\Phi_\theta(t,0)$. So
 \begin{equation}
-\partial_\theta x_\theta(t)=\int_0^t U_\theta(t,s)\,\partial_\theta F_\theta\bigl(x_\theta(s)\bigr)\,ds+U_\theta(t,0)\,\partial_\theta x_\theta(0),
+\partial_\theta x_\theta(t)=\int_0^t \Phi_\theta(t,s)\,\partial_\theta F_\theta\bigl(x_\theta(s)\bigr)\,ds+\Phi_\theta(t,0)\,\partial_\theta x_\theta(0),
 \label{eq:sensitivity}
 \end{equation}
-with $U_\theta$ taken along $x_\theta$.
+with $\Phi_\theta$ taken along $x_\theta$.
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[>=Stealth, font=\small]
@@ -132,7 +132,7 @@ with $U_\theta$ taken along $x_\theta$.
 \label{fig:classical}
 \end{figure}
 
-With noise the model is $dX=F_\theta(X)\,dt+\sigma\,dW$, with $\sigma$ known and invertible. For a computed trajectory driven by the same noise as the exact one, from the same start, \eqref{eq:carried} holds almost surely at each time, with $r_\theta$ what is left after the noise. Then $U_\theta(t,s)$ is the derivative of the noisy solution on that path, started at time $s$ where the computed trajectory is. It holds when that solution is twice continuously differentiable in its start, with bounded moments. For a record of a system the noise is unknown, and what is compared is two distributions. The residual of a recorded path in the model $\theta$ is a process,
+With noise the model is $dX=F_\theta(X)\,dt+\sigma\,dW$, with $\sigma$ known and invertible. For a computed trajectory driven by the same noise as the exact one, from the same start, \eqref{eq:carried} holds almost surely at each time, with $r_\theta$ what is left after the noise. Then $\Phi_\theta(t,s)$ is the derivative of the noisy solution on that path, started at time $s$ where the computed trajectory is. It holds when that solution is twice continuously differentiable in its start, with bounded moments. For a record of a system the noise is unknown, and what is compared is two distributions. The residual of a recorded path in the model $\theta$ is a process,
 \[
 R_\theta(t)=X(t)-X(0)-\int_0^t F_\theta(X_s)\,ds .
 \]
@@ -148,15 +148,15 @@ and under the model $\theta'$ its residual is its noise, $R_{\theta'}=\sigma W$.
 
 \subsection{Forward error, backward error, condition}\label{sub:bea}
 \begin{definition}[forward and backward error]\label{def:errors}
-Fix a record $y$, a statistic $\varphi$ and a norm on the values of $\varphi$. The \emph{forward error} of a model $\theta$ against the record, and the set of models \emph{compatible} with the data at tolerance $\tol$, are
+Fix a record $y$, a statistic $\varphi$ and a norm on the values of $\varphi$. The \emph{forward error} of a model $\theta$ against the record, and the set of models \emph{compatible} with the data within its uncertainty $\unc$, are
 \begin{equation}
 \Delta\varphi(\theta)=\varphi(\Psi(\theta))-\varphi(y),\qquad
-\Theta_{\tol}(y)=\bigl\{\theta:\ \|\Delta\varphi(\theta)\|\le\tol\bigr\}.
+\Theta_{\unc}(y)=\bigl\{\theta:\ \|\Delta\varphi(\theta)\|\le\unc\bigr\}.
 \label{eq:beta}
 \end{equation}
-A \emph{backward error} of $\theta$ is a change $\Delta\theta=\theta'-\theta$ to a model $\theta'\in\Theta_{\tol}(y)$.
+A \emph{backward error} of $\theta$ is a change $\Delta\theta=\theta'-\theta$ to a model $\theta'\in\Theta_{\unc}(y)$.
 \end{definition}
-With noise the unit of the norm is the statistic's sampling variability over a unit length of record, as in \eqref{eq:pathdistance} for the whole record. Without noise the norm is chosen and stated. The condition numbers below and Proposition~\ref{prop:forward} are in its units; Propositions~\ref{prop:kernel} to~\ref{prop:rank} hold for any norm. A claim about the full model needs a bound on the backward error in the coordinates $\pi$.
+$\unc$ is the \emph{data uncertainty} of the statistic: a bound on how far $\varphi(y)$ can lie from the value of the system that produced the record, in the norm on the values of $\varphi$. It belongs to the record, not to the model or the fit. With noise it is evaluated from the sampling variability of $\varphi(y)$, as an expanded uncertainty $\unc=k\,u_\varphi$: $u_\varphi$ is the standard deviation of $\varphi(y)$ and $k$ a stated coverage factor, which fixes the level of confidence. Without noise it is evaluated from how the record was made: the resolution of the measurement or of what is reported, or the accuracy of the scheme that produced it. With noise the unit of the norm is the statistic's sampling variability over a unit length of record, as in \eqref{eq:pathdistance} for the whole record. Without noise the norm is chosen and stated. The condition numbers below and Proposition~\ref{prop:forward} are in its units; Propositions~\ref{prop:kernel} to~\ref{prop:rank} hold for any norm. A claim about the full model needs a bound on the backward error in the coordinates $\pi$.
 \begin{definition}[condition numbers of the fit]\label{def:cond}
 Let the norms come from inner products, with those on $\Theta$ and $\Pi$ chosen and stated. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. The \emph{condition number of the fit} is
 \[
@@ -169,18 +169,18 @@ For a differentiable functional $g$ of the parameters with values in $\mathbb{R}
 \end{equation}
 \end{definition}
 \begin{lemma}[the bound]\label{lem:bound}
-Let $g$ be as in Definition~\ref{def:cond}, $\theta'\in\Theta_{\tol}(y)$ and $\Delta\theta=\theta'-\theta$. To first order in $\Delta\theta$,
+Let $g$ be as in Definition~\ref{def:cond}, $\theta'\in\Theta_{\unc}(y)$ and $\Delta\theta=\theta'-\theta$. To first order in $\Delta\theta$,
 \begin{equation}
-\|\Delta\pi\|\ \le\ \cond\,\bigl(\|\Delta\varphi(\theta)\|+\tol\bigr).
+\|\Delta\pi\|\ \le\ \cond\,\bigl(\|\Delta\varphi(\theta)\|+\unc\bigr).
 \label{eq:settled}
 \end{equation}
-If $\theta\in\Theta_{\tol}(y)$ too, then to first order
+If $\theta\in\Theta_{\unc}(y)$ too, then to first order
 \begin{equation}
-\|\Delta\pi\|=\|\pi(\theta')-\pi(\theta)\|\;\le\;2\cond\,\tol,
+\|\Delta\pi\|=\|\pi(\theta')-\pi(\theta)\|\;\le\;2\cond\,\unc,
 \label{eq:forward}
 \end{equation}
 \begin{equation}
-\|\Delta g\|=\|g(\theta')-g(\theta)\|\;\le\;2\cond_g\,\tol .
+\|\Delta g\|=\|g(\theta')-g(\theta)\|\;\le\;2\cond_g\,\unc .
 \label{eq:forwardg}
 \end{equation}
 At a point, $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$.
@@ -190,9 +190,9 @@ To first order $\varphi(\Psi(\theta'))-\varphi(\Psi(\theta))=J\Delta\theta=J_1\D
 \[
 \sigma_{\min}(J_\pi)\,\|\Delta\pi\|\ \le\ \|(I-P)(J_1\Delta\pi+J_2\Delta t)\|\ \le\ \|\Delta\varphi(\theta')-\Delta\varphi(\theta)\|\ \le\ \|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\| .
 \]
-The first term on the right is at most $\tol$. This gives \eqref{eq:settled}, and \eqref{eq:forward} when the second term is at most $\tol$ too. By \eqref{eq:condg} and the same chain,
+The first term on the right is at most $\unc$. This gives \eqref{eq:settled}, and \eqref{eq:forward} when the second term is at most $\unc$ too. By \eqref{eq:condg} and the same chain,
 \[
-\|Dg\,\Delta\theta\|\le\cond_g\,\|J\Delta\theta\|\le2\cond_g\,\tol,
+\|Dg\,\Delta\theta\|\le\cond_g\,\|J\Delta\theta\|\le2\cond_g\,\unc,
 \]
 which is \eqref{eq:forwardg}. If $Dg\,v\neq0$ for some $v\in\ker J$, then $J(sv)=0$ and $\|Dg\,(sv)\|\to\infty$ as $s\to\infty$, so $\cond_g=\infty$. If $Dg$ vanishes on $\ker J$ and $J=0$, then $Dg=0$ and $\cond_g=0$. If $Dg$ vanishes on $\ker J$ and $J\neq0$, let $v_\perp$ be the part of $v$ orthogonal to $\ker J$ and $\eta$ the least nonzero singular value of $J$. Then
 \[
@@ -201,35 +201,35 @@ which is \eqref{eq:forwardg}. If $Dg\,v\neq0$ for some $v\in\ker J$, then $J(sv)
 \end{proof}
 The bound near $\theta$ needs the condition on a neighbourhood where $J$ has constant rank, not at one point: with binding function $\theta_1$ the claim $g=\theta_2^{2}$ passes at $0$ and fails beside it.
 
-The standard bound runs from the backward error to the forward error (\S\ref{sec:concept}); \eqref{eq:settled} runs from the statistic to the parameters, so $\cond$ is the condition number of the inverse map. At zero tolerance it bounds the backward error by $\cond$ times the forward error (Appendix~\ref{app:exS}).
+The standard bound runs from the backward error to the forward error (\S\ref{sec:concept}); \eqref{eq:settled} runs from the statistic to the parameters, so $\cond$ is the condition number of the inverse map. At zero data uncertainty it bounds the backward error by $\cond$ times the forward error (Appendix~\ref{app:exS}).
 
 With the whole record for the statistic, without noise and with $\hat x(0)=x_\theta(0)$, at the times of the record, by \eqref{eq:carried} and \eqref{eq:sensitivity},
 \[
-\Delta\varphi(\theta)=-\int_0^{t}U_\theta(t,s)\,r_\theta(s)\,ds,\qquad J=D\varphi\,\partial_\theta x_\theta ,
+\Delta\varphi(\theta)=-\int_0^{t}\Phi_\theta(t,s)\,r_\theta(s)\,ds,\qquad J=D\varphi\,\partial_\theta x_\theta ,
 \]
 and with noise, for drift parameters and a stationary record of the whole state given $X(0)$, $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ by \eqref{eq:pathdistance}.
 
-\subsection{A statistic and a tolerance}\label{sub:stat}
+\subsection{A statistic and its uncertainty}\label{sub:stat}
 \emph{A statistic.} Take one statistic in place of the whole record. The models whose regularity gives the record's value form a level set of the binding function,
 \[
 \Theta_0(y)=\bigl\{\theta:\ \varphi(\Psi(\theta))=\varphi(y)\bigr\},
 \]
 with tangent space $\ker J$ where $J$ has constant rank. So a backward error is no longer one change: to first order every $\Delta\theta\in\ker J$ is one. A claim $g$ is the same across them to first order exactly when $Dg$ vanishes on $\ker J$; otherwise \eqref{eq:condg} is infinite.
 
-\emph{A tolerance.} Let the system lie in the model class, with parameters $\theta^{*}\in\Theta$. A record of it with noise is one draw from its regularity $\Psi(\theta^{*})$, so its statistic differs from the system's own value by the sampling variability. The tolerance bounds that difference at a stated level of confidence:
+\emph{The data uncertainty.} Let the system lie in the model class, with parameters $\theta^{*}\in\Theta$. A record of it with noise is one draw from its regularity $\Psi(\theta^{*})$, so its statistic differs from the system's own value by the sampling variability. $\unc$ bounds that difference at the stated level of confidence:
 \[
-\bigl\|\varphi(y)-\varphi(\Psi(\theta^{*}))\bigr\|\le\tol,\qquad\text{that is,}\qquad\theta^{*}\in\Theta_{\tol}(y).
+\bigl\|\varphi(y)-\varphi(\Psi(\theta^{*}))\bigr\|\le\unc,\qquad\text{that is,}\qquad\theta^{*}\in\Theta_{\unc}(y).
 \]
-The system itself does not reproduce the statistic exactly, so equality cannot test a fit, and $\Theta_{\tol}(y)$ of \eqref{eq:beta} replaces $\Theta_0(y)$: a model fits when its residual is its own noise (\S\ref{sub:base}).
+The system itself does not reproduce the statistic exactly, so equality cannot test a fit, and $\Theta_{\unc}(y)$ of \eqref{eq:beta} replaces $\Theta_0(y)$: a model fits when its residual is its own noise (\S\ref{sub:base}).
 
-\emph{Every backward error, not the smallest.} The standard question, whether some nearby input is solved exactly, is answered by the smallest backward error. Here the question is about the system, and the record says only that $\theta^{*}\in\Theta_{\tol}(y)$. So for $\hat\theta\in\Theta_{\tol}(y)$ and a scalar claim $g$, at the stated level of confidence and to first order in $\tol$,
+\emph{Every backward error, not the smallest.} The standard question, whether some nearby input is solved exactly, is answered by the smallest backward error. Here the question is about the system, and the record says only that $\theta^{*}\in\Theta_{\unc}(y)$. So for $\hat\theta\in\Theta_{\unc}(y)$ and a scalar claim $g$, at the stated level of confidence and to first order in $\unc$,
 \[
-\bigl\|g(\hat\theta)-g(\theta^{*})\bigr\|\ \le\ \sup\bigl\{\|g(\theta)-g(\theta')\|:\ \theta,\theta'\in\Theta_{\tol}(y)\bigr\}\ \le\ 2\cond_g\,\tol ,
+\bigl\|g(\hat\theta)-g(\theta^{*})\bigr\|\ \le\ \sup\bigl\{\|g(\theta)-g(\theta')\|:\ \theta,\theta'\in\Theta_{\unc}(y)\bigr\}\ \le\ 2\cond_g\,\unc ,
 \]
-the second step by \eqref{eq:forwardrho}. It holds with the binding function smooth, $J$ of constant rank and $Dg$ vanishing on $\ker J$ on a neighbourhood of the kind the constant rank theorem gives, $\Theta_{\tol}(y)$ inside it, and $\cond_g$ its supremum there.
+the second step by \eqref{eq:forwardrho}. It holds with the binding function smooth, $J$ of constant rank and $Dg$ vanishing on $\ker J$ on a neighbourhood of the kind the constant rank theorem gives, $\Theta_{\unc}(y)$ inside it, and $\cond_g$ its supremum there.
 
 \paragraph{Notes and references.}
-Errors written as changes: \textcite[\S2]{corless2016}. The symbol $\kappa$ for a condition number: \textcite{arioli2004}. The term structured backward error: \textcite[(2.1)]{higham1992}. Residual carried forward \eqref{eq:carried}: the nonlinear variation-of-constants formula of Alekseev and Gr\"obner, as stated by \textcite[(2)]{hudde2024} \CHECK{the original papers and Hairer, N{\o}rsett and Wanner, Thm I.14.5, unread}; \textcite[(4)]{corless2025} uses it. With the same noise, almost surely: \textcite[Thm~1.1]{hudde2024} with $f$ the identity and $B=\sigma$, where its Skorohod integral and its second-order term vanish. It asks that the computed trajectory be an It\^o process on the same Brownian motion with predictable drift, that the solution be twice continuously differentiable in its start, and moment bounds, its (5)--(6) among them, for some $p>4$. Relative entropy \eqref{eq:pathdistance} by Girsanov's theorem: \textcite[(A.8)--(A.9)]{dupuis2015}. Reading \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes: \textcite{fillion2014,fillion2018} \CHECK{bodies unread} (Figure~\ref{fig:classical}).
+Errors written as changes: \textcite[\S2]{corless2016}. The symbol $\kappa$ for a condition number: \textcite{arioli2004}. The term structured backward error: \textcite[(2.1)]{higham1992}. Data uncertainty \eqref{eq:beta}: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}. A backward error compared with the size of any uncertainty in the data: \textcite[\S1]{higham1992}; with data errors or modelling errors, \textcite[p.~3]{corless2016}. Accepting what fits within the noise level, the discrepancy principle: \textcite[(4.4)]{clason2020}, after Morozov and Engl, Hanke and Neubauer \CHECK{both unread}. Residual carried forward \eqref{eq:carried}: the nonlinear variation-of-constants formula of Alekseev and Gr\"obner, as stated by \textcite[(2)]{hudde2024} \CHECK{the original papers and Hairer, N{\o}rsett and Wanner, Thm I.14.5, unread}; \textcite[(4)]{corless2025} uses it. With the same noise, almost surely: \textcite[Thm~1.1]{hudde2024} with $f$ the identity and $B=\sigma$, where its Skorohod integral and its second-order term vanish. It asks that the computed trajectory be an It\^o process on the same Brownian motion with predictable drift, that the solution be twice continuously differentiable in its start, and moment bounds, its (5)--(6) among them, for some $p>4$. Relative entropy \eqref{eq:pathdistance} by Girsanov's theorem: \textcite[(A.8)--(A.9)]{dupuis2015}. Reading \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes: \textcite{fillion2014,fillion2018} \CHECK{bodies unread} (Figure~\ref{fig:classical}).
 
 \section{A reduction}\label{sec:face}
 \emph{Standing assumptions.} $\Theta$ and $\mathcal{C}$ are open sets of Euclidean spaces, and the reduction $\rho$ defined below is smooth.
@@ -273,7 +273,7 @@ Whatever depends on the leak is not a reduced observable.
   \draw[->, dashed, gray] (ts) to[bend left=24] node[above, sloped, pos=0.77]{leak, $O(\epsilon)$} (ps);
   \draw[thick, blue!60!black] (ts) -- node[right, xshift=3pt]{$\Delta\theta$} (th);
   \draw[thick, blue!60!black] (cs) -- node[right, xshift=3pt]{$\Delta c$} (ch);
-  \draw[thick, red!70!black] (ps) -- node[right, xshift=7pt]{$\|\Delta\varphi\|\le\tol$} (py);
+  \draw[thick, red!70!black] (ps) -- node[right, xshift=7pt]{$\|\Delta\varphi\|\le\unc$} (py);
   \node[blue!60!black, anchor=south] at (-0.1,-2.45) {backward error: free along a fibre};
   \node[blue!60!black, anchor=south] at (6.3,-2.45) {bounded};
   \node[red!70!black, anchor=south] at (12.7,-2.45) {forward error: small for a good fit};
@@ -297,10 +297,10 @@ so its null space contains $\ker D\rho$ and its small eigenvalues lie along the 
 
 \subsection{Non-identification along the fibre}\label{sub:ex2}
 \begin{definition}[identification on a set]\label{def:local}
-Let $A\subseteq\Theta$ and let a family of statistics be given, each under its own condition where there are several (\S\ref{sub:ex4}). A map $g$ on $\Theta$ is \emph{identified on $A$} by the family if $g(\theta)=g(\theta')$ whenever $\theta,\theta'\in A$ are observationally equivalent with respect to every statistic of the family. It is \emph{locally identified} at $\theta$ if it is identified on $A\cap U$ for some neighbourhood $U$ of $\theta$. With no set named, $A$ is $\Theta$. A parameter is identified, or locally identified, within $A$ when the identity map is.
+Let $A\subseteq\Theta$ and let a family of statistics be given, each under its own condition where there are several (\S\ref{sub:ex4}). A map $g$ on $\Theta$ is \emph{identified on $A$} by the family if $g(\theta)=g(\theta')$ whenever $\theta,\theta'\in A$ are observationally equivalent with respect to every statistic of the family. It is \emph{locally identified} at $\theta$ if it is identified on $A\cap V$ for some neighbourhood $V$ of $\theta$. With no set named, $A$ is $\Theta$. A parameter is identified, or locally identified, within $A$ when the identity map is.
 \end{definition}
 \begin{proposition}[non-identification along the kernel of the reduction]\label{prop:kernel}
-Let $\epsilon=0$, let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rho(\theta)$, and let $\theta$ not be an isolated point of its fibre. For the third claim let $c\mapsto\sqrt{p_c}$, the root density of $\Lambda(c)$, be differentiable in $L^{2}$ at $\rho(\theta)$. Then $\theta'$ is observationally equivalent to $\theta$ with respect to every reduced observable; $\theta$ is not identified within its fibre by any of them, locally or globally; $v^{\top}I(\theta)v=0$ for every $v\in\ker D\rho(\theta)$; and if $\theta\in \Theta_{\tol}(y)$ then the whole fibre of $\theta$ lies in $\Theta_{\tol}(y)$.
+Let $\epsilon=0$, let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rho(\theta)$, and let $\theta$ not be an isolated point of its fibre. For the third claim let $c\mapsto\sqrt{p_c}$, the root density of $\Lambda(c)$, be differentiable in $L^{2}$ at $\rho(\theta)$. Then $\theta'$ is observationally equivalent to $\theta$ with respect to every reduced observable; $\theta$ is not identified within its fibre by any of them, locally or globally; $v^{\top}I(\theta)v=0$ for every $v\in\ker D\rho(\theta)$; and if $\theta\in \Theta_{\unc}(y)$ then the whole fibre of $\theta$ lies in $\Theta_{\unc}(y)$.
 \end{proposition}
 \begin{proof}
 \emph{Equivalence.} At $\epsilon=0$, \eqref{eq:factor} is $\Psi=\Lambda\circ\rho$, so
@@ -309,14 +309,14 @@ Let $\epsilon=0$, let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rh
 \]
 So every statistic of the record, the reduced observables among them, has the same regularity at $\theta'$ and at $\theta$: observational equivalence.
 
-\emph{Non-identification.} By the first step every point of the fibre is equivalent to $\theta$. $\theta$ is not isolated in its fibre, so every neighbourhood $U$ of $\theta$ holds a point $\theta'\neq\theta$ of it, equivalent to $\theta$. So the identity map is identified on the fibre meet $U$ for no $U$ (Definition~\ref{def:local}), and on the fibre for the same reason: no reduced observable identifies $\theta$ within its fibre, locally or globally.
+\emph{Non-identification.} By the first step every point of the fibre is equivalent to $\theta$. $\theta$ is not isolated in its fibre, so every neighbourhood $V$ of $\theta$ holds a point $\theta'\neq\theta$ of it, equivalent to $\theta$. So the identity map is identified on the fibre meet $V$ for no $V$ (Definition~\ref{def:local}), and on the fibre for the same reason: no reduced observable identifies $\theta$ within its fibre, locally or globally.
 
 \emph{Fisher information.} At $\epsilon=0$, \eqref{eq:fisher} is $I(\theta)=D\rho(\theta)^{\top}I_{\mathcal{C}}(\rho(\theta))\,D\rho(\theta)$, the chain rule for the Fisher information of $\Lambda\circ\rho$, which holds under that hypothesis. Without it the claim fails: $\rho=\theta_1^{3}$ and $\Lambda(c)=N(c^{1/3},1)$ give $I(0)_{11}=1$. For $v\in\ker D\rho(\theta)$,
 \[
 v^{\top}I(\theta)\,v=(D\rho\,v)^{\top}I_{\mathcal{C}}\,(D\rho\,v)=0 .
 \]
 
-\emph{The compatible set.} By the first step $\varphi(\Psi(\theta'))=\varphi(\Psi(\theta))$, so $\Delta\varphi(\theta')=\Delta\varphi(\theta)$ in \eqref{eq:beta}. If $\|\Delta\varphi(\theta)\|\le\tol$ then $\|\Delta\varphi(\theta')\|\le\tol$.
+\emph{The compatible set.} By the first step $\varphi(\Psi(\theta'))=\varphi(\Psi(\theta))$, so $\Delta\varphi(\theta')=\Delta\varphi(\theta)$ in \eqref{eq:beta}. If $\|\Delta\varphi(\theta)\|\le\unc$ then $\|\Delta\varphi(\theta')\|\le\unc$.
 \end{proof}
 The statement concerns the whole fibre: a line $\theta+\mathbb{R}v$ with $D\rho\,v=0$ at $\theta$ will in general leave it (Appendix~\ref{app:grid}).
 
@@ -334,7 +334,7 @@ The statement concerns the whole fibre: a line $\theta+\mathbb{R}v$ with $D\rho\
     \draw[red!70!black, dotted, thick] (\c,0.7) -- (\c,3.6);
   }
   \node[red!70!black, font=\scriptsize, anchor=east, align=right] at (5.05,3.95) {level sets\\ of $g\notin\mathcal{A}_\rho$};
-  \node[blue!60!black, font=\scriptsize, inner sep=1pt, anchor=center] at (4.35,2.13) {$\Theta_{\tol}(y)$};
+  \node[blue!60!black, font=\scriptsize, inner sep=1pt, anchor=center] at (4.35,2.13) {$\Theta_{\unc}(y)$};
   \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]above:$\hat\theta$}] at (1.3,{2.5+0.25*sin(deg(1.3))}) {};
   \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]above:$\theta^{*}$}] at (3.4,{2.5+0.25*sin(deg(3.4))}) {};
   \draw[thick, blue!60!black] (1.3,0.4) -- node[below, font=\scriptsize]{$\Delta\theta$ along the fibre: $\cond=\infty$} (3.4,0.4);
@@ -347,7 +347,7 @@ The statement concerns the whole fibre: a line $\theta+\mathbb{R}v$ with $D\rho\
   \draw[rounded corners, gray!60] (11.4,-0.1) rectangle (16.4,4.4);
   \node[gray, anchor=north west, font=\scriptsize] at (11.4,4.4) {values of a reduced observable $\varphi$};
   \draw[blue!60!black, dashed, fill=blue!12] (13.9,2.0) circle (1.0);
-  \node[blue!60!black, anchor=west, font=\scriptsize] at (14.95,2.0) {tolerance $\tol$};
+  \node[blue!60!black, anchor=west, font=\scriptsize] at (14.95,2.0) {data uncertainty $\unc$};
   \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]below:$\varphi(y)$, the data}] (py) at (13.9,2.0) {};
   \node[circle,fill,inner sep=1.4pt] (pp) at (13.3,2.65) {};
   \node[anchor=south, font=\scriptsize] at (13.9,3.1) {$\varphi(\Psi(\hat\theta))=\varphi(\Psi(\theta^{*}))$};
@@ -356,7 +356,7 @@ The statement concerns the whole fibre: a line $\theta+\mathbb{R}v$ with $D\rho\
   \draw[->, thick] (5.35,2.15) -- node[above]{$\rho$} node[below, font=\scriptsize, align=center, text width=1.5cm]{a fibre goes to a point} (6.85,2.15);
   \draw[->, thick] (9.75,2.15) -- node[above]{$\varphi\circ\Lambda$} node[below, font=\scriptsize, align=center, text width=1.6cm]{run the reduced model, read $\varphi$} (11.25,2.15);
 \end{tikzpicture}}
-\caption{The reduction $\rho$ and the sorting of claims. Left: full-model parameters $\Theta$ with the fibres of $\rho$ (solid), which are also the level sets of every functional in the identified algebra $\mathcal{A}_\rho$; the level sets of a functional outside $\mathcal{A}_\rho$ (dotted) cut across them. Only the crossing is meant, not the angle. The model $\hat\theta$ and the system $\theta^{*}$ lie on one fibre, inside the shaded band of parameters whose record is within the tolerance $\tol$ of the data, the set $\Theta_{\tol}(y)$ of \eqref{eq:beta}. Middle: the reduced coefficients; $\rho$ sends the whole fibre to one point. Right: the values of a reduced observable; $\varphi\circ\Lambda$ sends that point to one value, within the tolerance $\tol$ of the data.}
+\caption{The reduction $\rho$ and the sorting of claims. Left: full-model parameters $\Theta$ with the fibres of $\rho$ (solid), which are also the level sets of every functional in the identified algebra $\mathcal{A}_\rho$; the level sets of a functional outside $\mathcal{A}_\rho$ (dotted) cut across them. Only the crossing is meant, not the angle. The model $\hat\theta$ and the system $\theta^{*}$ lie on one fibre, inside the shaded band of parameters whose record is within $\unc$ of the data, the set $\Theta_{\unc}(y)$ of \eqref{eq:beta}. Middle: the reduced coefficients; $\rho$ sends the whole fibre to one point. Right: the values of a reduced observable; $\varphi\circ\Lambda$ sends that point to one value, within $\unc$ of the data.}
 \label{fig:reduction}
 \end{figure}
 
@@ -382,11 +382,11 @@ g(\theta)=g'(\rho(\theta))=g'(\rho(\theta'))=g(\theta').
 
 \emph{Only if.} Let $g$ be identified. Two points $\theta,\theta'$ of one fibre have $\Psi(\theta)=\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))=\Psi(\theta')$, so they are observationally equivalent with respect to every statistic and $g(\theta)=g(\theta')$. Put $g'(c)=g(\theta)$ for any $\theta$ with $\rho(\theta)=c$, and any value where $c$ is not in the image of $\rho$. Then $g=g'\circ\rho$.
 
-\emph{Locally.} By the constant rank theorem \parencite[Thm 4.12]{lee2012} there are coordinates near $\theta$ in which $\rho$ is a linear projection. Take $U$ a cube about $\theta$ in them. Each fibre meets $U$ in one slice, connected, with tangent space $\ker D\rho$, and $\theta',\theta''\in U$ have $\rho(\theta')=\rho(\theta'')$ if and only if they lie in one slice. With $\Lambda$ injective, observational equivalence is $\rho(\theta')=\rho(\theta'')$, as in the step \emph{If}. So $g$ is identified on $U$ if and only if it is constant on every slice. Parametrise a slice by $\chi:W\to U$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker D\rho(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
+\emph{Locally.} By the constant rank theorem \parencite[Thm 4.12]{lee2012} there are coordinates near $\theta$ in which $\rho$ is a linear projection. Take $V$ a cube about $\theta$ in them. Each fibre meets $V$ in one slice, connected, with tangent space $\ker D\rho$, and $\theta',\theta''\in V$ have $\rho(\theta')=\rho(\theta'')$ if and only if they lie in one slice. With $\Lambda$ injective, observational equivalence is $\rho(\theta')=\rho(\theta'')$, as in the step \emph{If}. So $g$ is identified on $V$ if and only if it is constant on every slice. Parametrise a slice by $\chi:W\to V$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker D\rho(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
 \[
 g\circ\chi\ \text{is constant on }W\iff Dg(\chi(x))\,D\chi(x)=0\ \text{for every }x\in W .
 \]
-So $g$ is identified on $U$ if and only if $Dg$ annihilates $\ker D\rho$ on $U$. A neighbourhood on which either holds contains such a cube, which gives the statement. With $[D\rho;\,Dg]$ of constant rank as well, the condition at the point suffices: there $Dg\in\operatorname{rowspan}D\rho$, so the two ranks agree at $\theta$ and so near it. Without that hypothesis it does not ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).
+So $g$ is identified on $V$ if and only if $Dg$ annihilates $\ker D\rho$ on $V$. A neighbourhood on which either holds contains such a cube, which gives the statement. With $[D\rho;\,Dg]$ of constant rank as well, the condition at the point suffices: there $Dg\in\operatorname{rowspan}D\rho$, so the two ranks agree at $\theta$ and so near it. Without that hypothesis it does not ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).
 \end{proof}
 With $\Lambda$ injective Proposition~\ref{prop:target} says only that an identified functional is constant on the fibres of $\Psi$, which is standard. It adds a computation: a claim with functional $g$ is
 \begin{equation}
@@ -470,12 +470,12 @@ Dg\in\operatorname{rowspan}\begin{bmatrix}D\rho_1\\ \vdots\\ D\rho_K\\ Dh\end{bm
 \end{equation}
 \end{proposition}
 \begin{proof}
-\emph{Equivalence near $\theta$.} Each $\Lambda_k$ is injective near $\rho_k(\theta)$ and each $\rho_k$ is continuous, so there is a neighbourhood $U$ of $\theta$ on which joint equivalence of $\theta',\theta''\in U\cap\Theta_{\mathrm{adm}}$ gives $\rho_k(\theta')=\rho_k(\theta'')$ for every $k$. With $h(\theta')=h(\theta'')=0$ they lie on one level set of $(\rho_1,\dots,\rho_K,h)$, whose differential is $R$. Shrink $U$ to a cube in the coordinates the constant rank theorem gives for that map. Each level set meets $U$ in one connected slice with tangent space $\ker R$. Conversely two points of one slice have equal $\rho_k$, so they are jointly equivalent. So, as in the proof of Proposition~\ref{prop:target}, $g$ is identified on $U\cap\Theta_{\mathrm{adm}}$ if and only if $Dg$ annihilates $\ker R$ at every point of $U\cap\Theta_{\mathrm{adm}}$. By linear algebra
+\emph{Equivalence near $\theta$.} Each $\Lambda_k$ is injective near $\rho_k(\theta)$ and each $\rho_k$ is continuous, so there is a neighbourhood $V$ of $\theta$ on which joint equivalence of $\theta',\theta''\in V\cap\Theta_{\mathrm{adm}}$ gives $\rho_k(\theta')=\rho_k(\theta'')$ for every $k$. With $h(\theta')=h(\theta'')=0$ they lie on one level set of $(\rho_1,\dots,\rho_K,h)$, whose differential is $R$. Shrink $V$ to a cube in the coordinates the constant rank theorem gives for that map. Each level set meets $V$ in one connected slice with tangent space $\ker R$. Conversely two points of one slice have equal $\rho_k$, so they are jointly equivalent. So, as in the proof of Proposition~\ref{prop:target}, $g$ is identified on $V\cap\Theta_{\mathrm{adm}}$ if and only if $Dg$ annihilates $\ker R$ at every point of $V\cap\Theta_{\mathrm{adm}}$. By linear algebra
 \[
 Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
 \]
 
-\emph{From $\Theta_{\mathrm{adm}}$ to a neighbourhood.} At the points of $U\cap\Theta_{\mathrm{adm}}$, $Dg\in\operatorname{rowspan}R$, so $[R;Dg]$ and $R$ have equal rank there. Both ranks are constant near $\theta$, so they are equal on a neighbourhood of $\theta$, and that is \eqref{eq:rank}. Conversely, with $U$ shrunk into the neighbourhood of \eqref{eq:rank}, \eqref{eq:rank} gives the annihilation on $U\cap\Theta_{\mathrm{adm}}$.
+\emph{From $\Theta_{\mathrm{adm}}$ to a neighbourhood.} At the points of $V\cap\Theta_{\mathrm{adm}}$, $Dg\in\operatorname{rowspan}R$, so $[R;Dg]$ and $R$ have equal rank there. Both ranks are constant near $\theta$, so they are equal on a neighbourhood of $\theta$, and that is \eqref{eq:rank}. Conversely, with $V$ shrunk into the neighbourhood of \eqref{eq:rank}, \eqref{eq:rank} gives the annihilation on $V\cap\Theta_{\mathrm{adm}}$.
 \end{proof}
 Where each $I_{\mathcal{C},k}$ is nonsingular at $\rho_k(\theta)$, the data metric has the null space of the stacked $D\rho_k$. For the data metric \eqref{eq:jointmetric} and any $v$
 \[
@@ -503,16 +503,16 @@ I_0^{\mathrm{joint}}(\theta)=\sum_{k=1}^{K}D\rho_k^{\top}\,I_{\mathcal{C},k}\,D\
 Shrinking of $\mathcal{F}(\theta)$: a further assumption likewise can only shrink an identification region \parencite{molinari2020}. Rank condition \eqref{eq:rank}: of the type of \textcite{rothenberg1971}, whose theorems concern $\theta$ itself; the row-span form for a functional is the estimability criterion \CHECK{confirm whether Rothenberg 1971 states the functional form}. Experimental design for identifiability: it has a literature for ordinary differential equation models \CHECK{structural identifiability, Chis et al.\ 2011; Villaverde}; for reduced models the nearest is the quasi-steady-state literature on enzyme kinetics, where the equilibrium approximation leaves only $K_d=k_r/k_f$ identifiable \parencite{transtrum2016} \CHECK{the rest of that literature unread}. Local injectivity from nonsingular information at a regular point: \textcite{rothenberg1971} \CHECK{Theorem 1 recalled, primary unread}.
 \section{A leak}\label{sec:leak}
 \subsection{Exact, approximate, none}\label{sub:grades}
-Fix a bounded neighbourhood $U$ of $\theta$ on which the leak and the $O(\epsilon)$ of \eqref{eq:flowobs} for $\varphi$ are uniform. The grade depends on $U$ as well as on $\tol$. Grade a direction $v$ by the forward error along it within $U$,
+Fix a bounded neighbourhood $V$ of $\theta$ on which the leak and the $O(\epsilon)$ of \eqref{eq:flowobs} for $\varphi$ are uniform. The grade depends on $V$ as well as on $\unc$. Grade a direction $v$ by the forward error along it within $V$,
 \begin{equation}
-\|\Delta\varphi\|_v(\theta)=\sup_{t:\,\theta+tv\in U}\,\bigl\|\varphi(\Psi(\theta+tv))-\varphi(\Psi(\theta))\bigr\| ,
+\|\Delta\varphi\|_v(\theta)=\sup_{t:\,\theta+tv\in V}\,\bigl\|\varphi(\Psi(\theta+tv))-\varphi(\Psi(\theta))\bigr\| ,
 \label{eq:betav}
 \end{equation}
-as \emph{exact} ($\|\Delta\varphi\|_v=0$), \emph{approximate} ($0<\|\Delta\varphi\|_v\le\tol$) or \emph{none} ($\|\Delta\varphi\|_v>\tol$). For $v\in\ker D\rho$ with $\theta+tv$ in the fibre of $\theta$ whenever it lies in $U$,
+as \emph{exact} ($\|\Delta\varphi\|_v=0$), \emph{approximate} ($0<\|\Delta\varphi\|_v\le\unc$) or \emph{none} ($\|\Delta\varphi\|_v>\unc$). For $v\in\ker D\rho$ with $\theta+tv$ in the fibre of $\theta$ whenever it lies in $V$,
 \[
 \|\Delta\varphi\|_v=\begin{cases}0\ \text{(exact)}, & \epsilon=0,\ \text{or }\epsilon>0\text{ where the leak does not reach }v,\\ O(\epsilon)\ \text{(approximate)}, & \epsilon>0\text{ where the leak reaches }v.\end{cases}
 \]
-The tolerance decides whether a leak of that size counts. A record long enough to bring $\tol$ below $\|\Delta\varphi\|_v$ resolves a functional in the approximate grade at the rate the leak sets unless the leak only shifts the reduced coefficients (\S\ref{sub:ex5}). So the algebra a record identifies grows with the record, and sloppy does not mean structurally unidentifiable. A tolerance has to be reported before the leak can be read against anything.
+The data uncertainty decides whether a leak of that size counts. A record long enough to bring $\unc$ below $\|\Delta\varphi\|_v$ resolves a functional in the approximate grade at the rate the leak sets unless the leak only shifts the reduced coefficients (\S\ref{sub:ex5}). So the algebra a record identifies grows with the record, and sloppy does not mean structurally unidentifiable. The data uncertainty has to be reported before the leak can be read against anything.
 
 \subsection{Finite-sample resolution}\label{sub:ex5}
 To leading order the score of a unit length of record is $\epsilon\,\ell_v$ along $v\in\ker D\rho$, with $\ell_v$ the \emph{leak score}, and the reduced score $s$ along the reduced coefficients: the score in $c$ of the reduced model $\Lambda(c)$ for that length, with covariance $I_{\mathcal{C}}$, the information of \eqref{eq:fisher} for that length. Write $\ell$ for the vector of the $\ell_v$ over a basis of $\ker D\rho$. With $D\rho$ onto near $\theta$, in coordinates that split $\Theta$ into reduced coefficients and kernel the Fisher information of a record of length $T$ is then, block by block to leading order,
@@ -534,10 +534,10 @@ to leading order in $\epsilon$ and valid when $\epsilon\sqrt{T}$ is large, for t
 
 Where the information comes from matters more than the constant: which statistics resolve the fibre in a long record depends on where $L_\perp$ accumulates, a property of the reduction (Figure~\ref{fig:leak}). The slow equation corrected to first order in the leak is a conjecture (Conjecture~\ref{conj:leaky}, \S\ref{app:exA}). Using this needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them; in the cases I know they are not reported.
 
-Take for the observable in \eqref{eq:condg} the whole record in the units of \eqref{eq:beta}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$, and let the tolerance be one standard deviation. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form. Then, for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
+Take for the observable in \eqref{eq:condg} the whole record in the units of \eqref{eq:beta}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$, and let $\unc$ be one standard deviation, $k=1$. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form. Then, for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
 \begin{gather*}
-J^{\top}J=I_1,\qquad \tol=T^{-1/2},\qquad \cond_g^{2}=Dg\,I_1^{-1}Dg^{\top},\\
-\frac{c_g^{2}}{\epsilon^{2}T}=(\cond_g\,\tol)^{2}\quad\text{to leading order in }\epsilon .
+J^{\top}J=I_1,\qquad \unc=T^{-1/2},\qquad \cond_g^{2}=Dg\,I_1^{-1}Dg^{\top},\\
+\frac{c_g^{2}}{\epsilon^{2}T}=(\cond_g\,\unc)^{2}\quad\text{to leading order in }\epsilon .
 \end{gather*}
 One side bounds a variance from below, the other a diameter from above.
 \begin{proposition}[backward error of a claim through a reduction]\label{prop:forward}
@@ -556,9 +556,9 @@ with $A$ positive definite. The condition number $\cond_g$ of \eqref{eq:condg} a
 \end{equation}
 If $D_{\ker}g=0$ this equals $D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top}$. Here $\epsilon$ enters only through the blocks, and the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}$ as $\epsilon\to0$ with the blocks held fixed, which is $c_g$ of \eqref{eq:leakrate} when $J^{\top}J=I_1$.
 \end{enumerate}
-Let the binding function be smooth, $J$ have constant rank and $Dg$ vanish on $\ker J$ near $\theta$. Where $\Theta_{\tol}(y)$ lies in a neighbourhood of $\theta$ of the kind the constant rank theorem gives, to first order in $\tol$
+Let the binding function be smooth, $J$ have constant rank and $Dg$ vanish on $\ker J$ near $\theta$. Where $\Theta_{\unc}(y)$ lies in a neighbourhood of $\theta$ of the kind the constant rank theorem gives, to first order in $\unc$
 \begin{equation}
-\|\Delta g\|=\|g(\theta')-g(\theta)\|\ \le\ 2\,\cond_g\,\tol\qquad\text{for }\theta,\theta'\in\Theta_{\tol}(y),
+\|\Delta g\|=\|g(\theta')-g(\theta)\|\ \le\ 2\,\cond_g\,\unc\qquad\text{for }\theta,\theta'\in\Theta_{\unc}(y),
 \label{eq:forwardrho}
 \end{equation}
 with $\cond_g$ its supremum on that neighbourhood.
@@ -586,7 +586,7 @@ D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathca
 \]
 the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
 
-\emph{The bound.} The constant rank theorem \parencite[Thm 4.12]{lee2012} gives a neighbourhood on which the level sets of the binding function are connected, with tangent space $\ker J$, and its image is a piece of an embedded submanifold. $Dg$ vanishes on $\ker J$ there, so $g$ is constant on those level sets: it is a function of the value of the binding function, with a differential of norm $\cond_g$. Two points of $\Theta_{\tol}(y)$ have values within $\tol$ of $\varphi(y)$, so within $2\tol$ of each other. In the coordinates of that theorem the piece is the image of a cube, so a path in it joins the two values with length at most $2\tol$ to first order in $\tol$. Along it $g$ changes by at most $\cond_g$ times the length. That is \eqref{eq:forwardrho}. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
+\emph{The bound.} The constant rank theorem \parencite[Thm 4.12]{lee2012} gives a neighbourhood on which the level sets of the binding function are connected, with tangent space $\ker J$, and its image is a piece of an embedded submanifold. $Dg$ vanishes on $\ker J$ there, so $g$ is constant on those level sets: it is a function of the value of the binding function, with a differential of norm $\cond_g$. Two points of $\Theta_{\unc}(y)$ have values within $\unc$ of $\varphi(y)$, so within $2\unc$ of each other. In the coordinates of that theorem the piece is the image of a cube, so a path in it joins the two values with length at most $2\unc$ to first order in $\unc$. Along it $g$ changes by at most $\cond_g$ times the length. That is \eqref{eq:forwardrho}. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
 \end{proof}
 \[
 \text{whole record, units above: } A=I_{\mathcal{C}},\ C,L \text{ of \eqref{eq:blocks}};\qquad
@@ -613,11 +613,11 @@ Everything above assumes \eqref{eq:factor}. Where it fails, \eqref{eq:kernel} fa
 
 Proposition~\ref{prop:forward} is to first order and has three limits.
 \begin{itemize}
-\item \emph{The tolerance against the leak.} \eqref{eq:forwardrho} needs $\Theta_{\tol}(y)$ inside one neighbourhood of constant rank. To first order two of its models differ along the fibres by $\Delta k$ with
+\item \emph{The data uncertainty against the leak.} \eqref{eq:forwardrho} needs $\Theta_{\unc}(y)$ inside one neighbourhood of constant rank. To first order two of its models differ along the fibres by $\Delta k$ with
 \[
-\epsilon\,\bigl\|L_\perp^{1/2}\Delta k\bigr\|\le2\tol .
+\epsilon\,\bigl\|L_\perp^{1/2}\Delta k\bigr\|\le2\unc .
 \]
-Where that reach is not small against the fibre, $\Theta_{\tol}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\tol\to0$ and $\epsilon\to0$ do not commute. For $g\in\mathcal{A}_\rho$ the value in (ii) is at least that in (i) at every $\epsilon>0$, with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$; in a linear model with a bounded fibre, at a fixed tolerance the backward error passes from one to the other without a jump. Between lie the regimes of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
+Where that reach is not small against the fibre, $\Theta_{\unc}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\unc\to0$ and $\epsilon\to0$ do not commute. For $g\in\mathcal{A}_\rho$ the value in (ii) is at least that in (i) at every $\epsilon>0$, with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$; in a linear model with a bounded fibre, at fixed $\unc$ the backward error passes from one to the other without a jump. Between lie the regimes of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
 \item \emph{A singular $L_\perp$.} Then that reach is unbounded along $\ker L_\perp$:
 \[
 \cond_g<\infty\iff w\,n=0\ \text{for every }n\in\ker L_\perp ,
@@ -639,7 +639,7 @@ This is exact when the reduced model is the slice $k=k_0$ of the full one on whi
 The approximate grade rests on an expansion of the score in $\epsilon$ that is assumed and not derived, and its one worked rate on a conjectured generator (Conjecture~\ref{conj:leaky}). \eqref{eq:leakrate} holds when $\epsilon\sqrt{T}$ is large. One estimator on one simulated system attains it at one sampling interval and is biased at a shorter one, still two dozen fast times long (\path{notes/estimator_plan.md}). Nothing here bears on the reduced claims themselves.
 
 \section{Conclusion}
-Statistics of a reduced model with $\Lambda$ injective identify the functionals of the full model in $\mathcal{A}_\rho$ and no others, up to the leak. Independent measurements and families of conditions enlarge it, locally and under constant rank, by \eqref{eq:rank}. Where $\Theta_{\tol}(y)$ lies in one neighbourhood of the kind the constant rank theorem gives, a fit within $\tol$ bounds the backward error of a scalar claim $g$ by $2\cond_g\,\tol$ to first order, with $\cond_g$ its supremum there (Proposition~\ref{prop:forward}). At a point, with $A$ positive definite and $L_\perp$ positive definite where $\epsilon>0$, $\cond_g$ is
+Statistics of a reduced model with $\Lambda$ injective identify the functionals of the full model in $\mathcal{A}_\rho$ and no others, up to the leak. Independent measurements and families of conditions enlarge it, locally and under constant rank, by \eqref{eq:rank}. Where $\Theta_{\unc}(y)$ lies in one neighbourhood of the kind the constant rank theorem gives, a fit within $\unc$ bounds the backward error of a scalar claim $g$ by $2\cond_g\,\unc$ to first order, with $\cond_g$ its supremum there (Proposition~\ref{prop:forward}). At a point, with $A$ positive definite and $L_\perp$ positive definite where $\epsilon>0$, $\cond_g$ is
 \[
 \begin{array}{lll}
  & \epsilon=0 & \epsilon>0\\[2pt]

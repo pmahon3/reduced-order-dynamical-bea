@@ -3435,3 +3435,31 @@ a₀(T₁−T₂) ≠ 0. S: the stacked Euclidean norm behind 0.0499 and 0.0518.
 unidentified in a deterministic record too, against A's first bullet ("O(1) information … about every parameter").
 
 *Decided by me (09:58), per the user's \"Can't you just intuit the vision\": Example A's bullet qualified (\"except along the rescaling (a,b,z(0)) ↦ (λa,b/λ,λz(0))\"), keeping §2.1's start-as-parameter. Uncommitted.*
+
+## 2026-12-01 (), tol renamed: the data uncertainty U
+
+reviewed: false. Uncommitted. User: "it just ontologically doesnt appear clear what tol is, the notation isnt great,
+its derived in a noisy case and free in a noisless case"; then "research and name it in the tradition of the
+literature, present and change accordingly".
+
+**Search** (one scout; passages read at the page marked so): GUM, JCGM 100:2008 (read): uncertainty 2.2.3 with Note 2
+(components evaluated statistically and by other means); standard uncertainty 2.3.1; Type A and Type B evaluation
+2.3.2–2.3.3; expanded uncertainty 2.3.5 and U = k·u_c 6.2.1, k the coverage factor. Clason, *Regularization of Inverse
+Problems*, arXiv 2001.00617v3 (read): "δ > 0 is the noise level" (p. 31); data "compatible with the noise level" (p.
+33); Morozov's discrepancy principle (4.4) (p. 35). Corless and Fillion 2016, p. 3 (read): "small compared to data
+errors or modelling errors". Higham and Higham 1992 (held, read earlier): "the size of any uncertainty in the data".
+Higham 2002, Oettli–Prager 1964, Engl–Hanke–Neubauer, Morozov: unread. ABC ("tolerance ε") and set-membership
+("error bound", "feasible parameter set"): snippets only.
+
+**Chosen:** the *data uncertainty* U (GUM): one quantity, a property of the record, evaluated statistically with noise
+(an expanded uncertainty U = k·u_φ at a stated coverage) and by other means without (measurement or reporting
+resolution, or the scheme's accuracy). Not "noise level": it fits the noiseless case poorly. Not "tolerance": it
+reads as a free knob.
+
+**Changes in `paper/core.tex`:** macro \tol → \unc = U (39 uses); its definition once, after Definition 1; Definition 1
+says "compatible with the data within its uncertainty U"; §2.4 retitled "A statistic and its uncertainty"; every
+"tolerance" reworded; §5.2's one standard deviation is k = 1. To free U: neighbourhoods U → V (33 math segments), and
+the flow derivative U_θ(t,s) → Φ_θ(t,s) (state-transition-matrix notation, as in the Lean file; Appendix A's corrector
+Φ is unsubscripted and distinct). Notes of §2: GUM, Higham and Higham, Corless and Fillion, Clason, with a mark for
+Morozov and EHN. `refs.bib`: jcgm2008, clason2020. Builds, 23 pages. Not changed: the Lean files and cards, which still
+say U for a neighbourhood and tol.
