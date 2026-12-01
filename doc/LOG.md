@@ -3319,3 +3319,47 @@ condition). (3) In Proposition 3 the nonsingular I_{𝒞,k} and the proof's "Joi
 carry the identification claim; they give the data metric (eq:jointmetric) its null space. (4) Not checked: whether
 each appendix example that applies (eq:rank) has Λ_k injective near the point. (5) No fresh comparison of old and new
 text ran on the second pass. README: 22 pages; credit sentence updated to the per-section notes.
+
+## 2026-12-01 (), checks of the second pass and of Propositions 1 to 3
+
+reviewed: false. Paper edits uncommitted since 1936b2f.
+
+**Second pass, hostile comparison** (`notes/prose_pass_2026-11-30/pass2/HOSTILE_CHECK_PASS2.md`): 2 must-fix (Higham and
+Higham's (2.1) pinned to eq:structured; Rothenberg credited outright for eq:rank), 7 should-fix. All 9 applied as
+proposed (the FIC entry reworded). Builds, 22 pages. User asked whether Higham is one person: higham1992 is Desmond J.
+and Nicholas J. Higham (title page of the held copy); higham2002 is N. J. Higham alone. No change.
+
+**Hand check of Propositions 1–3** (`notes/PROPS1-3_HAND_CHECK_2026-12-01.md`, independent agent):
+- Proposition 1: WRONG in the Fisher clause. ρ = θ₁³, Λ(c) = N(c^{1/3}, 1): Ψ = N(θ₁, 1), I(0)₁₁ = 1 while
+  ker Dρ(0) = ℝ². The chain rule (eq:fisher) needs Λ differentiable (√p in L²) at ρ(θ). Checked by hand by me too.
+  The other three clauses are proved.
+- Proposition 2: correct with gaps (regularity unstated: Θ, 𝒞 open, ρ C¹ or smooth for Lee Thm 4.12; the chart's
+  injectivity carries the slice step unsaid). Its last sentence (the point suffices under the [Dρ; Dg] hypothesis)
+  holds.
+- Proposition 3: correct with gaps. Nonsingular I_{𝒞,k} plays no part in the stated equivalence; regularity
+  unstated; U must be shrunk in the converse; "one slice ⇒ equivalent" unsaid; f(0) = 0 unstated. The [R; Dg]
+  hypothesis is needed (h = θ₂, g = θ₁θ₂).
+- Ten repairs as exact pairs in that note. None applied: the user rules.
+
+**Lean** (`~/Research/Mathematics/Resolvent_Framework/formalization/QuerySystem/QuerySystem/LocalIdentification.lean`,
+uncommitted, not in the library index): T1 (Prop 1 non-identification), T2 (Prop 3 equivalence near θ, both
+directions), T3 (rank propagation, several rows), T4 (slice step, with the constant-rank coordinates as hypotheses).
+Recompiled by me with lake on PATH: no errors, no warnings beyond the packages' "local changes", no sorry; a
+deliberate error is caught by the same command. Cards for the statement audit:
+`notes/LEAN_CARDS_props1-3_2026-12-01.md` (the user's read is owed).
+**Tooling finding:** the compile command `perl -e 'alarm shift; exec @ARGV' 900 lake env lean …` exits 0 silently when
+lake is not on PATH. Use `PATH=$HOME/.elan/bin:$PATH perl -e 'alarm shift; exec @ARGV or die "exec failed: $!"' …`.
+`ForwardErrorChain.lean` recompiled this way: clean.
+
+**Repairs applied ().** User: "apply all as reccomended".
+- Proposition 1: the Fisher clause now assumes c ↦ √p_c differentiable in L² at ρ(θ); the proof names the hypothesis and
+  gives the counterexample (ρ = θ₁³, Λ(c) = N(c^{1/3}, 1)).
+- Smoothness: standing assumptions at the head of §3 (Θ and 𝒞 open in Euclidean spaces, ρ smooth) and after the
+  Definition in §4 (each ρ_k and h smooth). This narrows every statement in §3 and §4 to smooth reductions.
+- Proposition 3: "each I_{𝒞,k} nonsingular" dropped from the hypotheses; the joint-metric paragraph moved out of the
+  proof to follow it, now opening "Where each I_{𝒞,k} is nonsingular at ρ_k(θ), the data metric has the null space of
+  the stacked Dρ_k". Proof: "two points of one slice … are jointly equivalent" added; U shrunk in the converse.
+- After Proposition 3: f(0) = 0 stated.
+- Builds, 22 pages. Uncommitted. The Lean cards for Propositions 1 and 3 predate these statement changes: T1 and T2
+  still match (neither uses the information hypothesis), but the cards' citing sentences must be re-read against the
+  current text.
