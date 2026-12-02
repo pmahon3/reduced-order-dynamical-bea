@@ -262,23 +262,25 @@ Whatever depends on the leak is not a reduced observable.
   \node[gray, anchor=north west] at (10.0,2.7) {reduced observables $\varphi$};
   \node[circle,fill,inner sep=1.6pt,label=left:{$\theta^{*}$ (the system)}] (ts) at (1.2,0.95) {};
   \node[circle,fill,inner sep=1.6pt,label=left:{$\hat\theta$ (the model)}] (th) at (1.2,-1.45) {};
-  \node[circle,fill,inner sep=1.6pt,label=above:{$\rho(\theta^{*})$}] (cs) at (6.0,0.05) {};
-  \node[circle,fill,inner sep=1.6pt,label=below:{$\rho(\hat\theta)$}] (ch) at (6.0,-0.55) {};
-  \node[circle,fill,inner sep=1.6pt,label=above:{$\varphi(\Psi(\theta^{*}))$}] (ps) at (11.6,0.05) {};
-  \node[circle,fill,inner sep=1.6pt,label=below:{$\varphi(y)$ (the data)}] (py) at (11.6,-0.55) {};
+  \node[circle,fill,inner sep=1.6pt,label=above:{$\rho(\theta^{*})$}] (cs) at (6.1,0.25) {};
+  \node[circle,fill,inner sep=1.6pt,label=below:{$\rho(\hat\theta)$}] (ch) at (6.4,-0.35) {};
+  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize]above:{$\varphi(\Psi(\theta^{*}))$}}] (ps) at (11.3,1.15) {};
+  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize]below:{$\varphi(\Psi(\hat\theta))$}}] (ph) at (13.6,-1.25) {};
+  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize]right:{$\varphi(y)$ (the data)}}] (py) at (12.7,0.2) {};
   \draw[->] (ts) -- node[above, sloped]{$\rho$} (cs);
   \draw[->] (th) -- node[below, sloped]{$\rho$} (ch);
-  \draw[->] (cs) -- node[above]{$\varphi'$} (ps);
-  \draw[->] (ch) -- node[below]{$\varphi'$} (py);
-  \draw[->, dashed, gray] (ts) to[bend left=24] node[above, sloped, pos=0.77]{leak, $O(\epsilon)$} (ps);
+  \draw[->] (cs) -- node[above, sloped]{$\varphi'$} (ps);
+  \draw[->] (ch) -- node[below, sloped]{$\varphi'$} (ph);
+  \draw[->, dashed, gray] (ts) to[bend left=22] node[above, sloped, pos=0.8]{leak, $O(\epsilon)$} (ps);
   \draw[thick, blue!60!black] (ts) -- node[right, xshift=3pt]{$\Delta\theta$} (th);
-  \draw[thick, blue!60!black] (cs) -- node[right, xshift=3pt]{$\Delta c$} (ch);
-  \draw[thick, red!70!black] (ps) -- node[right, xshift=7pt]{$\|\Delta\varphi\|\le\unc$} (py);
+  \draw[thick, blue!60!black] (cs) -- node[right, xshift=2pt]{$\Delta c$} (ch);
+  \draw[thick, red!70!black, densely dashed] (ps) -- node[above right, font=\scriptsize]{$\le\unc$} (py);
+  \draw[thick, red!70!black] (ph) -- node[right, font=\scriptsize]{$\Delta\varphi(\hat\theta)$, $\le\unc$} (py);
   \node[blue!60!black, anchor=south] at (-0.1,-2.45) {backward error: free along a fibre};
-  \node[blue!60!black, anchor=south] at (6.3,-2.45) {bounded};
-  \node[red!70!black, anchor=south] at (12.7,-2.45) {forward error: small for a good fit};
+  \node[blue!60!black, anchor=south, align=center, font=\footnotesize] at (6.3,-2.45) {bounded if $\varphi'$\\ is well conditioned};
+  \node[red!70!black, anchor=south] at (12.7,-2.45) {forward error: within $\unc$ of the data};
 \end{tikzpicture}}
-\caption{Forward and backward error through a reduction: the commutative diagram of \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}) with the reduced coefficients in between. Left: full-model parameters, with the system's $\theta^{*}$ and the model's $\hat\theta$. Middle: their reduced coefficients. Right: the values of a reduced observable for the system, and the data. By \eqref{eq:flowobs} the binding function runs through the middle, up to the leak (dashed). The red segment is the forward error $\Delta\varphi$ of \eqref{eq:beta}. Between the left and the middle $\rho$ sends a whole fibre to one point.}
+\caption{Forward and backward error through a reduction: the commutative diagram of \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}) with the reduced coefficients in between. Left: full-model parameters, with the system's $\theta^{*}$ and the model's $\hat\theta$. Middle: their reduced coefficients. Right: the values of a reduced observable for the system and for the model, and the data. By \eqref{eq:flowobs} the binding function runs through the middle, up to the leak (dashed, drawn once; it acts at every $\theta$). The solid red segment is the model's forward error $\Delta\varphi(\hat\theta)$ of \eqref{eq:beta}; the dashed one is the data uncertainty, the system's own distance from the data. Both are at most $\unc$, so the two values are within $2\unc$ of each other. Between the left and the middle $\rho$ sends a whole fibre to one point. The picture is one case: $\varphi'$ stretches some directions and shrinks others, so $\Delta c$ and the spread of the values need not be alike.}
 \label{fig:bf}
 \end{figure}
 

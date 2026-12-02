@@ -3463,3 +3463,11 @@ the flow derivative U_θ(t,s) → Φ_θ(t,s) (state-transition-matrix notation, 
 Φ is unsubscripted and distinct). Notes of §2: GUM, Higham and Higham, Corless and Fillion, Clason, with a mark for
 Morozov and EHN. `refs.bib`: jcgm2008, clason2020. Builds, 23 pages. Not changed: the Lean files and cards, which still
 say U for a neighbourhood and tol.
+
+**Figure 2 redrawn ().** User: "figure 2 includes some stuff that mistakenly looks no arbitrary, there is a nice
+symmetry about it that doesn't always hold"; then "lets redraw". The old figure drew φ′(ρ(θ̂)) as the data φ(y) (the
+fit reproducing the statistic exactly) and φ′ as a rigid shift (Δc and Δφ alike). Now: three points on the right (the
+system's value, the model's prediction, the data), the model's forward error Δφ(θ̂) ≤ U and the data uncertainty ≤ U
+as two segments, so the two values lie within 2U; φ′ arrows of unlike length and direction; "bounded if φ′ is well
+conditioned" under Δc; the leak drawn once, with the caption saying it acts at every θ, and that φ′ need not preserve
+distances. Uncommitted.
