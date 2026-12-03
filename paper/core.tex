@@ -54,9 +54,18 @@
 \section*{Opening}
 Fitting a full dynamical model through a reduced one is a computation with a forward error and a condition number. Those two decide what the fit establishes. The distribution of the records a reduced model generates depends on the parameters of a fuller model only through a few coefficients, as for normal forms, Landau free energies, slow flows on an attracting manifold and effective theories. Many full models share one. Several fields draw conclusions about the full model from statistics of the reduced one. What do such data determine about the full model?
 
-Backward error analysis says what is at stake \parencite{corless2016,fillion2014,fillion2018} \CHECK{Fillion and Corless 2014, Fillion and Moir 2018: bodies unread}. A model that reproduces the reduced observables has a small forward error on them. Its backward error is the distance to another model the record admits, bounded to first order by the forward error times the condition number of the fit. Along any direction the reduction forgets that number is infinite for an exact reduction and at best large for an approximate one. Behind this is Lehmann's theorem: an invariant statistic and an equivariant model give a distribution that depends on the parameter only through its orbit. The fibres of the reduction are the orbits.
+Backward error analysis says what is at stake \parencites{corless2016}[\S4]{fillion2014}[\S3]{fillion2018}. A model that reproduces the reduced observables has a small forward error on them. Its backward error is the distance to another model the record admits. The part of it that says which full model one has is bounded to first order by the forward error plus the data uncertainty, times the condition number of the fit. When a direction the reduction forgets changes which full model one has, that number is infinite for an exact reduction and at best large for an approximate one. Behind this is Lehmann's theorem: an invariant statistic and an equivariant model give a distribution that depends on the parameter only through its orbit. For an exact reduction its fibres are the orbits.
 
-Stated about the full parameter the theorem proves too much. The parameter is a coordinate on the model class. A claim is a functional of it with a meaning fixed outside the class, and it has a condition number of its own. When the observables fix the reduced coefficients and the error of an approximate reduction does not imitate a change of them, that number is finite when the claim does not vary along the directions the reduction forgets, infinite or large when it does (Proposition~\ref{prop:forward}). Relative to a target functional the theorem sorts claims into those the record identifies and those it does not. Applying it needs four things one rarely has: the reduction's differential; the power of a class test; the reductions under each experimental condition; the finite-sample information. All four read the Fisher metric of the data, and that metric is degenerate along the fibres.
+Stated about the full parameter the theorem proves too much. The parameter is a coordinate on the model class. A claim is a functional $g$ of it with a meaning fixed outside the class, and it has a condition number $\cond_g$ of its own. For an exact reduction whose coefficients the reduced model's distribution determines, Proposition~\ref{prop:target} sorts claims relative to a target functional into those the record identifies and those it does not. Proposition~\ref{prop:forward} gives $\cond_g$ at a point. Let the observables fix the reduced coefficients ($A$ positive definite) and, where the reduction has an error of size $\epsilon>0$, let that error, the leak, reach every direction the reduction forgets and not imitate a change of them ($L_\perp$ positive definite). Write $D_{\ker}g$ for the derivative of $g$ along the directions the reduction forgets. Then $\cond_g$ is
+\begin{center}\small
+\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{0.5\textwidth}@{}}
+ & $\epsilon=0$ & $\epsilon>0$\\
+\midrule
+$D_{\ker}g=0$ & the reduced model's own & at least that\\
+$D_{\ker}g\neq0$ & $\infty$ & where the leak reaches $g$: of order $1/\epsilon$, except $1/\sqrt{\epsilon}$ when the observable is the whole of a continuous record and $\epsilon$ a fast time scale (Table~\ref{tab:rows})
+\end{tabular}
+\end{center}
+Where the reduction's differential $D\rho$ is onto, every differentiable $g$ in its identified algebra $\mathcal{A}_\rho$ (\S\ref{sub:ex3}) has $D_{\ker}g=0$. A $g\notin\mathcal{A}_\rho$ can have it at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
 
 Two questions are set aside (\path{archive/}): which of the directions a reduction forgets are facts about the system and which only relabel what is hidden, and what the record fixes about the response to an intervention.
 
@@ -64,24 +73,37 @@ Two questions are set aside (\path{archive/}): which of the directions a reducti
 Lehmann's theorem: \parencite[ch.~6]{lehmann2005}.
 \end{notes}
 
-\section{The concept in numerical analysis}\label{sec:concept}
+\section{Backward error}\label{sec:definition}
+\subsection{The concept in numerical analysis}\label{sec:concept}
 A problem takes an input to a solution. A method returns an approximate solution in its place. The \emph{forward error} is the difference between the two solutions. A \emph{backward error} is a change of the input after which the approximate solution is the exact one \parencite[\S2]{corless2016} (Figure~\ref{fig:classical}). A backward error may not exist. There can be many, and the backward error is then the smallest \parencite{higham2020}. It can be put on one part of the input or on another, each measured against an allowance of its own \parencite{higham1992}. To first order the forward error is at most the backward error times a condition number, the sensitivity of the solution to the input.
 
-For a linear system the backward error of an approximate solution, the smallest size of a pair of changes to the matrix and the right-hand side after which that solution is exact, equals the residual divided by a weighted size of the data \parencite[(1.1)--(1.2)]{higham1992}. For a differential equation $\dot x=F(x)$ solved by a numerical scheme the computed trajectory exactly solves
-\[
-\dot x=F(x)+r(t),
-\]
-with residual $r$ \parencite{corless2025}. The backward error is then a change of the equation. Put on the starting condition instead, with the equation left alone, it is shadowing.
+For a linear system the backward error of an approximate solution is the smallest size of a pair of changes to the matrix and the right-hand side after which that solution is exact. When each change is measured against the matrix or the right-hand side itself, it equals the residual divided by a size of the data weighted by that solution \parencite[(1.1)--(1.2)]{higham1992}.
 
-\section{The definition}\label{sec:definition}
 \subsection{Objects}
-The \emph{record} $y\in Y$ is the time series the model is observed through. It is drawn from a probability distribution on $Y$, its \emph{regularity}, a point of $\mathcal{P}(Y)$. A \emph{statistic} is a measurable $\varphi:Y\to\mathbb{R}^k$. Its value $\varphi(y)$ comes with a \emph{data uncertainty} $\unc$: a bound on how far $\varphi(y)$ can lie from the value of the system that produced the record, in a norm on the values of $\varphi$. Write $B_{\unc}(\varphi(y))$ for the closed ball of that radius about $\varphi(y)$. $\unc$ belongs to the record, not to any model. With noise it is evaluated from the sampling variability of $\varphi(y)$, as an expanded uncertainty $\unc=k\,u_\varphi$: $u_\varphi$ is the standard deviation of $\varphi(y)$ and $k$ a stated coverage factor, which fixes the level of confidence. Without noise it is evaluated from how the record was made: the resolution of the measurement or of what is reported, or the accuracy of the scheme that produced it. The \emph{model} $\Psi:\Theta\to\mathcal{P}(Y)$ takes the parameters $\theta\in\Theta$ to the regularity of the record they generate. The parameters are everything the model is given, the starting state included. The \emph{binding function} is $\varphi\circ\Psi$, with Jacobian $J$, where $\varphi(\Psi(\theta))$ is a fixed functional of the regularity of $\varphi(Y)$ such as its mean. Two parameters are \emph{observationally equivalent} with respect to $\varphi$ if the regularities of $\varphi(Y)$ under them are equal. A model is \emph{selected} by the value $\varphi(y)$ of a single record $y$. Write $\pi:\Theta\to\Pi$ for the coordinates that say which full model one has; the rest tune it.
-
-An error is written as a change: $\Delta\theta$ for a change of the parameters, a backward error, and $\Delta\varphi$ for the change it makes in a statistic, a forward error. A condition number is written $\kappa$.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+term & symbol & what it is\\
+\midrule
+\emph{record} & $y\in Y$ & the time series the model is observed through\\
+\emph{regularity} & a point of $\mathcal{P}(Y)$ & the probability distribution on $Y$ the record is drawn from\\
+\emph{statistic} & $\varphi:Y\to\mathbb{R}^k$ & a measurable map\\
+\emph{data uncertainty} & $\unc$ & a bound on how far $\varphi(y)$ can lie from the value of the system that produced the record, in a norm on the values of $\varphi$. With noise, from the sampling variability of $\varphi(y)$: an expanded uncertainty $\unc=k\,u_\varphi$, with $u_\varphi$ the standard deviation of $\varphi(y)$ and $k$ a stated coverage factor, which fixes the level of confidence. Without noise, from how the record was made: the resolution of the measurement or of what is reported, or the accuracy of the scheme that produced it\\
+ & $B_{\unc}(\varphi(y))$ & the closed ball of radius $\unc$ about $\varphi(y)$\\
+\emph{model} & $\Psi:\Theta\to\mathcal{P}(Y)$ & takes the parameters $\theta\in\Theta$ to the regularity of the record they generate. The parameters are everything the model is given, the starting state included\\
+\emph{binding function} & $\varphi\circ\Psi$, Jacobian $J$ & $\varphi(\Psi(\theta))$ is a fixed functional of the regularity of $\varphi(Y)$, such as its mean\\
+\emph{observationally equivalent} & & two parameters under which the regularities of $\varphi(Y)$ are equal (with respect to $\varphi$)\\
+\emph{selected} & & a model chosen by the value $\varphi(y)$ of a single record $y$\\
+which full model & $\pi:\Theta\to\Pi$ & the coordinates that say which full model one has; the rest, $t$, tune it\\
+backward error & $\Delta\theta$ & a change of the parameters (errors are written as changes)\\
+forward error & $\Delta\varphi$ & the change $\Delta\theta$ makes in a statistic\\
+condition number & $\kappa$ &
+\end{tabular}
+\end{center}
+$\unc$ belongs to the record, not to any model.
 
 \subsection{The errors on the state}\label{sub:base}
 In numerical analysis the record is the output of a numerical scheme for an intended model $\theta_0$.
-Let the model be a differential equation $\dot x=F_\theta(x)$ from a given start, with $F_\theta$ Lipschitz, and let $\hat x(t)$ be a differentiable curve through the record. Its \emph{residual} in the model $\theta$ is
+Let the model be a differential equation $\dot x=F_\theta(x)$ from a given start, with $F_\theta$ Lipschitz, and let $\hat x(t)$ be a differentiable curve through the record. Its \emph{residual} in the model $\theta$ \parencite{corless2025} is
 \[
 r_\theta(t)=\dot{\hat x}(t)-F_\theta\bigl(\hat x(t)\bigr).
 \]
@@ -90,7 +112,7 @@ It is \emph{structured} if for some model $\theta'$
 r_\theta(t)=F_{\theta'}\bigl(\hat x(t)\bigr)-F_\theta\bigl(\hat x(t)\bigr)\quad\text{for all }t.
 \label{eq:structured}
 \end{equation}
-So $\hat x$ solves $\dot x=F_\theta(x)+r_\theta(t)$ exactly, the backward error of \S\ref{sec:concept}: a change of the equation.
+So $\hat x$ solves $\dot x=F_\theta(x)+r_\theta(t)$ exactly: the backward error is a change of the equation. Put on the start instead, with the equation left alone, it is shadowing.
 For another model $\theta'$,
 \begin{equation}
 r_{\theta'}(t)=r_\theta(t)-\bigl(F_{\theta'}(\hat x(t))-F_\theta(\hat x(t))\bigr).
@@ -100,14 +122,14 @@ For $\theta'$ started at $\hat x(0)$,
 \[
 \theta'\ \text{reproduces}\ \hat x\iff r_{\theta'}=0\iff\eqref{eq:structured},
 \]
-the first by uniqueness of the solution of the Lipschitz equation $\dot x=F_{\theta'}(x)$, the second by \eqref{eq:residualshift}. The right side of \eqref{eq:structured} is $\partial_\theta F_\theta(\hat x(t))\,\Delta\theta+o(\|\Delta\theta\|)$. So $\Delta\theta$ is the backward error confined to the changes of the equation the parameters can make: a structured backward error. A residual that is not structured is matched by no $\Delta\theta$, and its structured backward error is infinite (Appendix~\ref{app:exS}).
+the first by uniqueness of the solution of the Lipschitz equation, the second by \eqref{eq:residualshift}. The right side of \eqref{eq:structured} is $\partial_\theta F_\theta(\hat x(t))\,\Delta\theta+o(\|\Delta\theta\|)$. So $\Delta\theta$ is the backward error confined to the changes of the equation the parameters can make: a structured backward error. A residual that is not structured is matched by no $\Delta\theta$, and its structured backward error is infinite (Appendix~\ref{app:exS}).
 
 Let $F_\theta$ and the curve be continuously differentiable, let $x_\theta$ be the model's solution, and let $\hat x(0)=x_\theta(0)$. Write $\Phi_\theta(t,s)$ for the derivative of the model's solution at time $t$ with respect to its state at time $s$, taken where the curve is at time $s$. Then
 \begin{equation}
 \hat x(t)-x_\theta(t)=\int_0^t \Phi_\theta(t,s)\,r_\theta(s)\,ds .
 \label{eq:carried}
 \end{equation}
-This is the nonlinear variation-of-constants formula. For a curve with corners, such as the polygon of Euler's scheme (Appendix~\ref{app:exS}), \eqref{eq:carried} is checked numerically (Table~\ref{tab:checks}), not derived.
+This is the nonlinear variation-of-constants formula. For a curve with corners, such as the polygon of Euler's scheme (Appendix~\ref{app:exS}), \eqref{eq:carried} is checked numerically (\path{notes/check_forward_error_chain_rule.py}), not derived.
 Let $F_\theta$ and the start be continuously differentiable in $\theta$ too, and take for $\hat x$ the solution of $\dot x=F_{\theta'}(x)$ from $x_\theta(0)$. The residual of $\hat x$ is structured \eqref{eq:structured}, and \eqref{eq:carried} gives the integral below to first order in $\Delta\theta$. A change of the start is carried forward by $\Phi_\theta(t,0)$. So
 \begin{equation}
 \partial_\theta x_\theta(t)=\int_0^t \Phi_\theta(t,s)\,\partial_\theta F_\theta\bigl(x_\theta(s)\bigr)\,ds+\Phi_\theta(t,0)\,\partial_\theta x_\theta(0),
@@ -142,7 +164,7 @@ with $\Phi_\theta$ taken along $x_\theta$.
 \label{fig:classical}
 \end{figure}
 
-With noise the model is $dX=F_\theta(X)\,dt+\sigma\,dW$, with $\sigma$ known and invertible. For a computed trajectory driven by the same noise as the exact one, from the same start, \eqref{eq:carried} holds almost surely at each time, with $r_\theta$ what is left after the noise. Then $\Phi_\theta(t,s)$ is the derivative of the noisy solution on that path, started at time $s$ where the computed trajectory is. It holds when that solution is twice continuously differentiable in its start, with bounded moments. For a record of a system no intended model is given and the noise is unknown, and what is compared is two distributions. The residual of a recorded path in the model $\theta$ is a process,
+With noise the model is $dX=F_\theta(X)\,dt+\sigma\,dW$, with $\sigma$ known and invertible. For a computed trajectory driven by the same noise as the exact one, from the same start, \eqref{eq:carried} holds almost surely at each time when the noisy solution is twice continuously differentiable in its start, with bounded moments. There $r_\theta$ is what is left after the noise, and $\Phi_\theta(t,s)$ the derivative of the noisy solution on that path, started at time $s$ where the computed trajectory is. A record of a system has no intended model and unknown noise, so what is compared is two distributions. The residual of a recorded path in the model $\theta$ is a process,
 \[
 R_\theta(t)=X(t)-X(0)-\int_0^t F_\theta(X_s)\,ds .
 \]
@@ -150,18 +172,18 @@ Let the parameters be those of the drift and the record the whole state on $[0,T
 \[
 R_{\theta'}(t)=R_\theta(t)-\int_0^t\bigl(F_{\theta'}(X_s)-F_\theta(X_s)\bigr)\,ds ,
 \]
-and under the model $\theta'$ its residual is its noise, $R_{\theta'}=\sigma W$. So a model fits when its residual is noise of the kind it says, not when it is zero. If the record is stationary, by Girsanov's theorem the relative entropy, given $X(0)$, of the distribution of records under $\theta$ from that under $\theta'$ is
+and under the model $\theta'$ its residual is its noise, $R_{\theta'}=\sigma W$. So a model fits when its residual is noise of the kind it says, not when it is zero. If the record is stationary, and the drifts meet a Novikov-type condition and are regular enough for the expansion below, then by Girsanov's theorem the relative entropy, given $X(0)$, of the distribution of records under $\theta$ from that under $\theta'$ is
 \begin{equation}
 \frac{T}{2}\,\mathbb{E}_\theta\Bigl|\sigma^{-1}\bigl(F_{\theta'}(X)-F_\theta(X)\bigr)\Bigr|^{2}\;=\;\frac{T}{2}\,\Delta\theta^{\top}I_1\,\Delta\theta+o(\|\Delta\theta\|^{2}),\qquad I_1=\mathbb{E}_\theta\bigl[\partial_\theta F_\theta^{\top}(\sigma\sigma^{\top})^{-1}\partial_\theta F_\theta\bigr].
 \label{eq:pathdistance}
 \end{equation}
 
 \subsection{The models a record admits}\label{sub:bea}
-\emph{A statistic.} Take one statistic in place of the whole record. The models whose regularity gives the record's value form a level set of the binding function,
+Take one statistic in place of the whole record. The models whose regularity gives the record's value form a level set of the binding function,
 \[
 \Theta_0(y)=\bigl\{\theta:\ \varphi(\Psi(\theta))=\varphi(y)\bigr\},
 \]
-with tangent space $\ker J$ where $J$ has constant rank. A record of a system with noise is one draw from the system's regularity, so its statistic differs from the system's own value by the sampling variability, by at most $\unc$ at the stated level of confidence. The system itself does not reproduce the statistic exactly, so equality cannot test a fit: a model fits when its residual is its own noise (\S\ref{sub:base}). The level set gives way to the inverse image of the ball about the data.
+with tangent space $\ker J$ where $J$ has constant rank. With noise the record is one draw from the system's regularity. Its statistic differs from the system's own value by the sampling variability, by at most $\unc$ at the stated level of confidence. So equality cannot test a fit (\S\ref{sub:base}), and the level set gives way to the inverse image of the ball about the data.
 \begin{definition}[forward and backward error]\label{def:errors}
 Fix a record $y$, a statistic $\varphi$ and its data uncertainty $\unc$. The \emph{forward error} of a model $\theta$ against the record, and the set of models \emph{compatible} with the data within $\unc$, are
 \begin{equation}
@@ -171,16 +193,15 @@ Fix a record $y$, a statistic $\varphi$ and its data uncertainty $\unc$. The \em
 \end{equation}
 A \emph{backward error} of $\theta$ is a change $\Delta\theta=\theta'-\theta$ to a model $\theta'\in\Theta_{\unc}(y)$.
 \end{definition}
-\emph{Every backward error, not the smallest.} The standard question, whether some nearby input is solved exactly, is answered by the smallest backward error. Here the question is about the system, and the record says only which models it admits: those in $\Theta_{\unc}(y)$. A backward error is no longer one change. Already on $\Theta_0(y)$, to first order, every $\Delta\theta\in\ker J$ is one. So the record fixes a claim only to within its spread over $\Theta_{\unc}(y)$. For a set $S\subseteq\Theta$ and a claim $g$ with values in $\mathbb{R}^{q}$ write
+\emph{Every backward error, not the smallest.} The smallest backward error answers whether some nearby input is solved exactly. A record says only which models it admits, and already on $\Theta_0(y)$, to first order, every $\Delta\theta\in\ker J$ is a backward error. So the record fixes a claim only to within its spread over $\Theta_{\unc}(y)$. For a set $S\subseteq\Theta$ and a claim $g$ with values in $\mathbb{R}^{q}$ write
 \begin{equation}
 \operatorname{diam}\,g(S)=\sup\bigl\{\|g(\theta')-g(\theta'')\|:\ \theta',\theta''\in S\bigr\}
 \label{eq:diam}
 \end{equation}
 for the diameter of $g$ over $S$. A claim is the same across $\Theta_0(y)$ to first order exactly when $Dg$ vanishes on $\ker J$.
 
-The condition numbers below measure $\Theta_{\unc}(y)$ per unit of $\unc$. They are in the units of the norm on the values of $\varphi$: with noise the statistic's sampling variability over a unit length of record, as in \eqref{eq:pathdistance} for the whole record; without noise a norm chosen and stated. Proposition~\ref{prop:forward} is in the same units; Propositions~\ref{prop:kernel} to~\ref{prop:rank} hold for any norm. A claim about the full model needs a bound on the backward error in the coordinates $\pi$.
 \begin{definition}[condition numbers of the fit]\label{def:cond}
-Let the norms come from inner products, with those on $\Theta$ and $\Pi$ chosen and stated. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. The \emph{condition number of the fit} is
+Let the norms come from inner products, with those on $\Theta$ and $\Pi$ chosen and stated. The norm on the values of $\varphi$ sets the units: with noise, the statistic's sampling variability over a unit length of record, as in \eqref{eq:pathdistance} for the whole record; without noise, a norm chosen and stated. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. The \emph{condition number of the fit} is
 \[
 \cond=1\big/\sigma_{\min}\!\bigl(J_\pi\bigr),\qquad J_\pi=(I-P)J_1 .
 \]
@@ -190,8 +211,9 @@ For a differentiable functional $g$ of the parameters with values in $\mathbb{R}
 \label{eq:condg}
 \end{equation}
 \end{definition}
+They measure $\Theta_{\unc}(y)$ per unit of $\unc$. Proposition~\ref{prop:forward} is in these units; Propositions~\ref{prop:kernel} to~\ref{prop:rank} hold for any norm.
 \begin{lemma}[the bound]\label{lem:bound}
-Let $g$ be as in Definition~\ref{def:cond}, $\theta'\in\Theta_{\unc}(y)$ and $\Delta\theta=\theta'-\theta$. To first order in $\Delta\theta$,
+Let $g$ be as in Definition~\ref{def:cond}, $\theta'\in\Theta_{\unc}(y)$, $\Delta\theta=\theta'-\theta$ and $\Delta\pi=\pi(\theta')-\pi(\theta)$. To first order in $\Delta\theta$,
 \begin{equation}
 \|\Delta\pi\|\ \le\ \cond\,\bigl(\|\Delta\varphi(\theta)\|+\unc\bigr).
 \label{eq:settled}
@@ -223,7 +245,7 @@ which is \eqref{eq:forwardg}. If $Dg\,v\neq0$ for some $v\in\ker J$, then $J(sv)
 \end{proof}
 The bound near $\theta$ needs the condition on a neighbourhood where $J$ has constant rank, not at one point: with binding function $\theta_1$ the claim $g=\theta_2^{2}$ passes at $0$ and fails beside it.
 
-The standard bound runs from the backward error to the forward error (\S\ref{sec:concept}); \eqref{eq:settled} runs from the statistic to the parameters, so $\cond$ is the condition number of the inverse map. At zero data uncertainty it bounds the backward error by $\cond$ times the forward error (Appendix~\ref{app:exS}).
+The standard bound runs from the backward error to the forward error (\S\ref{sec:concept}); \eqref{eq:settled} runs from the statistic to the parameters, so $\cond$ is the condition number of the inverse map. At zero data uncertainty it bounds the backward error in the coordinates $\pi$ by $\cond$ times the forward error (Appendix~\ref{app:exS}).
 
 With the whole record for the statistic, without noise and with $\hat x(0)=x_\theta(0)$, at the times of the record, by \eqref{eq:carried} and \eqref{eq:sensitivity},
 \[
@@ -231,14 +253,8 @@ With the whole record for the statistic, without noise and with $\hat x(0)=x_\th
 \]
 and with noise, for drift parameters and a stationary record of the whole state given $X(0)$, $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ by \eqref{eq:pathdistance}.
 
-For a scalar claim $g$, at the stated level of confidence and to first order in $\unc$,
-\[
-\operatorname{diam}\,g\bigl(\Theta_{\unc}(y)\bigr)\ \le\ 2\cond_g\,\unc
-\]
-by \eqref{eq:forwardrho}. It holds with the binding function smooth, $J$ of constant rank and $Dg$ vanishing on $\ker J$ on a neighbourhood of the kind the constant rank theorem gives, $\Theta_{\unc}(y)$ inside it, and $\cond_g$ its supremum there. A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at that level, so the bound covers it; none is assumed to exist.
-
 \begin{notes}
-Errors written as changes: \textcite[\S2]{corless2016}. The symbol $\kappa$ for a condition number: \textcite{arioli2004}. The term structured backward error: \textcite[(2.1)]{higham1992}. Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}. A backward error compared with the size of any uncertainty in the data: \textcite[\S1]{higham1992}; with data errors or modelling errors, \textcite[p.~3]{corless2016}. Accepting what fits within the noise level, the discrepancy principle: \textcite[(4.4)]{clason2020}, after Morozov and Engl, Hanke and Neubauer \CHECK{Morozov 1966 and Engl, Hanke and Neubauer 1996: unread}. Residual carried forward \eqref{eq:carried}: the nonlinear variation-of-constants formula of Alekseev and Gr\"obner, as stated by \textcite[(2)]{hudde2024} \CHECK{Alekseev--Gr\"obner formula: the original papers and Hairer, N{\o}rsett and Wanner, Thm I.14.5, unread}; \textcite[(4)]{corless2025} uses it. With the same noise, almost surely: \textcite[Thm~1.1]{hudde2024} with $f$ the identity and $B=\sigma$, where its Skorohod integral and its second-order term vanish. It asks that the computed trajectory be an It\^o process on the same Brownian motion with predictable drift, that the solution be twice continuously differentiable in its start, and moment bounds, its (5)--(6) among them, for some $p>4$. Relative entropy \eqref{eq:pathdistance} by Girsanov's theorem: \textcite[(A.8)--(A.9)]{dupuis2015}. Reading \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes: \textcite{fillion2014,fillion2018} \CHECK{Fillion and Corless 2014, Fillion and Moir 2018: bodies unread} (Figure~\ref{fig:classical}).
+Errors written as changes: \textcite[\S2]{corless2016}. The symbol $\kappa$ for a condition number: \textcite{arioli2004}. The term structured backward error: \textcite[(2.1)]{higham1992}. Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}. A backward error compared with the size of any uncertainty in the data: \textcite[\S1]{higham1992}; with data errors or modelling errors, \textcite[p.~3]{corless2016}. Accepting what fits within the noise level, the discrepancy principle: \textcite[(4.4)]{clason2020}, after Morozov and Engl, Hanke and Neubauer \CHECK{Morozov 1966 and Engl, Hanke and Neubauer 1996: unread}. Residual carried forward \eqref{eq:carried}: the nonlinear variation-of-constants formula of Alekseev and Gr\"obner, as stated by \textcite[(2)]{hudde2024} \CHECK{Alekseev--Gr\"obner formula: the original papers and Hairer, N{\o}rsett and Wanner, Thm I.14.5, unread}; \textcite[(4)]{corless2025} uses it. With the same noise, almost surely: \textcite[Thm~1.1]{hudde2024} with $f$ the identity and $B=\sigma$, where its Skorohod integral and its second-order term vanish. It asks that the computed trajectory be an It\^o process on the same Brownian motion with predictable drift, that the solution be twice continuously differentiable in its start, and moment bounds, its (5)--(6) among them, for some $p>4$. Relative entropy \eqref{eq:pathdistance} by Girsanov's theorem: \textcite[(A.8)--(A.9)]{dupuis2015}. Reading \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes follows the acceptance test of \textcites[\S4, pp.~1462--1465]{fillion2014}[\S3.2, p.~747 and \S4, p.~755]{fillion2018}: a backward error within the data or modelling error, with conditioning to bound the forward error (Figure~\ref{fig:classical}).
 \end{notes}
 
 \section{A reduction}\label{sec:face}
@@ -250,7 +266,7 @@ The \emph{full model} is the generative model as written with all its parameters
 \Psi=\Lambda\circ\rho+O(\epsilon),\qquad \Lambda:\mathcal{C}\to\mathcal{P}(Y).
 \label{eq:factor}
 \end{equation}
-The $O(\epsilon)$ term is the \emph{leak}, the error of the reduced model as an approximation to the full one. An exact marginalisation has none, an asymptotic elimination leaks at the order of its small parameter and a truncation leaks what it truncated. Only \eqref{eq:factor} is used, however the coefficients arise: eliminating fast variables, symmetry breaking, a renormalisation flow, truncating a spectrum. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients.
+The $O(\epsilon)$ term is the \emph{leak}, the error of the reduced model as an approximation to the full one, of order $\epsilon$, as are its first derivatives in $\theta$, here and in \eqref{eq:flowobs}. An exact marginalisation has none, an asymptotic elimination leaks at the order of its small parameter and a truncation leaks what it truncated. Only \eqref{eq:factor} is used, however the coefficients arise: eliminating fast variables, symmetry breaking, a renormalisation flow, truncating a spectrum. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients.
 
 Appendix~\ref{app:examples} works a slow--fast system with a leak (A), an equilibrium marginalisation with none (B) and a truncation (C).
 
@@ -329,12 +345,12 @@ By \eqref{eq:flowobs}, along any direction $v$ with $D\rho(\theta)\,v=0$,
 D(\varphi\circ\Psi)(\theta)\,v=D\varphi'\bigl(\rho(\theta)\bigr)\,D\rho(\theta)\,v+O(\epsilon)=O(\epsilon).
 \label{eq:kernel}
 \end{equation}
-So up to the leak $\ker D\rho\subseteq\ker J$ for every reduced observable at once, and $\cond=\infty$ along $\ker D\rho$ at $\epsilon=0$. Such a direction need not leave the state alone: without noise it moves it by $\partial_\theta x_\theta\,v$ of \eqref{eq:sensitivity}, which by \eqref{eq:kernel} the reduced observables do not see, up to the leak. For the whole regularity the Fisher information of the record splits as
+So up to the leak $\ker D\rho\subseteq\ker J$ for every reduced observable at once, and $\cond=\infty$ at $\epsilon=0$ when some $v\in\ker D\rho$ moves $\pi$. Such a direction need not leave the state alone: without noise it moves it by $\partial_\theta x_\theta\,v$ of \eqref{eq:sensitivity}, which by \eqref{eq:kernel} the reduced observables do not see, up to the leak. For the whole regularity the Fisher information of the record splits as
 \begin{equation}
 I(\theta)=D\rho(\theta)^{\top}\,I_{\mathcal{C}}\bigl(\rho(\theta)\bigr)\,D\rho(\theta)+O(\epsilon),
 \label{eq:fisher}
 \end{equation}
-so its null space contains $\ker D\rho$ and its small eigenvalues lie along the directions the reduction nearly forgets: stiff along $\mathcal{C}$, sloppy along $\ker D\rho$. In exact form \eqref{eq:fisher} is the chain rule for Fisher information.
+so at $\epsilon=0$, with the root density of $\Lambda(c)$ differentiable in $L^{2}$ in $c$, its null space contains $\ker D\rho$. Its small eigenvalues lie along the directions the reduction nearly forgets: stiff along $\mathcal{C}$, sloppy along $\ker D\rho$. In exact form, under that hypothesis, \eqref{eq:fisher} is the chain rule for Fisher information.
 
 \subsection{Non-identification along the fibre}\label{sub:ex2}
 \begin{definition}[identification on a set]\label{def:local}
@@ -350,7 +366,7 @@ Let $\epsilon=0$, let $\theta'$ lie in the fibre of $\theta$, $\rho(\theta')=\rh
 \]
 So every statistic of the record, the reduced observables among them, has the same regularity at $\theta'$ and at $\theta$: observational equivalence.
 
-\emph{Non-identification.} By the first step every point of the fibre is equivalent to $\theta$. $\theta$ is not isolated in its fibre, so every neighbourhood $V$ of $\theta$ holds a point $\theta'\neq\theta$ of it, equivalent to $\theta$. So the identity map is identified on the fibre meet $V$ for no $V$ (Definition~\ref{def:local}), and on the fibre for the same reason: no reduced observable identifies $\theta$ within its fibre, locally or globally.
+\emph{Non-identification.} By the first step every point of the fibre is equivalent to $\theta$. $\theta$ is not isolated in its fibre, so every neighbourhood $V$ of $\theta$ holds such a point $\theta'\neq\theta$. So the identity map is identified neither on the fibre nor on its meet with any $V$ (Definition~\ref{def:local}): no reduced observable identifies $\theta$ within its fibre, locally or globally.
 
 \emph{Fisher information.} At $\epsilon=0$, \eqref{eq:fisher} is $I(\theta)=D\rho(\theta)^{\top}I_{\mathcal{C}}(\rho(\theta))\,D\rho(\theta)$, the chain rule for the Fisher information of $\Lambda\circ\rho$, which holds under that hypothesis. Without it the claim fails: $\rho=\theta_1^{3}$ and $\Lambda(c)=N(c^{1/3},1)$ give $I(0)_{11}=1$. For $v\in\ker D\rho(\theta)$,
 \[
@@ -364,7 +380,7 @@ Its last clause is \eqref{eq:tube} at one point. The statement concerns the whol
 
 
 \subsection{Target functionals and the identified algebra}\label{sub:ex3}
-Proposition~\ref{prop:kernel} concerns $\theta$, a coordinate on the model class: reparametrise the class and the same regularity has a different $\theta$. A claim concerns a functional $g(\theta)$ fixed by something other than the model's own chart, such as a transition temperature or a coupling constant that a separate experiment measures. A coordinate of $\theta$ given a meaning outside the chart, as that coupling is, is a functional like any other. ``Identify $\theta$'' demands that every such functional be identified at once. No claim needs that and the demand does not say which functionals fail. A posterior on $\theta$ does not dispose of this: along a fibre the posterior equals the prior, so a posterior statement about a functional outside the identified algebra is a prior statement.
+Proposition~\ref{prop:kernel} concerns $\theta$, a coordinate on the model class. A claim concerns a functional $g(\theta)$ fixed outside the model's own chart, such as a transition temperature or a coupling constant that a separate experiment measures. A posterior on $\theta$ does not remove the gap between $\theta$ and a claim: at $\epsilon=0$, conditioned on a fibre the posterior equals the prior, so a posterior statement about a functional outside the identified algebra is, given $\rho(\theta)$, a prior statement.
 
 \begin{definition}
 A \emph{target functional} is a map $g:\Theta\to G$: the quantity some claim is about. It is \emph{identified by reduced observables} if $g(\theta)=g(\theta')$ whenever $\theta$ and $\theta'$ are observationally equivalent with respect to every reduced observable. The \emph{identified algebra} of $\rho$ is
@@ -375,7 +391,7 @@ A \emph{target functional} is a map $g:\Theta\to G$: the quantity some claim is 
 the functionals that factor through the reduction.
 \end{definition}
 \begin{proposition}[identification relative to a target]\label{prop:target}
-Let $\epsilon=0$ and let $\Lambda$ be injective (at $\epsilon=0$ every statistic is a reduced observable, so this is the whole hypothesis). Then $g$ is identified by reduced observables if and only if $g\in\mathcal{A}_\rho$. Locally: at a point near which $D\rho$ and $[D\rho;\,Dg]$ have constant rank, $g$ is locally identified if and only if $Dg\,v=0$ for every $v\in\ker D\rho$ on a neighbourhood.
+Let $\epsilon=0$ and let $\Lambda$ be injective (at $\epsilon=0$ every statistic is a reduced observable, so this is the whole hypothesis). Then $g$ is identified by reduced observables if and only if $g\in\mathcal{A}_\rho$. Locally: at a point near which $g$ is differentiable and $D\rho$ and $[D\rho;\,Dg]$ have constant rank, $g$ is locally identified by reduced observables if and only if $Dg\,v=0$ for every $v\in\ker D\rho$ on a neighbourhood.
 \end{proposition}
 \begin{proof}
 \emph{If.} Let $g=g'\circ\rho$ and let $\theta,\theta'$ be observationally equivalent. At $\epsilon=0$ every statistic is a reduced observable, so the regularities of the record are equal: $\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))$. $\Lambda$ is injective, so $\rho(\theta)=\rho(\theta')$ and
@@ -383,17 +399,17 @@ Let $\epsilon=0$ and let $\Lambda$ be injective (at $\epsilon=0$ every statistic
 g(\theta)=g'(\rho(\theta))=g'(\rho(\theta'))=g(\theta').
 \]
 
-\emph{Only if.} Let $g$ be identified. Two points $\theta,\theta'$ of one fibre have $\Psi(\theta)=\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))=\Psi(\theta')$, so they are observationally equivalent with respect to every statistic and $g(\theta)=g(\theta')$. Put $g'(c)=g(\theta)$ for any $\theta$ with $\rho(\theta)=c$, and any value where $c$ is not in the image of $\rho$. Then $g=g'\circ\rho$.
+\emph{Only if.} Let $g$ be identified. Two points $\theta,\theta'$ of one fibre are observationally equivalent with respect to every statistic (first step of the proof of Proposition~\ref{prop:kernel}), so $g(\theta)=g(\theta')$. Put $g'(c)=g(\theta)$ for any $\theta$ with $\rho(\theta)=c$, and any value where $c$ is not in the image of $\rho$. Then $g=g'\circ\rho$.
 
-\emph{Locally.} By the constant rank theorem \parencite[Thm 4.12]{lee2012} there are coordinates near $\theta$ in which $\rho$ is a linear projection. Take $V$ a cube about $\theta$ in them. Each fibre meets $V$ in one slice, connected, with tangent space $\ker D\rho$, and $\theta',\theta''\in V$ have $\rho(\theta')=\rho(\theta'')$ if and only if they lie in one slice. With $\Lambda$ injective, observational equivalence is $\rho(\theta')=\rho(\theta'')$, as in the step \emph{If}. So $g$ is identified on $V$ if and only if it is constant on every slice. Parametrise a slice by $\chi:W\to V$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker D\rho(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
+\emph{Locally.} By the constant rank theorem \parencite[Thm 4.12]{lee2012} \CHECK{Lee 2012, Thm 4.12: unread} there are coordinates near $\theta$ in which $\rho$ is a linear projection. Take $V$ a cube about $\theta$ in them. Each fibre meets $V$ in one slice, connected, with tangent space $\ker D\rho$, and $\theta',\theta''\in V$ have $\rho(\theta')=\rho(\theta'')$ if and only if they lie in one slice. With $\Lambda$ injective, observational equivalence is $\rho(\theta')=\rho(\theta'')$, as in the step \emph{If}. So $g$ is identified on $V$ if and only if it is constant on every slice. Parametrise a slice by $\chi:W\to V$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker D\rho(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
 \[
 g\circ\chi\ \text{is constant on }W\iff Dg(\chi(x))\,D\chi(x)=0\ \text{for every }x\in W .
 \]
 So $g$ is identified on $V$ if and only if $Dg$ annihilates $\ker D\rho$ on $V$. A neighbourhood on which either holds contains such a cube, which gives the statement. With $[D\rho;\,Dg]$ of constant rank as well, the condition at the point suffices: there $Dg\in\operatorname{rowspan}D\rho$, so the two ranks agree at $\theta$ and so near it. Without that hypothesis it does not ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).
 \end{proof}
-With $\Lambda$ injective Proposition~\ref{prop:target} says only that an identified functional is constant on the fibres of $\Psi$, which is standard. It adds a computation: a claim with functional $g$ is
+With $\Lambda$ injective Proposition~\ref{prop:target} says only that an identified functional is constant on the fibres of $\Psi$, which is standard. It adds a computation: at a point $\theta$ near which $D\rho$ has constant rank, a claim with functional $g$ is
 \begin{equation}
-\text{a reduced-model claim if } Dg\,(\ker D\rho)=0,\qquad\text{a full-model claim otherwise}.
+\text{a reduced-model claim if } Dg\,(\ker D\rho)=0\ \text{near }\theta,\qquad\text{a full-model claim otherwise}.
 \label{eq:sort}
 \end{equation}
 Proposition~\ref{prop:kernel} is the case $g=\mathrm{id}$. The computation needs $D\rho$:
@@ -402,7 +418,7 @@ Proposition~\ref{prop:kernel} is the case $g=\mathrm{id}$. The computation needs
 \item near an instability (A) the centre-manifold reduction provides it; away from one it is a numerical matter;
 \item for a global attracting manifold tied to no instability I know of no general method; the Mori--Zwanzig projection is the generic form of the problem and the first-order slow-manifold term its short-memory approximation.
 \end{itemize}
-At $\epsilon=0$, $D\rho$ also fixes the rank of the metric the data induce on $\Theta$, by \eqref{eq:fisher}:
+At $\epsilon=0$, with $I_{\mathcal{C}}$ nonsingular, $D\rho$ also fixes the rank of the metric the data induce on $\Theta$, by \eqref{eq:fisher}:
 \begin{equation}
 I_0(\theta)=D\rho(\theta)^{\top}\,I_{\mathcal{C}}\bigl(\rho(\theta)\bigr)\,D\rho(\theta).
 \label{eq:datametric}
@@ -412,43 +428,33 @@ For the condition number of \S\ref{sub:bea}, at $\epsilon=0$
 \[
 J=D\varphi'\,D\rho,\qquad \ker J\supseteq\ker D\rho,\quad\text{with equality when }D\varphi'\text{ is injective}.
 \]
-Injectivity of $\Lambda$ does not give equality. With equality the local condition of Proposition~\ref{prop:target} says that $\cond_g$ of \eqref{eq:condg} is finite on a neighbourhood.
+Injectivity of $\Lambda$ does not give equality. With equality on a neighbourhood the local condition of Proposition~\ref{prop:target} says that $\cond_g$ of \eqref{eq:condg} is finite on a neighbourhood.
 
-\subsection{Class-level claims as tests}\label{sub:ex6}
-A discrete functional $g$, such as bistability or the number of basins, is identified if $g\in\mathcal{A}_\rho$. Estimating it from a finite record is a hypothesis test
-\[
-H_0:\ g(\theta)=g_0\quad\text{against}\quad H_1:\ g(\theta)=g_1,\qquad\text{with statistic }\varphi\text{ and a surrogate null},
-\]
-whose null is the reduced model with the class removed. The class is identified; the full model that realises it is still a fibre.
-Such a test needs its power at the record lengths used, which is seldom reported. For $T$ independent blocks its error exponent is the Chernoff information between $\Lambda(c_0)$ and $\Lambda(c_1)$.
+\subsection{Class-level claims as tests; the fibre as a prediction}\label{sub:ex6}\label{sec:content}\label{sub:ex7}
+At $\epsilon=0$ with $\Lambda$ injective a discrete functional $g$, such as bistability or the number of basins, is identified if $g\in\mathcal{A}_\rho$ (Proposition~\ref{prop:target}). Estimating it from a finite record is a hypothesis test whose null is the reduced model with the class removed. Such a test needs its power at the record lengths used. For $T$ independent blocks and simple hypotheses $c=c_0$ against $c=c_1$, the best exponent in $T$ of the average error over all tests is the Chernoff information between $\Lambda(c_0)$ and $\Lambda(c_1)$ for one block \CHECK{Chernoff 1952; Cover and Thomas 2006, Thm~11.9.1: recalled, unread}.
 
-\subsection{The fibre as a prediction}\label{sec:content}\label{sub:ex7}
-A theory that regards the many-to-one as a virtue holds that the degeneracy manifold confers robustness. The degeneracy manifold is the fibre, so the claim is about $\ker D\rho$. For the reduced observables $\varphi$ it predicts
+A theory that regards the many-to-one as a virtue holds that the degeneracy manifold, the fibre, confers robustness. For reduced observables $\varphi$ with $D\varphi'$ injective it predicts
 \begin{equation}
 v\in\ker D\rho(\theta)\ \Rightarrow\ \frac{d}{dt}\,\varphi\bigl(\Psi(\theta+tv)\bigr)\Big|_{t=0}=O(\epsilon),\qquad
 v\notin\ker D\rho(\theta)\ \Rightarrow\ \frac{d}{dt}\,\varphi\bigl(\Psi(\theta+tv)\bigr)\Big|_{t=0}\neq0 .
 \label{eq:kernelprediction}
 \end{equation}
-Acting on $\theta$ tests it: in a model directly and in a real system through its parts. A single record never does.
-Read this way the many-to-one is the theory's empirical content and not an embarrassment to it. Whether any theory of this kind has tested its robustness claim this way I have not checked.
-
-For the reduced observables the first half of \eqref{eq:kernelprediction} is \eqref{eq:kernel}. The prediction has content for a claim that is not one of them: the record under another condition, or a response. By \eqref{eq:algebra} the diameter \eqref{eq:diam} of $g$ is zero over every fibre exactly when $g\in\mathcal{A}_\rho$. With no leak and $\Lambda$ injective the fibre is the set of parameters observationally equivalent to $\theta$ (Proposition~\ref{prop:target}), and $g$ of it is the identification region of the claim. That the details make no difference to $g$ then reads, against an allowance $m$,
+Acting on $\theta$ tests it; a single record never does. By \eqref{eq:algebra} the diameter \eqref{eq:diam} of $g$ is zero over every fibre exactly when $g\in\mathcal{A}_\rho$. With no leak and $\Lambda$ injective the fibre is the set of parameters observationally equivalent to $\theta$ (Proposition~\ref{prop:target}), $g$ of it is the identification region of the claim, and that the details make no difference to $g$ reads, against an allowance $m$,
 \[
 \operatorname{diam}\,g\bigl(\rho^{-1}(\rho(\theta))\bigr)\le m .
 \]
-It is a statement about a claim whose meaning is fixed outside the model's own chart (\S\ref{sub:ex3}).
 
 \begin{notes}
 Eliminating fast variables: \parencite{haken1980}. Symmetry breaking: \parencite{pillai2017}. Sloppy directions as discarded directions: \textcite{machta2013} observed that the sloppy directions of a microscopic model are the ones a renormalisation or continuum limit discards, and \eqref{eq:fisher} is that observation for a general reduction. \textcite{transtrum2016} make it for limiting approximations, the equilibrium and quasi-steady-state approximations among them: the parameters a limit removes are unidentifiable in the limit model.
 
-Proposition~\ref{prop:kernel} is not new. It is the invariant statistic and equivariant model of the theory of invariance \parencite[ch.~6]{lehmann2005}, in the vocabulary of Koopmans and Reiers{\o}l and of Rothenberg, with the group generated by the maps that carry one point of a fibre to another. What is particular to reductions is that the reduction supplies the fibres (Figure~\ref{fig:reduction}). Equally good models: by \textcite{fillion2018}, backward error together with conditioning determines ``which mathematical models in a class of \ldots\ neighboring models are just as good as the exact one'' \CHECK{Fillion and Moir 2018: quoted from the abstract}. Here that class is the entire fibre. A reading of the identified algebra \eqref{eq:algebra}: in Fillion's terms it is the semantic layer at which the record makes determinate claims \parencite{fillion2021}.
+Proposition~\ref{prop:kernel} is not new. It is the invariant statistic and equivariant model of the theory of invariance \parencite[ch.~6]{lehmann2005}, in the vocabulary of Koopmans and Reiers{\o}l and of Rothenberg, with the group generated by the maps that carry one point of a fibre to another. What is particular to reductions is that the reduction supplies the fibres (Figure~\ref{fig:reduction}). Equally good models: by \textcite{fillion2018}, backward error together with conditioning determines ``which mathematical models in a class of \ldots\ neighboring models are just as good as the exact one'' (abstract); in the body, conditioning determines ``when we have a nearby problem that is just as good as the specified one'' \parencite[\S4, p.~755]{fillion2018}. Here that class is the entire fibre. A reading of the identified algebra \eqref{eq:algebra}: in Fillion's terms it is the semantic layer at which the record makes determinate claims \parencite{fillion2021}.
 
-Parametrisations with fibres (\S\ref{sub:ex3}): Watanabe's singular learning theory treats them \parencite{watanabe2009}. Many-to-one as a virtue, and the degeneracy manifold as the source of robustness: \parencite{haken1980,jirsa2020}. Identification region: \parencite{molinari2020} \CHECK{Molinari 2020: stated for parameters; the image under a claim is my reading}.
+Parametrisations with fibres (\S\ref{sub:ex3}): Watanabe's singular learning theory treats them \parencite{watanabe2009}. Many-to-one as a virtue, and the degeneracy manifold as the source of robustness: \parencite{haken1980,jirsa2020}. Identification region of a functional: \parencite[\S1.4, Thm~SIR-2.1, \S4.3.3]{molinari2020}, where for a component of the parameter it is the image of the parameter's region. For a general claim the image follows from the definition of the region as the values that can generate the observed distribution under some data-generating process consistent with the assumptions \parencite[\S1.1]{molinari2020}; it is not stated there.
 \end{notes}
 
 \section{Several conditions}\label{sub:ex4}
 \begin{definition}
-An \emph{admissible set} is $\Theta_{\mathrm{adm}}=\{\theta: h(\theta)=0\}$: the parameters consistent with parts measured independently of the dynamics such as a coupling graph. A \emph{family of conditions} is a finite set of experimental conditions $k=1,\dots,K$ each with its own reduction $\rho_k$: a sweep of a coupling or a change of temperature or a driving input.
+An \emph{admissible set} is $\Theta_{\mathrm{adm}}=\{\theta: h(\theta)=0\}$: the parameters consistent with parts measured independently of the dynamics such as a coupling graph. A \emph{family of conditions} is a finite set of experimental conditions $k=1,\dots,K$, such as a sweep of a coupling, a change of temperature or a driving input. Each has its own reduction $\rho_k$, reduced model $\Lambda_k$ and the Fisher information $I_{\mathcal{C},k}$ of $\Lambda_k$.
 \end{definition}
 \emph{Standing assumptions.} Each $\rho_k$ and $h$ is smooth.
 The fibre that matters is then
@@ -456,7 +462,7 @@ The fibre that matters is then
 \mathcal{F}(\theta)=\Theta_{\mathrm{adm}}\cap\bigcap_{k=1}^{K}\rho_k^{-1}\bigl(\rho_k(\theta)\bigr),
 \label{eq:jointfibre}
 \end{equation}
-and the identified algebra is the functionals constant on $\mathcal{F}$. For a claim $g$ and each $k$, by \eqref{eq:jointfibre} and \eqref{eq:diam},
+and, at $\epsilon=0$ with each $\Lambda_k$ injective, the functionals identified on $\Theta_{\mathrm{adm}}$ across the conditions are those constant on every $\mathcal{F}(\theta)$: the identified algebra of the family. For a claim $g$ and each $k$, by \eqref{eq:jointfibre} and \eqref{eq:diam},
 \[
 \operatorname{diam}\,g\bigl(\mathcal{F}(\theta)\bigr)\le\operatorname{diam}\,g\bigl(\rho_k^{-1}(\rho_k(\theta))\bigr),
 \]
@@ -466,7 +472,7 @@ so a further condition or constraint can only shrink it. With a record $y_k$, da
 \]
 At $\epsilon=0$ each $\Theta_{\unc_k}(y_k)$ is a union of fibres of its own $\rho_k$ by \eqref{eq:tube}, so this set is a union of joint fibres \eqref{eq:jointfibre}. Where it is empty no model in the class is adequate to all the records at once.
 \begin{proposition}[rank condition]\label{prop:rank}
-Let $\epsilon=0$, let $\theta\in\Theta_{\mathrm{adm}}$ be a point near which the stacked matrix $R=[D\rho_1;\dots;D\rho_K;Dh]$ and the augmented matrix $[R;Dg]$ have constant rank, and let each $\Lambda_k$ be injective near $\rho_k(\theta)$. Then $g$ is locally identified by reduced observables across the conditions, given the constraints, if and only if
+Let $\epsilon=0$, let $\theta\in\Theta_{\mathrm{adm}}$ be a point near which $g$ is differentiable and the stacked matrix $R=[D\rho_1;\dots;D\rho_K;Dh]$ and the augmented matrix $[R;Dg]$ have constant rank, and let each $\Lambda_k$ be injective near $\rho_k(\theta)$. Then $g$ is locally identified by reduced observables across the conditions, given the constraints, if and only if
 \begin{equation}
 Dg\in\operatorname{rowspan}\begin{bmatrix}D\rho_1\\ \vdots\\ D\rho_K\\ Dh\end{bmatrix}\quad\text{on a neighbourhood of }\theta.
 \label{eq:rank}
@@ -480,30 +486,27 @@ Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
 
 \emph{From $\Theta_{\mathrm{adm}}$ to a neighbourhood.} At the points of $V\cap\Theta_{\mathrm{adm}}$, $Dg\in\operatorname{rowspan}R$, so $[R;Dg]$ and $R$ have equal rank there. Both ranks are constant near $\theta$, so they are equal on a neighbourhood of $\theta$, and that is \eqref{eq:rank}. Conversely, with $V$ shrunk into the neighbourhood of \eqref{eq:rank}, \eqref{eq:rank} gives the annihilation on $V\cap\Theta_{\mathrm{adm}}$.
 \end{proof}
-Where each $I_{\mathcal{C},k}$ is nonsingular at $\rho_k(\theta)$, the data metric has the null space of the stacked $D\rho_k$. For the data metric \eqref{eq:jointmetric} and any $v$
-\[
-v^{\top}\Bigl(\sum_{k}D\rho_k^{\top}I_{\mathcal{C},k}\,D\rho_k\Bigr)v=\sum_{k}(D\rho_k v)^{\top}I_{\mathcal{C},k}\,(D\rho_k v).
-\]
-Each term is non-negative and each $I_{\mathcal{C},k}$ is nonsingular, so
-\[
-\sum_{k}(D\rho_k v)^{\top}I_{\mathcal{C},k}\,(D\rho_k v)=0\iff D\rho_k v=0\ \text{for every }k .
-\]
-Hence the metric and the stacked $D\rho_k$ have the same null space and the same row span. Injectivity of $\Lambda_k$ does not give this ($c\mapsto$ a distribution with parameter $c^3$).
-
-A nonsingular $I_{\mathcal{C},k}$ at $\rho_k(\theta)$ does not by itself make $\Lambda_k$ injective near it: $\Lambda(c)=N\bigl(f(c),1\bigr)$ with $f(c)=c+c^{2}\sin(1/c)$ and $f(0)=0$ has $I_{\mathcal{C}}(0)=f'(0)^{2}=1$, and $f$ is injective on no neighbourhood of $0$. It does when $c\mapsto\sqrt{p_c}$ is continuously differentiable into $L^{2}$, since $I_{\mathcal{C}}=4\,D\sqrt{p_c}^{\,\top}D\sqrt{p_c}$ and a continuously differentiable map with injective differential is injective near the point.
-
-Under the constant-rank hypothesis of Proposition~\ref{prop:rank} the tangent space of $\mathcal{F}(\theta)$ is
-\[
-\ker R=\ker Dh\cap\bigcap_{k=1}^{K}\ker D\rho_k .
-\]
-A coordinate that enters none of the $\rho_k$ is reached only by an independent measurement, a row of $Dh$, or by a statistic that reads the leak. Applying \eqref{eq:rank} needs the $\rho_k$, $Dh$ and a way to decide when a family of conditions spans the directions a claim requires: experimental design for identifiability. The data metric of the joint experiment is
+With the records of the $K$ conditions independent, the data metric of the joint experiment is
 \begin{equation}
 I_0^{\mathrm{joint}}(\theta)=\sum_{k=1}^{K}D\rho_k^{\top}\,I_{\mathcal{C},k}\,D\rho_k .
 \label{eq:jointmetric}
 \end{equation}
+Where each $I_{\mathcal{C},k}$ is nonsingular at $\rho_k(\theta)$, it has the null space and the row span of the stacked $D\rho_k$. For any $v$
+\[
+v^{\top}I_0^{\mathrm{joint}}\,v=\sum_{k}(D\rho_k v)^{\top}I_{\mathcal{C},k}\,(D\rho_k v)=0\iff D\rho_k v=0\ \text{for every }k ,
+\]
+since each term is non-negative and each $I_{\mathcal{C},k}$ is nonsingular.
+\begin{remark}
+Injectivity of $\Lambda_k$ and a nonsingular $I_{\mathcal{C},k}$ are different hypotheses. Injectivity does not give a nonsingular $I_{\mathcal{C},k}$ ($c\mapsto$ a distribution with parameter $c^3$). A nonsingular $I_{\mathcal{C},k}$ at $\rho_k(\theta)$ does not make $\Lambda_k$ injective near it: $\Lambda(c)=N\bigl(f(c),1\bigr)$ with $f(c)=c+c^{2}\sin(1/c)$ and $f(0)=0$ has $I_{\mathcal{C}}(0)=f'(0)^{2}=1$, and $f$ is injective on no neighbourhood of $0$. It does when $c\mapsto\sqrt{p_c}$ is continuously differentiable into $L^{2}$, since $I_{\mathcal{C}}=4\,D\sqrt{p_c}^{\,\top}D\sqrt{p_c}$ and a continuously differentiable map with injective differential is injective near the point.
+\end{remark}
+Under the constant-rank hypothesis of Proposition~\ref{prop:rank} the tangent space of $\mathcal{F}(\theta)$ is
+\[
+\ker R=\ker Dh\cap\bigcap_{k=1}^{K}\ker D\rho_k .
+\]
+A coordinate that enters none of the $\rho_k$ is reached only by an independent measurement, a row of $Dh$, or by a statistic that reads the leak. Applying \eqref{eq:rank} needs the $\rho_k$, $Dh$ and a way to decide when a family of conditions spans the directions a claim requires: experimental design for identifiability.
 
 \begin{notes}
-Shrinking of $\mathcal{F}(\theta)$: a further assumption likewise can only shrink an identification region \parencite{molinari2020}. Rank condition \eqref{eq:rank}: of the type of \textcite{rothenberg1971}, whose theorems concern $\theta$ itself; the row-span form for a functional is the estimability criterion \CHECK{confirm whether Rothenberg 1971 states the functional form}. Experimental design for identifiability: it has a literature for ordinary differential equation models \CHECK{identifiability-oriented experimental design for ODE models, Chis et al.\ 2011 and Villaverde et al.\ 2016: not yet read}; for reduced models the nearest is the quasi-steady-state literature on enzyme kinetics, where the equilibrium approximation leaves only $K_d=k_r/k_f$ identifiable \parencite{transtrum2016} \CHECK{the quasi-steady-state literature beyond Transtrum and Qiu 2016: unread}. Local injectivity from nonsingular information at a regular point: \textcite{rothenberg1971} \CHECK{Rothenberg 1971, Theorem 1: recalled, primary unread}.
+Shrinking of $\mathcal{F}(\theta)$: a further assumption likewise can only shrink an identification region, by the definition of the region \parencite[\S1.1]{molinari2020}. A refutable assumption can empty it \parencite[\S5]{molinari2020}, as the set above that the records admit together can be empty; $\mathcal{F}(\theta)$ itself contains $\theta$ when $\theta\in\Theta_{\mathrm{adm}}$. Rank condition \eqref{eq:rank}: \textcite[Thm~8, p.~586]{rothenberg1971}, after Wald, gives it for one component of $\theta$. There the distribution depends on $\theta$ only through a globally identified reduced form, and the matrix is the Jacobian of the reduced form stacked on that of the constraints \parencite[Assumptions VI--VIII, (5.2)]{rothenberg1971}. Where this matrix, and this matrix with the component's unit row appended, have constant rank near a point, the component is locally identifiable there if and only if the two ranks are equal. Local identifiability is meant in Wald's sense, which compares other points only with that one. \eqref{eq:rank} puts $Dg$ in place of the unit row; for a linear functional this row-span form is the estimability criterion \CHECK{estimability criterion: no source cited}. Experimental design for identifiability: for ordinary differential equation models it is done, for example, with the profile likelihood, which suggests measurements that resolve a non-identifiability \parencite[\S4, p.~1926 and \S5]{raue2009}; for reduced models the nearest is the quasi-steady-state literature on enzyme kinetics, where the equilibrium approximation leaves only $K_d=k_r/k_f$ identifiable \parencite{transtrum2016} \CHECK{the quasi-steady-state literature beyond Transtrum and Qiu 2016: unread}. Nonsingular information and local identification: \textcite[Thm~1, p.~579]{rothenberg1971}, under his Assumptions I--V, among them an open parameter set and an information matrix continuous in the parameter. He concludes only that no other point near the given one is observationally equivalent to it; injectivity near the point is the stronger statement argued above.
 \end{notes}
 
 \section{A leak}\label{sec:leak}
@@ -515,36 +518,61 @@ Fix a bounded neighbourhood $V$ of $\theta$ on which the leak and the $O(\epsilo
 \end{equation}
 as \emph{exact} ($\|\Delta\varphi\|_v=0$), \emph{approximate} ($0<\|\Delta\varphi\|_v\le\unc$) or \emph{none} ($\|\Delta\varphi\|_v>\unc$). For $v\in\ker D\rho$ with $\theta+tv$ in the fibre of $\theta$ whenever it lies in $V$,
 \[
-\|\Delta\varphi\|_v=\begin{cases}0\ \text{(exact)}, & \epsilon=0,\ \text{or }\epsilon>0\text{ where the leak does not reach }v,\\ O(\epsilon)\ \text{(approximate)}, & \epsilon>0\text{ where the leak reaches }v.\end{cases}
+\|\Delta\varphi\|_v=\begin{cases}0\ \text{(exact)}, & \epsilon=0,\ \text{or }\epsilon>0\text{ where the leak does not reach }v,\\ O(\epsilon)\ \text{(approximate while at most }\unc\text{)}, & \epsilon>0\text{ where the leak reaches }v.\end{cases}
 \]
-The data uncertainty decides whether a leak of that size counts. A record long enough to bring $\unc$ below $\|\Delta\varphi\|_v$ resolves a functional in the approximate grade at the rate the leak sets unless the leak only shifts the reduced coefficients (\S\ref{sub:ex5}). So the algebra a record identifies grows with the record, and sloppy does not mean structurally unidentifiable. The data uncertainty has to be reported before the leak can be read against anything.
+The data uncertainty decides whether a leak of that size counts. The grade reads the leak within one fibre, $L$ of \eqref{eq:blocksJ} to first order; a record resolves only its part that a change of the reduced coefficients cannot imitate, $L_\perp$ of \eqref{eq:split}. A record long enough to bring $\unc$ below that part along $v$ resolves a functional in the approximate grade, at a rate set by the leak and by how finely the record is sampled (Table~\ref{tab:rows}). Where the leak only shifts the reduced coefficients no record resolves it at first order in the leak, even with $\|\Delta\varphi\|_v>\unc$. So the algebra a record identifies grows with the record, and sloppy does not mean structurally unidentifiable.
 
-\subsection{Finite-sample resolution}\label{sub:ex5}
-To leading order the score of a unit length of record is $\epsilon\,\ell_v$ along $v\in\ker D\rho$, with $\ell_v$ the \emph{leak score}, and the reduced score $s$ along the reduced coefficients: the score in $c$ of the reduced model $\Lambda(c)$ for that length, with covariance $I_{\mathcal{C}}$, the information of \eqref{eq:fisher} for that length. Write $\ell$ for the vector of the $\ell_v$ over a basis of $\ker D\rho$. With $D\rho$ onto near $\theta$, in coordinates that split $\Theta$ into reduced coefficients and kernel the Fisher information of a record of length $T$ is then, block by block to leading order,
+\begin{notes}
+Sloppiness against structural unidentifiability: \textcite{chis2014}. Exact and approximate grades: one theory of reductions calls them a strong and a weak invariance \parencite{jirsa2020}.
+\end{notes}
+
+\subsection{Information}\label{sub:ex5}
+In coordinates that split $\Theta$ into reduced coefficients and kernel, with $D\rho$ onto near $\theta$, the Fisher information of a record of length $T$ is, block by block to leading order,
 \begin{equation}
-I_T(\theta)=T\begin{pmatrix} I_{\mathcal{C}} & \epsilon\,C^{\top}\\[2pt] \epsilon\,C & \epsilon^{2}L\end{pmatrix},\qquad C=\mathbb{E}\bigl[\ell\,s^{\top}\bigr],\quad L=\mathbb{E}\bigl[\ell\,\ell^{\top}\bigr],
+I_T(\theta)=T\begin{pmatrix} I_{\mathcal{C}} & \epsilon\,C^{\top}\\[2pt] \epsilon\,C & K\end{pmatrix}:
 \label{eq:blocks}
 \end{equation}
-a stiff block, a leak block of order $\epsilon^{2}$ and a cross block of order $\epsilon$. The factor $T$ is for parameters the dynamics does not forget; the information about a forgotten start stops growing with the record. With $I_{\mathcal{C}}$ and $L_\perp$ positive definite the kernel block of the inverse is exactly
+a stiff block $I_{\mathcal{C}}$, the information of \eqref{eq:fisher} for a unit length, a cross block $\epsilon C$ of order $\epsilon$ and a kernel block $K$ whose order depends on the sampling (Table~\ref{tab:rows}). The factor $T$ is for an ergodic record and for parameters the dynamics does not forget; the information about a forgotten start stops growing with the record (checked numerically on one linear system, \path{notes/check_parameter_against_state.py}). With $I_{\mathcal{C}}$ and $S$ positive definite the kernel block of the inverse is exactly
 \begin{equation}
-\bigl(I_T^{-1}\bigr)_{\ker}=\frac{1}{T\epsilon^{2}}\,L_{\perp}^{-1},\qquad L_{\perp}=L-C\,I_{\mathcal{C}}^{-1}C^{\top},
+\bigl(I_T^{-1}\bigr)_{\ker}=\frac{1}{T}\,S^{-1},\qquad S=K-\epsilon^{2}\,C\,I_{\mathcal{C}}^{-1}C^{\top},
 \label{eq:efficient}
 \end{equation}
-with $L_\perp$ the covariance of the leak score after regression on the reduced scores, the efficient information for the kernel coordinates. It is singular along any direction the leak does not reach, or along which the leak only shifts the reduced coefficients; the inverse is taken on its range, and \eqref{eq:efficient} holds as a quadratic form on that range. So an unbiased estimator $\hat g$ of a functional $g\notin\mathcal{A}_\rho$ has the information bound
+with $S$ the efficient information for the kernel coordinates: what their scores carry after regression on the reduced scores. It is singular along any direction the leak does not reach, or along which the leak only shifts the reduced coefficients; the inverse is taken on its range, and \eqref{eq:efficient} holds as a quadratic form on that range. So an unbiased estimator $\hat g$ of a functional $g\notin\mathcal{A}_\rho$ has the information bound
 \begin{equation}
-\operatorname{Var}\hat g\ \ge\ \frac{c_g^{2}}{\epsilon^{2}\,T},\qquad c_g^{2}=D_{\ker}g\;L_{\perp}^{-1}\,D_{\ker}g^{\top},
+\operatorname{Var}\hat g\ \ge\ \frac{1}{T}\,D_{\ker}g\,S^{-1}D_{\ker}g^{\top},
 \label{eq:leakrate}
 \end{equation}
-to leading order in $\epsilon$ and valid when $\epsilon\sqrt{T}$ is large, for the assumed expansion of the score, with $D_{\ker}g$ the differential of $g$ along the kernel. Where the leak reaches $g$ the record resolves it once $\epsilon\sqrt{T}$ is large. Where it does not, the record resolves nothing at this order. It may at a higher order or never. The regimes in $\epsilon\sqrt{T}$ have the form of weak, semi-strong and strong identification, with the leak setting the strength.
+to leading order in $\epsilon$, for the assumed expansion of the score in the first row of Table~\ref{tab:rows} and as checked numerically in the second, with $D_{\ker}g$ the differential of $g$ along the kernel.
 
-Where the information comes from matters more than the constant: which statistics resolve the fibre in a long record depends on where $L_\perp$ accumulates, a property of the reduction (Figure~\ref{fig:leak}). The slow equation corrected to first order in the leak is a conjecture (Conjecture~\ref{conj:leaky}, \S\ref{app:exA}). Using this needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them; in the cases I know they are not reported.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+record & kernel block $K$ & $(I_T^{-1})_{\ker}$ & bound \eqref{eq:leakrate} & valid, and $g$ resolved, once\\
+\midrule
+sampled at $\Delta$ with $\Delta/\epsilon\gg1$ & $\epsilon^{2}L$ & $L_\perp^{-1}/(\epsilon^{2}T)$ & $c_g^{2}/(\epsilon^{2}T)$ & $\epsilon\sqrt{T}$ is large\\
+continuous, or $\Delta\lesssim\epsilon$ & $\epsilon L_{\mathrm{f}}$ & $L_{\mathrm{f}\perp}^{-1}/(\epsilon T)$ & $c_g^{2}/(\epsilon T)$ & $\epsilon T$ is large\\
+\bottomrule
+\end{tabular}
+\caption{For a slow--fast reduction, with $\epsilon$ the fast time scale: the kernel block of \eqref{eq:blocks} and what follows from it, by sampling, to leading order in $\epsilon$. $L_\perp=L-C\,I_{\mathcal{C}}^{-1}C^{\top}$ and $L_{\mathrm{f}\perp}=L_{\mathrm{f}}-\epsilon\,C\,I_{\mathcal{C}}^{-1}C^{\top}=L_{\mathrm{f}}+O(\epsilon)$. $c_g^{2}=D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top}$ in the first row and $D_{\ker}g\,L_{\mathrm{f}\perp}^{-1}D_{\ker}g^{\top}$ in the second.}
+\label{tab:rows}
+\end{table}
 
-Take for the observable in \eqref{eq:condg} the whole record in the units of \eqref{eq:beta}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$, and let $\unc$ be one standard deviation, $k=1$. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form. Then, for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
-\begin{gather*}
-J^{\top}J=I_1,\qquad \unc=T^{-1/2},\qquad \cond_g^{2}=Dg\,I_1^{-1}Dg^{\top},\\
-\frac{c_g^{2}}{\epsilon^{2}T}=(\cond_g\,\unc)^{2}\quad\text{to leading order in }\epsilon .
-\end{gather*}
-One side bounds a variance from below, the other a diameter from above.
+The orders in Table~\ref{tab:rows} are per unit of the fibre coordinate in which the leak enters at $O(\epsilon)$, such as $\log\gamma$ in Example~A, with $D_{\ker}g$ taken in that coordinate. Per unit of $\epsilon$ itself the power of the kernel block drops by 2 and that of $(I_T^{-1})_{\ker}$ rises by 2; the bound and the regime do not depend on the coordinate.
+\begin{itemize}
+\item \emph{Coarse record.} To leading order the score of a unit length of record is $\epsilon\,\ell_v$ along $v\in\ker D\rho$, with $\ell_v$ the \emph{leak score}, and the reduced score $s$ along the reduced coefficients: the score in $c$ of $\Lambda(c)$, with covariance $I_{\mathcal{C}}$. With $\ell$ the vector of the $\ell_v$ over a basis of $\ker D\rho$, $C=\mathbb{E}[\ell\,s^{\top}]$, $L=\mathbb{E}[\ell\,\ell^{\top}]$, and $L_\perp$ is the covariance of the leak score after regression on the reduced scores. $L_\perp$ need not be nonsingular: in a linear slow--fast pair with one kernel coordinate it is with the slow noise level known, while with that level a free reduced coefficient the leak only shifts the reduced coefficients at this order and the efficient information is of order $\epsilon^{4}$ (checked numerically, \path{notes/blocks_reversal/}). In that pair the constant $L$ is not uniform in $\Delta$: it grows as $\Delta$ shrinks, roughly as $1/\Delta$, and with the slow noise level known $L_\perp$ grows with it and meets the second row at $\Delta\sim\epsilon$ (same check).
+\item \emph{Continuous record.} In the linear pair the information comes from frequencies of order $1/\epsilon$, where the effective noise level of the reduced model meets the bare one ($69\%$ of it at $\gamma/10<\omega<\gamma$, \path{notes/blocks_reversal/freqsplit.py}). The slow noise level is then fixed by the quadratic variation and is not a coordinate. For such a record the leak's derivative along the fibre is of order $\sqrt{\epsilon}$ in the units of \eqref{eq:beta}, not $\epsilon$, so it meets \eqref{eq:factor} only in a weaker sense.
+\end{itemize}
+Both rows are checked numerically on a linear slow--fast pair, by three independent routes between them, and the second row for Example~A by Monte Carlo (\path{notes/blocks_reversal/}).
+
+Where $D_{\ker}g$ lies in the range of the row's $L_\perp$ or $L_{\mathrm{f}\perp}$, the record resolves $g$ in the regime the table gives. Where it does not, because the leak does not reach $g$ or only shifts the reduced coefficients along it, the record resolves nothing at this order. It may at a higher order or never. The regimes in $\epsilon\sqrt{T}$ for a coarse record, and in $\sqrt{\epsilon T}$ for a continuous one, have the form of weak, semi-strong and strong identification, with the leak setting the strength.
+
+Which statistics resolve the fibre in a long record depends on where $L_\perp$ accumulates, a property of the reduction and of the record's sampling (Figure~\ref{fig:leak}, for a coarse record). The slow equation corrected to first order in the leak is a conjecture (Conjecture~\ref{conj:leaky}, \S\ref{app:exA}). Using the bound needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them; in the cases I know they are not reported.
+
+\begin{notes}
+Weak, semi-strong and strong identification: \textcite[\S2.3, Table~I, p.~2164]{andrews2012}, by the limits of $\sqrt{n}\,\beta_n$ and of $\beta_n$; the estimator's limits in each category are their Theorems~3.1 and~3.2. Theirs are theorems for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.
+\end{notes}
+
+\subsection{The condition number of a claim}\label{sub:cond}
 \begin{proposition}[backward error of a claim through a reduction]\label{prop:forward}
 Let $g$ be a scalar claim, differentiable near $\theta$, and $J$ the Jacobian of the binding function of the observables in use. Let $D\rho$ be onto near $\theta$. In coordinates $(c,k)$ near $\theta$, with $c=\rho(\theta)$ the reduced coefficients and $k$ along the fibres, write
 \begin{equation}
@@ -559,9 +587,9 @@ with $A$ positive definite. The condition number $\cond_g$ of \eqref{eq:condg} a
 \cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+\epsilon^{-2}\,w\,L_\perp^{-1}w^{\top},\qquad w=D_{\ker}g-\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}.
 \label{eq:split}
 \end{equation}
-If $D_{\ker}g=0$ this equals $D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top}$. Here $\epsilon$ enters only through the blocks, and the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}$ as $\epsilon\to0$ with the blocks held fixed, which is $c_g$ of \eqref{eq:leakrate} when $J^{\top}J=I_1$.
+If $D_{\ker}g=0$ this equals $D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top}$. Here $\epsilon$ enters only through the blocks, and the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}$ as $\epsilon\to0$ with the blocks held fixed, which is $c_g$ of the first row of Table~\ref{tab:rows} when $J^{\top}J=I_1$.
 \end{enumerate}
-Let the binding function be smooth, $J$ have constant rank and $Dg$ vanish on $\ker J$ near $\theta$. Where $\Theta_{\unc}(y)$ lies in a neighbourhood of $\theta$ of the kind the constant rank theorem gives, to first order in $\unc$
+Let the binding function be smooth, $J$ have constant rank and $Dg$ vanish on $\ker J$ near $\theta$. Where $\Theta_{\unc}(y)$ lies in a neighbourhood of $\theta$ of the kind the constant rank theorem gives, at the stated level of confidence and to first order in $\unc$
 \begin{equation}
 \|\Delta g\|=\|g(\theta')-g(\theta)\|\ \le\ 2\,\cond_g\,\unc\qquad\text{for }\theta,\theta'\in\Theta_{\unc}(y),
 \label{eq:forwardrho}
@@ -593,72 +621,68 @@ the $\mathcal{C}$ block of the inverse taken with the other Schur complement, an
 
 \emph{The bound.} The constant rank theorem \parencite[Thm 4.12]{lee2012} gives a neighbourhood on which the level sets of the binding function are connected, with tangent space $\ker J$, and its image is a piece of an embedded submanifold. $Dg$ vanishes on $\ker J$ there, so $g$ is constant on those level sets: it is a function of the value of the binding function, with a differential of norm $\cond_g$. Two points of $\Theta_{\unc}(y)$ have values within $\unc$ of $\varphi(y)$, so within $2\unc$ of each other. In the coordinates of that theorem the piece is the image of a cube, so a path in it joins the two values with length at most $2\unc$ to first order in $\unc$. Along it $g$ changes by at most $\cond_g$ times the length. That is \eqref{eq:forwardrho}. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
 \end{proof}
-\[
-\text{whole record, units above: } A=I_{\mathcal{C}},\ C,L \text{ of \eqref{eq:blocks}};\qquad
-\text{reduced observables, }\epsilon=0\text{: } A=D\varphi'^{\top}D\varphi',
-\]
-positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}). The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not.
 
-With a leak and $L_\perp$ positive definite, $\Theta_{\unc}(y)$ no longer holds whole fibres. To first order two of its models differ along the fibres by $\Delta k$ with
+A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
+
+\emph{The whole record.} Take for the observable in \eqref{eq:condg} the whole record in the units of \eqref{eq:beta}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}, with the kernel block of the record's row of Table~\ref{tab:rows}. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form; for a slow--fast system that record is in neither row of Table~\ref{tab:rows}, and its kernel block is not worked out here. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ and let $\unc$ be one standard deviation, $k=1$. Then $A=I_{\mathcal{C}}$, $C$ is that of \eqref{eq:blocks}, $\epsilon^{2}L=K$, and for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
+\begin{gather*}
+J^{\top}J=I_1,\qquad \unc=T^{-1/2},\qquad \cond_g^{2}=Dg\,I_1^{-1}Dg^{\top},\\
+(\cond_g\,\unc)^{2}=\frac{1}{T}\,D_{\ker}g\,S^{-1}D_{\ker}g^{\top},\ \text{the bound \eqref{eq:leakrate}, to leading order in }\epsilon .
+\end{gather*}
+One side bounds a variance from below, the other a diameter from above. In the first row of Table~\ref{tab:rows} $L$ is fixed as $\epsilon\to0$ and $\epsilon\,\cond_g\to c_g$. In the second $L=L_{\mathrm{f}}/\epsilon$, so $\epsilon^{2}L_\perp=\epsilon L_{\mathrm{f}\perp}$ and
+\[
+\cond_g^{2}=D_{\mathcal{C}}g\,I_{\mathcal{C}}^{-1}D_{\mathcal{C}}g^{\top}+\epsilon^{-1}\,w\,L_{\mathrm{f}\perp}^{-1}w^{\top}.
+\]
+If $D_{\ker}g\neq0$, then $\sqrt{\epsilon}\,\cond_g\to(D_{\ker}g\,L_{\mathrm{f}}^{-1}D_{\ker}g^{\top})^{1/2}$ as $\epsilon\to0$ with $I_{\mathcal{C}}$, $C$ and $L_{\mathrm{f}}$ held fixed. If $D_{\ker}g=0$, the value is $D_{\mathcal{C}}g\,(I_{\mathcal{C}}-\epsilon\,C^{\top}L_{\mathrm{f}}^{-1}C)^{-1}D_{\mathcal{C}}g^{\top}$, and $\epsilon$ does not cancel. The display, its limit and this value are checked numerically on random blocks (\path{notes/check_prop4_generic.py}).
+
+\emph{The reach.} With a leak and $L_\perp$ positive definite, $\Theta_{\unc}(y)$ no longer holds whole fibres. To first order two of its models differ along the fibres by $\Delta k$ with
 \begin{equation}
 \epsilon\,\bigl\|L_\perp^{1/2}\Delta k\bigr\|\le2\unc ,
 \label{eq:reach}
 \end{equation}
-so the union of fibres of \eqref{eq:tube} closes to a length of order $\unc/\epsilon$ along them.
+so for the whole record the union of fibres of \eqref{eq:tube} closes along them to a length of order $\unc/\epsilon$ for a coarse record and $\unc/\sqrt{\epsilon}$ for a continuous one, where in the second row $\epsilon L_\perp^{1/2}=\sqrt{\epsilon}\,L_{\mathrm{f}\perp}^{1/2}$; for a statistic with the blocks fixed it is $\unc/\epsilon$. \eqref{eq:reach} follows from the factorisation in Limits, item 2, and is checked numerically (\path{notes/check_reach_along_fibre.py}; the second row, \path{notes/check_prop4_generic.py}).
 
-In the focused information criterion take the reduced coefficients for the parameters of the narrow model, the kernel coordinates for the further parameters of the wide model and the claim for the focus. Then
+\emph{The focused information criterion.} Take the reduced coefficients for the parameters of the narrow model, the kernel coordinates for the further parameters of the wide model and the claim for the focus. Then
 \begin{equation}
-\cond_g^{2}=\tau_0^{2}+\omega^{\top}Q\,\omega,\qquad \tau_0^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top},\quad Q=\epsilon^{-2}L_\perp^{-1},\quad \omega=-w^{\top}.
+\cond_g^{2}=\tau_0^{2}+\omega^{\top}Q\,\omega,\qquad \tau_0^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top},\quad Q=\epsilon^{-2}L_\perp^{-1},\quad \omega=-w^{\top},
 \label{eq:fic}
 \end{equation}
-In the criterion this form is the limiting mean squared error of an estimator; \eqref{eq:forwardrho} bounds the diameter of a set.
+with $Q=\epsilon^{-1}L_{\mathrm{f}\perp}^{-1}$ for the whole of a continuous record. In the criterion this form is the limiting mean squared error of the wide model's estimator; \eqref{eq:forwardrho} bounds the diameter of a set.
 
-In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ practical.
+In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ is not structural: a long enough record resolves $g$ (\S\ref{sub:ex5}). Practical non-identifiability of a parameter in the sense of \textcite[\S2.3.2, Def.~1]{raue2009} needs in addition a likelihood-based confidence region extended without bound, which a first-order analysis cannot show.
 
 \begin{notes}
-Sloppiness against structural unidentifiability: \textcite{chis2014}. Exact and approximate grades: one theory of reductions calls them a strong and a weak invariance \parencite{jirsa2020}. Weak, semi-strong and strong identification: \textcite[Table~I, Thm~3.2]{andrews2012} \CHECK{Andrews and Cheng 2012: numbering from the discussion-paper version}, by the size of $\sqrt{n}\,\beta_n$. Theirs is a theorem for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.
-
-None of Proposition~\ref{prop:forward} is new. The bound \eqref{eq:forwardrho}: the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set. Partial condition number: \textcite[\S2]{arioli2004} \CHECK{Arioli, Baboulin and Gratton: the 2007 journal version unread}; for a linear function of a least-squares solution with full column rank, with only the data vector perturbed, $\cond_g$ is that number. Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, with the condition number of the whole parameter and not of a claim. Focused information criterion, whose quadratic form is matched to \eqref{eq:split} in \eqref{eq:fic}: \textcite{claeskens2003}, as given in the authors' review \parencite[eqs.~(3)--(5) and \S3.1]{claeskens2026} \CHECK{Claeskens and Hjort: the 2003 paper and the 2008 book unread}. Structural and practical non-identifiability: in Fisher terms \textcite[\S II]{transtrum2014}; by profile likelihood \textcite{raue2009} \CHECK{Raue et al.\ 2009: unread}. Identifiability of predictions: under a new stimulation, \textcite{kreutz2012}.
+None of Proposition~\ref{prop:forward} is new. The bound \eqref{eq:forwardrho}: the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set. Partial condition number: \textcite[\S2]{arioli2004}; in the journal version, \S2 and, for the data vector alone, \S2.1, p.~421; for a linear function of a least-squares solution with full column rank, with only the data vector perturbed, $\cond_g$ is that number. Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, with the condition number of the whole parameter and not of a claim. Focused information criterion, whose quadratic form is matched to \eqref{eq:split} in \eqref{eq:fic}: \textcite[(2.2), (3.1) with $S$ the full model]{claeskens2003}, where $Q$ is written $K$; also the authors' review \parencite[eqs.~(3)--(5) and \S3.1]{claeskens2026}. A misspecification of fixed size lies outside the criterion's asymptotics, and modelling bias then dominates once the sample is large \parencite[\S8, p.~914]{claeskens2003}, except for a focus linear in the mean parameters of a linear regression model, where the criterion's formula (3.1) gives the mean squared error exactly at every sample size \parencite[\S5.5, pp.~907--908]{claeskens2003}. Structural and practical non-identifiability: in Fisher terms \textcite[\S II]{transtrum2014}; by profile likelihood \textcite[\S2.3, Def.~1 and \S4, (10)]{raue2009}. Identifiability of predictions: under a new stimulation, \textcite{kreutz2012}.
 \end{notes}
 
 \section{Limits}
-Everything above assumes \eqref{eq:factor}. Where it fails, \eqref{eq:kernel} fails with it and the reduced observables see the full model. The argument applies to whichever order parameters are used, derived or chosen. Propositions~\ref{prop:kernel} to~\ref{prop:rank} are stated at $\epsilon=0$ under constant-rank hypotheses.
+Everything above assumes \eqref{eq:factor}. Where it fails, \eqref{eq:kernel} fails with it and the reduced observables see the full model. The argument applies to whichever order parameters are used, derived or chosen. Propositions~\ref{prop:kernel} to~\ref{prop:rank} are stated at $\epsilon=0$. Proposition~\ref{prop:rank} and the local form of Proposition~\ref{prop:target} also assume constant rank.
 
-Proposition~\ref{prop:forward} is to first order and has three limits.
+The bound \eqref{eq:forwardrho} is to first order, and Proposition~\ref{prop:forward} has three limits.
 \begin{itemize}
-\item \emph{The data uncertainty against the leak.} \eqref{eq:forwardrho} needs $\Theta_{\unc}(y)$ inside one neighbourhood of constant rank. Where the reach \eqref{eq:reach} is not small against the fibre, $\Theta_{\unc}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\unc\to0$ and $\epsilon\to0$ do not commute. For $g\in\mathcal{A}_\rho$ the value in (ii) is at least that in (i) at every $\epsilon>0$, with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$; in a linear model with a bounded fibre, at fixed $\unc$ the backward error passes from one to the other without a jump. Between lie the regimes of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
+\item \emph{The data uncertainty against the leak.} \eqref{eq:forwardrho} needs $\Theta_{\unc}(y)$ inside one neighbourhood of constant rank. Where the reach \eqref{eq:reach} is not small against the diameter of the fibre's slice in that neighbourhood (\eqref{eq:diam} with $g$ the identity), $\Theta_{\unc}(y)$ leaves it. Where the reach is not small against the diameter of the whole fibre, $\Theta_{\unc}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\unc\to0$ and $\epsilon\to0$ do not commute. For $g\in\mathcal{A}_\rho$, in a linear model with a bounded fibre, at fixed $\unc$ the backward error passes from (ii) to (i) without a jump (checked numerically in a two-parameter case, \path{notes/check_forward_error_through_reduction.py}). Between lie the regimes of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
 \item \emph{A singular $L_\perp$.} Then that reach is unbounded along $\ker L_\perp$:
 \[
 \cond_g<\infty\iff w\,n=0\ \text{for every }n\in\ker L_\perp ,
 \]
-and \eqref{eq:split} then holds with the inverse taken on the range. For $n\in\ker L_\perp$ the condition is
+and \eqref{eq:split} then holds with the inverse taken on the range. With $E=\bigl(\begin{smallmatrix}I&0\\ \epsilon CA^{-1}&I\end{smallmatrix}\bigr)$, $J^{\top}J=E\,\operatorname{diag}(A,\epsilon^{2}L_\perp)\,E^{\top}$ and $Dg\,E^{-\top}=(D_{\mathcal{C}}g,\ w)$, so $u=E^{\top}v$ turns \eqref{eq:condg} into the supremum of $|D_{\mathcal{C}}g\,u_1+w\,u_2|$ over $u_1^{\top}Au_1+\epsilon^{2}u_2^{\top}L_\perp u_2\le1$. Along $u_2\in\ker L_\perp$ it is unbounded unless $w$ vanishes there. If $w$ does vanish there, the Cauchy--Schwarz inequality on the range of $L_\perp$ gives \eqref{eq:split} (checked numerically, \path{notes/check_forward_error_through_reduction.py}). For $n\in\ker L_\perp$ the condition is
 \[
 \begin{array}{ll}
 C^{\top}n=0\ \text{(no leak):} & D_{\ker}g\,n=0,\ \text{met by every }g\in\mathcal{A}_\rho;\\[2pt]
 C^{\top}n\neq0\ \text{(the leak imitates a change of }c\text{):} & \text{for }g\in\mathcal{A}_\rho,\ \text{met only if }D_{\mathcal{C}}g\,A^{-1}C^{\top}n=0.
 \end{array}
 \]
-\item \emph{Which model is fitted.} Proposition~\ref{prop:forward} concerns a fit of the full model. If the reduced model is fitted instead, the part of the leak that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim. In the focused information criterion \eqref{eq:fic}, with $k$ for the criterion's further parameters $\gamma$, that displacement is the narrow model's bias:
+\item \emph{Which model is fitted.} Proposition~\ref{prop:forward} concerns a fit of the full model; if the reduced model is fitted instead, the part of the leak that a change of the reduced coefficients imitates leaves the forward error alone and displaces the fitted claim by the narrow model's bias in the focused information criterion \eqref{eq:fic},
 \[
-\omega^{\top}(\gamma-\gamma_0)=\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)\qquad\text{for }g\in\mathcal{A}_\rho .
+\omega^{\top}(k-k_0)=\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)\qquad\text{for }g\in\mathcal{A}_\rho ,
 \]
-This is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. The criterion's asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not decided here \CHECK{focused information criterion: an inference from the 2026 review; the 2003 paper unread}.
+exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes, which it need not be. The criterion's asymptotics hold the model fixed, let the misspecification shrink as the inverse square root of the sample size \parencite[(2.1)]{claeskens2003} and take an information matrix of full rank \parencite[\S2.1, p.~901]{claeskens2003}, singular here at $\epsilon=0$; whether they cover $\epsilon\to0$ for a leak nonlinear in $k$ is not decided here.
 \end{itemize}
 
-The approximate grade rests on an expansion of the score in $\epsilon$ that is assumed and not derived, and its one worked rate on a conjectured generator (Conjecture~\ref{conj:leaky}). \eqref{eq:leakrate} holds when $\epsilon\sqrt{T}$ is large. One estimator on one simulated system attains it at one sampling interval and is biased at a shorter one, still two dozen fast times long (\path{notes/estimator_plan.md}). Nothing here bears on the reduced claims themselves.
+The approximate grade rests on an expansion of the score in $\epsilon$ that is assumed and not derived, and its worked rate for a coarse record on a conjectured generator (Conjecture~\ref{conj:leaky}). \eqref{eq:leakrate} holds in the regime its row of Table~\ref{tab:rows} gives: $\epsilon\sqrt{T}$ large for a coarse record, $\epsilon T$ large for a continuous one. One estimator on one simulated system attains the first row's bound at one sampling interval and is biased at a shorter one, still two dozen fast times long (\path{notes/estimator_plan.md}). Nothing here bears on the reduced-model claims themselves.
 
 \section{Conclusion}
-Statistics of a reduced model with $\Lambda$ injective identify the functionals of the full model in $\mathcal{A}_\rho$ and no others, up to the leak. Independent measurements and families of conditions enlarge it, locally and under constant rank, by \eqref{eq:rank}. Where $\Theta_{\unc}(y)$ lies in one neighbourhood of the kind the constant rank theorem gives, a fit within $\unc$ bounds the backward error of a scalar claim $g$ by $2\cond_g\,\unc$ to first order, with $\cond_g$ its supremum there (Proposition~\ref{prop:forward}). At a point, with $A$ positive definite and $L_\perp$ positive definite where $\epsilon>0$, $\cond_g$ is
-\[
-\begin{array}{lll}
- & \epsilon=0 & \epsilon>0\\[2pt]
-D_{\ker}g=0: & \text{the reduced model's own} & \text{at least that}\\
-D_{\ker}g\neq0: & \infty & \text{of order }1/\epsilon\ \text{where the leak reaches }g .
-\end{array}
-\]
-Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ has $D_{\ker}g=0$. A $g\notin\mathcal{A}_\rho$ can have it at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$.
-How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
-All of this is assembled from known pieces.
+Statistics of a reduced model with $\Lambda$ injective identify the functionals of the full model in $\mathcal{A}_\rho$ and no others, up to the leak. Independent measurements and families of conditions enlarge it, locally and under constant rank, by \eqref{eq:rank}. All of this is assembled from known pieces.
 \appendix
 \section{Examples}\label{app:examples}
 
@@ -667,15 +691,15 @@ Take for the record the output of a numerical scheme. The oscillator $\dot x=A_\
 \[
 I+\tau A_{\theta_0}=e^{\tau A_{\hat\theta}},\qquad \hat\theta=\Bigl(\frac{\ln(1+\tau^{2})}{2\tau},\ \frac{\arctan\tau}{\tau}\Bigr).
 \]
-So the computed record is the exact record of the model $\hat\theta$ at the times of the steps. The intended model does not reproduce it: the difference of the two trajectories is the scheme's forward error. And $\hat\theta-\theta_0$ is the scheme's backward error in the standard sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. It does not depend on the length of the record. The forward error grows with it. By \eqref{eq:sensitivity}, with $A_\theta=\theta_1I+\theta_2R$ and $R$ the quarter turn, to first order it is $t\,(\Delta\theta_1\,x+\Delta\theta_2\,Rx)$ at time $t$, where $x=x_{\theta_0}(t)$: a radial part from the growth rate and a tangential part from the frequency. At $t=2$ that has size $0.100$, against $0.105$ for the forward error itself (Table~\ref{tab:checks}).
+So the computed record is the exact record of the model $\hat\theta$ at the times of the steps. Its difference from the intended model's trajectory is the scheme's forward error, and $\hat\theta-\theta_0$ its backward error in the standard sense: a growth rate of $0.050$ and a frequency lower by $0.33\%$ at $\tau=0.1$. The backward error does not depend on the length of the record; the forward error grows with it. By \eqref{eq:sensitivity}, with $A_\theta=\theta_1I+\theta_2R$ and $R$ the quarter turn, to first order it is $t\,(\Delta\theta_1\,x+\Delta\theta_2\,Rx)$ at time $t$, where $x=x_{\theta_0}(t)$: a radial part from the growth rate and a tangential part from the frequency. At $t=2$ that has size $0.100$, against $0.105$ for the forward error itself (checked numerically, \path{notes/check_forward_error_chain_rule.py}).
 
-In the notation of \S\ref{sub:bea}, $\Delta\varphi(\hat\theta)=0$, $\Delta\varphi(\theta_0)$ is the scheme's forward error and $\Delta\theta=\hat\theta-\theta_0$ its backward error. The curve $\hat x(t)=e^{tA_{\hat\theta}}x(0)$ passes through the record, and its residual in the intended model is
+In the notation of \S\ref{sub:bea}, $\Delta\varphi(\hat\theta)=0$. The curve $\hat x(t)=e^{tA_{\hat\theta}}x(0)$ passes through the record, and its residual in the intended model is
 \[
 r_{\theta_0}(t)=(A_{\hat\theta}-A_{\theta_0})\,\hat x(t),
 \]
-which is structured \eqref{eq:structured}. With the twenty recorded states stacked into one vector and Euclidean norms, the two sides of \eqref{eq:settled} are $0.0499$ and $0.0518$ (Table~\ref{tab:checks}). With the frequency of the oscillation for the statistic, the binding function is $\theta_2$, so $J=(0,\ 1)$ and $\ker J$ is the direction of the growth rate. Every growth rate fits, and the claim $g=\theta_1$ has $Dg\neq0$ on $\ker J$: its condition number is infinite (\S\ref{sub:bea}). The frequency, read as the advance of the phase angle over the record, does not see the radial part of the forward error.
+which is structured \eqref{eq:structured}. With the twenty recorded states stacked into one vector and Euclidean norms, the two sides of \eqref{eq:settled} are $0.0499$ and $0.0518$ (checked numerically, \path{notes/check_settled_case_oscillator.py}). With the frequency of the oscillation for the statistic, the binding function is $\theta_2$, so $J=(0,\ 1)$ and $\ker J$ is the direction of the growth rate. Every growth rate fits, and the claim $g=\theta_1$ has $Dg\neq0$ on $\ker J$: its condition number is infinite (\S\ref{sub:bea}). The frequency, read as the advance of the phase angle over the record, does not see the radial part of the forward error.
 
-Euler's scheme on $\dot x=\theta x(1-x)$ follows, to first order in $\tau$, the equation $\dot x=\theta x(1-x)-\tfrac{\tau}{2}\theta^{2}x(1-x)(1-2x)$. No change of $\theta$ makes the added term. The residual is not structured, and the best model in the family leaves $62\%$ of the forward error (Table~\ref{tab:checks}). Equation \eqref{eq:carried} holds for it all the same, for a continuously differentiable curve through the record and numerically for the polygon (Table~\ref{tab:checks}): it asks nothing of the form of the residual.
+For Euler's scheme on $\dot x=\theta x(1-x)$ the residual is not structured (its first-order modified equation adds a term no change of $\theta$ makes), the best model in the family leaves $62\%$ of the forward error (checked numerically, \path{notes/check_backward_error_on_state.py}), and \eqref{eq:carried} still holds, for a continuously differentiable curve through the record and numerically for the polygon (\path{notes/check_forward_error_chain_rule.py}).
 
 \subsection{Example A, a slow--fast pitchfork}\label{app:exA}
 The reduction eliminates a fast variable from a singularly perturbed system
@@ -688,14 +712,14 @@ with $x$ the recorded slow variables and $z$ the hidden fast ones. When the fast
 \dot x=\varepsilon_0 x-b\,xz,\qquad \dot z=-\gamma\,(z-a x^2),\qquad \gamma\gg1,
 \label{eq:small}
 \end{equation}
-with $\theta=(\varepsilon_0,a,b,\gamma)$, $ab>0$ and $\gamma>0$. The fast variable relaxes to $z\approx ax^2$ and the slow equation closes as the pitchfork $\dot x\approx\varepsilon_0x-ab\,x^3$. The record is $x$. The reduction, its fibres and the small parameter are
+with $ab>0$, $\gamma>0$ and $\theta=(\varepsilon_0,a,b,\gamma)$, together with the start $(x(0),z(0))$ when the record is not stationary. The fast variable relaxes to $z\approx ax^2$ and the slow equation closes as the pitchfork $\dot x\approx\varepsilon_0x-ab\,x^3$. The record is $x$. The reduction, its fibres and the small parameter are
 \begin{equation}
 \rho(\theta)=(\varepsilon_0,\;ab),\qquad
 \mathcal{F}(\theta)=\{\theta'\,:\ \varepsilon_0'=\varepsilon_0,\ a'b'=ab\},\qquad
 \epsilon=1/\gamma ,
 \label{eq:smallrho}
 \end{equation}
-with $\gamma$ free on each fibre and $\epsilon=0$ the limit $\gamma\to\infty$. The transient lasts about $1/\gamma$. Invariance of the manifold gives the persistent part: $z=ax^2+\xi$ gives $-\gamma\xi=2ax\,\dot x_0$ with $\dot x_0=\varepsilon_0x-abx^3$, hence
+with $\gamma$ free on each fibre and $\epsilon=0$ the limit $\gamma\to\infty$. This is for a stationary record; otherwise $\rho$ also carries $x(0)$, which each fibre fixes, and $z(0)$ stays free. The transient lasts about $1/\gamma$. Invariance of the manifold gives the persistent part: $z=ax^2+\xi$ gives $-\gamma\xi=2ax\,\dot x_0$ with $\dot x_0=\varepsilon_0x-abx^3$, hence
 \begin{equation}
 \dot x=\dot x_0\,\Bigl(1+\frac{2ab\,x^2}{\gamma}\Bigr)+O(\gamma^{-2}),
 \label{eq:correction}
@@ -722,7 +746,7 @@ L_{\mathrm{eff}}=\bigl[\bar F+\epsilon\,(\langle F\!\cdot\!\nabla_x\Phi\rangle+D
 \end{equation}
 with averages in $\nu_x$.
 \end{conjecture}
-The formula is the averaging expansion carried one order further; the slow-noise terms arise because $\langle\nabla_x\Phi\rangle\neq\nabla_x\langle\Phi\rangle$. The method is that of \textcite[Ch.~10--11]{pavliotis2008}: Result~10.1 and the cell problem (11.3.1), one order up. The error bound at this order is not reproduced, which is why it stays a conjecture. It passes three checks. On a linear slow--fast pair it is exact through relative $O(\epsilon)$ and wrong in sign without the cross term $2D\langle\nabla_x\Phi\rangle$. With a deterministic fast sector it is \eqref{eq:correction}. With slow noise it is \eqref{eq:leakynoise}, whose stationary density matches a pre-registered Monte Carlo of the full system to the next order. Nothing in it depends on detailed balance.
+The formula is the averaging expansion carried one order further; the slow-noise terms arise because $\langle\nabla_x\Phi\rangle\neq\nabla_x\langle\Phi\rangle$. The method is that of \textcite[Ch.~10--11]{pavliotis2008}: Result~10.1 and the cell problem (11.3.1), one order up. The error bound at this order is not reproduced, which is why it stays a conjecture. It passes three checks, the first symbolic (\path{notes/check_averaging_correction.py}), the second by hand and the third by Monte Carlo (\path{notes/check_exampleA_density.py}): on a linear slow--fast pair it is exact through relative $O(\epsilon)$ and wrong in sign without the cross term $2D\langle\nabla_x\Phi\rangle$; with a deterministic fast sector it is \eqref{eq:correction}; with slow noise it is \eqref{eq:leakynoise}, whose stationary density matches a pre-registered Monte Carlo of the full system to the next order. Nothing in it depends on detailed balance.
 
 \subsection{Example B, a Landau free energy with a slaved secondary variable}\label{app:exB}
 Take an order parameter $m$ and a secondary variable $z$ with free energy
@@ -762,93 +786,44 @@ The functions of the four spectral combinations: the two decay rates of the reco
 \S\ref{sub:ex6} A class-level claim & One basin or two. & Ordered or disordered. & One pole in the record's spectrum or two. That is a model-order test. \\
 \addlinespace
 \S\ref{sub:ex7} The fibre as a prediction & Changing $\gamma$ leaves the long-run distribution of $x$ unchanged to leading order in $1/\gamma$; changing $a$ at fixed $b$ does not. & Changing $c$ or $k$ leaves the regularity of $m$ exactly unchanged. & The scaling $(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ leaves the record's autocovariance unchanged. So does the trade between $\alpha$ and $\delta$, and along it the response $\delta/(\alpha\delta-\mu\mu')$ of $x$ to a steady push on $x$ changes: its diameter over the fibre is not zero. \\
-\addlinespace
-\S\ref{sub:ex4} Two conditions & See below. & Temperatures are conditions with $\theta=(a_0,T_c,b,c,k)$ and $\rho_T(\theta)=(a_0(T-T_c),\,b)$. Two temperatures identify $a_0$ and $T_c$ where $a_0\neq0$, and no single temperature does. No family of temperatures reaches $(c,k)$ because the marginal is exact at every $T$. & A known constant push $u$ on the hidden coordinate is a condition. It shifts the mean of $x$ by $-\mu u/(\alpha\delta-\mu\mu')$ and so adds $\mu$ to the identified algebra. With $\mu$ known the scaling is fixed. One interventional condition therefore cuts the scaling direction of the fibre entirely. The trade between $\alpha$ and $\delta$ survives it, and along it $\mu'$ and $\sigma_z$ still vary. \\
-\addlinespace
-\S\ref{sub:ex5} Information about the fibre & See below. & The information about $(c,k)$ in a record of $m$ is zero at every temperature and record length, so the bound for a target that varies on the fibre is infinite: structural. & The full $x$-path carries no information about the two fibre directions. A continuous record fixes $\sigma_x$ exactly by its quadratic variation. The Whittle information of \eqref{eq:sxx} on $|\omega|\le50$ has rank four at the checked point, and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole, and that is where any information about the discarded coordinate sits. \\
 \bottomrule
 \end{tabular}
-\caption{The three examples against the sections of the body. Two entries for A are longer and follow the table.}
+\caption{The three examples against the sections of the body.}
 \label{tab:examples}
 \end{table}
 
-\paragraph{A, two conditions (\S\ref{sub:ex4}).}
-Add a second condition in which a known input $u$ drives the fast variable: $\dot z=-\gamma(z-ax^2-u)$. Then $z\approx ax^2+u$ and
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+ & A, slow--fast pitchfork & B, Landau free energy & C, linear Gaussian process \\
+\midrule
+\S\ref{sub:ex4} Two conditions & A known input $u$ on the fast variable, $\dot z=-\gamma(z-ax^2-u)$, is a second condition with $\rho_2(\theta)=(\varepsilon_0-bu,\,ab)$. In the coordinates $(\varepsilon_0,a,b,\gamma)$ the stacked Jacobian
 \[
-\dot x=(\varepsilon_0-bu)\,x-ab\,x^3,\qquad \rho_2(\theta)=(\varepsilon_0-bu,\;ab).
+R=\begin{bmatrix}1&0&0&0\\0&b&a&0\\1&0&-u&0\\0&b&a&0\end{bmatrix}
 \]
-In the coordinates $(\varepsilon_0,a,b,\gamma)$ the stacked Jacobian and its kernel are
+has rank 3 ($u\neq0$, $b\neq0$) and $\ker R=\operatorname{span}\,e_\gamma$. The two conditions identify $b=\bigl(\varepsilon_0-(\varepsilon_0-bu)\bigr)/u$ and $a=ab/b$, linearly and with sign, if the reduced observables recover both coefficients in each condition: fixed points alone miss the time rescaling $(\varepsilon_0,b)\mapsto\lambda(\varepsilon_0,b)$. $\gamma$ enters none of the $\rho_k$. The direction the second condition removes is the rescaling of $z$. The input $u$ is stated in the unit of $z$, so the condition calibrates that unit and does not touch $\gamma$. & Temperatures are conditions with $\theta=(a_0,T_c,b,c,k)$ and $\rho_T(\theta)=(a_0(T-T_c),\,b)$. Two temperatures identify $a_0$ and $T_c$ where $a_0\neq0$, and no single temperature does. No family of temperatures reaches $(c,k)$ because the marginal is exact at every $T$. & A known constant push $u$ on the hidden coordinate is a condition. It shifts the mean of $x$ by $-\mu u/(\alpha\delta-\mu\mu')$ and so adds $\mu$ to the identified algebra. With $\mu$ known the scaling is fixed. One interventional condition therefore cuts the scaling direction of the fibre entirely. The trade between $\alpha$ and $\delta$ survives it, and along it $\mu'$ and $\sigma_z$ still vary. \\
+\addlinespace
+\S\ref{sub:ex5} Information about the fibre & In a stationary record with process noise $\sigma$ on $x$ the rescaling $(a,b,z)\mapsto(\lambda a,b/\lambda,\lambda z)$ leaves the law of $x$ exactly unchanged, so $L_\perp$ vanishes along it and only $\gamma$ is left (Limits). Sampled coarser than $1/\gamma$, with $\sigma$ known, the effective equation \eqref{eq:leakynoise} read with the continuous-record formula \parencite{kutoyants2004} gives
 \[
-R=\begin{bmatrix}1&0&0&0\\0&b&a&0\\1&0&-u&0\\0&b&a&0\end{bmatrix},\quad
-\operatorname{rank}R=3\ \ (u\neq0,\ b\neq0),\quad \ker R=\operatorname{span}\,e_\gamma ,
+\begin{aligned}
+&I_{\gamma\gamma}(T)\approx\frac{T}{\gamma^{4}}\,\times\\
+&\mathbb{E}_\pi\!\left[\frac{\bigl(2ab\,x^{2}\dot x_0+3ab\,\sigma^{2}x\bigr)^{2}}{\sigma^{2}(1+2abx^{2}/\gamma)^{2}}\right],
+\end{aligned}
 \]
-and the two conditions together identify
-\[
-b=\frac{\varepsilon_0-(\varepsilon_0-bu)}{u},\qquad a=\frac{ab}{b},
-\]
-linearly and with sign. This presumes the reduced observables recover both coefficients in each condition; fixed-point positions alone give $a$ and $\varepsilon_0/b$ and miss the time rescaling $(\varepsilon_0,b)\mapsto\lambda(\varepsilon_0,b)$, so relaxation rates or autocorrelations are needed too. The rate $\gamma$ enters none of the $\rho_k$ and the reduced model only at $O(1/\gamma)$ through \eqref{eq:correction}. The direction the second condition removes is the rescaling of $z$, which only changes the unit the hidden variable is measured in. The input $u$ is stated in that unit, so the condition calibrates it. It does not touch $\gamma$.
-
-\paragraph{A, information about the fibre (\S\ref{sub:ex5}).}
-$\gamma$ enters the record through the initial transient and through the change of slow speed in \eqref{eq:correction}. Three regimes:
-\begin{itemize}
-\item a deterministic record that settles at a fixed point carries $O(1)$ information about $\gamma$, as about every parameter except along the rescaling $(a,b,z(0))\mapsto(\lambda a,b/\lambda,\lambda z(0))$;
-\item a stationary record with process noise $\sigma$ on $x$ carries $O(T)$. The Fisher information of a drift parameter is $T$ times the stationary mean of the squared $\gamma$-derivative of the drift over the squared noise amplitude \parencite{kutoyants2004}, and for \eqref{eq:leakynoise} that derivative is $-(2abx^{2}\dot x_0+3ab\sigma^{2}x)/\gamma^{2}$, so the $\gamma\gamma$ entry of the leak block is
-\[
-I_{\gamma\gamma}(T)\;\approx\;\frac{T}{\gamma^{4}}\;\mathbb{E}_\pi\!\left[\frac{\bigl(2ab\,x^{2}\dot x_0+3ab\,\sigma^{2}x\bigr)^{2}}{\sigma^{2}(1+2abx^{2}/\gamma)^{2}}\right].
-\]
-Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma$, the scaling of \eqref{eq:blocks}. For small $\sigma$ its density is $\propto x^{4}\dot x_0^{2}\pi$, which vanishes at the fixed points and is largest where the slow flow is fast, and the $\sigma^{2}$ term fills in near the fixed points. The rescaling $(a,b,z)\mapsto(\lambda a,b/\lambda,\lambda z)$ leaves the law of $x$ exactly unchanged, so $L_\perp$ vanishes along it and only $\gamma$ is left (Limits). In the plane of $a$ and $b$, with the other coordinates fixed, the fibres are its orbits, the hyperbolas $ab=\text{const}$, and the level sets of the claim $g=a$ cross them. With $\varepsilon_0$ and $ab$ unknown and $\sigma$ known only $L_\perp$ counts. Their scores are $x$ and $-x^{3}$ to leading order and $-\gamma^{2}\partial_\gamma f=3ab\sigma^{2}x+2ab\varepsilon_0x^{3}-2a^{2}b^{2}x^{5}$, so what remains is the part of $x^{5}$ off their span. At $\gamma=10$ with the values of Figure~\ref{fig:leak} it is $7.5\%$ of the display, and $40\%$ of it lies at $|x|<0.7$ between the wells against $6\%$ for the display. This counts the drift. The noise amplitude in \eqref{eq:leakynoise} also depends on $\gamma$, and how much of that a record resolves depends on its time resolution; a record finer than $1/\gamma$ sees the filtered fast fluctuations directly;
-\item near one fixed point the information arrives through the relaxation rate $2\varepsilon_0(1+2\varepsilon_0/\gamma)$ and is confounded with $\varepsilon_0$. $\gamma$ separates only on excursions over which the speed factor varies and transitions between basins are the largest of these.
-\end{itemize}
+of order $\epsilon^{2}$ per unit of $\log\gamma$, the first row of Table~\ref{tab:rows}. Its numbers are unchecked against a simulation of a coarsely sampled record. At $\gamma=10$, with the values of Figure~\ref{fig:leak}, its efficient part is $7.5\%$ of the display, counting the drift only (\path{notes/check_efficient_information.py}). Recorded continuously, the entry falls as $\gamma^{-3}$, of order $\epsilon$ per unit of $\log\gamma$, the second row. Its efficient part is $84\%$ to $99\%$ of it for $\gamma$ from $10$ to $160$. At $\gamma=160$, with the values of Figure~\ref{fig:leak}, the entry is about 26 times the display, and the law $a^{2}b^{2}\mathbb{E}[x^{4}]/\gamma^{3}$ fits the simulation to $0.3\%$ there (Monte Carlo, \path{notes/blocks_reversal/exampleA_continuous.py}). & The information about $(c,k)$ in a record of $m$ is zero at every temperature and record length, so the bound for a target that varies on the fibre is infinite: structural. & The full $x$-path carries no information about the two fibre directions. A continuous record fixes $\sigma_x$ exactly by its quadratic variation. The Whittle information of \eqref{eq:sxx} on $|\omega|\le50$ has rank four at the checked point (\path{notes/check_efficient_information.py}; the band is a cutoff, not the sampling of \S\ref{sub:ex5}), and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole, and that is where any information about the discarded coordinate sits. \\
+\bottomrule
+\end{tabular}
+\caption{The three examples against the sections of the body, continued: several conditions and the leak.}
+\label{tab:examples2}
+\end{table}
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.78\textwidth]{fig_leak.pdf}
-\caption{Example A's leak, from \eqref{eq:small} with $\varepsilon_0=a=b=1$. (a) The slow drift $\dot x_0$ and the corrected drift $\dot x_0(1+2abx^{2}/\gamma)$ of \eqref{eq:correction} for two values of $\gamma$; the three fixed points (dots) do not move. (b) The stationary density $\pi(x)$ of the effective equation \eqref{eq:leakynoise} with process noise $\sigma=0.45$ at $\gamma=10$, the density $\propto(\partial_\gamma f)^{2}\pi/D$ of the $\gamma\gamma$ entry of the drift's leak block from \S\ref{sub:ex5} (dashed), and the density $\propto r^{2}\pi/D$ of its efficient part in \eqref{eq:efficient}, where $r$ is $\partial_\gamma f$ minus its regression on $\partial_{\varepsilon_0}f$ and $\partial_{ab}f$ with weight $\pi/D$. Each is normalised to unit area.}
+\caption{Example A's leak, from \eqref{eq:small} with $\varepsilon_0=a=b=1$. (a) The slow drift $\dot x_0$ and the corrected drift $\dot x_0(1+2abx^{2}/\gamma)$ of \eqref{eq:correction} for two values of $\gamma$; the three fixed points (dots) do not move. (b) For a record sampled coarser than $1/\gamma$: the stationary density $\pi(x)$ of the effective equation \eqref{eq:leakynoise} with process noise $\sigma=0.45$ at $\gamma=10$, the density $\propto(\partial_\gamma f)^{2}\pi/D$ of the $\gamma\gamma$ entry of the drift's kernel block from \S\ref{sub:ex5} (dashed), and the density $\propto r^{2}\pi/D$ of its efficient part in \eqref{eq:efficient}, where $r$ is $\partial_\gamma f$ minus its regression on $\partial_{\varepsilon_0}f$ and $\partial_{ab}f$ with weight $\pi/D$. Each is normalised to unit area.}
 \label{fig:leak}
 \end{figure}
 
-\subsection{Checks}\label{app:checks}
-The Lean 4 statements (with Mathlib) are in a separate repository. The scripts are in \path{notes/}.
-\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
-\toprule
-statement & check & reach \\
-\midrule
-Proposition~\ref{prop:target}, global form & Lean: \path{IdentifiedAlgebra.identified_iff_inIdentifiedAlgebra} & axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
-\addlinespace
-Proposition~\ref{prop:target}, local form & Lean: \path{ReductionExamples.const_on_fibre_iff_fderiv_comp_zero} and \path{ReductionExamples.comp_eq_zero_iff_range} & the two steps around the constant rank theorem, which is cited: $g\circ\chi$ is constant on the piece iff $Dg\circ D\chi=0$ on it; $Dg\circ D\chi=0$ iff $Dg$ kills the range of $D\chi$ \\
-\addlinespace
-Proposition~\ref{prop:rank} & Lean: \path{IdentifiedAlgebra.identifiedOn_iff_factorsOn} & the global statement behind it, assuming every $\Lambda_k$ injective: $g$ is identified on $\Theta_{\mathrm{adm}}$ across the conditions iff it factors there through the joint reduction $\theta\mapsto(\rho_k(\theta))_k$. The rank form uses the constant rank theorem for the stacked map and the same two lemmas \\
-\addlinespace
-Proposition~\ref{prop:forward} & \path{notes/check_forward_error_through_reduction.py} & \eqref{eq:split} and its match with the focused information criterion on random blocks; the singular case on random blocks with both kinds of null direction; the first and third limits in a two-parameter case \\
-\addlinespace
-S, the residual on the state (\S\ref{app:exS}) & \path{notes/check_backward_error_on_state.py} & oscillator: the residual of the curve in $\theta_0$ equals $(A_{\hat\theta}-A_{\theta_0})\hat x$ at 21 times, to $4\times10^{-11}$. Euler's scheme on $\dot x=\theta x(1-x)$, $\theta=1$, start $0.1$, step $0.1$, 100 steps: root-mean-square forward error $5.4\times10^{-3}$ for $\theta$, $3.3\times10^{-3}$ for the best $\theta'=0.987$ in the family, $2.0\times10^{-4}$ for the equation with the added term \\
-\addlinespace
-S, the residual carried forward (\S\ref{sub:base}, \S\ref{app:exS}) & \path{notes/check_forward_error_chain_rule.py} & oscillator, Euler's scheme, step $0.1$, 20 steps: \eqref{eq:carried} holds at every step to $2\times10^{-16}$; at $t=2$ the forward error is $0.1049$ and its first-order size $0.0997$; the derivative of the frequency (the advance of the phase angle over the record, per unit time) is $0$ on the radial part and $1$ on the tangential part. The logistic record of the row above, with the piecewise-linear curve through it: \eqref{eq:carried} holds at every step to $4\times10^{-16}$ \\
-\addlinespace
-The residual with noise (\S\ref{sub:base}) & \path{notes/check_residual_with_noise.py} & $dX=-\theta X\,dt+\sigma\,dW$, 400 paths of length 50: the shift of the residual holds on every path to rounding; the system's residual in its own model has the spread of its noise ($0.52$ against $0.5$); the mean log likelihood ratio between two models is $1.18\pm0.09$ against $1.125$ from \eqref{eq:pathdistance} \\
-\addlinespace
-The reach \eqref{eq:reach} & \path{notes/check_reach_along_fibre.py} & 200 random blocks of \eqref{eq:blocksJ}: the largest displacement along a fibre direction inside the ellipsoid of the compatible set, with the reduced coefficients free, is given by $L_\perp$ to rounding; with $L$ in its place it is off by up to $0.76$ \\
-\addlinespace
-\eqref{eq:leakrate} as $\cond_g=c_g/\epsilon$ & Lean: \path{leaky_condition_number} and \path{leaky_condition_number_limit}; \path{notes/check_condition_number.py} & the $2\times2$ case; general blocks \\
-\addlinespace
-\eqref{eq:leakynoise} & \path{notes/check_exampleA_density.py} & its stationary density agrees with a Monte Carlo simulation of \eqref{eq:small} with the noise added, at $\gamma=10$ and $\gamma=30$, to the next order in $1/\gamma$; the drift correction alone, with the noise left unchanged, fits worse than no correction \\
-\addlinespace
-Conjecture~\ref{conj:leaky} & \path{notes/check_averaging_correction.py} and \path{notes/check_exampleA_density.py} & the three checks named after it \\
-\addlinespace
-A, information about the fibre & Lean: \path{drift_deriv_gamma_noise}; \path{notes/check_efficient_information.py} & the $\gamma$-derivative of the drift; the $7.5\%$, which rises to $14\%$ at $\gamma=80$; the same script holds the rank check for C \\
-\addlinespace
-B, the exact reduction & Lean: \path{ReductionExamples.landau_marginal} and \path{ReductionExamples.landau_conditional_mean} & the $z$-integral of the Boltzmann weight in closed form for any field $h$ on $z$; $\mathbb{E}[z\mid m]=cm^{2}$ \\
-\addlinespace
-C, the four combinations & Lean: \path{ReductionExamples.exampleC_scaling_invariants} & they are invariant under the scaling. Two parameter sets related by the trade have the same $x$-autocovariance to six decimals; the script is kept with the note \\
-\addlinespace
-The factor $T$ in \eqref{eq:blocks} & \path{notes/check_parameter_against_state.py} & one stable linear system with a hidden driver, exact likelihood: the information about a rate constant doubles when the record doubles, and about the hidden starting state it is flat \\
-\addlinespace
-S, the oscillator (\S\ref{app:exS}) & \path{notes/check_settled_case_oscillator.py} & Euler's scheme on the linear oscillator, step $0.1$, 20 to 80 steps: the record reproduced at $\hat\theta$ to rounding; the forward error of the intended model $0.28$ over 20 steps, stacked and growing with the record; the two sides of \eqref{eq:settled} $0.0499$ and $0.0518$; the frequency's derivative in the growth rate zero \\
-\bottomrule
-\end{tabular}
-\caption{Machine and numerical checks, and how far each reaches.}
-\label{tab:checks}
-\end{table}
+Machine and numerical checks, and how far each reaches, are listed in \path{notes/CHECKS.md}; the Lean 4 statements, and where they live, are listed there too.
 
 \theendnotes
 \printbibliography

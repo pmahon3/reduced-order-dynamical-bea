@@ -1,0 +1,117 @@
+[
+[
+"G134-wrong",
+"with $\\gamma$ free on each fibre and $\\epsilon=0$ the limit $\\gamma\\to\\infty$.",
+"with $\\gamma$ free on each fibre and $\\epsilon=0$ the limit $\\gamma\\to\\infty$. This is for a stationary record. When the record is not stationary, $\\rho$ also carries $x(0)$ and each fibre fixes it; $z(0)$ stays free."
+],
+[
+"nit",
+"The power of a class test reads instead a divergence",
+"The power of a class test instead reads a divergence"
+],
+[
+"nit",
+"of order $\\epsilon$ with its first derivatives in $\\theta$, here and in",
+"of order $\\epsilon$, as are its first derivatives in $\\theta$, here and in"
+],
+[
+"nit",
+"its null space contains $\\ker D\\rho$, and its small eigenvalues",
+"its null space contains $\\ker D\\rho$. Its small eigenvalues"
+],
+[
+"nit",
+"In exact form, with the root density of $\\Lambda(c)$ differentiable in $L^{2}$ in $c$, \\eqref{eq:fisher} is the chain rule",
+"In exact form, under that hypothesis, \\eqref{eq:fisher} is the chain rule"
+],
+[
+"nit",
+"For $T$ independent blocks and simple hypotheses $c=c_0$ against $c=c_1$, the best exponent of its average error is the Chernoff information between $\\Lambda(c_0)$ and $\\Lambda(c_1)$",
+"For $T$ independent blocks and simple hypotheses $c=c_0$ against $c=c_1$, the best exponent in $T$ of the average error over all tests is the Chernoff information between $\\Lambda(c_0)$ and $\\Lambda(c_1)$ for one block"
+],
+[
+"nit",
+"It adds a computation: a claim with functional $g$ is",
+"It adds a computation: at a point $\\theta$ near which $D\\rho$ has constant rank, a claim with functional $g$ is"
+],
+[
+"nit",
+"Dg\\,(\\ker D\\rho)=0\\ \\text{near }\\theta\\ (\\operatorname{rank}D\\rho\\ \\text{constant}),",
+"Dg\\,(\\ker D\\rho)=0\\ \\text{near }\\theta,"
+],
+[
+"nit",
+"is a finite set of experimental conditions $k=1,\\dots,K$ each with its own reduction $\\rho_k$, reduced model $\\Lambda_k$ and the Fisher information $I_{\\mathcal{C},k}$ of $\\Lambda_k$: a sweep of a coupling or a change of temperature or a driving input.",
+"is a finite set of experimental conditions $k=1,\\dots,K$, such as a sweep of a coupling, a change of temperature or a driving input. Each has its own reduction $\\rho_k$, reduced model $\\Lambda_k$ and the Fisher information $I_{\\mathcal{C},k}$ of $\\Lambda_k$."
+],
+[
+"nit",
+"is not small against the diameter \\eqref{eq:diam}, with $g$ the identity, of the fibre's slice in one neighbourhood of constant rank,",
+"is not small against the diameter of the fibre's slice in that neighbourhood (\\eqref{eq:diam} with $g$ the identity),"
+],
+[
+"nit",
+"Along $u_2\\in\\ker L_\\perp$ it is unbounded unless $w$ vanishes there; otherwise the Cauchy--Schwarz inequality",
+"Along $u_2\\in\\ker L_\\perp$ it is unbounded unless $w$ vanishes there. If $w$ does vanish there, the Cauchy--Schwarz inequality"
+],
+[
+"nit",
+"In the focused information criterion \\eqref{eq:fic}, with $k$ in the place of the criterion's further parameters, that displacement",
+"In the focused information criterion \\eqref{eq:fic}, that displacement"
+],
+[
+"nit",
+"are stated at $\\epsilon=0$, and Proposition~\\ref{prop:rank} and the local form of Proposition~\\ref{prop:target} under constant-rank hypotheses.",
+"are stated at $\\epsilon=0$. Proposition~\\ref{prop:rank} and the local form of Proposition~\\ref{prop:target} also assume constant rank."
+],
+[
+"nit",
+"with $\\theta=(\\varepsilon_0,a,b,\\gamma)$, together with the start $(x(0),z(0))$ when the record is not stationary, $ab>0$ and $\\gamma>0$.",
+"with $ab>0$, $\\gamma>0$ and $\\theta=(\\varepsilon_0,a,b,\\gamma)$, together with the start $(x(0),z(0))$ when the record is not stationary."
+],
+[
+"nit",
+"as what a fit establishes: after the acceptance test of",
+"as what a fit establishes follows the acceptance test of"
+],
+[
+"nit",
+"have constant rank near the point, the component is locally identifiable if and only if the two ranks are equal.",
+"have constant rank near a point, the component is locally identifiable there if and only if the two ranks are equal. Local identifiability is meant in Wald's sense, which compares other points only with that one."
+],
+[
+"nit",
+"where their formula (3.1) gives",
+"where the criterion's formula (3.1) gives"
+],
+[
+"nit",
+"Whether they cover $\\epsilon\\to0$",
+"Whether the criterion's asymptotics cover $\\epsilon\\to0$"
+],
+[
+"nit",
+"a long enough record resolves it (\\S\\ref{sub:ex5})",
+"a long enough record resolves $g$ (\\S\\ref{sub:ex5})"
+],
+[
+"nit",
+"as the set the records admit together can be empty above;",
+"as the set above that the records admit together can be empty;"
+],
+[
+"nit",
+"For an exact reduction the fibres of the reduction are the orbits.",
+"For an exact reduction its fibres are the orbits."
+],
+[
+"nit",
+"For a linear system the backward error of an approximate solution, the smallest size of a pair of changes to the matrix and the right-hand side after which that solution is exact, equals the residual divided by a size of the data weighted by that solution, when each change is measured against the matrix or the right-hand side itself \\parencite",
+"For a linear system the backward error of an approximate solution is the smallest size of a pair of changes to the matrix and the right-hand side after which that solution is exact. When each change is measured against the matrix or the right-hand side itself, it equals the residual divided by a size of the data weighted by that solution \\parencite"
+],
+[
+"nit",
+"Theirs is a theorem for extremum estimators",
+"Theirs are theorems for extremum estimators"
+]
+]

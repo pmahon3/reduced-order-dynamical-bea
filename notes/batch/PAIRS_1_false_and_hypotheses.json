@@ -1,0 +1,302 @@
+[
+ {
+  "id": "G01",
+  "src": "GAP",
+  "group": "a",
+  "where": "Opening ¶2",
+  "defect": "The bound is on $\\Delta\\pi$, not the whole distance, and carries $+\\unc$.",
+  "note": "The \"true model\" part of the gap is fixed (\"another model the record admits\"). The other two parts remain: eq:settled bounds $\\|\\Delta\\pi\\|$ by $\\cond(\\|\\Delta\\varphi(\\theta)\\|+\\unc)$.",
+  "old": "Its backward error is the distance to another model the record admits, bounded to first order by the forward error times the condition number of the fit.",
+  "new": "Its backward error is the distance to another model the record admits. The part of it that says which full model one has is bounded to first order by the forward error plus the data uncertainty, times the condition number of the fit."
+ },
+ {
+  "id": "G02",
+  "src": "GAP",
+  "group": "a",
+  "where": "Opening ¶2",
+  "defect": "$\\cond$ is one number; it is infinite only when a forgotten direction moves $\\pi$.",
+  "note": "Same defect in §3 is G19 (separate passage, separate pair).",
+  "old": "Along any direction the reduction forgets that number is infinite for an exact reduction and at best large for an approximate one.",
+  "new": "Along any direction the reduction forgets that changes which full model one has, that number is infinite for an exact reduction and at best large for an approximate one."
+ },
+ {
+  "id": "G03",
+  "src": "GAP",
+  "group": "b",
+  "where": "Opening ¶2",
+  "defect": "\"The fibres are the orbits\" holds only at $\\epsilon=0$.",
+  "note": "",
+  "old": "The fibres of the reduction are the orbits.",
+  "new": "For an exact reduction the fibres of the reduction are the orbits."
+ },
+ {
+  "id": "G05",
+  "src": "GAP",
+  "group": "b",
+  "where": "Opening ¶3",
+  "defect": "The sorting needs $\\epsilon=0$ and $\\Lambda$ injective, and \"the theorem\" is ambiguous (Lehmann or Proposition 2).",
+  "note": "",
+  "old": "Relative to a target functional the theorem sorts claims into those the record identifies and those it does not.",
+  "new": "For an exact reduction whose coefficients the reduced model's distribution determines, Proposition~\\ref{prop:target} sorts claims relative to a target functional into those the record identifies and those it does not."
+ },
+ {
+  "id": "G07",
+  "src": "GAP",
+  "group": "a",
+  "where": "Opening ¶3",
+  "defect": "(i) The degeneracy holds only at $\\epsilon=0$. (ii) The power of a class test (Chernoff information between two classes) is not a function of the Fisher metric.",
+  "note": "One pair covers both defects.",
+  "old": "All four read the Fisher metric of the data, and that metric is degenerate along the fibres.",
+  "new": "Three of them read the Fisher metric of the data, and the power of a class test reads the Chernoff information between two reduced distributions. That metric is degenerate along the fibres of an exact reduction and nearly so with a leak."
+ },
+ {
+  "id": "G08",
+  "src": "GAP",
+  "group": "b",
+  "where": "§1 ¶2",
+  "defect": "A scheme outputs points. The residual needs an interpolating curve, and depends on which one.",
+  "note": "",
+  "old": "For a differential equation $\\dot x=F(x)$ solved by a numerical scheme the computed trajectory exactly solves",
+  "new": "For a differential equation $\\dot x=F(x)$ solved by a numerical scheme a differentiable curve through the computed trajectory exactly solves"
+ },
+ {
+  "id": "G09",
+  "src": "GAP",
+  "group": "b",
+  "where": "§1 ¶2",
+  "defect": "The Rigal–Gaches expression (Higham and Higham 1992, (1.2)) is $\\|r\\|/(\\|E\\|\\,\\|y\\|+\\|f\\|)$, with $E$ and $f$ arbitrary allowances. It is \"a weighted size of the data\" only when the allowances are the matrix and the right-hand side themselves, and the weight is the size of the solution. The text omits that condition.",
+  "note": "Read at the page today (p. 162 of the shelf PDF, `notes/literature/higham_higham_1992/`): (1.1) has \"$\\|\\Delta A\\|\\le\\epsilon\\|E\\|$, $\\|\\Delta b\\|\\le\\epsilon\\|f\\|$ … the matrix E and the vector f are arbitrary\", and (1.2) is as above.",
+  "old": "equals the residual divided by a weighted size of the data",
+  "new": "equals the residual divided by a size of the data weighted by that solution, when each change is measured against the matrix or the right-hand side itself"
+ },
+ {
+  "id": "G27",
+  "src": "GAP",
+  "group": "a",
+  "where": "§2.4 after Lemma 1",
+  "defect": "The quantity bounded at zero data uncertainty is $\\Delta\\pi$, not $\\Delta\\theta$.",
+  "note": "Declined in S2 as \"wording, not asked for\". The text is unchanged.",
+  "old": "At zero data uncertainty it bounds the backward error by $\\cond$ times the forward error",
+  "new": "At zero data uncertainty it bounds the backward error in the coordinates $\\pi$ by $\\cond$ times the forward error"
+ },
+ {
+  "id": "G34",
+  "src": "GAP",
+  "group": "b",
+  "where": "§2.2 eq:pathdistance",
+  "defect": "Girsanov needs a Novikov-type condition, and the $o(\\|\\Delta\\theta\\|^2)$ term needs integrability to pass the limit through $\\mathbb{E}_\\theta$. Neither is stated.",
+  "note": "",
+  "old": "If the record is stationary, by Girsanov's theorem",
+  "new": "If the record is stationary and the drifts are regular enough for Girsanov's theorem (a Novikov-type condition) and for the expansion below, by Girsanov's theorem"
+ },
+ {
+  "id": "G19",
+  "src": "GAP",
+  "group": "a",
+  "where": "§3 kernel subsection",
+  "defect": "\"$\\cond=\\infty$ along $\\ker D\\rho$\": $\\cond$ is one number, infinite only when some $v\\in\\ker D\\rho$ moves $\\pi$.",
+  "note": "Counterexample in Crec G9: $\\pi=\\theta_1$, $\\rho=\\theta_1$, $J=(a,0)$ gives $\\cond=1/|a|$.",
+  "old": "and $\\cond=\\infty$ along $\\ker D\\rho$ at $\\epsilon=0$.",
+  "new": "and $\\cond=\\infty$ at $\\epsilon=0$ when some $v\\in\\ker D\\rho$ moves $\\pi$."
+ },
+ {
+  "id": "G38",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 after eq:fisher",
+  "defect": "The general sentence still calls eq:fisher the chain rule with no regularity. The counterexample in Proposition 1 refutes it as worded.",
+  "note": "",
+  "old": "In exact form \\eqref{eq:fisher} is the chain rule for Fisher information.",
+  "new": "In exact form, with the root density of $\\Lambda(c)$ differentiable in $L^{2}$ in $c$, \\eqref{eq:fisher} is the chain rule for Fisher information."
+ },
+ {
+  "id": "G42.1",
+  "src": "GAP",
+  "group": "b",
+  "where": "Prop. 2 local, Prop. 3",
+  "defect": "$g$ is never stated to be differentiable. Only $\\rho$, $\\rho_k$ and $h$ are, by the standing assumptions.",
+  "note": "Weak: \"$Dg$\" in the hypothesis presupposes it. Two pairs.",
+  "old": "Locally: at a point near which $D\\rho$ and $[D\\rho;\\,Dg]$ have constant rank,",
+  "new": "Locally: at a point near which $g$ is differentiable and $D\\rho$ and $[D\\rho;\\,Dg]$ have constant rank,"
+ },
+ {
+  "id": "G42.2",
+  "src": "GAP",
+  "group": "b",
+  "where": "Prop. 2 local, Prop. 3",
+  "defect": "$g$ is never stated to be differentiable. Only $\\rho$, $\\rho_k$ and $h$ are, by the standing assumptions.",
+  "note": "Weak: \"$Dg$\" in the hypothesis presupposes it. Two pairs.",
+  "old": "let $\\theta\\in\\Theta_{\\mathrm{adm}}$ be a point near which the stacked matrix",
+  "new": "let $\\theta\\in\\Theta_{\\mathrm{adm}}$ be a point near which $g$ is differentiable and the stacked matrix"
+ },
+ {
+  "id": "G47",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3.1",
+  "defect": "Differentiating the $O(\\epsilon)$ term (eq:kernel, eq:fisher) needs its derivative to be $O(\\epsilon)$. Example: $\\theta_1+\\epsilon\\sin(\\theta_2/\\epsilon)$.",
+  "note": "",
+  "old": "the error of the reduced model as an approximation to the full one.",
+  "new": "the error of the reduced model as an approximation to the full one. It is taken with its first derivatives in $\\theta$ of order $\\epsilon$, here and in \\eqref{eq:flowobs}."
+ },
+ {
+  "id": "G48",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 after eq:fisher",
+  "defect": "\"its null space contains $\\ker D\\rho$\" holds only at $\\epsilon=0$, since eq:fisher carries $+O(\\epsilon)$.",
+  "note": "",
+  "old": "so its null space contains $\\ker D\\rho$ and its small eigenvalues",
+  "new": "so at $\\epsilon=0$ its null space contains $\\ker D\\rho$, and its small eigenvalues"
+ },
+ {
+  "id": "G49",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 eq:datametric lead-in",
+  "defect": "\"$D\\rho$ fixes the rank of the metric\" needs $I_{\\mathcal{C}}$ nonsingular. Example: $N(c^3,1)$ at 0.",
+  "note": "",
+  "old": "At $\\epsilon=0$, $D\\rho$ also fixes the rank",
+  "new": "At $\\epsilon=0$, with $I_{\\mathcal{C}}$ nonsingular, $D\\rho$ also fixes the rank"
+ },
+ {
+  "id": "G50",
+  "src": "GAP",
+  "group": "a",
+  "where": "§3 eq:kernelprediction",
+  "defect": "The second half fails for a single reduced observable whose $D\\varphi'$ kills $D\\rho\\,v$.",
+  "note": "",
+  "old": "For the reduced observables $\\varphi$ it predicts",
+  "new": "For reduced observables $\\varphi$ with $D\\varphi'$ injective it predicts"
+ },
+ {
+  "id": "G52",
+  "src": "GAP",
+  "group": "a",
+  "where": "§3 sub:ex3",
+  "defect": "\"along a fibre the posterior equals the prior\" holds for the posterior conditioned on $\\rho(\\theta)$ at $\\epsilon=0$, not for a marginal.",
+  "note": "",
+  "old": "along a fibre the posterior equals the prior, so a posterior statement about a functional outside the identified algebra is a prior statement.",
+  "new": "at $\\epsilon=0$, conditioned on a fibre the posterior equals the prior, so a posterior statement about a functional outside the identified algebra is, given $\\rho(\\theta)$, a prior statement."
+ },
+ {
+  "id": "G53",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 sub:ex6",
+  "defect": "\"identified if $g\\in\\mathcal{A}_\\rho$\" needs $\\epsilon=0$ and $\\Lambda$ injective. Example: $\\Lambda(c)$ independent of $c_2$.",
+  "note": "",
+  "old": "A discrete functional $g$, such as bistability or the number of basins, is identified if $g\\in\\mathcal{A}_\\rho$.",
+  "new": "At $\\epsilon=0$ with $\\Lambda$ injective a discrete functional $g$, such as bistability or the number of basins, is identified if $g\\in\\mathcal{A}_\\rho$ (Proposition~\\ref{prop:target})."
+ },
+ {
+  "id": "G54",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 sub:ex6",
+  "defect": "The Chernoff exponent is for simple hypotheses $c=c_0$ against $c=c_1$. The test displayed is composite, and $c_0$, $c_1$ are never defined.",
+  "note": "Shares one pair with G55.",
+  "old": "Such a test needs its power at the record lengths used, which is seldom reported. For $T$ independent blocks its error exponent is the Chernoff information between $\\Lambda(c_0)$ and $\\Lambda(c_1)$.",
+  "new": "Such a test needs its power at the record lengths used, which is seldom reported \\CHECK{unsupported: no survey behind it}. For $T$ independent blocks and simple hypotheses $c=c_0$ against $c=c_1$ its error exponent is the Chernoff information between $\\Lambda(c_0)$ and $\\Lambda(c_1)$ \\CHECK{source for the Chernoff exponent not cited}."
+ },
+ {
+  "id": "G56",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 eq:sort",
+  "defect": "eq:sort reads at a point. Proposition 2 needs the condition on a neighbourhood of constant rank. Example: $g=\\theta_2^2$ at 0.",
+  "note": "",
+  "old": "\\text{a reduced-model claim if } Dg\\,(\\ker D\\rho)=0,",
+  "new": "\\text{a reduced-model claim if } Dg\\,(\\ker D\\rho)=0\\ \\text{near }\\theta,\\ \\text{with }D\\rho\\text{ of constant rank there},"
+ },
+ {
+  "id": "G59",
+  "src": "GAP",
+  "group": "b",
+  "where": "§3 end of sub:ex3",
+  "defect": "\"With equality … finite on a neighbourhood\" needs $\\ker J=\\ker D\\rho$ on the neighbourhood, not only at $\\theta$.",
+  "note": "",
+  "old": "With equality the local condition",
+  "new": "With equality on a neighbourhood the local condition"
+ },
+ {
+  "id": "G67",
+  "src": "GAP",
+  "group": "b",
+  "where": "§4 after eq:jointfibre",
+  "defect": "\"the identified algebra is the functionals constant on $\\mathcal{F}$\" needs $\\epsilon=0$ and each $\\Lambda_k$ injective, and it redefines eq:algebra.",
+  "note": "",
+  "old": "and the identified algebra is the functionals constant on $\\mathcal{F}$.",
+  "new": "and, at $\\epsilon=0$ with each $\\Lambda_k$ injective, the identified functionals are those constant on every $\\mathcal{F}(\\theta)$."
+ },
+ {
+  "id": "G68",
+  "src": "GAP",
+  "group": "b",
+  "where": "§4 eq:jointmetric",
+  "defect": "Summing the information over conditions needs independent records.",
+  "note": "",
+  "old": "The data metric of the joint experiment is",
+  "new": "With the records of the $K$ conditions independent, the data metric of the joint experiment is"
+ },
+ {
+  "id": "G79",
+  "src": "GAP",
+  "group": "b",
+  "where": "§5.2 eq:blocks",
+  "defect": "The factor $T$ needs a stationary or ergodic record.",
+  "note": "P4 declined it: to leading order the factor holds for an ergodic record from any start ⟦HAND⟧, with OU numbers 0.284, 0.475, 0.4975 → 0.5. The text still does not say ergodic. The repair adds only that word.",
+  "old": "The factor $T$ is for parameters the dynamics does not forget;",
+  "new": "The factor $T$ is for an ergodic record and for parameters the dynamics does not forget;"
+ },
+ {
+  "id": "G90",
+  "src": "GAP",
+  "group": "b",
+  "where": "Prop. 4(i)",
+  "defect": "\"the condition number of the claim in the reduced model\" presumes reduced observables.",
+  "note": "P4 declined it as true: at $\\epsilon=0$ every statistic is a reduced observable (Proposition 2 says so), and a numerical check gives 0.24413 both ways ⟦HAND⟧. If that decline is accepted, the repair is optional. It only makes the reading explicit.",
+  "old": "the condition number of the claim in the reduced model.",
+  "new": "the condition number of the claim in the reduced model, every statistic being a reduced observable at $\\epsilon=0$."
+ },
+ {
+  "id": "G105",
+  "src": "GAP",
+  "group": "b",
+  "where": "Limits item 1",
+  "defect": "The comparison of (ii) with (i) assumes $L_\\perp$ positive definite without saying so.",
+  "note": "P4 declined it as true under item 2's convention: if $w$ meets $\\ker L_\\perp$ then $\\cond_g=\\infty$, so the inequality is still strict. This rests on ⟦HAND⟧ and 300 numerical cases, unreviewed. Accept that and the repair is optional.",
+  "old": "For $g\\in\\mathcal{A}_\\rho$ the value in (ii) is at least that in (i) at every $\\epsilon>0$",
+  "new": "For $g\\in\\mathcal{A}_\\rho$ and $L_\\perp$ positive definite the value in (ii) is at least that in (i) at every $\\epsilon>0$"
+ },
+ {
+  "id": "G113",
+  "src": "GAP",
+  "group": "a",
+  "where": "Limits ¶2",
+  "defect": "\"Proposition 4 is to first order\": cases (i) and (ii) are exact formulas. Only eq:forwardrho is first order.",
+  "note": "P4 left this to the author as \"not false enough to force a change\". Read literally, it is false of (i) and (ii).",
+  "old": "Proposition~\\ref{prop:forward} is to first order and has three limits.",
+  "new": "The bound \\eqref{eq:forwardrho} is to first order, and Proposition~\\ref{prop:forward} has three limits."
+ },
+ {
+  "id": "G116",
+  "src": "GAP",
+  "group": "a",
+  "where": "Limits ¶1",
+  "defect": "\"Propositions 1 to 3 … under constant-rank hypotheses\": Proposition 1 and the global part of Proposition 2 have no such hypothesis.",
+  "note": "",
+  "old": "Propositions~\\ref{prop:kernel} to~\\ref{prop:rank} are stated at $\\epsilon=0$ under constant-rank hypotheses.",
+  "new": "Propositions~\\ref{prop:kernel} to~\\ref{prop:rank} are stated at $\\epsilon=0$, their local forms under constant-rank hypotheses."
+ },
+ {
+  "id": "G133",
+  "src": "GAP",
+  "group": "b",
+  "where": "Appendix C, §5.2 cell",
+  "defect": "§5.2 now defines $I_1$ \"at its sampling\". The C cell reports a Whittle integral on $|\\omega|\\le50$, a cutoff and not a sampling, so it does not meet that hypothesis literally. AV notes the cell's conclusion (infinite bound) does not need it.",
+  "note": "The repair states the mismatch; it does not import the sampled check (`notes/repair_checks_2026-12-01/appendix/c_checks.py` §4), which no one has rerun independently.",
+  "old": "has rank four at the checked point, and the response",
+  "new": "has rank four at the checked point (a cutoff, not the sampling of \\S\\ref{sub:ex5}), and the response"
+ }
+]

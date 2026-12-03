@@ -3592,3 +3592,122 @@ User: "commit the paper. Let's remove the statement cards from our workflow. It'
 `~/Research/CLAUDE.md` rule rewritten (cited names resolve; the Lean header says what each theorem covers and does not;
 axioms pinned in the two-line form; compiles under the lakefile options); WORKFLOW.md § Statement audit amended with a
 dated note (items 2, 6, 10, 11 dropped). The card files already written stay as records.
+
+## 2026-12-03, seam 1: ordering reductions for one claim
+
+reviewed: false. User: "proceed" (seam 1). In \`notes/CORE_SUBSTRUCTURE_2026-12-02.md\` § Seam 1: (R1) better for every
+claim ⟺ finer (deterministic Blackwell shadow); (R2) the claims two reductions both settle are the functions of their meet
+(Gács–Körner common information, owned); (R3) nearly settled by each is not nearly settled by both: a zigzag
+counterexample in the sup norm (d = ½ under each, n/2 under both), and in L² the bound d_meet² ≤ (d₁² + d₂²)/(1 − c), c the
+Friedrichs cosine (maximal correlation beyond the common part). Pre-registered defeat: any failing case. 12,000 random
+tests, none failed, ratio reaching 1 (tight); the scout derived the same bound by another route with the planar extremal
+case. Prior art: the meet and the angle owned; the sharp constant likely in Deutsch ch. 9 (unread); the reading not
+found; Torgersen 1991 the main unread risk. Checks: \`notes/check_two_reductions_angle.py\`, \`..._tight.py\`. Uncommitted.
+
+## 2026-12-03 (), four seams in parallel
+
+reviewed: false. Uncommitted. User: "if you need to fan out on seems if it would be more efficient go ahead!". Four
+seam agents and one scout under one brief (`notes/seams/BRIEF.md`); files `notes/seams/SEAM_{A,B,C,D}_2026-12-03.md`,
+`SCOUT_seams_2026-12-03.md`; scripts copied to `notes/seams/scripts/`. Every proof in them is the agents' own hand
+work, none independently verified; every prior-art call in the seam files is from memory unless the scout file says
+otherwise.
+- A (the leak): only the leak's part normal to the reduced image cuts the admitted set off (affine case; first order =
+  eq:reach); a tangential leak relabels the reduction and resolves nothing; in the affine case what a record leaves open
+  about a claim splits exactly into within-fibre spread and drift across fibres. Flag for the paper, unverified: §5.1's
+  grades measure the leak's variation within a fibre, while resolution needs its normal part.
+- B (the nerve): linear records fit together iff every circuit of their row spaces passes its misclosure test; for
+  difference records the minimal failures are cycles (a leveling loop); records with independent row spaces (a forest)
+  always fit; the Helly number for linear-convex records is the largest transversal circuit (not known to the agent;
+  needs a second read); nonlinear records give any nerve, and folds give no finite Helly number (parabola bands, sizes
+  4–12 exact).
+- C (the algebra): a chosen Θ is a centre, so the parameter side is always classical; records-first is a query system
+  (tube = Lean cyl_refine); an empty admitted set is either a conflict among the records (Helly-type, or contextual,
+  which needs a loop) or a class too small; the paper's conditions share no observed quantity, so its empty sets mean
+  the class is too small; the triangle {01,10} is the framework's own example.
+- D (noise): no set-level probabilistic adjunction; test inversion keeps every property of the core, likelihood-ratio
+  regions lose intersection, highest-density sets lose saturation; the two-term split survives noise; for one claim the
+  minimax order equals the κ_g order in linear Gaussian models; intersecting records is exact only under bounded noise.
+
+## 2026-12-03 (), round 2 of the seams
+
+reviewed: false. Uncommitted. User: "no verification by reader is last. Lets push forward" (saved as a memory:
+verification last when exploring). Round 2 appended to each `notes/seams/SEAM_*.md`; scripts and outputs copied to
+`notes/seams/scripts/`. All hand work, no second reader yet; each file ends with its "Needs a second read" list.
+- A: an exact fibre-by-fibre bound on the drift term; the best reduced fit ρ̃ (nearest point of the reduced image)
+  makes the paper's eq:split the within-fibre/drift split; correction to round 1 (Donoho's global modulus is the wrong
+  object: twin models floor it); with two or more coefficients, tangent planes and second forms do not decide
+  resolution (counterexample); open: which jet decides it (Newton-polygon type; likely owned by singularity theory).
+- B: in the plane, connected fibres and injective pairs give Helly number ≤ 3 (window lemma + topological Helly, owned);
+  disconnected fibres give any size; the local transversal-circuit bound is false (an unread edge of the joint image acts
+  as a hidden record); minimal failures have three sources: loops, folds, edges; open: the window lemma in ℝ³.
+- C: crossing lemma for compact convex sets; the tetrahedron cannot twist; the Pasch design can (bounded convex
+  records, no infinite fibres); a single loop of connected records cannot twist, two loops can; complete answer for
+  connected pair records: all data glue iff each component of the design graph has at most one cycle; one classification
+  for B and C (class too small / Helly-type / twist); open: the triangular bipyramid; candidate: sphere designs glue.
+- D: no single number per claim: the one-claim order depends on the loss (exact counterexample: 0-1 and absolute error
+  prefer one experiment, squared error the other); characterisation by blends (Lehrer–Shmaya own the no-nuisance case);
+  d_g belongs to a claim with a loss; open: one number per binary claim at the exponential scale (Chernoff).
+
+## 2026-12-03 (), seam C checked against the framework and the literature; round 3 started
+
+reviewed: false. User: "check and proceed".
+- **Literature (one scout, mixed read and snippet):** the discrete local-to-global line is owned (Beeri–Fagin–Maier–
+  Yannakakis; Vorob'ev; Freuder 1982; van Beek–Dechter 1995, read; Deville et al. 1999, read; Sam-Haroud–Faltings 1996,
+  snippet), all under consistency over all triples. Not found: the crossing lemma; one loop of connected records glues,
+  two can twist; the Pasch twist; the sphere conjecture. The scout's "Pasch is the tetrahedron" conflict is a mix-up of
+  conventions: with quantities as vertices and records as faces, the tetrahedron design is a sphere and glues; Pasch is
+  4 triangles on 6 vertices, Euler characteristic −2, not a sphere.
+- **The framework's records (one read-only agent):** none of items 1–4, 6, 7 present; the {01,10} triangle is there,
+  credited to Specker 1960 and Atserias–Kolaitis. Two single-loop twists of connected records exist in the framework:
+  clock offsets (unbounded lines; case_relativistic_triangle.md; owned, Minguzzi, Sagnac) and closure phase (compact,
+  circle-valued; Jennison 1958). So seam C's round-2 single-loop statement holds only for compact interval-valued
+  records. The Pasch incidence is the framework's opening puzzle (Navara–Pták 1983) with roles swapped. Discrete records
+  twist on the bipyramid (mod 3), so the sphere conjecture can only hold for convex or connected records.
+- **Found in the framework, not touched:** notes/programme/audit_benchmark/pilot_2026-10-26/D/AUDIT.md:38 claims a mod-2
+  twist on the tetrahedron boundary; the sum is a+b+c+d ≡ 1, which has solutions ((0,1,1,1)), so it is not a twist; the
+  no-joint-law conclusion holds for another reason; a mod-3 version does twist. Reported to the user; reversal check owed
+  before any edit there.
+- **Round 3, seam C (running):** a single loop as a fixed point of the composite relation (holonomy), with the value
+  spaces' topology deciding; two loops as a common fixed point; the bipyramid; Pasch against Navara–Pták.
+
+## 2026-12-03, step 1: the grades check (user order 1 → 4 → 3 → 2)
+
+reviewed: false. `notes/GRADES_REVERSAL_CHECK.md`: PARTLY CONFIRMED. §5.2 \"Where the leak reaches g the record resolves it\" was false as worded (drops the leak that only shifts the coefficients; contradicted by the Limits item on a singular L_⊥; F = θ₁ + εθ₂ checked by hand). §5.1 right in its hedge, wrong in its threshold (grade reads L, resolution needs L_⊥). Both repaired as proposed; the display after eq:betav now says \"approximate while at most U\". Builds. Uncommitted.
+
+## 2026-12-03, step 4: the smaller gaps re-counted
+
+reviewed: false. `notes/GAP_RECOUNT_2026-12-03.md`: 135 items; 72 closed, 2 obsolete, 61 open (9 false as worded, 20 missing hypothesis, 8 notation, 5 uncited, 19 style). 42 old→new pairs drafted, unverified. User: the independent check of the 29 (a)+(b) repairs and their application wait until the end of the line of work. Library PDFs filed in `notes/literature/pdf/`; source reads A and B running.
+
+## 2026-12-03, step 3: source reads
+
+reviewed: false. `notes/literature/READS_A_2026-12-03.md` (Fillion x2, Rothenberg, Andrews–Cheng, Arioli) and `READS_B_2026-12-03.md` (Claeskens–Hjort 2003 + book ch. 6, Raue, Molinari, Chis, Villaverde). 7 + 8 old→new repairs proposed, unverified, held for the end batch with the gap repairs. Findings to carry: Rothenberg Thm 8 gives the rank test for a coordinate (the paper said his theorems concern θ only); Andrews–Cheng classify in Table I, not Thm 3.2, and categories II/III differ by β_n→0; the design citations (Chis 2011, Villaverde 2016) are not design papers, Raue 2009 §4 is; case (ii) is not practical non-identifiability in Raue Def. 1 (that needs an unbounded likelihood region); FIC needs a full-rank information matrix, singular here at ε=0, and fixed-size misspecification lies outside its theory. Not obtained: Hairer–Nørsett–Wanner §I.14, Engl–Hanke–Neubauer; their marks stay.
+
+## 2026-12-03, step 2: the two assumed items
+
+reviewed: false. `notes/STEP2_ASSUMED_ITEMS_2026-12-03.md`. (1) Score expansion: only the reduced block is owned (Papavasiliou–Pavliotis–Stuart 2009 Thm 3.10). The ε and ε² blocks are not found. Reversal candidate: for the linear pair, a continuous record gives a kernel block of order ε per unit log γ, not ε²; the ε² order holds when sampled at Δ ≫ ε, but then L_⊥ ≈ 0. A fresh hostile check is running (`notes/BLOCKS_REVERSAL_CHECK.md`); nothing propagated. (2) Conjecture 1: the centred case is owned formally (Pavliotis–Stuart Result 11.1; Bo–Celani (98); MTV (4.31)); the version with F̄ ≠ 0 and slow noise is not found and has no error bound; exact linear checks back the conjecture's form; missing hypothesis: slow noise independent of z. Library leads for an error bound: Khasminskii–Yin 2004 SIAM J. Math. Anal. 35(6).
+
+End batch started: 55 merged repairs (`notes/batch/`) under two independent checks.
+
+## 2026-12-03, end batch: repairs applied
+
+reviewed: false. 55 merged repairs (gap recount 40 after merging two into the read repairs; reads A 7; reads B 8) checked by two independent agents (`notes/batch/VERIFY_1_2026-12-03.md`, `VERIFY_2_2026-12-03.md`). Applied 53 to `paper/core.tex` (27 as proposed, 26 in the checkers' corrected form; record `notes/batch/APPLIED_2026-12-03.json`, script `apply_final.py`); rejected G90, G105 (defects not real). G54 takes the checker's variant 1 (drops the unsupported "seldom reported"). `refs.bib` notes updated for claeskens2003 (+number 464), raue2009, arioli2004, andrews2012, molinari2020. Clean build, 23 pp.; only warnings the pre-existing duplicate key machta2013 and two overfull bibliography lines. Uncommitted. Corrected strings not yet second-read in place.
+
+## 2026-12-03, reversal: the order of the leak block (eq:blocks)
+
+reviewed: false. `notes/BLOCKS_REVERSAL_CHECK.md` (fresh hostile check, pre-registered): PARTLY CONFIRMED. The ε² order of eq:blocks holds only for a record sampled coarser than the fast time scale (Δ ≫ ε), and for L_⊥ only with the noise level known. For a continuous record (or Δ ≲ ε) the leak block is order ε per unit log γ; L_⊥ ≈ L; the information comes from frequencies near γ (the step from effective to bare noise level). Three independent routes (Whittle, Kalman, Toeplitz) agree to 3–4 digits; STEP2 found the same independently. Consequences: eq:leakrate is a floor only for coarse sampling; for a continuous record the bound is c_g²/(εT) and the regime variable εT. Example A l.795–799 (I_γγ, "order ε²", "7.5%") is wrong for a continuous record (Monte Carlo: γ^−2.96, efficient share 84–99%); coarse sampling of Example A is unchecked. Sentences asserting the old claim listed in §4 of the check. Not yet propagated.
+
+## 2026-12-03, in-place read of the corrected texts
+
+reviewed: false. `notes/batch/VERIFY_3_IN_PLACE_2026-12-03.md`: 10 OK, 15 NIT, 1 WRONG (eq:smallrho left x(0) free for a non-stationary record; now scoped to a stationary record). Applied the WRONG repair and the wording pairs (`APPLIED_VERIFY3_2026-12-03.json`); not applied: the reader's recalled source for the estimability criterion (unverified), the mark stays. Clean build.
+
+## 2026-12-03, structural pass with the reversal folded in
+
+reviewed: false. `notes/STRUCTURE_PASS_2026-12-03.md` (outline, ledger, correction list, Prop 4 choice). Old §1 merged into §1 "Backward error"; Objects as a table; κ_g grid moved to the Opening; §4 split into Information (Table tab:rows, coarse vs continuous record) and The condition number of a claim (Prop 4 kept, continuous row added, checked on random blocks, `notes/check_prop4_generic.py`); every sentence asserting the old order updated; Example A and Fig. 3 scoped to a coarse record, continuous result added. Reversal scripts copied to `notes/blocks_reversal/`. Concision target missed: prose 6904 → 6593 words (−4.5%), 23 → 25 pp. The ledger is not yet independently checked.
+
+## 2026-12-03, content cuts (user-chosen)
+
+reviewed: false. Checks tables moved out of the paper to `notes/CHECKS.md`, claims now carry their check inline; Example A's two paragraphs folded into the examples grid (now two floats); §2.6–2.7 merged and shortened; Limits item 3 to two sentences plus the bias display; Example S's logistic paragraph to one sentence. Removed text verbatim in `notes/CUT_DETAIL_2026-12-03.md`. Prose 6593 → 6030 (−8.5% here; −12.7% from the pre-pass 6904); all counted words 9247 → 8197; 25 → 22 pp. Clean build. Both passes' ledgers now under an independent check against the pre-pass snapshot.
+
+## 2026-12-03, check of both passes
+
+reviewed: false. `notes/PASSES_VERIFY_2026-12-03.md`: 9 WRONG, 21 NIT; nothing carrying a hypothesis lost; Prop 4 continuous row re-derived by hand. Applied its 22 old→new pairs (`notes/batch/APPLIED_PASSES_VERIFY_2026-12-03.json`) plus N13 (a continuous record meets eq:factor only with a √ε derivative; ⟦HAND⟧ from the checker, stated in the text), N17 (noise level fixed by quadratic variation), N18. Not done: N9 symbol clashes (K, S, Δ reused). Clean build.

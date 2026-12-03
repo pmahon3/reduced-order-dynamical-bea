@@ -1,0 +1,8 @@
+chart 1 (t1, t2): A=1.010000, C=1.000000, L=1.000000, L_perp=0.009901, range J_c = T M? True
+   t1    : tau0 = 0.995037, |gamma.tau| = 0.995037, diff = 0.00e+00; check tau0^2 + second^2 - kappa^2 = 8.4e-13
+   t2    : tau0 = 0.000000, |gamma.tau| = 0.000000, diff = 6.92e-16; check tau0^2 + second^2 - kappa^2 = 8.5e-11
+   t1+t2 : tau0 = 0.995037, |gamma.tau| = 0.995037, diff = 1.11e-15; check tau0^2 + second^2 - kappa^2 = 6.9e-11
+chart 2 (t1, t1 + t2): A=0.820000, C=0.900000, L=1.000000, L_perp=0.012195, range J_c = T M? False
+   t1    : tau0 = 1.104315, |gamma.tau| = 0.995037, diff = 1.09e-01; check tau0^2 + second^2 - kappa^2 = -5.3e-13
+   t2    : tau0 = 1.104315, |gamma.tau| = 0.000000, diff = 1.10e+00; check tau0^2 + second^2 - kappa^2 = -4.9e-11
+   t1+t2 : tau0 = 0.000000, |gamma.tau| = 0.995037, diff = 9.95e-01; check tau0^2 + second^2 - kappa^2 = -4.2e-11

@@ -1,0 +1,6 @@
+U = 0.0001: admitted t1 in [-0.00998, 0.01000], bins used 200, points outside bin range 0, max dist(F, M) = 9.044e-04
+  (6b) t2 against rho~: D~_slice = 0.199801, ratio to 2sqrt(U)/eps = 0.9990; D~_drift = 0.00198375, ratio to 2U/eps = 0.9919
+       t1+eps*t2 against rho~: D~_slice = 6.957e-06, D~_drift = 0.000199057, ratio to 2U = 0.9953
+U = 0.001: admitted t1 in [-0.03161, 0.03161], bins used 200, points outside bin range 0, max dist(F, M) = 9.592e-04
+  (6b) t2 against rho~: D~_slice = 0.6323, ratio to 2sqrt(U)/eps = 0.9998; D~_drift = 0.0198318, ratio to 2U/eps = 0.9916
+       t1+eps*t2 against rho~: D~_slice = 6.977e-05, D~_drift = 0.00199033, ratio to 2U = 0.9952

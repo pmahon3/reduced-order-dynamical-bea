@@ -1,0 +1,323 @@
+
+=== anchor A (c*=0.0, k*=0.3), U=0.0001, multi-interval slices: 0
+  pieces (grid): ['[-0.010000, 0.010000]']
+  pieces (A3)  : ['[-0.010000, 0.010000]']
+  (5a) max endpoint gap grid vs A3: 3.47e-18  (grid step 2.0e-05)
+  max kept t2: 0.400000  min kept t2: 0.200000
+  t1         D_slice=0 D_drift=0.02 diam=0.02 diamG=0.02 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.002 D_drift=0.2 diam=0.2 diamG=0.2 |Ddrift-diamG|=6.94e-16 (5c viol=False)
+             (5b) relerr D_slice 8.7e-16, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 3.5e-15; diam vs (2/eps)(v+2v^3)=0.20002: relerr 9.9e-05
+  t1+eps*t2  D_slice=0.0002 D_drift=5.20417e-17 diam=0.0002 diamG=9.09661e-13 |Ddrift-diamG|=9.10e-13 (5c viol=False)
+             (5b) relerr D_slice 6.1e-15, D_drift vs |a-b/eps|diamCU 5.2e-17; (5c-sym) 9.1e-13
+  t1+t2      D_slice=0.002 D_drift=0.18 diam=0.18 diamG=0.18 |Ddrift-diamG|=6.94e-16 (5c viol=False)
+             (5b) relerr D_slice 8.7e-16, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 3.9e-15
+  (5d) split bound 0.0402, true diam 0.0002, ratio 201.0; diam phi'(C_U) = 0.02
+
+=== anchor A (c*=0.0, k*=0.3), U=0.0003, multi-interval slices: 0
+  pieces (grid): ['[-0.017321, 0.017321]']
+  pieces (A3)  : ['[-0.017321, 0.017321]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.473232  min kept t2: 0.126768
+  t1         D_slice=0 D_drift=0.034641 diam=0.034641 diamG=0.034641 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.006 D_drift=0.34641 diam=0.346465 diamG=0.34641 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 1.0e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00; diam vs (2/eps)(v+2v^3)=0.346514: relerr 1.4e-04
+  t1+eps*t2  D_slice=0.0006 D_drift=1.2837e-16 diam=0.0006 diamG=2.5725e-12 |Ddrift-diamG|=2.57e-12 (5c viol=False)
+             (5b) relerr D_slice 1.8e-16, D_drift vs |a-b/eps|diamCU 1.3e-16; (5c-sym) 2.6e-12
+  t1+t2      D_slice=0.006 D_drift=0.311769 diam=0.311825 diamG=0.311769 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 1.0e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+
+=== anchor A (c*=0.0, k*=0.3), U=0.001, multi-interval slices: 0
+  pieces (grid): ['[-0.031623, 0.031623]']
+  pieces (A3)  : ['[-0.031623, 0.031623]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.616536  min kept t2: -0.016536
+  t1         D_slice=0 D_drift=0.0632456 diam=0.0632456 diamG=0.0632456 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.02 D_drift=0.632456 diam=0.633073 diamG=0.632456 |Ddrift-diamG|=2.22e-16 (5c viol=False)
+             (5b) relerr D_slice 4.7e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 3.5e-16; diam vs (2/eps)(v+2v^3)=0.633087: relerr 2.2e-05
+  t1+eps*t2  D_slice=0.002 D_drift=6.03684e-16 diam=0.002 diamG=1.02898e-11 |Ddrift-diamG|=1.03e-11 (5c viol=False)
+             (5b) relerr D_slice 4.3e-15, D_drift vs |a-b/eps|diamCU 6.0e-16; (5c-sym) 1.0e-11
+  t1+t2      D_slice=0.02 D_drift=0.56921 diam=0.56991 diamG=0.56921 |Ddrift-diamG|=2.22e-16 (5c viol=False)
+             (5b) relerr D_slice 4.7e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 3.9e-16
+
+=== anchor A (c*=0.0, k*=0.3), U=0.003, multi-interval slices: 0
+  pieces (grid): ['[-0.054772, 0.054772]']
+  pieces (A3)  : ['[-0.054772, 0.054772]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.849357  min kept t2: -0.249357
+  t1         D_slice=0 D_drift=0.109545 diam=0.109545 diamG=0.109545 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.06 D_drift=1.09545 diam=1.09871 diamG=1.09545 |Ddrift-diamG|=2.22e-16 (5c viol=False)
+             (5b) relerr D_slice 9.3e-16, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 2.0e-16; diam vs (2/eps)(v+2v^3)=1.09872: relerr 2.8e-06
+  t1+eps*t2  D_slice=0.006 D_drift=1.58554e-15 diam=0.006 diamG=2.91039e-11 |Ddrift-diamG|=2.91e-11 (5c viol=False)
+             (5b) relerr D_slice 1.4e-15, D_drift vs |a-b/eps|diamCU 1.6e-15; (5c-sym) 2.9e-11
+  t1+t2      D_slice=0.06 D_drift=0.985901 diam=0.989531 diamG=0.985901 |Ddrift-diamG|=1.11e-16 (5c viol=False)
+             (5b) relerr D_slice 9.3e-16, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 1.1e-16
+
+=== anchor A (c*=0.0, k*=0.3), U=0.01, multi-interval slices: 0
+  pieces (grid): ['[-0.077943, 0.100000]']
+  pieces (A3)  : ['[-0.077943, 0.100000]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -0.709855
+  t1         D_slice=0 D_drift=0.177943 diam=0.177943 diamG=0.177943 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.2 D_drift=1.7 diam=1.70986 diamG=1.7 |Ddrift-diamG|=6.97e-11 (5c viol=False)
+  t1+eps*t2  D_slice=0.02 D_drift=0.0079431 diam=0.02 diamG=0.0079431 |Ddrift-diamG|=1.73e-11 (5c viol=False)
+  t1+t2      D_slice=0.2 D_drift=1.52206 diam=1.55019 diamG=1.53 |Ddrift-diamG|=7.94e-03 (5c viol=False)
+
+=== anchor A (c*=0.0, k*=0.3), U=0.03, multi-interval slices: 1
+  pieces (grid): ['[-0.098395, 0.149883]']
+  pieces (A3)  : ['[-0.098395, 0.149883]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.248278 diam=0.248278 diamG=0.248278 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.6 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=2.99e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.06 D_drift=0.0482777 diam=0.06 diamG=0.0482777 |Ddrift-diamG|=2.99e-10 (5c viol=False)
+  t1+t2      D_slice=0.6 D_drift=1.75172 diam=1.85808 diamG=1.8 |Ddrift-diamG|=4.83e-02 (5c viol=False)
+
+=== anchor A (c*=0.0, k*=0.3), U=0.1, multi-interval slices: 0
+  pieces (grid): ['[-0.166117, 0.217988]']
+  pieces (A3)  : ['[-0.166117, 0.217988]']
+  (5a) max endpoint gap grid vs A3: 5.55e-17  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.384106 diam=0.384106 diamG=0.384106 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=1.99992 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=4.48e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.199992 D_drift=0.184106 diam=0.199996 diamG=0.184106 |Ddrift-diamG|=4.48e-10 (5c viol=False)
+  t1+t2      D_slice=1.99992 D_drift=1.61589 diam=1.99996 diamG=1.8 |Ddrift-diamG|=1.84e-01 (5c viol=False)
+
+=== anchor B (c*=0.05, k*=0.3), U=0.0001, multi-interval slices: 0
+  pieces (grid): ['[0.048990, 0.050990]']
+  pieces (A3)  : ['[0.048990, 0.050990]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.310141  min kept t2: 0.290056
+  t1         D_slice=0 D_drift=0.0020004 diam=0.0020004 diamG=0.0020004 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.002 D_drift=0.020004 diam=0.0200849 diamG=0.020004 |Ddrift-diamG|=5.55e-17 (5c viol=False)
+             (5b) relerr D_slice 5.5e-14, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 2.8e-15
+  t1+eps*t2  D_slice=0.0002 D_drift=8.32667e-17 diam=0.0002 diamG=9.09522e-13 |Ddrift-diamG|=9.09e-13 (5c viol=False)
+             (5b) relerr D_slice 4.1e-14, D_drift vs |a-b/eps|diamCU 8.3e-17; (5c-sym) 9.1e-13
+  t1+t2      D_slice=0.002 D_drift=0.0180036 diam=0.0181049 diamG=0.0180036 |Ddrift-diamG|=5.55e-17 (5c viol=False)
+             (5b) relerr D_slice 5.5e-14, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 3.1e-15
+  (5e) extents of the piece through c*: left 0.001010, right 0.000990
+       exact-root predictions: right 0.000990, left 0.001010; first order U/(2c*) = 0.001000
+
+=== anchor B (c*=0.05, k*=0.3), U=0.0003, multi-interval slices: 0
+  pieces (grid): ['[0.046904, 0.052915]']
+  pieces (A3)  : ['[0.046904, 0.052915]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.331098  min kept t2: 0.270692
+  t1         D_slice=0 D_drift=0.00601087 diam=0.00601087 diamG=0.00601087 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.006 D_drift=0.0601087 diam=0.0604067 diamG=0.0601087 |Ddrift-diamG|=1.67e-16 (5c viol=False)
+             (5b) relerr D_slice 1.0e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 2.8e-15
+  t1+eps*t2  D_slice=0.0006 D_drift=1.94289e-16 diam=0.0006 diamG=2.5725e-12 |Ddrift-diamG|=2.57e-12 (5c viol=False)
+             (5b) relerr D_slice 5.6e-15, D_drift vs |a-b/eps|diamCU 1.9e-16; (5c-sym) 2.6e-12
+  t1+t2      D_slice=0.006 D_drift=0.0540978 diam=0.0544267 diamG=0.0540978 |Ddrift-diamG|=1.67e-16 (5c viol=False)
+             (5b) relerr D_slice 1.0e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 3.1e-15
+  (5e) extents of the piece through c*: left 0.003096, right 0.002915
+       exact-root predictions: right 0.002915, left 0.003096; first order U/(2c*) = 0.003000
+
+=== anchor B (c*=0.05, k*=0.3), U=0.001, multi-interval slices: 0
+  pieces (grid): ['[0.038730, 0.059161]']
+  pieces (A3)  : ['[0.038730, 0.059161]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.413083  min kept t2: 0.207803
+  t1         D_slice=0 D_drift=0.020431 diam=0.020431 diamG=0.020431 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+             (5b) relerr D_slice 0.0e+00, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 0.0e+00
+  t2         D_slice=0.02 D_drift=0.20431 diam=0.20528 diamG=0.20431 |Ddrift-diamG|=2.58e-15 (5c viol=False)
+             (5b) relerr D_slice 4.7e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 1.3e-14
+  t1+eps*t2  D_slice=0.002 D_drift=9.57567e-16 diam=0.002 diamG=1.02898e-11 |Ddrift-diamG|=1.03e-11 (5c viol=False)
+             (5b) relerr D_slice 6.1e-15, D_drift vs |a-b/eps|diamCU 9.6e-16; (5c-sym) 1.0e-11
+  t1+t2      D_slice=0.02 D_drift=0.183879 diam=0.18496 diamG=0.183879 |Ddrift-diamG|=2.55e-15 (5c viol=False)
+             (5b) relerr D_slice 4.7e-15, D_drift vs |a-b/eps|diamCU 2.0e-09; (5c-sym) 1.4e-14
+  (5e) extents of the piece through c*: left 0.011270, right 0.009161
+       exact-root predictions: right 0.009161, left 0.011270; first order U/(2c*) = 0.010000
+
+=== anchor B (c*=0.05, k*=0.3), U=0.003, multi-interval slices: 0
+  pieces (grid): ['[-0.022231, 0.074162]']
+  pieces (A3)  : ['[-0.022231, 0.074162]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: 0.056171
+  t1         D_slice=0 D_drift=0.0963929 diam=0.0963929 diamG=0.0963929 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.06 D_drift=0.94162 diam=0.943829 diamG=0.94162 |Ddrift-diamG|=1.72e-10 (5c viol=False)
+  t1+eps*t2  D_slice=0.006 D_drift=0.00223088 diam=0.006 diamG=0.00223088 |Ddrift-diamG|=1.72e-11 (5c viol=False)
+  t1+t2      D_slice=0.06 D_drift=0.845227 diam=0.851969 diamG=0.847458 |Ddrift-diamG|=2.23e-03 (5c viol=False)
+  (5e) extents of the piece through c*: left 0.072231, right 0.024162
+       exact-root predictions: right 0.024162, left nan; first order U/(2c*) = 0.030000
+
+=== anchor B (c*=0.05, k*=0.3), U=0.01, multi-interval slices: 0
+  pieces (grid): ['[-0.029870, 0.111803]']
+  pieces (A3)  : ['[-0.029870, 0.111803]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -0.329026
+  t1         D_slice=0 D_drift=0.141673 diam=0.141673 diamG=0.141673 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.2 D_drift=1.31803 diam=1.32903 diamG=1.31803 |Ddrift-diamG|=1.22e-10 (5c viol=False)
+  t1+eps*t2  D_slice=0.02 D_drift=0.0098699 diam=0.02 diamG=0.0098699 |Ddrift-diamG|=1.22e-11 (5c viol=False)
+  t1+t2      D_slice=0.2 D_drift=1.17636 diam=1.2081 diamG=1.18623 |Ddrift-diamG|=9.87e-03 (5c viol=False)
+  (5e) extents of the piece through c*: left 0.079870, right 0.061803
+       exact-root predictions: right 0.061803, left nan; first order U/(2c*) = 0.100000
+
+=== anchor B (c*=0.05, k*=0.3), U=0.03, multi-interval slices: 1
+  pieces (grid): ['[-0.050000, 0.180274]']
+  pieces (A3)  : ['[-0.050000, 0.180274]']
+  (5a) max endpoint gap grid vs A3: 5.55e-17  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.230274 diam=0.230274 diamG=0.230274 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.6 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=4.77e-08 (5c viol=False)
+  t1+eps*t2  D_slice=0.06 D_drift=0.0327274 diam=0.06 diamG=0.0302741 |Ddrift-diamG|=2.45e-03 (5c viol=False)
+  t1+t2      D_slice=0.6 D_drift=1.76973 diam=1.84846 diamG=1.8 |Ddrift-diamG|=3.03e-02 (5c viol=False)
+  (5e) extents of the piece through c*: left 0.100000, right 0.130274
+       exact-root predictions: right 0.130278, left nan; first order U/(2c*) = 0.300000
+
+=== anchor B (c*=0.05, k*=0.3), U=0.1, multi-interval slices: 0
+  pieces (grid): ['[-0.119309, 0.257148]']
+  pieces (A3)  : ['[-0.119309, 0.257148]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.376457 diam=0.376457 diamG=0.376457 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=1.99849 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=4.62e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.199849 D_drift=0.176457 diam=0.199924 diamG=0.176457 |Ddrift-diamG|=4.62e-10 (5c viol=False)
+  t1+t2      D_slice=1.99849 D_drift=1.62354 diam=1.99984 diamG=1.8 |Ddrift-diamG|=1.76e-01 (5c viol=False)
+  (5e) extents of the piece through c*: left 0.169309, right 0.207148
+       exact-root predictions: right 0.270156, left nan; first order U/(2c*) = 1.000000
+
+=== anchor C (c*=0.02, k*=0.3), U=0.0001, multi-interval slices: 0
+  pieces (grid): ['[-0.022361, -0.017321]', '[0.017321, 0.022361]']
+  pieces (A3)  : ['[-0.022361, -0.017321]', '[0.017321, 0.022361]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.723625  min kept t2: 0.276375
+  t1         D_slice=0 D_drift=0.0447214 diam=0.0447214 diamG=0.0447214 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.002 D_drift=0.447214 diam=0.447249 diamG=0.447214 |Ddrift-diamG|=1.11e-16 (5c viol=False)
+  t1+eps*t2  D_slice=0.0002 D_drift=7.63278e-17 diam=0.0002 diamG=9.0955e-13 |Ddrift-diamG|=9.09e-13 (5c viol=False)
+  t1+t2      D_slice=0.002 D_drift=0.402492 diam=0.402529 diamG=0.402492 |Ddrift-diamG|=1.11e-16 (5c viol=False)
+
+=== anchor C (c*=0.02, k*=0.3), U=0.0003, multi-interval slices: 0
+  pieces (grid): ['[-0.026458, -0.010000]', '[0.010000, 0.026458]']
+  pieces (A3)  : ['[-0.026458, -0.010000]', '[0.010000, 0.026458]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.764636  min kept t2: 0.235364
+  t1         D_slice=0 D_drift=0.052915 diam=0.052915 diamG=0.052915 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.006 D_drift=0.52915 diam=0.529271 diamG=0.52915 |Ddrift-diamG|=1.11e-16 (5c viol=False)
+  t1+eps*t2  D_slice=0.0006 D_drift=3.43989e-13 diam=0.0006 diamG=2.5725e-12 |Ddrift-diamG|=2.23e-12 (5c viol=False)
+  t1+t2      D_slice=0.006 D_drift=0.476235 diam=0.476391 diamG=0.476235 |Ddrift-diamG|=1.67e-16 (5c viol=False)
+
+=== anchor C (c*=0.02, k*=0.3), U=0.001, multi-interval slices: 0
+  pieces (grid): ['[-0.037417, 0.037417]']
+  pieces (A3)  : ['[-0.037417, 0.037417]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 0.874539  min kept t2: 0.125461
+  t1         D_slice=0 D_drift=0.0748331 diam=0.0748331 diamG=0.0748331 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.02 D_drift=0.748331 diam=0.749078 diamG=0.748331 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t1+eps*t2  D_slice=0.002 D_drift=5.13478e-16 diam=0.002 diamG=1.02898e-11 |Ddrift-diamG|=1.03e-11 (5c viol=False)
+  t1+t2      D_slice=0.02 D_drift=0.673498 diam=0.674318 diamG=0.673498 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+
+=== anchor C (c*=0.02, k*=0.3), U=0.003, multi-interval slices: 0
+  pieces (grid): ['[-0.051930, 0.058310]']
+  pieces (A3)  : ['[-0.051930, 0.058310]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -0.084836
+  t1         D_slice=0 D_drift=0.11024 diam=0.11024 diamG=0.11024 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.06 D_drift=1.0831 diam=1.08484 diamG=1.0831 |Ddrift-diamG|=3.28e-10 (5c viol=False)
+  t1+eps*t2  D_slice=0.006 D_drift=0.00193004 diam=0.006 diamG=0.00193004 |Ddrift-diamG|=3.28e-11 (5c viol=False)
+  t1+t2      D_slice=0.06 D_drift=0.972856 diam=0.979058 diamG=0.974786 |Ddrift-diamG|=1.93e-03 (5c viol=False)
+
+=== anchor C (c*=0.02, k*=0.3), U=0.01, multi-interval slices: 0
+  pieces (grid): ['[-0.059494, 0.101980]']
+  pieces (A3)  : ['[-0.059494, 0.101980]']
+  (5a) max endpoint gap grid vs A3: 2.78e-17  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -0.529850
+  t1         D_slice=0 D_drift=0.161475 diam=0.161475 diamG=0.161475 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.2 D_drift=1.5198 diam=1.52985 diamG=1.5198 |Ddrift-diamG|=1.59e-11 (5c viol=False)
+  t1+eps*t2  D_slice=0.02 D_drift=0.00949437 diam=0.02 diamG=0.00949437 |Ddrift-diamG|=1.60e-12 (5c viol=False)
+  t1+t2      D_slice=0.2 D_drift=1.35833 diam=1.38887 diamG=1.36782 |Ddrift-diamG|=9.49e-03 (5c viol=False)
+
+=== anchor C (c*=0.02, k*=0.3), U=0.03, multi-interval slices: 0
+  pieces (grid): ['[-0.079413, 0.164043]']
+  pieces (A3)  : ['[-0.079413, 0.164043]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.243456 diam=0.243456 diamG=0.243456 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.6 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=3.23e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.06 D_drift=0.043456 diam=0.06 diamG=0.043456 |Ddrift-diamG|=3.23e-10 (5c viol=False)
+  t1+t2      D_slice=0.6 D_drift=1.75654 diam=1.85598 diamG=1.8 |Ddrift-diamG|=4.35e-02 (5c viol=False)
+
+=== anchor C (c*=0.02, k*=0.3), U=0.1, multi-interval slices: 0
+  pieces (grid): ['[-0.147681, 0.233952]']
+  pieces (A3)  : ['[-0.147681, 0.233952]']
+  (5a) max endpoint gap grid vs A3: 5.55e-17  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.381633 diam=0.381633 diamG=0.381633 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=1.99956 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=4.52e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.199956 D_drift=0.181633 diam=0.199978 diamG=0.181633 |Ddrift-diamG|=4.52e-10 (5c viol=False)
+  t1+t2      D_slice=1.99956 D_drift=1.61837 diam=1.99992 diamG=1.8 |Ddrift-diamG|=1.82e-01 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.0001, multi-interval slices: 0
+  pieces (grid): ['[-0.010000, 0.010000]']
+  pieces (A3)  : ['[-0.010000, 0.010000]']
+  (5a) max endpoint gap grid vs A3: 3.47e-18  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: 0.800000
+  t1         D_slice=0 D_drift=0.02 diam=0.02 diamG=0.02 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.002 D_drift=0.2 diam=0.2 diamG=0.2 |Ddrift-diamG|=4.46e-08 (5c viol=False)
+  t1+eps*t2  D_slice=0.0002 D_drift=4.46214e-09 diam=0.0002 diamG=9.09522e-13 |Ddrift-diamG|=4.46e-09 (5c viol=False)
+  t1+t2      D_slice=0.002 D_drift=0.18 diam=0.18 diamG=0.18 |Ddrift-diamG|=4.46e-08 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.0003, multi-interval slices: 0
+  pieces (grid): ['[-0.010281, 0.017321]']
+  pieces (A3)  : ['[-0.010281, 0.017321]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: 0.726768
+  t1         D_slice=0 D_drift=0.0276013 diam=0.0276013 diamG=0.0276013 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.006 D_drift=0.273205 diam=0.273232 diamG=0.273205 |Ddrift-diamG|=1.13e-10 (5c viol=False)
+  t1+eps*t2  D_slice=0.0006 D_drift=0.000280765 diam=0.0006 diamG=0.000280765 |Ddrift-diamG|=1.13e-11 (5c viol=False)
+  t1+t2      D_slice=0.006 D_drift=0.245604 diam=0.246192 diamG=0.245885 |Ddrift-diamG|=2.81e-04 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.001, multi-interval slices: 0
+  pieces (grid): ['[-0.010993, 0.031623]']
+  pieces (A3)  : ['[-0.010993, 0.031623]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: 0.583464
+  t1         D_slice=0 D_drift=0.0426154 diam=0.0426154 diamG=0.0426154 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.02 D_drift=0.416228 diam=0.416536 diamG=0.416228 |Ddrift-diamG|=1.11e-10 (5c viol=False)
+  t1+eps*t2  D_slice=0.002 D_drift=0.000992672 diam=0.002 diamG=0.000992672 |Ddrift-diamG|=1.11e-11 (5c viol=False)
+  t1+t2      D_slice=0.02 D_drift=0.373612 diam=0.375935 diamG=0.374605 |Ddrift-diamG|=9.93e-04 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.003, multi-interval slices: 0
+  pieces (grid): ['[-0.012995, 0.054772]']
+  pieces (A3)  : ['[-0.012995, 0.054772]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: 0.350643
+  t1         D_slice=0 D_drift=0.0677675 diam=0.0677675 diamG=0.0677675 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.06 D_drift=0.647723 diam=0.649357 diamG=0.647723 |Ddrift-diamG|=4.83e-11 (5c viol=False)
+  t1+eps*t2  D_slice=0.006 D_drift=0.00299524 diam=0.006 diamG=0.00299524 |Ddrift-diamG|=4.83e-12 (5c viol=False)
+  t1+t2      D_slice=0.06 D_drift=0.579955 diam=0.587761 diamG=0.58295 |Ddrift-diamG|=3.00e-03 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.01, multi-interval slices: 0
+  pieces (grid): ['[-0.019992, 0.100000]']
+  pieces (A3)  : ['[-0.019992, 0.100000]']
+  (5a) max endpoint gap grid vs A3: 0.00e+00  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -0.109855
+  t1         D_slice=0 D_drift=0.119992 diam=0.119992 diamG=0.119992 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.2 D_drift=1.1 diam=1.10986 diamG=1.1 |Ddrift-diamG|=3.25e-10 (5c viol=False)
+  t1+eps*t2  D_slice=0.02 D_drift=0.00999201 diam=0.02 diamG=0.00999201 |Ddrift-diamG|=2.22e-11 (5c viol=False)
+  t1+t2      D_slice=0.2 D_drift=0.980008 diam=1.01091 diamG=0.99 |Ddrift-diamG|=9.99e-03 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.03, multi-interval slices: 0
+  pieces (grid): ['[-0.039957, 0.173205]']
+  pieces (A3)  : ['[-0.039957, 0.173205]']
+  (5a) max endpoint gap grid vs A3: 1.39e-17  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -0.881898
+  t1         D_slice=0 D_drift=0.213163 diam=0.213163 diamG=0.213163 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=0.599947 D_drift=1.83205 diam=1.8819 diamG=1.83205 |Ddrift-diamG|=1.26e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.0599947 D_drift=0.0299575 diam=0.0599973 diamG=0.0299575 |Ddrift-diamG|=1.26e-10 (5c viol=False)
+  t1+t2      D_slice=0.599947 D_drift=1.61889 diam=1.73372 diamG=1.64885 |Ddrift-diamG|=3.00e-02 (5c viol=False)
+
+=== anchor D (c*=0.0, k*=0.9), U=0.1, multi-interval slices: 0
+  pieces (grid): ['[-0.109284, 0.262480]']
+  pieces (A3)  : ['[-0.109284, 0.262480]']
+  (5a) max endpoint gap grid vs A3: 1.11e-16  (grid step 2.0e-05)
+  max kept t2: 1.000000  min kept t2: -1.000000
+  t1         D_slice=0 D_drift=0.371764 diam=0.371764 diamG=0.371764 |Ddrift-diamG|=0.00e+00 (5c viol=False)
+  t2         D_slice=1.99352 D_drift=2 diam=2 diamG=2 |Ddrift-diamG|=4.69e-09 (5c viol=False)
+  t1+eps*t2  D_slice=0.199352 D_drift=0.171764 diam=0.199676 diamG=0.171764 |Ddrift-diamG|=4.69e-10 (5c viol=False)
+  t1+t2      D_slice=1.99352 D_drift=1.62824 diam=1.99932 diamG=1.8 |Ddrift-diamG|=1.72e-01 (5c viol=False)

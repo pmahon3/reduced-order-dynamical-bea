@@ -186,3 +186,63 @@ as "how much the details matter". (F4)'s structure has a near owner. The open se
 reductions: Blackwell and Le Cam order experiments for all losses at once; ordering reductions for one claim g is
 what the across-levels claim needs.
 
+## Seam 1: ordering reductions for one claim (2026-12-03)
+
+Notation: d_g(ρ) is the distance from g to A_ρ, in the sup norm (half the largest fibre spread) or in L²(μ)
+(E[Var(g | ρ)]^{1/2}).
+
+**(R1) Better for every claim ⟺ finer.** ⟦HAND⟧ If d_g(ρ₂) ≤ d_g(ρ₁) for every bounded g, then ρ₁ = h∘ρ₂ on Θ.
+- Proof: take g the indicator of one ρ₁-fibre. Then d_g(ρ₁) = 0, so d_g(ρ₂) = 0, so g is constant on ρ₂-fibres. Each
+  ρ₁-fibre is therefore a union of ρ₂-fibres.
+- The converse is the monotonicity (Lean: `iSup_diam_mono`).
+- This is the deterministic shadow of Blackwell's theorem (better for every decision problem ⟺ garbling). Prior art:
+  probably folklore; under search.
+
+**(R2) For one claim the order is a number.** d_g ranks every pair of reductions. The structure is in which claims two
+non-nested reductions both settle: exactly A_{ρ₁} ∩ A_{ρ₂} = A_{ρ₁∧ρ₂}, the functions of the meet partition. The meet
+partition is the finest common coarsening: the connected components of the graph that joins two models when they
+share a fibre of either reduction. In information theory this meet is Gács–Körner common information (under search).
+
+**(R3) Nearly settled by each is not nearly settled by both.**
+- *Sup norm, a counterexample.* Θ = {0,…,n}, ρ₁ pairs {2k, 2k+1}, ρ₂ pairs {2k+1, 2k+2}, g(i) = i. Then d_g(ρ₁) =
+  d_g(ρ₂) = ½, but the meet has one class and d_g(ρ₁∧ρ₂) = n/2 (n = 5, 11, 41 give 2.5, 5.5, 20.5;
+  `notes/check_two_reductions_angle.py`). Errors accumulate along zigzags between fibres of the two reductions.
+- *L², a bound.* ⟦HAND⟧ With M = L²(σ(ρ₁)), N = L²(σ(ρ₂)), W = M ∩ N and c the cosine of the Friedrichs angle between
+  M ⊖ W and N ⊖ W,
+
+    d_g(ρ₁∧ρ₂)² ≤ (d_g(ρ₁)² + d_g(ρ₂)²)/(1 − c).
+
+  Proof: work in W^⊥; ‖P_M z‖² + ‖P_N z‖² = ⟪(P_M + P_N)z, z⟫ ≤ ‖P_M + P_N‖ ‖z‖² = (1 + c)‖z‖², and ‖z − P z‖² =
+  ‖z‖² − ‖Pz‖². This uses the identity ‖P + Q‖ = 1 + ‖PQ‖ for two orthogonal projections (owner under search).
+- **Pre-registered defeat:** any random case where the bound fails.
+  - **Check:** 400 random pairs of partitions of 4–24 points with random weights, 30 random claims each, 12,000 tests,
+    all with d_g(meet) > 0. No case fails. The ratio of the left side to the bound reaches 1.0000 (tight); median
+    0.17. The identity ‖P_M + P_N‖ = 1 + c on W^⊥ holds to 2e-15. Largest c seen: 0.986.
+    (`notes/check_two_reductions_angle.py`, `notes/check_two_reductions_tight.py`)
+- For partitions, c is the maximal correlation between ρ₁ and ρ₂ once their common part is removed. So the bound says
+  that two reductions which are not too correlated, beyond what they share, cannot both nearly settle a claim that
+  their common part leaves open. In the sup norm there is no such constant: the zigzag defeats any bound.
+
+**Reading.** Ordering reductions for one claim is just comparing numbers. The substance is in combining reductions:
+a claim robust across several reductions (multiple realizability: whatever the reduction, the claim stands) is a
+function of their meet. How close a claim comes to that is controlled, on average, by the angle between the
+reductions, and in the worst case by nothing at all.
+- The zigzag is the sup-norm form of the loop: fibres of two reductions chained around.
+- This is where seam 1 runs into seam 5 (the nerve).
+
+### Seam 1, prior art (one search, 2026-12-03; mixed [READ] and [SNIPPET])
+
+| Statement | Nearest owner | Status |
+|---|---|---|
+| (R1) better for every bounded claim ⟺ finer | Blackwell; Le Cam's randomization criterion (Mariucci arXiv:1605.03301, Thm 2.7, read) owns it for every bounded *loss* on the whole parameter, with kernels | the deterministic sup-norm form over *claims* g not found; folklore-likely |
+| sufficiency or comparison for one function of the parameter | Fraser 1956 "specific/partial sufficiency", Basu 1978, Hájek, Raiffa–Schlaifer, Rémon 1984 (via Montanero et al., Statistica 2003, pp. 508–509, read); Torgersen 1991 and Stepniak–Torgersen 1981 on linear parametric functions (snippets) | partial sufficiency is a yes/no property for θ in a product (θ, φ), not an order for a general g; the Torgersen line is unread and is the real risk of a miss |
+| (R2) the meet; claims both settle | Gács–Körner 1973 common information = the meet of two partitions, connected components of the bipartite support graph; Witsenhausen 1975: it exists iff maximal correlation = 1 (via arXiv:1610.09289 and 1304.6133, read) | owned |
+| (R3) angle machinery | Friedrichs 1937; Kayalar–Weinert 1988 (alternating-projection rate cos^{2k−1}); Deutsch ch. 9 (unread); maximal correlation = cosine of the angle between mean-zero subspaces (Rényi 1959; read via 1304.6133) | owned |
+| (R3) the bound with 1/(1 − c) | Badea–Grivaux–Müller 2012 (arXiv:1006.2047, Def. 3.8, Prop. 3.9, read): inclination ℓ ≥ (1 − c)/4, the same form with a weaker constant | the sharp constant not found. The scout derived it independently, by a different route (⟨u, v⟩ ≤ c‖u‖‖v‖), and gave the extremal case: two lines at angle θ in the plane, x on the bisector, equality. Deutsch ch. 9 and Bauschke–Borwein may hold it |
+| the zigzag counterexample and the meet used for identification | none found | not found |
+
+Reading: the meet (R2) and the angle machinery are owned, and the 1/(1 − c) constant is a sharpening likely to sit in
+Deutsch or Bauschke–Borwein. What is not found is the reading: the meet and the angle as what decides whether a claim
+survives a change of reduction, and the zigzag as the worst-case failure. Library reads that would settle the rest:
+Torgersen 1991 (comparison for parametric functions), Stepniak–Torgersen 1981, Basu 1978, Deutsch 2001 ch. 9.
+

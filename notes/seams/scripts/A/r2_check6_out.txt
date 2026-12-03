@@ -1,0 +1,13 @@
+anchor foot c~* = 0.02994629, dist(F(theta*), M) = 8.984e-04
+
+U = 0.0001: admitted t1 in [-0.00998, 0.01000], bins used 100, points outside bin range 0, max dist(F, M) = 9.044e-04
+  (6a) worst ||phi'(rho~ theta) - phi'(rho~ theta*)|| / (Lambda ||F(theta) - F(theta*)||) = 0.996423  (violation iff > 1 + 1e-12)
+  (6b) t2 against rho~: D~_slice = 0.199801, ratio to 2sqrt(U)/eps = 0.9990; D~_drift = 0.00196387, ratio to 2U/eps = 0.9819
+       t1+eps*t2 against rho~: D~_slice = 7.957e-06, D~_drift = 0.000197858, ratio to 2U = 0.9893
+       (for contrast, against rho: t2 has D_slice = 2U/eps = 0.002, D_drift = 2sqrt(U)/eps = 0.2)
+
+U = 0.001: admitted t1 in [-0.03161, 0.03161], bins used 100, points outside bin range 0, max dist(F, M) = 9.592e-04
+  (6a) worst ||phi'(rho~ theta) - phi'(rho~ theta*)|| / (Lambda ||F(theta) - F(theta*)||) = 0.996423  (violation iff > 1 + 1e-12)
+  (6b) t2 against rho~: D~_slice = 0.632401, ratio to 2sqrt(U)/eps = 0.9999; D~_drift = 0.0196293, ratio to 2U/eps = 0.9815
+       t1+eps*t2 against rho~: D~_slice = 7.977e-05, D~_drift = 0.00197826, ratio to 2U = 0.9891
+       (for contrast, against rho: t2 has D_slice = 2U/eps = 0.02, D_drift = 2sqrt(U)/eps = 0.6325)

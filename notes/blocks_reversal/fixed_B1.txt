@@ -1,0 +1,46 @@
+B=1.0  mode=fixed   columns: gamma Delta gammaDelta | L | Lperp(Dx known: free kappa) | Lperp(Dx free: kappa,Dx) | Lperp(kappa,Dx,u free) | check h2 of Dx-free direct
+   10   0.25000    2.50 |  4.2408e-03 |  4.2406e-03 |  2.0994e-03 (schur  2.0994e-03) |  2.3128e-05 |  2.0994e-03  2.3128e-05
+   20   0.25000    5.00 |  1.8335e-03 |  1.8323e-03 |  2.5130e-04 (schur  2.5130e-04) |  4.7427e-08 |  2.5130e-04  4.7427e-08
+   40   0.25000   10.00 |  6.7611e-04 |  6.7537e-04 |  1.6291e-05 (schur  1.6291e-05) |  5.1037e-13 |  1.6291e-05  5.1031e-13
+   80   0.25000   20.00 |  2.0529e-04 |  2.0503e-04 |  9.7752e-07 (schur  9.7782e-07) |  2.7725e-12 |  9.7742e-07  8.5348e-15
+  160   0.25000   40.00 |  4.4667e+03 |  2.7619e+02 |  5.7502e+03 (schur  3.2170e-02) |  2.4944e+02 |  1.5078e+03  7.2292e+03
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_solvers.py:215: LinAlgWarning: Ill-conditioned matrix (rcond=1.63009e-17): result may not be accurate.
+  x = solve(lhs, q.flatten())
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_solvers.py:215: LinAlgWarning: Ill-conditioned matrix (rcond=1.36118e-19): result may not be accurate.
+  x = solve(lhs, q.flatten())
+  320   0.25000   80.00 |  2.1636e+05 |  2.4751e+09 |  3.5327e+08 (schur  1.1968e-04) |  3.5480e+08 |  1.5040e+08  1.0458e+08
+   10   0.50000    5.00 |  3.0818e-03 |  3.0699e-03 |  3.4096e-04 (schur  3.4096e-04) |  3.9122e-08 |  3.4096e-04  3.9122e-08
+   20   0.50000   10.00 |  1.1318e-03 |  1.1247e-03 |  2.0828e-05 (schur  2.0828e-05) |  3.8956e-13 |  2.0828e-05  3.8948e-13
+   40   0.50000   20.00 |  3.3781e-04 |  3.3544e-04 |  1.1886e-06 (schur  1.1898e-06) |  3.2203e-11 |  1.1893e-06  1.8371e-13
+   80   0.50000   40.00 |  9.5022e+02 |  1.1669e+05 |  7.2079e+04 (schur  1.3986e-02) |  2.0860e+05 |  1.1715e+04  1.7559e+02
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_solvers.py:215: LinAlgWarning: Ill-conditioned matrix (rcond=2.76041e-17): result may not be accurate.
+  x = solve(lhs, q.flatten())
+  160   0.50000   80.00 |  1.1353e+07 |  9.2806e+07 |  1.9448e+06 (schur  8.8508e-03) |  4.2042e+07 |  2.1564e+06  1.9552e+06
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_basic.py:1668: RuntimeWarning: invalid value encountered in cast
+  ps = ps.astype(int, copy=False) - 1
+/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py:49: RuntimeWarning: divide by zero encountered in divide
+  K = Phi @ P @ H.T / F
+/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py:48: RuntimeWarning: invalid value encountered in matmul
+  F = (H @ P @ H.T)[0, 0]
+/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py:49: RuntimeWarning: invalid value encountered in matmul
+  K = Phi @ P @ H.T / F
+/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py:50: RuntimeWarning: invalid value encountered in matmul
+  Pn = Phi @ P @ Phi.T + Q - K @ (H @ P @ Phi.T)
+Traceback (most recent call last):
+  File "/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py", line 141, in <module>
+    _, _, _, d2b = efficient(th, D, B, [0, 1], [2], 3e-4)
+  File "/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py", line 105, in efficient
+    I = info_dirs(th, Delta, B, [E[i] for i in idx], h) / Delta
+  File "/Users/pmahon/.claude/jobs/898b1db8/tmp/reversal_blocks/kalman.py", line 91, in info_dirs
+    S = solve_discrete_lyapunov(A, Wc)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_solvers.py", line 320, in solve_discrete_lyapunov
+    x = _solve_discrete_lyapunov_bilinear(a, q)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_solvers.py", line 232, in _solve_discrete_lyapunov_bilinear
+    return solve_lyapunov(b.conj().transpose(), -c)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/linalg/_solvers.py", line 159, in solve_continuous_lyapunov
+    a = np.atleast_2d(_asarray_validated(a, check_finite=True))
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/_lib/_util.py", line 321, in _asarray_validated
+    a = toarray(a)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/numpy/lib/function_base.py", line 630, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs

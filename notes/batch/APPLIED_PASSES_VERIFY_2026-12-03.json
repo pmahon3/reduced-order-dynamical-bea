@@ -1,0 +1,90 @@
+[
+[
+"The orders in Table~\\ref{tab:rows} are per unit of the fibre coordinate in which the leak enters at $O(\\epsilon)$, such as $\\log\\gamma$ in Example~A; per unit of $\\epsilon$ itself each power drops by 2.",
+"The orders in Table~\\ref{tab:rows} are per unit of the fibre coordinate in which the leak enters at $O(\\epsilon)$, such as $\\log\\gamma$ in Example~A, with $D_{\\ker}g$ taken in that coordinate. Per unit of $\\epsilon$ itself the power of the kernel block drops by 2 and that of $(I_T^{-1})_{\\ker}$ rises by 2; the bound and the regime do not depend on the coordinate."
+],
+[
+"where the leak reaches $g$: of order $1/\\epsilon$ for a record sampled at an interval $\\Delta\\gg\\epsilon$, $1/\\sqrt{\\epsilon}$ for a continuous record",
+"where the leak reaches $g$: of order $1/\\epsilon$, except $1/\\sqrt{\\epsilon}$ when the observable is the whole of a continuous record and $\\epsilon$ a fast time scale (Table~\\ref{tab:rows})"
+],
+[
+"\\caption{The kernel block of \\eqref{eq:blocks} and what follows from it, by sampling, to leading order in $\\epsilon$.",
+"\\caption{For a slow--fast reduction, with $\\epsilon$ the fast time scale: the kernel block of \\eqref{eq:blocks} and what follows from it, by sampling, to leading order in $\\epsilon$."
+],
+[
+"Its efficient part is $84\\%$ to $99\\%$ of it for $\\gamma$ from $10$ to $160$, at $\\gamma=160$, with the values of Figure~\\ref{fig:leak}, the entry is about 26 times the display, and the law $a^{2}b^{2}\\mathbb{E}[x^{4}]/\\gamma^{3}$ fits the simulation to $0.3\\%$ (Monte Carlo",
+"Its efficient part is $84\\%$ to $99\\%$ of it for $\\gamma$ from $10$ to $160$. At $\\gamma=160$, with the values of Figure~\\ref{fig:leak}, the entry is about 26 times the display, and the law $a^{2}b^{2}\\mathbb{E}[x^{4}]/\\gamma^{3}$ fits the simulation to $0.3\\%$ there (Monte Carlo"
+],
+[
+"The regimes in $\\epsilon\\sqrt{T}$ have the form of weak, semi-strong and strong identification, with the leak setting the strength.",
+"The regimes in $\\epsilon\\sqrt{T}$ for a coarse record, and in $\\sqrt{\\epsilon T}$ for a continuous one, have the form of weak, semi-strong and strong identification, with the leak setting the strength."
+],
+[
+"at fixed $\\unc$ the backward error passes from (ii) to (i) without a jump.",
+"at fixed $\\unc$ the backward error passes from (ii) to (i) without a jump (checked numerically in a two-parameter case, \\path{notes/check_forward_error_through_reduction.py})."
+],
+[
+"The constant $L$ is not uniform in $\\Delta$. With the slow noise level known it grows as $\\Delta$ shrinks and meets the second row at $\\Delta\\sim\\epsilon$.",
+"In that pair the constant $L$ is not uniform in $\\Delta$: it grows as $\\Delta$ shrinks, roughly as $1/\\Delta$, and with the slow noise level known $L_\\perp$ grows with it and meets the second row at $\\Delta\\sim\\epsilon$ (same check)."
+],
+[
+"\\item \\emph{Continuous record.} The information comes from frequencies of order $1/\\epsilon$, where the effective noise level of the reduced model meets the bare one.",
+"\\item \\emph{Continuous record.} In the linear pair the information comes from frequencies of order $1/\\epsilon$, where the effective noise level of the reduced model meets the bare one ($69\\%$ of it at $\\gamma/10<\\omega<\\gamma$, \\path{notes/blocks_reversal/freqsplit.py})."
+],
+[
+"It passes three numerical checks (\\path{notes/check_averaging_correction.py}, \\path{notes/check_exampleA_density.py}):",
+"It passes three checks, the first symbolic (\\path{notes/check_averaging_correction.py}), the second by hand and the third by Monte Carlo (\\path{notes/check_exampleA_density.py}):"
+],
+[
+"let that error not imitate a change of them ($L_\\perp$ positive definite)",
+"let that error, the leak, reach every direction the reduction forgets and not imitate a change of them ($L_\\perp$ positive definite)"
+],
+[
+"a cross block of order $\\epsilon$ and a kernel block $K$ whose order depends on the sampling",
+"a cross block $\\epsilon C$ of order $\\epsilon$ and a kernel block $K$ whose order depends on the sampling"
+],
+[
+"to leading order in $\\epsilon$ and for the assumed expansion of the score, with",
+"to leading order in $\\epsilon$, for the assumed expansion of the score in the first row of Table~\\ref{tab:rows} and as checked numerically in the second, with"
+],
+[
+"the $\\gamma\\gamma$ entry of the drift's leak block from",
+"the $\\gamma\\gamma$ entry of the drift's kernel block from"
+],
+[
+"where $\\epsilon L_\\perp^{1/2}=\\sqrt{\\epsilon}\\,L_{\\mathrm{f}\\perp}^{1/2}$. \\eqref{eq:reach} is checked numerically (\\path{notes/check_reach_along_fibre.py}).",
+"where in the second row $\\epsilon L_\\perp^{1/2}=\\sqrt{\\epsilon}\\,L_{\\mathrm{f}\\perp}^{1/2}$; for a statistic with the blocks fixed it is $\\unc/\\epsilon$. \\eqref{eq:reach} follows from the factorisation in Limits, item 2, and is checked numerically (\\path{notes/check_reach_along_fibre.py}; the second row, \\path{notes/check_prop4_generic.py})."
+],
+[
+"A posterior on $\\theta$ does not dispose of this:",
+"A posterior on $\\theta$ does not remove the gap between $\\theta$ and a claim:"
+],
+[
+"One estimator on one simulated system attains it at one sampling interval",
+"One estimator on one simulated system attains the first row's bound at one sampling interval"
+],
+[
+"the Lean 4 statements are in a separate repository.",
+"the Lean 4 statements, and where they live, are listed there too."
+],
+[
+"With the whole state recorded, drift parameters and a stationary record, \\eqref{eq:pathdistance} gives $I_1$ in closed form.",
+"With the whole state recorded, drift parameters and a stationary record, \\eqref{eq:pathdistance} gives $I_1$ in closed form; for a slow--fast system that record is in neither row of Table~\\ref{tab:rows}, and its kernel block is not worked out here."
+],
+[
+"as $\\epsilon\\to0$ with $L_{\\mathrm{f}}$ held fixed.",
+"as $\\epsilon\\to0$ with $I_{\\mathcal{C}}$, $C$ and $L_{\\mathrm{f}}$ held fixed."
+],
+[
+"a property of the reduction (Figure~\\ref{fig:leak}, for a coarse record).",
+"a property of the reduction and of the record's sampling (Figure~\\ref{fig:leak}, for a coarse record)."
+],
+[
+"Using this needs the three blocks",
+"Using the bound needs the three blocks"
+],
+[
+"For Euler's scheme on $\\dot x=\\theta x(1-x)$ the residual is not structured,",
+"For Euler's scheme on $\\dot x=\\theta x(1-x)$ the residual is not structured (its first-order modified equation adds a term no change of $\\theta$ makes),"
+]
+]

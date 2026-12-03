@@ -1,0 +1,24 @@
+beta=0eps^2 (k_rel=+2) U=1e-06 side=+1: half-width 1.000000e-03, prediction 1.000000e-03, ratio 1.0000, kept points further out: 0
+beta=0eps^2 (k_rel=+2) U=1e-06 side=-1: half-width 1.000000e-03, prediction 1.000000e-03, ratio 1.0000, kept points further out: 0
+beta=0eps^2 (k_rel=+2) U=1e-05 side=+1: half-width 3.162278e-03, prediction 3.162278e-03, ratio 1.0000, kept points further out: 0
+beta=0eps^2 (k_rel=+2) U=1e-05 side=-1: half-width 3.162278e-03, prediction 3.162278e-03, ratio 1.0000, kept points further out: 0
+beta=1eps^2 (k_rel=+1) U=1e-06 side=+1: half-width 1.414250e-03, prediction 1.414214e-03, ratio 1.0000, kept points further out: 0
+beta=1eps^2 (k_rel=+1) U=1e-06 side=-1: half-width 1.414250e-03, prediction 1.414214e-03, ratio 1.0000, kept points further out: 0
+beta=1eps^2 (k_rel=+1) U=1e-05 side=+1: half-width 4.473279e-03, prediction 4.472136e-03, ratio 1.0003, kept points further out: 0
+beta=1eps^2 (k_rel=+1) U=1e-05 side=-1: half-width 4.473279e-03, prediction 4.472136e-03, ratio 1.0003, kept points further out: 0
+beta=2eps^2 (k_rel=+0) U=1e-06 side=+1: half-width 1.410816e-02, prediction 1.414214e-02, ratio 0.9976, kept points further out: 0
+beta=2eps^2 (k_rel=+0) U=1e-06 side=-1: half-width 1.410816e-02, prediction 1.414214e-02, ratio 0.9976, kept points further out: 0
+beta=2eps^2 (k_rel=+0) U=1e-05 side=+1: half-width 2.495720e-02, prediction 2.514867e-02, ratio 0.9924, kept points further out: 0
+beta=2eps^2 (k_rel=+0) U=1e-05 side=-1: half-width 2.495720e-02, prediction 2.514867e-02, ratio 0.9924, kept points further out: 0
+beta=3eps^2 (k_rel=-1) U=1e-06 side=+1: half-width 1.414114e-03, prediction 1.414214e-03, ratio 0.9999, kept points further out: 0
+beta=3eps^2 (k_rel=-1) U=1e-06 side=-1: half-width 1.414114e-03, prediction 1.414214e-03, ratio 0.9999, kept points further out: 0
+beta=3eps^2 (k_rel=-1) U=1e-05 side=+1: half-width 4.468988e-03, prediction 4.472136e-03, ratio 0.9993, kept points further out: 0
+beta=3eps^2 (k_rel=-1) U=1e-05 side=-1: half-width 4.468988e-03, prediction 4.472136e-03, ratio 0.9993, kept points further out: 0
+beta=0eps^2 side=+1: log-log slope 0.5000
+beta=0eps^2 side=-1: log-log slope 0.5000
+beta=1eps^2 side=+1: log-log slope 0.5001
+beta=1eps^2 side=-1: log-log slope 0.5001
+beta=2eps^2 side=+1: log-log slope 0.2477
+beta=2eps^2 side=-1: log-log slope 0.2477
+beta=3eps^2 side=+1: log-log slope 0.4997
+beta=3eps^2 side=-1: log-log slope 0.4997
