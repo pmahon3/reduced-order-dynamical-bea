@@ -1,0 +1,12 @@
+Delta=1.0 gamma=  10  g^4 I_gg 1.4317  g^4 eff 0.9601  share 0.671  drift-only g^4 I_gg 1.3346
+Delta=1.0 gamma=  20  g^4 I_gg 1.8617  g^4 eff 1.1515  share 0.619  drift-only g^4 I_gg 1.6311
+Delta=1.0 gamma=  40  g^4 I_gg 2.1812  g^4 eff 1.2614  share 0.578  drift-only g^4 I_gg 1.8124
+Delta=1.0 gamma=  80  g^4 I_gg 2.3790  g^4 eff 1.3194  share 0.555  drift-only g^4 I_gg 1.9123
+Delta=1.0 gamma= 160  g^4 I_gg 2.4895  g^4 eff 1.3490  share 0.542  drift-only g^4 I_gg 1.9647
+Delta=1.0 gamma= 320  g^4 I_gg 2.5480  g^4 eff 1.3639  share 0.535  drift-only g^4 I_gg 1.9915
+Delta=2.0 gamma=  10  g^4 I_gg 0.6511  g^4 eff 0.2613  share 0.401  drift-only g^4 I_gg 0.8312
+Delta=2.0 gamma=  20  g^4 I_gg 0.8093  g^4 eff 0.3013  share 0.372  drift-only g^4 I_gg 1.0036
+Delta=2.0 gamma=  40  g^4 I_gg 0.9319  g^4 eff 0.3244  share 0.348  drift-only g^4 I_gg 1.1094
+Delta=2.0 gamma=  80  g^4 I_gg 1.0099  g^4 eff 0.3367  share 0.333  drift-only g^4 I_gg 1.1680
+Delta=2.0 gamma= 160  g^4 I_gg 1.0542  g^4 eff 0.3431  share 0.325  drift-only g^4 I_gg 1.1987
+Delta=2.0 gamma= 320  g^4 I_gg 1.0778  g^4 eff 0.3463  share 0.321  drift-only g^4 I_gg 1.2145

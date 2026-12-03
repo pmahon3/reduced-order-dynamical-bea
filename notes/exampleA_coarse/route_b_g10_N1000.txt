@@ -1,0 +1,17 @@
+gamma=10.0 N=1000 T=200.0 dt=2.00e-03 sim 4s; |x| max 1.91
+ Delta=1.0: transitions 200000
+   J_gg  1.6501e-04 +- 6.9e-06   route (a) 1.4317e-04   ratio 1.153
+   eff   1.2075e-04 +- 6.0e-06   route (a) 9.6013e-05   ratio 1.258   share 0.732
+   H_gg  1.4372e-04 +- 1.8e-06   V_gg 1.3564e-04 +- 6.7e-06  (both = route (a) if adequate)
+   H/Ia diag [1.03021201 1.03996035 1.00388733]  V/Ia diag [1.00185558 1.01900282 0.9474617 ]
+   mean U at nominal (per transition) [ 2.92774002e-02 -2.94886842e-02  3.99845648e-06], its se [3.70507006e-03 3.91187672e-03 2.60295995e-05]
+   autocorrelation of U_g at lags 1,2,3: [ 0.0064  0.0014 -0.0036]
+ Delta=2.0: transitions 100000
+   J_gg  6.9184e-05 +- 3.7e-06   route (a) 6.5108e-05   ratio 1.063
+   eff   3.2711e-05 +- 5.2e-06   route (a) 2.6132e-05   ratio 1.252   share 0.473
+   H_gg  6.2451e-05 +- 1.1e-06   V_gg 6.1042e-05 +- 3.0e-06  (both = route (a) if adequate)
+   H/Ia diag [1.02245772 1.0390095  0.95918452]  V/Ia diag [1.02956521 1.03898698 0.93755087]
+   mean U at nominal (per transition) [ 3.66495006e-02 -3.53935699e-02  4.46853814e-05], its se [6.16794361e-03 6.09722818e-03 3.49231662e-05]
+   autocorrelation of U_g at lags 1,2,3: [ 0.0053 -0.0024  0.0032]
+        4.93 real         6.17 user         2.11 sys
+           351076352  maximum resident set size

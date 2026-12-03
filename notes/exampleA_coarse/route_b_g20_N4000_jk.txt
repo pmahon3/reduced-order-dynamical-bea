@@ -1,0 +1,10 @@
+gamma=20.0 N=4000 T=200.0 dt=1.00e-03 sim 23s; |x| max 1.86
+ Delta=1.0: transitions 800000
+   J_gg  1.1988e-05 +- 3.4e-07   route (a) 1.1636e-05   ratio 1.030
+   eff   7.4013e-06 +- 3.3e-07   route (a) 7.1969e-06   ratio 1.028   share 0.617
+   jackknife bias-corrected: J_gg 1.1963e-05 (ratio 1.028)   eff 7.3967e-06 (ratio 1.028)
+ Delta=2.0: transitions 400000
+   J_gg  5.1839e-06 +- 2.3e-07   route (a) 5.0578e-06   ratio 1.025
+   eff   1.9134e-06 +- 2.1e-07   route (a) 1.8833e-06   ratio 1.016   share 0.369
+   jackknife bias-corrected: J_gg 5.1645e-06 (ratio 1.021)   eff 1.9087e-06 (ratio 1.013)
+           561561600  maximum resident set size

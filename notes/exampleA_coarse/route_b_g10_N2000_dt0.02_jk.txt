@@ -1,0 +1,9 @@
+gamma=10.0 N=2000 T=200.0 dt=2.00e-03 sim 6s; |x| max 1.91
+ Delta=1.0: transitions 400000
+   J_gg  1.5963e-04 +- 6.9e-06   route (a) 1.4317e-04   ratio 1.115
+   eff   1.0773e-04 +- 4.8e-06   route (a) 9.6013e-05   ratio 1.122   share 0.675
+   jackknife bias-corrected: J_gg 1.5913e-04 (ratio 1.112)   eff 1.0767e-04 (ratio 1.121)
+ Delta=2.0: transitions 200000
+   J_gg  6.8781e-05 +- 2.9e-06   route (a) 6.5108e-05   ratio 1.056
+   eff   2.2759e-05 +- 3.1e-06   route (a) 2.6132e-05   ratio 0.871   share 0.331
+   jackknife bias-corrected: J_gg 6.8515e-05 (ratio 1.052)   eff 2.2714e-05 (ratio 0.869)

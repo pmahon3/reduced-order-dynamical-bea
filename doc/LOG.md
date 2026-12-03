@@ -3723,3 +3723,41 @@ reviewed: false. Project CLAUDE.md: the .bak rule replaced by "no .bak files; gi
 - Lee mark cleared: Thm 4.12 (Rank Theorem), p. 81, read; both citations carry the page; bib note updated. One mark remains: the estimability criterion.
 - Estimability mark cleared: Christensen, Plane Answers (5th ed., 2020), Def. 2.1.3 and the remark before it, p. 24 (estimable = identifiable linear function; a linear function of the mean). Bib entry christensen2020 added. No \CHECK marks remain in the text.
 - Chernoff footnote rewritten in words (its ρ, α, β, λ clashed with the paper's symbols). Final check before commit: clean build, 23 pp., no undefined references, no "??", no nested footnotes, no stray markers; library PDFs ignored by git.
+
+## 2026-12-03, symbol clashes removed
+
+reviewed: false. `notes/SYMBOL_RENAME_2026-12-03.md`: kernel block K → I_ker (beside I_C); Schur complement S → Ĩ_ker (efficient information); sampling interval Δ → τ_s (paper and CHECKS.md). Mechanical check: substituting back reproduces the snapshot byte for byte. Clean build. Remaining minor overlaps: bare τ is Euler's step in Example S (same kind of object) and τ₀ in the FIC; Δ_x is a Laplacian in Conjecture 1. Framework repo: the mod-2 tetrahedron argument in pilot D AUDIT.md repaired after a fresh check (argument wrong, conclusion right), commit 34d9ca4 pushed.
+
+## 2026-12-03, Conjecture 1 against its sources
+
+reviewed: false. `notes/CONJ1_SOURCES_2026-12-03.md`: OWNED UNDER OTHER HYPOTHESES. Khasminskii–Yin 2004 Thm 4.3 (p. 1553, n = 1) gives E f(x_t) to O(ε²) on compact smooth manifolds, finite horizon, nondegenerate fast generator; translated by hand, its first-order term matches all four terms of eq:leff when D is a scalar independent of z (z-dependent D adds third- and fourth-order terms). Linear-pair check follows their construction: O(ε²). Bakhtin–Kifer 2004 gives only the diffusion term. Example A is outside the theorem (real line, deterministic fast sector, stationary density), so it stays a conjecture. Proposed repair held for the user. Scripts in `notes/conj1/`.
+
+## 2026-12-03, second read: core note (Q2, seam 1)
+
+reviewed: false. `notes/CORE_SECOND_READ_2026-12-03.md`: 31 items; 21 confirmed, 9 gaps, 1 false. False: R1 in L² (holds only a.e.; three-point counterexample); sup-norm R1 confirmed. Angle bound d_meet² ≤ (d₁²+d₂²)/(1−c) confirmed and sharp (equality on the uniform three-point zigzag; the scripts' 1.0000 came from degenerate draws). Gaps: F3b (total-effect reading needs independent coordinates), F4 (minimiser may be non-differentiable), L1 (constant-rank hypotheses), N1 (≥, not =; independence), Q2 exchangeability and normalisation, R2 (meet modulo null sets), R3 (no bound in terms of c, but a per-pair sup-norm constant exists). New prior-art lead: the 1/(1−c) constant is the Poincaré inequality of the two-block random-scan Gibbs sampler (Qin arXiv:2201.12500; Liu–Wong–Kong; Amit), unread. Scripts in `notes/second_reads/core/`.
+
+## 2026-12-03, second read: seam C
+
+reviewed: false. `notes/seams/SEAM_C_SECOND_READ_2026-12-03.md`: 17 rows; 15 confirmed, 1 gap, 1 false. Crossing lemma R2.1 confirmed, each hypothesis shown necessary; R3.3 and R3.5a stand. False: R3.4d(ii), "every two-loop part glues, the whole does not" — Q_A, Q_B, Q_C have no common point even without the identity arc (summing λ_X(u)+λ_X(v) ≥ 1 gives 2 ≥ 3); corrected: Q_A, Q_B, Q_C alone are a minimal two-loop twist. R3.4d(i) unaffected. Gap: R3.2d disc record connectedness step (fix given). K17 encoding confirmed; the bipyramid null rests on the solver's optimality proof. Scripts in `notes/second_reads/C/`.
+
+## 2026-12-03, second read: seam D
+
+reviewed: false. `notes/seams/SEAM_D_SECOND_READ_2026-12-03.md`: 15 rows; 12 confirmed, 3 gaps, 0 false. The loss-dependence counterexample (T4) recomputed and certified exactly. Gaps: T3's "same least favourable blend for every loss" needs binary g as well as binary Y (four-model counterexample); T3's weighted 0-1 formula needs a min, not a support function; T7 needs g real, midpoint actions and ℓ strictly increasing. Suggested owner for T4: Blackwell's incomparability of experiments with crossing ROC curves. Scripts in `notes/second_reads/D/`.
+
+## 2026-12-03, second read: seam A
+
+reviewed: false. `notes/seams/SEAM_A_SECOND_READ_2026-12-03.md`: 27 claims; 20 confirmed, 5 gaps, 2 false. False: 7b, "two pieces for every U" (only while U < c*²; the file's own check 5f shows one piece from 1e-3); 5c, a rate whenever the leak inner product is not identically zero (false for C^∞ with exp(−1/Δ²): only (log 1/U)^{−1/2}; true for analytic or finite-order vanishing). Gaps: 1d (bounds the drift, not the whole spread; midpoint lemma fixes), 2b (Euclidean Y), 3c/3d (the β²+8α < 0 conjecture proved only in check 9's family; needs no sub-weight-1 terms, a closure hypothesis; a cubic term gives a zero curve), 6c (factor 2 only against the worst case). κ_rel holds at leading order with no symmetry, but outside the pre-registered window at U = 1e-5, 1e-6. Scripts in `notes/second_reads/A/`.
+
+## 2026-12-03, second read: seam B
+
+reviewed: false. `notes/seams/SEAM_B_SECOND_READ_2026-12-03.md`: 6 items; 3 confirmed, 3 gaps, 0 false. Window lemma (h ≤ 3 in the plane) confirmed by hand and by ~1.4 million windows; R5 (the local bound is false) and R7 confirmed. Gaps: R3 closed-data case needs a slightly enlarged admitted set bounded; R6 needs closed balls and a wording fix; R4/C14 "every size" true but the cap construction fails from n ≈ 63 (fixed with two vertices at ±30°; checked to n = 130). Scripts in `notes/second_reads/B/`. All five second reads done.
+
+## 2026-12-03, Example A at coarse sampling
+
+reviewed: false. `notes/EXAMPLE_A_COARSE_2026-12-03.md` (pre-registered; scripts `notes/exampleA_coarse/`): PARTLY. Order ε² per unit log γ holds (slope −3.7, tending to −4). The paper's I_γγ display, the 7.5% efficient share and Fig. 3(b)'s label fail for a coarse record: value 0.12–0.40 of the display and Δ-dependent; efficient share 55–68% (Δ = 1), 30–37% (Δ = 2). Two routes agree (effective-SDE exact sampled information; full-system simulation lower bound); effective equation adequate at γΔ ≥ 10 (a new check of Conjecture 1). Caveat: step-halving moved one value 10%. Reversal candidate: fresh hostile check running (`notes/EXAMPLE_A_COARSE_REVERSAL_CHECK.md`); six repairs held. Earlier log lines quoting 7.5% are history, superseded here.
+- Conjecture 1 repair applied (user: option 1): hypothesis "D a scalar function of x alone, independent of the fast noise"; short paragraph citing Khasminskii–Yin Thm 4.3, the translation marked "by my reading" (not yet second-read), Example A outside their hypotheses. Bib khasminskii2004 added; Bakhtin–Kifer not cited. Clean build.
+
+## 2026-12-03, reversal: Example A coarse numbers
+
+reviewed: false. `notes/EXAMPLE_A_COARSE_REVERSAL_CHECK.md` (fresh check, own solvers, pre-registered): CONFIRMED for a coarse record; order ε² per unit log γ holds. The old display is the drift-only information of a continuous record of eq:leakynoise (limit 0.994 at Δ = 0.02): the information of no record. Applied repairs 1, 2, 5, 6 with the checker's amendments (extrapolations as "about", efficient agreement given at one unit only, the unsettled time-step check stated, the old value named and scoped, §4.2 status scoped to the kernel block). Held for the user: Figure 3(b) (redraw for a coarse record or drop the dashed curves) and its §4.2 pointer. Clean build.
+- Figure 3(b) redrawn (user: recommended option) for a record sampled at one unit, γ = 10: information about γ by starting point and its efficient part (`notes/FIG3B_REDRAW_2026-12-03.md`); totals asserted against the grid cell (1.43, 0.671); caption rewritten; §4.2 pointer scoped. CHECKS.md row for the 7.5% relabelled as drift-only, continuous, and a row added for Figure 3(b). Clean build.

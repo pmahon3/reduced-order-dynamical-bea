@@ -4,17 +4,22 @@ fig_instantiated.pdf : the reduction schematic of the paper instantiated for Exa
    middle : the record at those five points (the five curves coincide: the fibre is invisible in the record);
    right  : a statistic of the record under an intervention, against the intervention's amplitude, at the same five
             points (the five curves separate: the fibre is visible under the intervention).
-fig_leak.pdf : Example A's leak and where the information about gamma sits.
-Run:  python3 fig_instantiated.py
+fig_leak.pdf : Example A's leak (a) and, for a record of x sampled at an interval of one unit of time, the Fisher
+   information about gamma by the starting point of each transition (b). Panel (b) uses the exact sampled law of
+   eq:leakynoise from notes/exampleA_coarse/check/fp_fisher.py (a birth-death chain on a grid, P = expm(Q Delta)).
+Run:  python3 fig_instantiated.py   (from paper/)
 """
+import os, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from scipy.linalg import solve_continuous_lyapunov as lyap, expm
-from scipy.integrate import quad, cumulative_trapezoid
+from scipy.linalg import solve_continuous_lyapunov as lyap, expm, expm_frechet
+from scipy.integrate import quad
 from scipy.optimize import brentq
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "notes", "exampleA_coarse", "check"))
+from fp_fisher import generator, dgenerator, stationary, exA_coeffs, sampled_fisher, eff_share
 
 plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.linewidth": 0.6,
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.labelsize": 8})
@@ -153,32 +158,38 @@ a.axhline(0, color=GREY, lw=0.5)
 for xf in [-1, 0, 1]: a.plot(xf, 0, "o", color="k", ms=3)
 a.set_xlabel(r"$x$"); a.set_ylabel("slow drift"); a.set_title("(a) the leak", loc="left"); a.legend(frameon=False, fontsize=6.5)
 a = ax[1]
-g = 10.0; pA = aA * bA
-xb = np.linspace(-2.0, 2.0, 2001); xb0 = eps0 * xb - pA * xb**3                    # wider grid: both densities shown whole
-lagf = 1 + 2 * pA * xb**2 / g
-f = xb0 * lagf + 3 * pA * sig**2 * xb / g                                         # O(1/gamma) effective drift (verified by MC)
-Dx = (sig**2 / 2) * lagf**2                                                       # O(1/gamma) effective diffusion
-pot = cumulative_trapezoid(f / Dx, xb, initial=0.0)
-pi = np.exp(pot - pot.max()) / Dx; pi /= np.trapz(pi, xb)                        # pi ∝ (1/D) exp(∫ f/D)
-dfdg = -(2 * pA * xb**2 * xb0 + 3 * pA * sig**2 * xb) / g**2                      # d f / d gamma
-dfde = xb * lagf                                                                  # d f / d eps0
-dfdp = -xb**3 * lagf + xb0 * 2 * xb**2 / g + 3 * sig**2 * xb / g                  # d f / d (ab)
-w = pi / (2 * Dx)                                                                 # weight of the drift information
-ip = lambda u, v: np.trapz(u * v * w, xb)
-G = np.array([[ip(dfde, dfde), ip(dfde, dfdp)], [ip(dfdp, dfde), ip(dfdp, dfdp)]])
-coef = np.linalg.solve(G, np.array([ip(dfde, dfdg), ip(dfdp, dfdg)]))
-res = dfdg - coef[0] * dfde - coef[1] * dfdp                                      # d f / d gamma off the reduced scores
-ratio = ip(res, res) / ip(dfdg, dfdg)
-assert 0.070 < ratio < 0.080, ratio                                               # the 7.5% quoted in Section 3.3
-inner = lambda d: np.trapz(d * (np.abs(xb) < 0.7), xb) / np.trapz(d, xb)
-info = dfdg**2 * w; eff = res**2 * w
-print("A: efficient/diagonal drift information about gamma = %.3f; share at |x|<0.7: diagonal %.2f, efficient %.2f"
-      % (ratio, inner(info), inner(eff)))
-info = info / np.trapz(info, xb); eff = eff / np.trapz(eff, xb)
+# Record of x sampled at interval Delta = 1, eq:leakynoise, sigma known, free (eps0, ab, gamma). Per-transition score
+# U = d log p_Delta(x(t+Delta) | x(t)). Information per unit time I = (1/Delta) sum_i pi_i E[U^2 | x(t) = x_i]: the
+# row sums of pi_i dP_ij^2 / P_ij give the decomposition by starting point x_i.
+g, Delta = 10.0, 1.0
+xb = np.linspace(-2.4, 2.4, 401); hb = xb[1] - xb[0]                             # grid of the checked solver (N=401, L=2.4)
+f, g2, dfs, dg2s = exA_coeffs(xb, eps0, aA * bA, g, sig)                          # parameter order (eps0, ab, gamma)
+Q = generator(xb, f, g2); pi = stationary(Q)                                      # chain masses
+dPs = []
+for df, dg2 in zip(dfs, dg2s):
+    P, dP = expm_frechet(Q * Delta, dgenerator(xb, df, dg2) * Delta, compute_expm=True); dPs.append(dP)
+mask = P > 1e-13; Pm = np.where(mask, P, 1.0)                                     # same floor as sampled_fisher
+J = np.array([[np.sum(pi[:, None] * np.where(mask, dPs[k] * dPs[l] / Pm, 0.0)) for l in range(3)]
+              for k in range(3)]) / Delta
+Jref, _, _ = sampled_fisher(xb, f, g2, dfs, dg2s, Delta)
+assert np.allclose(J, Jref, rtol=1e-10, atol=0), (J, Jref)                        # same matrix as the checked solver
+bcoef = np.linalg.solve(J[:2, :2], J[:2, 2])                                       # one regression over the whole record
+dR = dPs[2] - bcoef[0] * dPs[0] - bcoef[1] * dPs[1]                                 # derivative of P along the efficient score
+info = pi * np.sum(np.where(mask, dPs[2]**2 / Pm, 0.0), axis=1) / Delta           # pi(x) E[U_gamma^2 | x(t) = x]
+eff = pi * np.sum(np.where(mask, dR**2 / Pm, 0.0), axis=1) / Delta                # pi(x) E[r^2 | x(t) = x]
+entry, share = info.sum() * g**4, eff.sum() / info.sum()
+assert abs(share - eff_share(Jref)) < 1e-10, (share, eff_share(Jref))
+assert abs(entry - 1.43) < 0.01, entry                                            # grid cell: gamma^4 I/T = 1.4 at gamma=10, interval 1
+assert abs(share - 0.671) < 0.005, share                                          # grid cell: efficient share 67%
+inner = lambda d: d[np.abs(xb) < 0.7].sum() / d.sum()
+print("A: interval %g, gamma %g: gamma^4 I/T = %.4f, efficient share %.4f; mass at |x|<0.7: pi %.2f, entry %.2f, "
+      "efficient %.2f; peaks at |x| = %.2f, %.2f, %.2f" % (Delta, g, entry, share, inner(pi), inner(info), inner(eff),
+      abs(xb[np.argmax(pi)]), abs(xb[np.argmax(info)]), abs(xb[np.argmax(eff)])))
+pi, info, eff = pi / hb, info / info.sum() / hb, eff / eff.sum() / hb            # chain masses -> densities of unit area
 a.plot(xb, pi, color="k", lw=1.2, label=r"$\pi(x)$")
-a.plot(xb, info, color=C2, lw=1.0, ls=(0, (4, 2)), label=r"$\propto(\partial_\gamma f)^2\,\pi/D$")
-a.plot(xb, eff, color=C1, lw=1.2, label=r"$\propto r^2\,\pi/D$")
-a.set_ylim(-0.03, 1.62); a.set_xlim(-2.05, 2.05)
+a.plot(xb, info, color=C2, lw=1.0, ls=(0, (4, 2)), label=r"$\propto\pi\,\mathbb{E}[U_\gamma^2\mid x]$")
+a.plot(xb, eff, color=C1, lw=1.2, label=r"$\propto\pi\,\mathbb{E}[r^2\mid x]$")
+a.set_ylim(-0.03, 1.25); a.set_xlim(-2.05, 2.05)
 a.set_xlabel(r"$x$"); a.set_title(r"(b) information about $\gamma$", loc="left")
 a.legend(frameon=False, fontsize=6.5, loc="upper center", handlelength=1.8, borderaxespad=0.2, labelspacing=0.25)
 for axx in ax: tidy(axx)
