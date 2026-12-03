@@ -7,7 +7,7 @@ Audited and parked. Every result is credited to its owner; nothing is claimed.
 - **Prior-art and audit records:** `notes/AUDIT_pure_2026-11-19.md`, `notes/projection_criterion_prior_art_2026-11-21.md`,
   `notes/PROJECTION_REVERSAL_CHECK.md`. Estimator study: `notes/estimator_plan.md` (registered predictions and outcomes).
 - **Correction history stays out of the paper.** It lives in `doc/LOG.md` and `notes/`.
-- **Back up `paper/core.tex` before a pass** (`core_before_<what>.tex.bak`). A `\CHECK{}` mark in the text flags a source not yet read
+- **No `.bak` files.** Git and a scratch snapshot outside the project are the record of a pass. A `\CHECK{}` mark in the text flags a source not yet read
   at the level cited.
 - **Lean receipts** are in the shared Lean project:
   `~/Research/Mathematics/Resolvent_Framework/formalization/QuerySystem/QuerySystem/{IdentifiedAlgebra,ReductionExamples}.lean`.

@@ -3711,3 +3711,15 @@ reviewed: false. Checks tables moved out of the paper to `notes/CHECKS.md`, clai
 ## 2026-12-03, check of both passes
 
 reviewed: false. `notes/PASSES_VERIFY_2026-12-03.md`: 9 WRONG, 21 NIT; nothing carrying a hypothesis lost; Prop 4 continuous row re-derived by hand. Applied its 22 old→new pairs (`notes/batch/APPLIED_PASSES_VERIFY_2026-12-03.json`) plus N13 (a continuous record meets eq:factor only with a √ε derivative; ⟦HAND⟧ from the checker, stated in the text), N17 (noise level fixed by quadratic variation), N18. Not done: N9 symbol clashes (K, S, Δ reused). Clean build.
+
+## 2026-12-03, Opening rewritten; notes to footnotes
+
+reviewed: false. Opening ¶3 now gives the answer in words with a grid in words, then points to Props 2 and 4; "Many full models share one" clarified; the Dρ-onto remark moved after Prop. 4. Notes environments and endnotes replaced by footnotes (`notes/FOOTNOTES_PASS_2026-12-03.md`): 35 notes → 32 footnotes, one cut (the fillion2021 "semantic layer" reading); all six \CHECK marks kept as footnotes. Appendix and references on new pages. 23 pp. Clean build. Not committed.
+
+## 2026-12-03, not-read marks
+
+reviewed: false. Project CLAUDE.md: the .bak rule replaced by "no .bak files; git and a scratch snapshot are the record" (user). Three marks cleared by citing what read secondaries state: Alekseev–Gröbner via Hudde (2), p. 1 (attribution and HNW Thm I.14.5 are Hudde's); the discrepancy principle via Clason (4.4), who names it after Morozov and follows Engl–Hanke–Neubauer (Clason v3 checked today); the quasi-steady-state clause narrowed to "the nearest I have found is Transtrum and Qiu (2016)". Three remain: Lee 2012 Thm 4.12, Chernoff/Cover–Thomas, the estimability criterion; sources requested.
+- Chernoff mark cleared: Chernoff 1952 Thm 2 (p. 500) with Lemma 8 (p. 504), read from page images (`notes/literature/pdf/chernoff_1952.pdf`, scan without text). Cover–Thomas dropped. Bib entry chernoff1952 added. Two marks remain: Lee 2012 Thm 4.12, the estimability criterion.
+- Lee mark cleared: Thm 4.12 (Rank Theorem), p. 81, read; both citations carry the page; bib note updated. One mark remains: the estimability criterion.
+- Estimability mark cleared: Christensen, Plane Answers (5th ed., 2020), Def. 2.1.3 and the remark before it, p. 24 (estimable = identifiable linear function; a linear function of the mean). Bib entry christensen2020 added. No \CHECK marks remain in the text.
+- Chernoff footnote rewritten in words (its ρ, α, β, λ clashed with the paper's symbols). Final check before commit: clean build, 23 pp., no undefined references, no "??", no nested footnotes, no stray markers; library PDFs ignored by git.
