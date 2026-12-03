@@ -3507,3 +3507,88 @@ this should be integrated and if explication order and emphasis in the document 
 - A slip on the way: the first run of the edit script matched the §2.3 copy of the diameter's definition instead of
   §3.7's and deleted the span between. Caught by the label check; restored from the copy taken just before; redone with
   the search pinned to §3.7. The committed history was never touched.
+
+**Figures 2 and 3 merged ().** User: "figures 2 and 3 can basically be one figure now?"; then, on a draft, "the
+dotted leak line is overlapping some text … the level sets are a little strange just being straight lines, could we
+maybe think about what a realistic map might look like"; then "put it in the paper for me to see". One figure
+(fig:reduction), (eq:tube) read from the right, drawn for Example A in the (a, b) plane with its other coordinates
+fixed: fibres the hyperbolas ab = const (orbits of (a, b) ↦ (λa, b/λ)), Θ_U(y) the band between two, the claim g = a with
+straight level sets crossing them; 𝒞 the axis c = ab with the interval φ′⁻¹(B_U); the reduced model's predictions a
+curve φ′(𝒞) with the data off it and the disc of radius U. The leak drawn once above the panels. The old fig:bf removed;
+its two references point to the merged figure. Uncommitted; builds clean, 23 pages.
+
+**General form ().** User: the Example A drawing "maybe good for the specific example but we need to show the
+relation in general … would some category theoretic diagrams be too confusing?"; then "lets draft put it in the paper
+direct for me to see". §3.2 now has, after (eq:tube), a two-row diagram: Θ →ρ 𝒞 →φ′ ℝᵏ over Θ_U(y) →ρ φ′⁻¹(B_U(φ(y)))
+→φ′ B_U(φ(y)), each set the inverse image of the next; the top row composes to the binding function up to the leak
+(tikz-cd added). The figure is generic again: curved fibres with the band Θ_U(y), the level sets of a claim outside A_ρ as
+a second family of curves, a region φ′⁻¹(B_U) in 𝒞, and the predictions φ′(𝒞) as a curve with the data off it. Example
+A's geometry is one sentence in Appendix A (fibres the hyperbolas ab = const; the claim g = a crosses them).
+Uncommitted; builds clean, 23 pages.
+
+**Notes quieter ().** User: "there is alot of visual chaff with these notes and references". The five "Notes and
+references" paragraphs are now a small-type environment (notes) with an italic run-in heading. \CHECK now makes an
+endnote (endnotes package): a small grey superscript dagger with a number in the text, its note listed under
+"Sources not yet read at the level cited" before the bibliography. The 15 mark texts were reworded to name their
+source, since they are now read apart from the citation; none was dropped. Uncommitted; builds clean, 23 pages.
+
+## 2026-12-02 (), the dual structure: claims and their checks
+
+reviewed: false. User asked for "the basic dual operator structure of this construction", then "lets check these claims
+formally before we go further". Claims given (⟦HAND⟧): image and preimage are adjoint, f₊A ⊆ B ⟺ A ⊆ f*B, so Θ_U(y) is
+the largest set of models whose predictions all lie in the disc; preimages compose contravariantly, which is (eq:tube);
+A_ρ is the image of the pullback ρ*; local identification is Dg in the image of Jᵀ; the claim condition number has a
+dual form κ_g = sup{|Dg v| : ‖Jv‖ ≤ 1} = min{‖w‖ : Jᵀw = Dgᵀ}, ∞ when no w, and κ_g² = Dg(JᵀJ)⁺Dgᵀ; preimage preserves
+intersections and image does not. Correction to my own remark: the "Stone duality" link is the discrete case,
+Lindenbaum–Tarski duality between sets and complete atomic Boolean algebras.
+
+**Pre-registered defeat:** any random case with sup ≠ min or ≠ (Dg(JᵀJ)⁺Dgᵀ)^{1/2}.
+**Numerical check** (`notes/check_dual_condition_number.py`, one run, seed 0): 150 representable cases with random
+rank-deficient J: the three agree to 2.9e-11; the exact maximiser J⁺w₀/‖w₀‖ attains ‖w₀‖; 4,000 random v per case never
+exceed it; other solutions w are never shorter. 128 non-representable cases: a kernel direction with Dg v ≠ 0 exists
+in each, so the supremum is unbounded. **Lean:** `DualStructure.lean` under way.
+
+**Lean ().** `QuerySystem/DualStructure.lean` (Resolvent_Framework, branch lean-identification-through-reduction,
+b24062e): 25 theorems, no sorry, recompiled by me with lake on PATH, clean under default and lakefile options. Proved:
+the image/preimage Galois connection; Θ_U(y) the greatest set of models whose predictions lie in the ball; preimages
+compose contravariantly (eq:tube); the compatible set as a preimage (both the dist and norm forms of eq:beta); preimage
+commutes with arbitrary ⋂, ⋃ and complement, image only ⊆ on ⋂ (strict example); intersecting admitted sets is the
+preimage of the product of balls (§4, without Θ_adm); for a scalar claim, weak duality, attainment, sup = min
+(IsGreatest/IsLeast), unbounded when the claim does not kill ker J, representable iff it kills ker J, and κ_g finite iff
+Dg vanishes on ker J; ‖Jv‖² = ⟪v, J†J v⟫. Not checked in Lean: claims in ℝ^q, q > 1; κ_g² = Dg(JᵀJ)⁺Dgᵀ (numerical only);
+A_ρ as the image of ρ* (that is the existing identified_iff_inIdentifiedAlgebra). Cards for the user's read:
+`notes/LEAN_CARDS_dual_2026-12-02.md`.
+**Found on the way:** under the lakefile's linter set the one-line `#guard_msgs in #print axioms` form failed all 24
+axiom guards in LocalIdentification.lean and ForwardErrorChain.lean (pushed 12-01), so `lake build` would have failed.
+Split onto two lines; both clean under both option sets; pushed with the new file.
+
+**The core, written out ().** User: "lets push on filling out the core a little more in terms of clarity in
+formal to the point where we start drifting into questions that are independently interesting at the level of the
+substructure"; and "feel free to read that side" (the Resolvent Framework). Read: its README, WHY.md and the
+query-system definitions (QuerySystem.lean): a query is an evaluation map out of a space of points, a cylinder is a
+preimage, a finite cylinder an intersection; here Θ is a chosen class, not a projective limit. Note:
+`notes/CORE_SUBSTRUCTURE_2026-12-02.md` (reviewed: false): three levels (sets, functions, first order) with the Lean
+names behind each; new ⟦HAND⟧ statements (the leak sandwich; the sup-norm distance from a claim to A_ρ as half the
+largest fibre diameter; what a record leaves open about a claim split into a coefficient term and a detail term); four
+questions at the level of the substructure (the nerve of several records; a metric for "the details make no
+difference"; approximate factorisation; the Boolean algebra of what records can say). No prior-art pass yet.
+
+## 2026-12-02 (), Q2: how much the details matter
+
+reviewed: false. User: "Q2 first because its more relevant to applications, I want to try and sew up the formalities at
+this level as clean as possible". Worked case (`notes/check_detail_distance_case.py`), prior art (one scout, nearly all
+snippets) and the comparison of the two measures: `notes/CORE_SUBSTRUCTURE_2026-12-02.md`, sections "Q2, worked" and
+"Q2, prior art".
+**Lean:** `QuerySystem/DetailDistance.lean` (Resolvent_Framework, eda964d, pushed): 15 theorems, no sorry. The least
+uniform error of a fibre-constant approximation is half the largest fibre diameter (isLeast_uniformError; midpoint
+attains); diam g(S) ≤ diam g′(ρ(S)) + 2δ and its tube form; monotonicity under ρ₁ = h∘ρ₂. Real-valued g only; boundedness
+assumed where Metric.diam would read 0; the leak sandwich not included. Recompiled by me: exit 0, no output, under
+default and lakefile options. A first count of "1 error" under the lakefile options was my shell's doing (zsh passed
+the options as one argument); rerun with separate arguments, clean. Cards: `notes/LEAN_CARDS_q2_2026-12-02.md`.
+
+## 2026-12-03 (), statement cards dropped; the paper committed
+
+User: "commit the paper. Let's remove the statement cards from our workflow. It's not really working for me."
+`~/Research/CLAUDE.md` rule rewritten (cited names resolve; the Lean header says what each theorem covers and does not;
+axioms pinned in the two-line form; compiles under the lakefile options); WORKFLOW.md § Statement audit amended with a
+dated note (items 2, 6, 10, 11 dropped). The card files already written stay as records.

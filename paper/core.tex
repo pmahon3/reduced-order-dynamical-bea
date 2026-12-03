@@ -15,6 +15,7 @@
 \usepackage{xcolor}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage{tikz}
+\usepackage{tikz-cd}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{graphicx}
 \usepackage{mdframed}
@@ -30,7 +31,15 @@
 \usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=6,giveninits=true,uniquename=false,uniquelist=false,doi=true,url=false,isbn=false]{biblatex}
 \addbibresource{refs.bib}
 \usepackage{hyperref}\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black}
-\newcommand{\CHECK}[1]{\textcolor{purple!70!black}{\textbf{[CHECK: #1]}}}
+\usepackage{endnotes}
+% a source not yet read at the level cited: a dagger in the text, its note listed before the bibliography
+\newcommand{\CHECK}[1]{\endnote{#1}}
+\makeatletter
+\renewcommand{\makeenmark}{\textsuperscript{\textcolor{gray}{\dag\@theenmark}}}
+\renewcommand{\enoteformat}{\rightskip0pt\leftskip0pt\parindent0pt\small\dag\@theenmark\ }
+\makeatother
+\renewcommand{\notesname}{Sources not yet read at the level cited}
+\newenvironment{notes}{\par\medskip\small\noindent\textit{Notes and references.}\ }{\par}
 \newcommand{\NUM}[1]{\textcolor{red!70!black}{\textbf{[NUM: #1]}}}
 \newcommand{\PRO}[1]{\textcolor{blue!55!black}{\textbf{[PRO: #1]}}}
 % error-analysis symbols, written as words so that they clash with no model parameter
@@ -45,14 +54,15 @@
 \section*{Opening}
 Fitting a full dynamical model through a reduced one is a computation with a forward error and a condition number. Those two decide what the fit establishes. The distribution of the records a reduced model generates depends on the parameters of a fuller model only through a few coefficients, as for normal forms, Landau free energies, slow flows on an attracting manifold and effective theories. Many full models share one. Several fields draw conclusions about the full model from statistics of the reduced one. What do such data determine about the full model?
 
-Backward error analysis says what is at stake \parencite{corless2016,fillion2014,fillion2018} \CHECK{the two Fillion papers: bodies unread}. A model that reproduces the reduced observables has a small forward error on them. Its backward error is the distance to another model the record admits, bounded to first order by the forward error times the condition number of the fit. Along any direction the reduction forgets that number is infinite for an exact reduction and at best large for an approximate one. Behind this is Lehmann's theorem: an invariant statistic and an equivariant model give a distribution that depends on the parameter only through its orbit. The fibres of the reduction are the orbits.
+Backward error analysis says what is at stake \parencite{corless2016,fillion2014,fillion2018} \CHECK{Fillion and Corless 2014, Fillion and Moir 2018: bodies unread}. A model that reproduces the reduced observables has a small forward error on them. Its backward error is the distance to another model the record admits, bounded to first order by the forward error times the condition number of the fit. Along any direction the reduction forgets that number is infinite for an exact reduction and at best large for an approximate one. Behind this is Lehmann's theorem: an invariant statistic and an equivariant model give a distribution that depends on the parameter only through its orbit. The fibres of the reduction are the orbits.
 
 Stated about the full parameter the theorem proves too much. The parameter is a coordinate on the model class. A claim is a functional of it with a meaning fixed outside the class, and it has a condition number of its own. When the observables fix the reduced coefficients and the error of an approximate reduction does not imitate a change of them, that number is finite when the claim does not vary along the directions the reduction forgets, infinite or large when it does (Proposition~\ref{prop:forward}). Relative to a target functional the theorem sorts claims into those the record identifies and those it does not. Applying it needs four things one rarely has: the reduction's differential; the power of a class test; the reductions under each experimental condition; the finite-sample information. All four read the Fisher metric of the data, and that metric is degenerate along the fibres.
 
 Two questions are set aside (\path{archive/}): which of the directions a reduction forgets are facts about the system and which only relabel what is hidden, and what the record fixes about the response to an intervention.
 
-\paragraph{Notes and references.}
+\begin{notes}
 Lehmann's theorem: \parencite[ch.~6]{lehmann2005}.
+\end{notes}
 
 \section{The concept in numerical analysis}\label{sec:concept}
 A problem takes an input to a solution. A method returns an approximate solution in its place. The \emph{forward error} is the difference between the two solutions. A \emph{backward error} is a change of the input after which the approximate solution is the exact one \parencite[\S2]{corless2016} (Figure~\ref{fig:classical}). A backward error may not exist. There can be many, and the backward error is then the smallest \parencite{higham2020}. It can be put on one part of the input or on another, each measured against an allowance of its own \parencite{higham1992}. To first order the forward error is at most the backward error times a condition number, the sensitivity of the solution to the input.
@@ -227,8 +237,9 @@ For a scalar claim $g$, at the stated level of confidence and to first order in 
 \]
 by \eqref{eq:forwardrho}. It holds with the binding function smooth, $J$ of constant rank and $Dg$ vanishing on $\ker J$ on a neighbourhood of the kind the constant rank theorem gives, $\Theta_{\unc}(y)$ inside it, and $\cond_g$ its supremum there. A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at that level, so the bound covers it; none is assumed to exist.
 
-\paragraph{Notes and references.}
-Errors written as changes: \textcite[\S2]{corless2016}. The symbol $\kappa$ for a condition number: \textcite{arioli2004}. The term structured backward error: \textcite[(2.1)]{higham1992}. Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}. A backward error compared with the size of any uncertainty in the data: \textcite[\S1]{higham1992}; with data errors or modelling errors, \textcite[p.~3]{corless2016}. Accepting what fits within the noise level, the discrepancy principle: \textcite[(4.4)]{clason2020}, after Morozov and Engl, Hanke and Neubauer \CHECK{both unread}. Residual carried forward \eqref{eq:carried}: the nonlinear variation-of-constants formula of Alekseev and Gr\"obner, as stated by \textcite[(2)]{hudde2024} \CHECK{the original papers and Hairer, N{\o}rsett and Wanner, Thm I.14.5, unread}; \textcite[(4)]{corless2025} uses it. With the same noise, almost surely: \textcite[Thm~1.1]{hudde2024} with $f$ the identity and $B=\sigma$, where its Skorohod integral and its second-order term vanish. It asks that the computed trajectory be an It\^o process on the same Brownian motion with predictable drift, that the solution be twice continuously differentiable in its start, and moment bounds, its (5)--(6) among them, for some $p>4$. Relative entropy \eqref{eq:pathdistance} by Girsanov's theorem: \textcite[(A.8)--(A.9)]{dupuis2015}. Reading \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes: \textcite{fillion2014,fillion2018} \CHECK{bodies unread} (Figure~\ref{fig:classical}).
+\begin{notes}
+Errors written as changes: \textcite[\S2]{corless2016}. The symbol $\kappa$ for a condition number: \textcite{arioli2004}. The term structured backward error: \textcite[(2.1)]{higham1992}. Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}. A backward error compared with the size of any uncertainty in the data: \textcite[\S1]{higham1992}; with data errors or modelling errors, \textcite[p.~3]{corless2016}. Accepting what fits within the noise level, the discrepancy principle: \textcite[(4.4)]{clason2020}, after Morozov and Engl, Hanke and Neubauer \CHECK{Morozov 1966 and Engl, Hanke and Neubauer 1996: unread}. Residual carried forward \eqref{eq:carried}: the nonlinear variation-of-constants formula of Alekseev and Gr\"obner, as stated by \textcite[(2)]{hudde2024} \CHECK{Alekseev--Gr\"obner formula: the original papers and Hairer, N{\o}rsett and Wanner, Thm I.14.5, unread}; \textcite[(4)]{corless2025} uses it. With the same noise, almost surely: \textcite[Thm~1.1]{hudde2024} with $f$ the identity and $B=\sigma$, where its Skorohod integral and its second-order term vanish. It asks that the computed trajectory be an It\^o process on the same Brownian motion with predictable drift, that the solution be twice continuously differentiable in its start, and moment bounds, its (5)--(6) among them, for some $p>4$. Relative entropy \eqref{eq:pathdistance} by Girsanov's theorem: \textcite[(A.8)--(A.9)]{dupuis2015}. Reading \eqref{eq:beta} and \eqref{eq:forward} as what a fit establishes: \textcite{fillion2014,fillion2018} \CHECK{Fillion and Corless 2014, Fillion and Moir 2018: bodies unread} (Figure~\ref{fig:classical}).
+\end{notes}
 
 \section{A reduction}\label{sec:face}
 \emph{Standing assumptions.} $\Theta$ and $\mathcal{C}$ are open sets of Euclidean spaces, and the reduction $\rho$ defined below is smooth.
@@ -254,40 +265,62 @@ Whatever depends on the leak is not a reduced observable. At $\epsilon=0$ the bi
 \Theta_{\unc}(y)=\rho^{-1}\Bigl(\varphi'^{-1}\bigl(B_{\unc}(\varphi(y))\bigr)\Bigr),
 \label{eq:tube}
 \end{equation}
-a set of reduced coefficients, small where $\varphi'$ is well conditioned, pulled back to a union of whole fibres (Figures~\ref{fig:bf} and~\ref{fig:reduction}).
+a set of reduced coefficients, small where $\varphi'$ is well conditioned, pulled back to a union of whole fibres (Figure~\ref{fig:reduction}). In one diagram, with each set in the bottom row the inverse image of the next,
+\[
+\begin{tikzcd}[column sep=2.8em, row sep=1.4em]
+\Theta \arrow[r, "\rho"] & \mathcal{C} \arrow[r, "\varphi'"] & \mathbb{R}^{k}\\
+\Theta_{\unc}(y) \arrow[u, phantom, sloped, "\subseteq"] \arrow[r, "\rho"] & \varphi'^{-1}\bigl(B_{\unc}(\varphi(y))\bigr) \arrow[u, phantom, sloped, "\subseteq"] \arrow[r, "\varphi'"] & B_{\unc}(\varphi(y)) \arrow[u, phantom, sloped, "\subseteq"]
+\end{tikzcd}
+\]
+The top row composes to the binding function, up to the leak.
 
 \begin{figure}[htbp]\centering
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Stealth, font=\small]
-  \draw[rounded corners, gray!60] (-2.8,-2.5) rectangle (2.6,2.7);
-  \node[gray, anchor=north west] at (-2.8,2.7) {full-model parameters $\Theta$};
-  \draw[rounded corners, gray!60] (4.2,-2.5) rectangle (8.4,2.7);
-  \node[gray, anchor=north west] at (4.2,2.7) {reduced coefficients $\mathcal{C}$};
-  \draw[rounded corners, gray!60] (10.0,-2.5) rectangle (15.4,2.7);
-  \node[gray, anchor=north west] at (10.0,2.7) {reduced observables $\varphi$};
-  \node[circle,fill,inner sep=1.6pt,label=left:{$\theta'$}] (ts) at (1.2,0.95) {};
-  \node[circle,fill,inner sep=1.6pt,label=left:{$\hat\theta$}] (th) at (1.2,-1.45) {};
-  \node[circle,fill,inner sep=1.6pt,label=above:{$\rho(\theta')$}] (cs) at (6.1,0.25) {};
-  \node[circle,fill,inner sep=1.6pt,label=below:{$\rho(\hat\theta)$}] (ch) at (6.4,-0.35) {};
-  \draw[blue!60!black, dashed, fill=blue!10] (12.6,0.0) circle (1.25);
-  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize]below:{$\varphi(y)$}}] (py) at (12.6,0.0) {};
-  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize, xshift=-6pt]above left:{$\varphi(\Psi(\theta'))$}}] (ps) at (12.0,0.8) {};
-  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize]below:{$\varphi(\Psi(\hat\theta))$}}] (ph) at (13.3,-0.85) {};
-  \node[blue!60!black, font=\scriptsize, anchor=west] at (13.9,0.9) {radius $\unc$};
-  \draw[->] (ts) -- node[above, sloped]{$\rho$} (cs);
-  \draw[->] (th) -- node[below, sloped]{$\rho$} (ch);
-  \draw[->] (cs) -- node[above, sloped]{$\varphi'$} (ps);
-  \draw[->] (ch) -- node[below, sloped]{$\varphi'$} (ph);
-  \draw[->, dashed, gray] (ts) to[bend left=22] node[above, sloped, pos=0.8]{leak, $O(\epsilon)$} (ps);
-  \draw[thick, blue!60!black] (ts) -- node[right, xshift=3pt]{$\Delta\theta$} (th);
-  \draw[thick, blue!60!black] (cs) -- node[right, xshift=2pt]{$\Delta c$} (ch);
-  \draw[thick, red!70!black] (ph) -- (py);
-  \draw[thick, red!70!black] (ps) -- (py);
-  \node[blue!60!black, anchor=south] at (-0.1,-2.45) {backward error: free along a fibre};
-  \node[blue!60!black, anchor=south, align=center, font=\footnotesize] at (6.3,-2.45) {bounded if $\varphi'$\\ is well conditioned};
-  \node[red!70!black, anchor=south] at (12.7,-2.45) {forward errors: within $\unc$ of the data};
+  % Theta
+  \draw[rounded corners, gray!60] (0,-0.6) rectangle (5.2,4.8);
+  \node[gray, anchor=north west] at (0,4.8) {full-model parameters $\Theta$};
+  \fill[blue!12] plot[domain=0.3:4.9, samples=50] (\x, {3.55+0.25*sin(deg(\x))}) -- plot[domain=4.9:0.3, samples=50] (\x, {2.2+0.25*sin(deg(\x))}) -- cycle;
+  \foreach \k in {1.0,1.75,2.5,3.25} {
+    \draw[blue!60!black, thick] plot[domain=0.3:4.9, samples=50] (\x, {\k+0.25*sin(deg(\x))});
+  }
+  \foreach \c in {1.2,2.5,3.8} {
+    \draw[red!70!black, densely dotted, thick] plot[domain=0.5:3.9, samples=50] ({\c+0.3*sin(deg(1.6*\x))+0.15*\x}, {\x});
+  }
+  \node[blue!60!black, font=\scriptsize, anchor=west, fill=white, inner sep=1pt] at (0.15,4.12) {fibres of $\rho$, level sets of $g\in\mathcal{A}_\rho$};
+  \node[red!70!black, font=\scriptsize, anchor=east, fill=white, inner sep=1pt] at (5.1,0.45) {level sets of $g\notin\mathcal{A}_\rho$};
+  \node[blue!60!black, font=\scriptsize, fill=blue!12, inner sep=0.5pt] at (4.6,2.75) {$\Theta_{\unc}(y)$};
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]above:$\theta'$}] at (0.8,{3.25+0.25*sin(deg(0.8))}) {};
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]below:$\hat\theta$}] at (3.3,{2.5+0.25*sin(deg(3.3))}) {};
+  % C
+  \draw[rounded corners, gray!60] (7.0,-0.6) rectangle (9.8,4.8);
+  \node[gray, anchor=north west] at (7.0,4.8) {coefficients $\mathcal{C}$};
+  \draw[blue!60!black, dashed, fill=blue!12, rotate around={25:(8.4,2.15)}] (8.4,2.15) ellipse (0.5 and 0.85);
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]right:$\rho(\theta')$}] at (8.55,2.6) {};
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]right:$\rho(\hat\theta)$}] at (8.3,1.75) {};
+  \node[blue!60!black, font=\scriptsize] at (8.4,3.4) {$\varphi'^{-1}\bigl(B_{\unc}(\varphi(y))\bigr)$};
+  % observables
+  \draw[rounded corners, gray!60] (11.4,-0.6) rectangle (16.4,4.8);
+  \node[gray, anchor=north west] at (11.4,4.8) {values of a reduced observable $\varphi$};
+  \draw[blue!60!black, dashed, fill=blue!12] (14.0,2.2) circle (1.0);
+  \draw[black!70, thick] plot[domain=0:1, samples=60] ({11.9+4*\x},{0.6+3.2*\x^1.6});
+  \node[black!70, font=\scriptsize, anchor=west] at (15.0,3.9) {$\varphi'(\mathcal{C})$};
+  \node[blue!60!black, anchor=west, font=\scriptsize] at (15.05,2.9) {radius $\unc$};
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]above:$\varphi(y)$}] (py) at (14.0,2.2) {};
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]left:$\varphi(\Psi(\theta'))$}] (pp) at (13.58,1.40) {};
+  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]below right:$\varphi(\Psi(\hat\theta))$}] (ph) at (14.38,2.09) {};
+  \draw[thick, red!70!black] (py) -- (pp);
+  \draw[thick, red!70!black] (py) -- (ph);
+  % arrows
+  \draw[->, thick] (5.35,2.15) -- node[above]{$\rho$} node[below, font=\scriptsize, align=center, text width=1.5cm]{a fibre goes to a point} (6.85,2.15);
+  \draw[->, thick] (9.95,2.15) -- node[above]{$\varphi'$} (11.25,2.15);
+  \draw[->, dashed, gray] (2.6,4.85) .. controls (5.5,5.9) and (11.0,5.9) .. node[above, font=\scriptsize]{the leak $O(\epsilon)$, at every $\theta$} (13.9,4.85);
+  % bottom labels
+  \node[blue!60!black, anchor=south, font=\footnotesize] at (2.6,-0.55) {backward error: free along a fibre};
+  \node[blue!60!black, anchor=south, align=center, font=\footnotesize] at (8.4,-0.55) {small if $\varphi'$\\ is well conditioned};
+  \node[red!70!black, anchor=south, font=\footnotesize] at (13.9,-0.55) {forward errors: at most $\unc$};
 \end{tikzpicture}}
-\caption{Forward and backward error through a reduction: the commutative diagram of \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}) with the reduced coefficients in between. Left: two models adequate to the record, $\hat\theta$ and $\theta'$, both in $\Theta_{\unc}(y)$. Middle: their reduced coefficients. Right: the data, with the disc of its uncertainty $\unc$. By \eqref{eq:flowobs} the binding function runs through the middle, up to the leak (dashed, drawn once; it acts at every $\theta$). The red segments are the forward errors $\Delta\varphi$ of \eqref{eq:beta}. Both predictions lie in the disc, so within $2\unc$ of each other. Between the left and the middle $\rho$ sends a whole fibre to one point. The picture is one case: $\varphi'$ stretches some directions and shrinks others, so $\Delta c$ and the spread of the values need not be alike.}
-\label{fig:bf}
+\caption{The models a record admits, \eqref{eq:tube} read from the right. Right: the predictions of the reduced model form $\varphi'(\mathcal{C})$; the data $\varphi(y)$ lie off it, with the disc of their uncertainty $\unc$. Two admitted predictions lie in the disc, so within $2\unc$ of each other. Middle: the inverse image of the disc under $\varphi'$, a set of reduced coefficients, small where $\varphi'$ is well conditioned. Left: its inverse image under $\rho$, the shaded set $\Theta_{\unc}(y)$, a union of whole fibres. The fibres (solid) are the level sets of every functional in the identified algebra $\mathcal{A}_\rho$. The level sets of a functional outside it (dotted) cross them, so such a claim varies along $\Theta_{\unc}(y)$; at $\epsilon=0$ its condition number is infinite. Only the crossing is meant, not the angles. The three panels are the commutative diagram of \textcite[\S2]{corless2016} (cf.\ \textcite[Fig.~1.1]{higham2002}) with the reduced coefficients in between.}
+\label{fig:reduction}
 \end{figure}
 
 \subsection{The kernel of the reduction is the kernel of every reduced observable}
@@ -328,45 +361,7 @@ v^{\top}I(\theta)\,v=(D\rho\,v)^{\top}I_{\mathcal{C}}\,(D\rho\,v)=0 .
 \end{proof}
 Its last clause is \eqref{eq:tube} at one point. The statement concerns the whole fibre: a line $\theta+\mathbb{R}v$ with $D\rho\,v=0$ at $\theta$ will in general leave it (Appendix~\ref{app:grid}).
 
-\begin{figure}[htbp]\centering
-\resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Stealth, font=\small]
-  % Theta
-  \draw[rounded corners, gray!60] (0,-0.1) rectangle (5.2,4.4);
-  \node[gray, anchor=north west] at (0,4.4) {$\Theta$};
-  \fill[blue!12] plot[domain=0.3:4.9, samples=50] (\x, {2.5+0.25*sin(deg(\x))+0.26}) -- plot[domain=4.9:0.3, samples=50] (\x, {2.5+0.25*sin(deg(\x))-0.26}) -- cycle;
-  \foreach \k in {1.0,1.75,2.5,3.25} {
-    \draw[blue!60!black, thick] plot[domain=0.3:4.9, samples=50] (\x, {\k+0.25*sin(deg(\x))});
-  }
-  \node[blue!60!black, font=\scriptsize, anchor=west, align=left] at (0.5,3.95) {fibres of $\rho$\\ $=$ level sets of $g\in\mathcal{A}_\rho$};
-  \foreach \c in {1.6,2.6,3.6} {
-    \draw[red!70!black, dotted, thick] (\c,0.7) -- (\c,3.6);
-  }
-  \node[red!70!black, font=\scriptsize, anchor=east, align=right] at (5.05,3.95) {level sets\\ of $g\notin\mathcal{A}_\rho$};
-  \node[blue!60!black, font=\scriptsize, inner sep=1pt, anchor=center] at (4.35,2.13) {$\Theta_{\unc}(y)$};
-  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]above:$\hat\theta$}] at (1.3,{2.5+0.25*sin(deg(1.3))}) {};
-  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]above:$\theta'$}] at (3.4,{2.5+0.25*sin(deg(3.4))}) {};
-  \draw[thick, blue!60!black] (1.3,0.4) -- node[below, font=\scriptsize]{$\Delta\theta$ along the fibre: $\cond=\infty$} (3.4,0.4);
-  \draw[blue!60!black] (1.3,0.3) -- (1.3,0.5); \draw[blue!60!black] (3.4,0.3) -- (3.4,0.5);
-  % C
-  \draw[rounded corners, gray!60] (7.0,-0.1) rectangle (9.6,4.4);
-  \node[gray, anchor=north west, font=\scriptsize] at (7.0,4.4) {coefficients $\mathcal{C}$};
-  \node[circle,fill,inner sep=1.6pt,label={[font=\scriptsize, align=center]below:$\rho(\hat\theta)=\rho(\theta')$}] at (8.3,2.15) {};
-  % observables
-  \draw[rounded corners, gray!60] (11.4,-0.1) rectangle (16.4,4.4);
-  \node[gray, anchor=north west, font=\scriptsize] at (11.4,4.4) {values of a reduced observable $\varphi$};
-  \draw[blue!60!black, dashed, fill=blue!12] (13.9,2.0) circle (1.0);
-  \node[blue!60!black, anchor=west, font=\scriptsize] at (14.95,2.0) {data uncertainty $\unc$};
-  \node[circle,fill,inner sep=1.4pt,label={[font=\scriptsize]below:$\varphi(y)$, the data}] (py) at (13.9,2.0) {};
-  \node[circle,fill,inner sep=1.4pt] (pp) at (13.3,2.65) {};
-  \node[anchor=south, font=\scriptsize] at (13.9,3.1) {$\varphi(\Psi(\hat\theta))=\varphi(\Psi(\theta'))$};
-  \draw[thick, red!70!black] (py) -- node[below left, xshift=1pt, yshift=1pt, font=\scriptsize]{$\Delta\varphi$} (pp);
-  % arrows
-  \draw[->, thick] (5.35,2.15) -- node[above]{$\rho$} node[below, font=\scriptsize, align=center, text width=1.5cm]{a fibre goes to a point} (6.85,2.15);
-  \draw[->, thick] (9.75,2.15) -- node[above]{$\varphi\circ\Lambda$} node[below, font=\scriptsize, align=center, text width=1.6cm]{run the reduced model, read $\varphi$} (11.25,2.15);
-\end{tikzpicture}}
-\caption{The reduction $\rho$ and the sorting of claims. Left: full-model parameters $\Theta$ with the fibres of $\rho$ (solid), which are also the level sets of every functional in the identified algebra $\mathcal{A}_\rho$; the level sets of a functional outside $\mathcal{A}_\rho$ (dotted) cut across them. Only the crossing is meant, not the angle. Two adequate models $\hat\theta$ and $\theta'$ lie on one fibre, inside the shaded band of parameters whose record is within $\unc$ of the data, the set $\Theta_{\unc}(y)$ of \eqref{eq:beta}, here \eqref{eq:tube}. Middle: the reduced coefficients; $\rho$ sends the whole fibre to one point. Right: the values of a reduced observable; $\varphi\circ\Lambda$ sends that point to one value, within $\unc$ of the data.}
-\label{fig:reduction}
-\end{figure}
+
 
 \subsection{Target functionals and the identified algebra}\label{sub:ex3}
 Proposition~\ref{prop:kernel} concerns $\theta$, a coordinate on the model class: reparametrise the class and the same regularity has a different $\theta$. A claim concerns a functional $g(\theta)$ fixed by something other than the model's own chart, such as a transition temperature or a coupling constant that a separate experiment measures. A coordinate of $\theta$ given a meaning outside the chart, as that coupling is, is a functional like any other. ``Identify $\theta$'' demands that every such functional be identified at once. No claim needs that and the demand does not say which functionals fail. A posterior on $\theta$ does not dispose of this: along a fibre the posterior equals the prior, so a posterior statement about a functional outside the identified algebra is a prior statement.
@@ -443,12 +438,13 @@ For the reduced observables the first half of \eqref{eq:kernelprediction} is \eq
 \]
 It is a statement about a claim whose meaning is fixed outside the model's own chart (\S\ref{sub:ex3}).
 
-\paragraph{Notes and references.}
+\begin{notes}
 Eliminating fast variables: \parencite{haken1980}. Symmetry breaking: \parencite{pillai2017}. Sloppy directions as discarded directions: \textcite{machta2013} observed that the sloppy directions of a microscopic model are the ones a renormalisation or continuum limit discards, and \eqref{eq:fisher} is that observation for a general reduction. \textcite{transtrum2016} make it for limiting approximations, the equilibrium and quasi-steady-state approximations among them: the parameters a limit removes are unidentifiable in the limit model.
 
-Proposition~\ref{prop:kernel} is not new. It is the invariant statistic and equivariant model of the theory of invariance \parencite[ch.~6]{lehmann2005}, in the vocabulary of Koopmans and Reiers{\o}l and of Rothenberg, with the group generated by the maps that carry one point of a fibre to another. What is particular to reductions is that the reduction supplies the fibres (Figure~\ref{fig:reduction}). Equally good models: by \textcite{fillion2018}, backward error together with conditioning determines ``which mathematical models in a class of \ldots\ neighboring models are just as good as the exact one'' \CHECK{from the abstract}. Here that class is the entire fibre. A reading of the identified algebra \eqref{eq:algebra}: in Fillion's terms it is the semantic layer at which the record makes determinate claims \parencite{fillion2021}.
+Proposition~\ref{prop:kernel} is not new. It is the invariant statistic and equivariant model of the theory of invariance \parencite[ch.~6]{lehmann2005}, in the vocabulary of Koopmans and Reiers{\o}l and of Rothenberg, with the group generated by the maps that carry one point of a fibre to another. What is particular to reductions is that the reduction supplies the fibres (Figure~\ref{fig:reduction}). Equally good models: by \textcite{fillion2018}, backward error together with conditioning determines ``which mathematical models in a class of \ldots\ neighboring models are just as good as the exact one'' \CHECK{Fillion and Moir 2018: quoted from the abstract}. Here that class is the entire fibre. A reading of the identified algebra \eqref{eq:algebra}: in Fillion's terms it is the semantic layer at which the record makes determinate claims \parencite{fillion2021}.
 
-Parametrisations with fibres (\S\ref{sub:ex3}): Watanabe's singular learning theory treats them \parencite{watanabe2009}. Many-to-one as a virtue, and the degeneracy manifold as the source of robustness: \parencite{haken1980,jirsa2020}. Identification region: \parencite{molinari2020} \CHECK{stated there for parameters; the image under a claim is my reading}.
+Parametrisations with fibres (\S\ref{sub:ex3}): Watanabe's singular learning theory treats them \parencite{watanabe2009}. Many-to-one as a virtue, and the degeneracy manifold as the source of robustness: \parencite{haken1980,jirsa2020}. Identification region: \parencite{molinari2020} \CHECK{Molinari 2020: stated for parameters; the image under a claim is my reading}.
+\end{notes}
 
 \section{Several conditions}\label{sub:ex4}
 \begin{definition}
@@ -506,8 +502,10 @@ I_0^{\mathrm{joint}}(\theta)=\sum_{k=1}^{K}D\rho_k^{\top}\,I_{\mathcal{C},k}\,D\
 \label{eq:jointmetric}
 \end{equation}
 
-\paragraph{Notes and references.}
-Shrinking of $\mathcal{F}(\theta)$: a further assumption likewise can only shrink an identification region \parencite{molinari2020}. Rank condition \eqref{eq:rank}: of the type of \textcite{rothenberg1971}, whose theorems concern $\theta$ itself; the row-span form for a functional is the estimability criterion \CHECK{confirm whether Rothenberg 1971 states the functional form}. Experimental design for identifiability: it has a literature for ordinary differential equation models \CHECK{structural identifiability, Chis et al.\ 2011; Villaverde}; for reduced models the nearest is the quasi-steady-state literature on enzyme kinetics, where the equilibrium approximation leaves only $K_d=k_r/k_f$ identifiable \parencite{transtrum2016} \CHECK{the rest of that literature unread}. Local injectivity from nonsingular information at a regular point: \textcite{rothenberg1971} \CHECK{Theorem 1 recalled, primary unread}.
+\begin{notes}
+Shrinking of $\mathcal{F}(\theta)$: a further assumption likewise can only shrink an identification region \parencite{molinari2020}. Rank condition \eqref{eq:rank}: of the type of \textcite{rothenberg1971}, whose theorems concern $\theta$ itself; the row-span form for a functional is the estimability criterion \CHECK{confirm whether Rothenberg 1971 states the functional form}. Experimental design for identifiability: it has a literature for ordinary differential equation models \CHECK{identifiability-oriented experimental design for ODE models, Chis et al.\ 2011 and Villaverde et al.\ 2016: not yet read}; for reduced models the nearest is the quasi-steady-state literature on enzyme kinetics, where the equilibrium approximation leaves only $K_d=k_r/k_f$ identifiable \parencite{transtrum2016} \CHECK{the quasi-steady-state literature beyond Transtrum and Qiu 2016: unread}. Local injectivity from nonsingular information at a regular point: \textcite{rothenberg1971} \CHECK{Rothenberg 1971, Theorem 1: recalled, primary unread}.
+\end{notes}
+
 \section{A leak}\label{sec:leak}
 \subsection{Exact, approximate, none}\label{sub:grades}
 Fix a bounded neighbourhood $V$ of $\theta$ on which the leak and the $O(\epsilon)$ of \eqref{eq:flowobs} for $\varphi$ are uniform. The grade depends on $V$ as well as on $\unc$. Grade a direction $v$ by the forward error along it within $V$,
@@ -617,10 +615,11 @@ In the criterion this form is the limiting mean squared error of an estimator; \
 
 In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ practical.
 
-\paragraph{Notes and references.}
-Sloppiness against structural unidentifiability: \textcite{chis2014}. Exact and approximate grades: one theory of reductions calls them a strong and a weak invariance \parencite{jirsa2020}. Weak, semi-strong and strong identification: \textcite[Table~I, Thm~3.2]{andrews2012} \CHECK{numbering from the discussion-paper version}, by the size of $\sqrt{n}\,\beta_n$. Theirs is a theorem for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.
+\begin{notes}
+Sloppiness against structural unidentifiability: \textcite{chis2014}. Exact and approximate grades: one theory of reductions calls them a strong and a weak invariance \parencite{jirsa2020}. Weak, semi-strong and strong identification: \textcite[Table~I, Thm~3.2]{andrews2012} \CHECK{Andrews and Cheng 2012: numbering from the discussion-paper version}, by the size of $\sqrt{n}\,\beta_n$. Theirs is a theorem for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.
 
-None of Proposition~\ref{prop:forward} is new. The bound \eqref{eq:forwardrho}: the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set. Partial condition number: \textcite[\S2]{arioli2004} \CHECK{2007 journal version unread}; for a linear function of a least-squares solution with full column rank, with only the data vector perturbed, $\cond_g$ is that number. Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, with the condition number of the whole parameter and not of a claim. Focused information criterion, whose quadratic form is matched to \eqref{eq:split} in \eqref{eq:fic}: \textcite{claeskens2003}, as given in the authors' review \parencite[eqs.~(3)--(5) and \S3.1]{claeskens2026} \CHECK{the 2003 paper and the 2008 book unread}. Structural and practical non-identifiability: in Fisher terms \textcite[\S II]{transtrum2014}; by profile likelihood \textcite{raue2009} \CHECK{unread}. Identifiability of predictions: under a new stimulation, \textcite{kreutz2012}.
+None of Proposition~\ref{prop:forward} is new. The bound \eqref{eq:forwardrho}: the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set. Partial condition number: \textcite[\S2]{arioli2004} \CHECK{Arioli, Baboulin and Gratton: the 2007 journal version unread}; for a linear function of a least-squares solution with full column rank, with only the data vector perturbed, $\cond_g$ is that number. Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, with the condition number of the whole parameter and not of a claim. Focused information criterion, whose quadratic form is matched to \eqref{eq:split} in \eqref{eq:fic}: \textcite{claeskens2003}, as given in the authors' review \parencite[eqs.~(3)--(5) and \S3.1]{claeskens2026} \CHECK{Claeskens and Hjort: the 2003 paper and the 2008 book unread}. Structural and practical non-identifiability: in Fisher terms \textcite[\S II]{transtrum2014}; by profile likelihood \textcite{raue2009} \CHECK{Raue et al.\ 2009: unread}. Identifiability of predictions: under a new stimulation, \textcite{kreutz2012}.
+\end{notes}
 
 \section{Limits}
 Everything above assumes \eqref{eq:factor}. Where it fails, \eqref{eq:kernel} fails with it and the reduced observables see the full model. The argument applies to whichever order parameters are used, derived or chosen. Propositions~\ref{prop:kernel} to~\ref{prop:rank} are stated at $\epsilon=0$ under constant-rank hypotheses.
@@ -643,7 +642,7 @@ C^{\top}n\neq0\ \text{(the leak imitates a change of }c\text{):} & \text{for }g\
 \[
 \omega^{\top}(\gamma-\gamma_0)=\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top}(k-k_0)\qquad\text{for }g\in\mathcal{A}_\rho .
 \]
-This is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. The criterion's asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not decided here \CHECK{an inference from the review; the 2003 paper unread}.
+This is exact when the reduced model is the slice $k=k_0$ of the full one on which the leak vanishes. A reduced model need not be such a slice. The criterion's asymptotics hold the model fixed and let the misspecification shrink as $n^{-1/2}$; whether they cover $\epsilon\to0$ for a leak that is nonlinear in $k$ is not decided here \CHECK{focused information criterion: an inference from the 2026 review; the 2003 paper unread}.
 \end{itemize}
 
 The approximate grade rests on an expansion of the score in $\epsilon$ that is assumed and not derived, and its one worked rate on a conjectured generator (Conjecture~\ref{conj:leaky}). \eqref{eq:leakrate} holds when $\epsilon\sqrt{T}$ is large. One estimator on one simulated system attains it at one sampling interval and is biased at a shorter one, still two dozen fast times long (\path{notes/estimator_plan.md}). Nothing here bears on the reduced claims themselves.
@@ -797,7 +796,7 @@ $\gamma$ enters the record through the initial transient and through the change 
 \[
 I_{\gamma\gamma}(T)\;\approx\;\frac{T}{\gamma^{4}}\;\mathbb{E}_\pi\!\left[\frac{\bigl(2ab\,x^{2}\dot x_0+3ab\,\sigma^{2}x\bigr)^{2}}{\sigma^{2}(1+2abx^{2}/\gamma)^{2}}\right].
 \]
-Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma$, the scaling of \eqref{eq:blocks}. For small $\sigma$ its density is $\propto x^{4}\dot x_0^{2}\pi$, which vanishes at the fixed points and is largest where the slow flow is fast, and the $\sigma^{2}$ term fills in near the fixed points. The rescaling $(a,b,z)\mapsto(\lambda a,b/\lambda,\lambda z)$ leaves the law of $x$ exactly unchanged, so $L_\perp$ vanishes along it and only $\gamma$ is left (Limits). With $\varepsilon_0$ and $ab$ unknown and $\sigma$ known only $L_\perp$ counts. Their scores are $x$ and $-x^{3}$ to leading order and $-\gamma^{2}\partial_\gamma f=3ab\sigma^{2}x+2ab\varepsilon_0x^{3}-2a^{2}b^{2}x^{5}$, so what remains is the part of $x^{5}$ off their span. At $\gamma=10$ with the values of Figure~\ref{fig:leak} it is $7.5\%$ of the display, and $40\%$ of it lies at $|x|<0.7$ between the wells against $6\%$ for the display. This counts the drift. The noise amplitude in \eqref{eq:leakynoise} also depends on $\gamma$, and how much of that a record resolves depends on its time resolution; a record finer than $1/\gamma$ sees the filtered fast fluctuations directly;
+Per unit of $\log\gamma$ this is of order $\epsilon^{2}$ with $\epsilon=1/\gamma$, the scaling of \eqref{eq:blocks}. For small $\sigma$ its density is $\propto x^{4}\dot x_0^{2}\pi$, which vanishes at the fixed points and is largest where the slow flow is fast, and the $\sigma^{2}$ term fills in near the fixed points. The rescaling $(a,b,z)\mapsto(\lambda a,b/\lambda,\lambda z)$ leaves the law of $x$ exactly unchanged, so $L_\perp$ vanishes along it and only $\gamma$ is left (Limits). In the plane of $a$ and $b$, with the other coordinates fixed, the fibres are its orbits, the hyperbolas $ab=\text{const}$, and the level sets of the claim $g=a$ cross them. With $\varepsilon_0$ and $ab$ unknown and $\sigma$ known only $L_\perp$ counts. Their scores are $x$ and $-x^{3}$ to leading order and $-\gamma^{2}\partial_\gamma f=3ab\sigma^{2}x+2ab\varepsilon_0x^{3}-2a^{2}b^{2}x^{5}$, so what remains is the part of $x^{5}$ off their span. At $\gamma=10$ with the values of Figure~\ref{fig:leak} it is $7.5\%$ of the display, and $40\%$ of it lies at $|x|<0.7$ between the wells against $6\%$ for the display. This counts the drift. The noise amplitude in \eqref{eq:leakynoise} also depends on $\gamma$, and how much of that a record resolves depends on its time resolution; a record finer than $1/\gamma$ sees the filtered fast fluctuations directly;
 \item near one fixed point the information arrives through the relaxation rate $2\varepsilon_0(1+2\varepsilon_0/\gamma)$ and is confounded with $\varepsilon_0$. $\gamma$ separates only on excursions over which the speed factor varies and transitions between basins are the largest of these.
 \end{itemize}
 
@@ -851,6 +850,7 @@ S, the oscillator (\S\ref{app:exS}) & \path{notes/check_settled_case_oscillator.
 \label{tab:checks}
 \end{table}
 
+\theendnotes
 \printbibliography
 \end{document}
 
