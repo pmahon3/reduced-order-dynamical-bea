@@ -3471,3 +3471,39 @@ system's value, the model's prediction, the data), the model's forward error Δ�
 as two segments, so the two values lie within 2U; φ′ arrows of unlike length and direction; "bounded if φ′ is well
 conditioned" under Δc; the leak drawn once, with the caption saying it acts at every θ, and that φ′ need not preserve
 distances. Uncommitted.
+
+## 2026-12-01 (), θ* removed: records first
+
+reviewed: false. Uncommitted. User: θ* is "ontologically different than the 'true' x in standard numerical error
+analysis … here we are speaking about the natural world"; "we need to be careful before we get a zoo, we need to
+prioritize elegance"; after seeing drafts, "lets plan the change and excecute".
+- No new object. §2.4: the data-uncertainty paragraph speaks only of the record and the system's value; "Every backward
+  error, not the smallest" now says the record fixes a claim to within its spread over Θ_U(y), ≤ 2κ_g·U by
+  (eq:forwardrho), with one clause: a model that reproduces the system's regularity, if there is one, lies in Θ_U(y) at
+  the stated level; none is assumed to exist.
+- Figure 2: two adequate models θ̂ and θ′; on the right the data with the disc of radius U, both predictions inside it.
+  Figure 3: θ′ in place of θ*. No θ* remains in the paper. Builds, 23 pages.
+
+## 2026-12-02 (), structure after records first
+
+reviewed: false. Uncommitted (with the θ* removal of 2026-12-01). User: "well do we need to do a broader check of how
+this should be integrated and if explication order and emphasis in the document changes at all?", then "go ahead"
+(the read), then "proceed" (the moves). Proposal: `notes/STRUCTURE_PROPOSAL_2026-12-01.md`. No section moved.
+- M1, Opening: "the distance to the true full model" → "the distance to another model the record admits".
+- M2, §2: the data uncertainty U and the ball B_U(φ(y)) now sit with the record in §2.1. §2.3 retitled "The models a
+  record admits": the level set, the data uncertainty, Definition 1 with the inverse-image form
+  Θ_U(y) = (φ∘Ψ)⁻¹(B_U(φ(y))), every backward error (diameter (eq:diam) defined here, moved from §3.7), then the
+  condition numbers as the measure of Θ_U(y), Lemma 1, and the diameter bound. §2.4 dissolved. §2.2 unchanged in place
+  (user, 2026-11-29); its noise paragraph says "no intended model is given".
+- M3, §3.2: (eq:tube) Θ_U(y) = ρ⁻¹(φ′⁻¹(B_U(φ(y)))) at ε = 0, a union of whole fibres; Proposition 1's last clause
+  pointed to it; Figure 3's caption says the band is (eq:tube).
+- M4, §4: with a record per condition the admitted set is Θ_adm ∩ ⋂_k Θ_{U_k}(y_k), a union of joint fibres at ε = 0;
+  empty when no model in the class is adequate to all the records.
+- M5, §5.2: the reach (eq:reach), moved from Limits item 1: with a leak the tube closes to length of order U/ε along
+  the fibres. Limits points to it; the checks table row renamed.
+- M6, §3.5: "the same system has a different θ" → "the same regularity".
+- Propositions, Lemma 1, the Conjecture: unchanged. Definition 1 gains the equivalent inverse-image form. Builds
+  clean from scratch, 23 pages, no undefined references.
+- A slip on the way: the first run of the edit script matched the §2.3 copy of the diameter's definition instead of
+  §3.7's and deleted the span between. Caught by the label check; restored from the copy taken just before; redone with
+  the search pinned to §3.7. The committed history was never touched.
