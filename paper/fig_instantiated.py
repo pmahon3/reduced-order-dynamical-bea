@@ -187,7 +187,7 @@ print("A: interval %g, gamma %g: gamma^4 I/T = %.4f, efficient share %.4f; mass 
       abs(xb[np.argmax(pi)]), abs(xb[np.argmax(info)]), abs(xb[np.argmax(eff)])))
 pi, info, eff = pi / hb, info / info.sum() / hb, eff / eff.sum() / hb            # chain masses -> densities of unit area
 a.plot(xb, pi, color="k", lw=1.2, label=r"$\pi(x)$")
-a.plot(xb, info, color=C2, lw=1.0, ls=(0, (4, 2)), label=r"$\propto\pi\,\mathbb{E}[U_\gamma^2\mid x]$")
+a.plot(xb, info, color=C2, lw=1.0, ls=(0, (4, 2)), label=r"$\propto\pi\,\mathbb{E}[\psi_\gamma^2\mid x]$")
 a.plot(xb, eff, color=C1, lw=1.2, label=r"$\propto\pi\,\mathbb{E}[r^2\mid x]$")
 a.set_ylim(-0.03, 1.25); a.set_xlim(-2.05, 2.05)
 a.set_xlabel(r"$x$"); a.set_title(r"(b) information about $\gamma$", loc="left")
