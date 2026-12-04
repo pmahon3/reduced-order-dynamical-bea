@@ -61,10 +61,22 @@ A problem takes an input to a solution. A method returns an approximate solution
 For a linear system the backward error of an approximate solution is the smallest size of a pair of changes to the matrix and the right-hand side after which that solution is exact. When each change is measured against the matrix or the right-hand side itself, it equals the residual divided by a size of the data weighted by that solution \parencite[(1.1)--(1.2)]{higham1992}.
 
 \subsection{Objects}
-The \emph{record} $y\in Y$ is the time series the model is observed through. Its \emph{regularity} is the probability distribution on $Y$ the record is drawn from, a point of $\mathcal{P}(Y)$. A \emph{statistic} is a measurable map $\varphi:Y\to\mathbb{R}^k$. The \emph{data uncertainty} $\unc$ is a bound on how far $\varphi(y)$ can lie from the value of the system that produced the record, in a norm on the values of $\varphi$. With noise it comes from the sampling variability of $\varphi(y)$: an expanded uncertainty $\unc=k\,u_\varphi$, with $u_\varphi$ the standard deviation of $\varphi(y)$ and $k$ a stated coverage factor, which fixes the level of confidence. Without noise it comes from how the record was made: the resolution of the measurement or of what is reported, or the accuracy of the scheme that produced it. $B_{\unc}(\varphi(y))$ is the closed ball of radius $\unc$ about $\varphi(y)$.
-
-A \emph{model} $\Psi:\Theta\to\mathcal{P}(Y)$ takes the parameters $\theta\in\Theta$ to the regularity of the record they generate. The parameters are everything the model is given, the starting state included. The \emph{binding function} is $\varphi\circ\Psi$, with Jacobian $J$: $\varphi(\Psi(\theta))$ is a fixed functional of the regularity of $\varphi(Y)$, such as its mean. Two parameters are \emph{observationally equivalent} with respect to $\varphi$ when the regularities of $\varphi(Y)$ under them are equal. A model is \emph{selected} when it is chosen by the value $\varphi(y)$ of a single record $y$. The coordinates $\pi:\Theta\to\Pi$ say which full model one has; the rest, $t$, tune it. Errors are written as changes. The backward error $\Delta\theta$ is a change of the parameters, the forward error $\Delta\varphi$ the change $\Delta\theta$ makes in a statistic. The condition number is $\kappa$.
-
+The record:
+\begin{itemize}
+\item The \emph{record} $y\in Y$ is the time series the model is observed through.
+\item Its \emph{regularity} is the probability distribution on $Y$ the record is drawn from, a point of $\mathcal{P}(Y)$.
+\item A \emph{statistic} is a measurable map $\varphi:Y\to\mathbb{R}^k$.
+\item The \emph{data uncertainty} $\unc$ is a bound on how far $\varphi(y)$ can lie from the value of the system that produced the record, in a norm on the values of $\varphi$. With noise it comes from the sampling variability of $\varphi(y)$: an expanded uncertainty $\unc=k\,u_\varphi$, with $u_\varphi$ the standard deviation of $\varphi(y)$ and $k$ a stated coverage factor, which fixes the level of confidence. Without noise it comes from how the record was made: the resolution of the measurement or of what is reported, or the accuracy of the scheme that produced it. $B_{\unc}(\varphi(y))$ is the closed ball of radius $\unc$ about $\varphi(y)$.
+\end{itemize}
+The model:
+\begin{itemize}
+\item A \emph{model} $\Psi:\Theta\to\mathcal{P}(Y)$ takes the parameters $\theta\in\Theta$ to the regularity of the record they generate. The parameters are everything the model is given, the starting state included.
+\item The \emph{binding function} is $\varphi\circ\Psi$, with Jacobian $J$: $\varphi(\Psi(\theta))$ is a fixed functional of the regularity of $\varphi(Y)$, such as its mean.
+\item Two parameters are \emph{observationally equivalent} with respect to $\varphi$ when the regularities of $\varphi(Y)$ under them are equal.
+\item A model is \emph{selected} when it is chosen by the value $\varphi(y)$ of a single record $y$.
+\item The coordinates $\pi:\Theta\to\Pi$ say which full model one has; the rest, $t$, tune it.
+\item Errors are written as changes. The backward error $\Delta\theta$ is a change of the parameters, the forward error $\Delta\varphi$ the change $\Delta\theta$ makes in a statistic. The condition number is $\kappa$.
+\end{itemize}
 $\unc$ belongs to the record, not to any model.\footnote{Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}.}
 
 \subsection{The errors on the state}\label{sub:base}
