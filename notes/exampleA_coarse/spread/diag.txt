@@ -1,0 +1,12 @@
+Delta=1.0: runs with any gamma+/- decoupling: 0.574; share of sum (h-mean)^2 from those runs: 0.946
+  top 20 runs by |h - mean|: decoupled fraction [0.105 0.175 0.292 0.182 0.232 0.177 0.283 0.03  0.009 0.169 0.132 0.36
+ 0.039 0.424 0.159 0.036 0.024 0.196 0.171 0.105]
+  median |h - mean|: decoupled runs 2.48e-05, others 1.87e-05
+  runs decoupled for > 2% of the record: 0.032 of runs, carrying 0.746 of the variance
+Delta=2.0: runs with any gamma+/- decoupling: 0.574; share of sum (h-mean)^2 from those runs: 0.950
+  top 20 runs by |h - mean|: decoupled fraction [0.36  0.182 0.105 0.292 0.424 0.175 0.036 0.024 0.11  0.283 0.337 0.172
+ 0.232 0.215 0.267 0.055 0.034 0.135 0.169 0.34 ]
+  median |h - mean|: decoupled runs 3.03e-05, others 2.46e-05
+  runs decoupled for > 2% of the record: 0.032 of runs, carrying 0.786 of the variance
+well switches per run (records every 0.25, nominal): mean 11.7, median 11
+runs with any e0+/- decoupling 0.976, any a+/- decoupling 0.947

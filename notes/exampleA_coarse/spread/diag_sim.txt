@@ -1,0 +1,1 @@
+single_N2000_s2001_dt0.02_diag: sim 7s total 9s, |x| max [1.86186235], peak RSS 405 MB

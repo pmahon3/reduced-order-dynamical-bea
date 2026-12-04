@@ -1,0 +1,2 @@
+single_N2000_s7_dt0.02: sim 7s total 8s, |x| max [1.90595733], peak RSS 331 MB
+single_N2000_s7_dt0.01: sim 13s total 15s, |x| max [2.01985152], peak RSS 339 MB

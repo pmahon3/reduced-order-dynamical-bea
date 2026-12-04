@@ -1,0 +1,18 @@
+(a) uncoupled runs 64000 (32 sets), coupled level-0 runs 64000
+ Delta 1.0: R_E uncoupled 1.0449±0.0066 coupled 1.0366±0.0061 diff +0.9 se; R_S uncoupled 1.0957±0.0084 coupled 1.0967±0.0111 diff -0.1 se; H/Ia uncoupled 1.0053±0.0021 coupled 1.0035±0.0025 diff +0.5 se; V/Ia uncoupled 1.0369±0.0052 coupled 1.0378±0.0048 diff -0.1 se
+   uncoupled n 500 k 128 R_E: mean 1.0555 SD 0.0757 jk-se 0.0807 kappa 0.94 [0.84, 1.07]
+   uncoupled n 500 k 128 R_S: mean 1.0983 SD 0.1038 jk-se 0.1110 kappa 0.93 [0.83, 1.07]
+   uncoupled n 1000 k 64 R_E: mean 1.0500 SD 0.0485 jk-se 0.0549 kappa 0.88 [0.75, 1.07]
+   uncoupled n 1000 k 64 R_S: mean 1.0964 SD 0.0688 jk-se 0.0788 kappa 0.87 [0.74, 1.06]
+   uncoupled n 2000 k 32 R_E: mean 1.0476 SD 0.0370 jk-se 0.0377 kappa 0.98 [0.79, 1.31]
+   uncoupled n 2000 k 32 R_S: mean 1.0962 SD 0.0474 jk-se 0.0553 kappa 0.86 [0.69, 1.14]
+ Delta 2.0: R_E uncoupled 0.9521±0.0085 coupled 0.9322±0.0064 diff +1.9 se; R_S uncoupled 0.8634±0.0231 coupled 0.8490±0.0235 diff +0.4 se; H/Ia uncoupled 0.9395±0.0038 coupled 0.9360±0.0029 diff +0.7 se; V/Ia uncoupled 1.0198±0.0057 coupled 1.0274±0.0060 diff -0.9 se
+   uncoupled n 500 k 128 R_E: mean 0.9667 SD 0.0912 jk-se 0.0933 kappa 0.98 [0.87, 1.12]
+   uncoupled n 500 k 128 R_S: mean 0.8731 SD 0.2317 jk-se 0.2404 kappa 0.96 [0.86, 1.10]
+   uncoupled n 1000 k 64 R_E: mean 0.9589 SD 0.0660 jk-se 0.0644 kappa 1.03 [0.87, 1.24]
+   uncoupled n 1000 k 64 R_S: mean 0.8666 SD 0.1549 jk-se 0.1686 kappa 0.92 [0.78, 1.11]
+   uncoupled n 2000 k 32 R_E: mean 0.9558 SD 0.0479 jk-se 0.0446 kappa 1.07 [0.86, 1.43]
+   uncoupled n 2000 k 32 R_S: mean 0.8663 SD 0.1285 jk-se 0.1208 kappa 1.06 [0.85, 1.41]
+(b) run length, seeds 4001-4016 (32 000 runs): T = 200 runs vs T = 100 windows (halves), paired by set
+ Delta 1.0: R_E T200 1.0369 T100 1.0454 diff +0.0086±0.0046; R_S T200 1.0896 T100 1.1009 diff +0.0113±0.0053; H/Ia T200 1.0010 T100 1.0010 diff +0.0000±0.0000; V/Ia T200 1.0358 T100 1.0282 diff -0.0076±0.0043
+ Delta 2.0: R_E T200 0.9469 T100 0.9521 diff +0.0051±0.0056; R_S T200 0.8845 T100 0.8858 diff +0.0013±0.0052; H/Ia T200 0.9368 T100 0.9368 diff +0.0000±0.0000; V/Ia T200 1.0156 T100 1.0131 diff -0.0025±0.0069

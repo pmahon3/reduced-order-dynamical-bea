@@ -1,0 +1,28 @@
+dt 0.02/g Delta 1.0: J_gg 1.5963e-04 eff 1.0773e-04 ratios R_E 1.115 R_S 1.122 H/Ia 1.025 V/Ia 1.005
+   comp 0: top 1/5 runs carry 0.082/0.330 of the variance
+   comp 1: top 1/5 runs carry 0.101/0.366 of the variance
+   comp 2: top 1/5 runs carry 0.150/0.373 of the variance
+   without the 1 largest |h_gamma| runs: R_E 1.107 R_S 1.113 H/Ia 1.021 V/Ia 1.005
+   without the 5 largest |h_gamma| runs: R_E 1.099 R_S 1.108 H/Ia 1.015 V/Ia 1.003
+   V_gg: top 1/5 runs carry 0.009/0.029 of the variance of the run sums
+dt 0.02/g Delta 2.0: J_gg 6.8781e-05 eff 2.2759e-05 ratios R_E 1.056 R_S 0.871 H/Ia 0.985 V/Ia 0.989
+   comp 0: top 1/5 runs carry 0.168/0.452 of the variance
+   comp 1: top 1/5 runs carry 0.156/0.501 of the variance
+   comp 2: top 1/5 runs carry 0.081/0.306 of the variance
+   without the 1 largest |h_gamma| runs: R_E 1.049 R_S 0.862 H/Ia 0.980 V/Ia 0.989
+   without the 5 largest |h_gamma| runs: R_E 1.033 R_S 0.829 H/Ia 0.971 V/Ia 0.989
+   V_gg: top 1/5 runs carry 0.008/0.030 of the variance of the run sums
+dt 0.01/g Delta 1.0: J_gg 1.4432e-04 eff 1.0070e-04 ratios R_E 1.008 R_S 1.049 H/Ia 0.991 V/Ia 1.051
+   comp 0: top 1/5 runs carry 0.140/0.326 of the variance
+   comp 1: top 1/5 runs carry 0.140/0.334 of the variance
+   comp 2: top 1/5 runs carry 0.145/0.358 of the variance
+   without the 1 largest |h_gamma| runs: R_E 1.013 R_S 1.057 H/Ia 0.996 V/Ia 1.052
+   without the 5 largest |h_gamma| runs: R_E 1.033 R_S 1.079 H/Ia 1.007 V/Ia 1.053
+   V_gg: top 1/5 runs carry 0.006/0.026 of the variance of the run sums
+dt 0.01/g Delta 2.0: J_gg 5.7741e-05 eff 1.7528e-05 ratios R_E 0.887 R_S 0.671 H/Ia 0.914 V/Ia 1.044
+   comp 0: top 1/5 runs carry 0.094/0.391 of the variance
+   comp 1: top 1/5 runs carry 0.092/0.395 of the variance
+   comp 2: top 1/5 runs carry 0.159/0.402 of the variance
+   without the 1 largest |h_gamma| runs: R_E 0.896 R_S 0.692 H/Ia 0.922 V/Ia 1.044
+   without the 5 largest |h_gamma| runs: R_E 0.911 R_S 0.732 H/Ia 0.934 V/Ia 1.046
+   V_gg: top 1/5 runs carry 0.007/0.031 of the variance of the run sums

@@ -1,0 +1,7 @@
+R_S 1.258 (1000 runs): 128 replicates, mean 1.0979 SD 0.0820, share >= value 0.031, z +1.95
+R_S 1.122 (2000 runs): 64 replicates, mean 1.0970 SD 0.0556, share >= value 0.312, z +0.45
+R_S 1.072 (4000 runs): 32 replicates, mean 1.0966 SD 0.0391, share >= value 0.719, z -0.63
+R_E 1.153 (1000 runs): 128 replicates, mean 1.0466 SD 0.0516, share >= value 0.000, z +2.06
+R_E 1.115 (2000 runs): 64 replicates, mean 1.0435 SD 0.0361, share >= value 0.016, z +1.98
+R_E 1.056 (4000 runs): 32 replicates, mean 1.0420 SD 0.0263, share >= value 0.312, z +0.53
+R_S 1.258 vs 1.072 in replicate SDs: 2.05

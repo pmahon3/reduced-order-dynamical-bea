@@ -1,0 +1,33 @@
+coupled_N2000_s1001: sim 45s total 49s, peak RSS 659 MB (rerun with blocked scoring; identical arrays)
+coupled_N2000_s1002: sim 45s total 50s, |x| max [1.90753346 1.90655713 1.90558961], peak RSS 670 MB
+coupled_N2000_s1003: sim 45s total 50s, |x| max [1.87837707 1.87723492 1.87642489], peak RSS 670 MB
+coupled_N2000_s1004: sim 44s total 49s, |x| max [2.00015957 1.99798541 1.99683164], peak RSS 691 MB
+coupled_N2000_s1005: sim 45s total 49s, |x| max [1.95487911 1.95228832 1.95107527], peak RSS 678 MB
+coupled_N2000_s1006: sim 44s total 48s, |x| max [1.88345825 1.88185883 1.88097288], peak RSS 687 MB
+coupled_N2000_s1007: sim 44s total 48s, |x| max [1.91247374 1.91043507 1.90911597], peak RSS 667 MB
+coupled_N2000_s1008: sim 44s total 49s, |x| max [1.89230224 1.89056958 1.88953946], peak RSS 665 MB
+coupled_N2000_s1009: sim 44s total 48s, |x| max [1.90812133 1.90543095 1.90437374], peak RSS 697 MB
+coupled_N2000_s1010: sim 44s total 49s, |x| max [1.88748302 1.88560109 1.88440961], peak RSS 695 MB
+coupled_N2000_s1011: sim 44s total 48s, |x| max [2.00429781 2.00310788 2.00218925], peak RSS 686 MB
+coupled_N2000_s1012: sim 44s total 48s, |x| max [1.98232585 1.98019408 1.97932326], peak RSS 692 MB
+coupled_N2000_s1013: sim 44s total 48s, |x| max [1.89361934 1.89175166 1.89134843], peak RSS 696 MB
+coupled_N2000_s1014: sim 44s total 48s, |x| max [1.90966696 1.90765421 1.90688509], peak RSS 614 MB
+coupled_N2000_s1015: sim 44s total 48s, |x| max [1.93654131 1.93521502 1.93403733], peak RSS 698 MB
+coupled_N2000_s1016: sim 43s total 48s, |x| max [1.93254326 1.92980267 1.92875218], peak RSS 692 MB
+coupled_N2000_s1017: sim 44s total 48s, |x| max [1.89953047 1.89806992 1.89738719], peak RSS 687 MB
+coupled_N2000_s1018: sim 44s total 48s, |x| max [1.90221763 1.90076562 1.90003195], peak RSS 666 MB
+coupled_N2000_s1019: sim 44s total 48s, |x| max [1.88392002 1.88198244 1.8810557 ], peak RSS 689 MB
+coupled_N2000_s1020: sim 44s total 48s, |x| max [1.93495705 1.93322613 1.93228159], peak RSS 673 MB
+coupled_N2000_s1021: sim 45s total 49s, |x| max [1.87715755 1.87506717 1.87415515], peak RSS 666 MB
+coupled_N2000_s1022: sim 45s total 49s, |x| max [1.89451626 1.8933905  1.89275267], peak RSS 671 MB
+coupled_N2000_s1023: sim 43s total 48s, |x| max [1.92703727 1.92520724 1.92415716], peak RSS 593 MB
+coupled_N2000_s1024: sim 45s total 50s, |x| max [1.93499799 1.93343298 1.93271645], peak RSS 642 MB
+coupled_N2000_s1025: sim 46s total 51s, |x| max [1.94276445 1.93988441 1.93891397], peak RSS 604 MB
+coupled_N2000_s1026: sim 45s total 50s, |x| max [1.85917992 1.85797196 1.85708933], peak RSS 598 MB
+coupled_N2000_s1027: sim 46s total 50s, |x| max [1.89674247 1.89471597 1.89302675], peak RSS 614 MB
+coupled_N2000_s1028: sim 45s total 50s, |x| max [1.92421986 1.92239303 1.92108411], peak RSS 668 MB
+coupled_N2000_s1029: sim 45s total 49s, |x| max [1.87824857 1.87627672 1.87587121], peak RSS 661 MB
+coupled_N2000_s1030: sim 45s total 50s, |x| max [1.92782447 1.92572421 1.92423208], peak RSS 659 MB
+coupled_N2000_s1031: sim 43s total 48s, |x| max [1.87647024 1.87565136 1.87479329], peak RSS 637 MB
+coupled_N2000_s1032: sim 43s total 48s, |x| max [1.89279272 1.89039343 1.88954562], peak RSS 695 MB
+DONE

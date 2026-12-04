@@ -1,0 +1,1 @@
+single_N1000_s2_dt0.02: sim 4s total 4s, |x| max [1.90635838], peak RSS 258 MB

@@ -1,0 +1,5 @@
+single-mode sets 16, runs 32000; coupled level 0 runs 64000
+Delta 1.0 single : n=2000 replicates k=16: R_E mean 1.0561 SD 0.0391 [0.989, 1.121]; R_S mean 1.1023 SD 0.0508 [1.015, 1.178]; pooled R_E 1.0530 R_S 1.1018 H/Ia 1.0095 V/Ia 1.0380
+Delta 1.0 coupled: n=2000 replicates k=32: R_E mean 1.0394 SD 0.0353 [0.971, 1.112]; R_S mean 1.0979 SD 0.0635 [1.002, 1.246]; pooled R_E 1.0366 R_S 1.0967 H/Ia 1.0035 V/Ia 1.0378
+Delta 2.0 single : n=2000 replicates k=16: R_E mean 0.9622 SD 0.0563 [0.852, 1.081]; R_S mean 0.8432 SD 0.0986 [0.714, 1.096]; pooled R_E 0.9575 R_S 0.8422 H/Ia 0.9421 V/Ia 1.0240
+Delta 2.0 coupled: n=2000 replicates k=32: R_E mean 0.9374 SD 0.0358 [0.867, 0.996]; R_S mean 0.8515 SD 0.1334 [0.622, 1.130]; pooled R_E 0.9322 R_S 0.8490 H/Ia 0.9360 V/Ia 1.0274

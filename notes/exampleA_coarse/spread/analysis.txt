@@ -1,0 +1,129 @@
+chunks 32 (seeds 1001..1032), runs per level 64000, transitions per run [200, 100]
+|x| max per chunk and level: 2.00
+
+================ Delta = 1.0 (primary) ================
+Pooled over all runs, per level: value, 20-group jackknife se, 32-chunk jackknife se, jackknife bias-corrected
+  dt 0.02/g   R_E 1.0366 ±0.0067 (chunk ±0.0061) bc 1.0365  R_S 1.0967 ±0.0129 (chunk ±0.0111) bc 1.0967  H/Ia 1.0035 ±0.0026 (chunk ±0.0025) bc 1.0035  V/Ia 1.0378 ±0.0048 (chunk ±0.0048) bc 1.0378
+  dt 0.01/g   R_E 1.0390 ±0.0064 (chunk ±0.0062) bc 1.0390  R_S 1.0928 ±0.0117 (chunk ±0.0115) bc 1.0928  H/Ia 1.0013 ±0.0024 (chunk ±0.0024) bc 1.0013  V/Ia 1.0328 ±0.0048 (chunk ±0.0047) bc 1.0328
+  dt 0.005/g  R_E 1.0391 ±0.0061 (chunk ±0.0061) bc 1.0390  R_S 1.0912 ±0.0110 (chunk ±0.0113) bc 1.0912  H/Ia 1.0000 ±0.0022 (chunk ±0.0024) bc 1.0000  V/Ia 1.0303 ±0.0047 (chunk ±0.0047) bc 1.0303
+Step effects (pooled, paired by the coupling; 32-chunk jackknife se):
+  R_E: R(0.02)-R(0.005) -0.0025 ±0.0020 (-1.2 se)   R(0.01)-R(0.005) -0.0000 ±0.0012 (-0.0 se)   zero-step extrapolation 2R(0.005)-R(0.01) 1.0391 ±0.0063
+  R_S: R(0.02)-R(0.005) +0.0055 ±0.0036 (+1.5 se)   R(0.01)-R(0.005) +0.0016 ±0.0021 (+0.7 se)   zero-step extrapolation 2R(0.005)-R(0.01) 1.0897 ±0.0116
+  H/Ia: R(0.02)-R(0.005) +0.0036 ±0.0010 (+3.5 se)   R(0.01)-R(0.005) +0.0013 ±0.0007 (+2.0 se)   zero-step extrapolation 2R(0.005)-R(0.01) 0.9986 ±0.0025
+  V/Ia: R(0.02)-R(0.005) +0.0075 ±0.0002 (+33.7 se)   R(0.01)-R(0.005) +0.0025 ±0.0001 (+23.4 se)   zero-step extrapolation 2R(0.005)-R(0.01) 1.0278 ±0.0047
+  R_E: R(0.02)-R(0.01) -0.0025 ±0.0015; R(0.01)-R(0.005) -0.0000 ±0.0012
+  R_S: R(0.02)-R(0.01) +0.0039 ±0.0025; R(0.01)-R(0.005) +0.0016 ±0.0021
+Replicates (disjoint sets of n runs): k, mean, replicate SD, SE of mean, mean jackknife se, kappa = SD/mean-se [95%], mean bias-corrected
+  dt 0.02/g   n   500 k 128 R_E: mean 1.0486 SD 0.0800 SEmean 0.0071 jk-se 0.0806 kappa 0.99 [0.88, 1.13] bc-mean 1.0367  min 0.866 max 1.242
+  dt 0.02/g   n   500 k 128 R_S: mean 1.1019 SD 0.1302 SEmean 0.0115 jk-se 0.1103 kappa 1.18 [1.05, 1.34] bc-mean 1.0976  min 0.779 max 1.457
+  dt 0.02/g   n  1000 k  64 R_E: mean 1.0431 SD 0.0547 SEmean 0.0068 jk-se 0.0566 kappa 0.97 [0.82, 1.17] bc-mean 1.0372  min 0.882 max 1.146
+  dt 0.02/g   n  1000 k  64 R_S: mean 1.0995 SD 0.0938 SEmean 0.0117 jk-se 0.0772 kappa 1.22 [1.04, 1.47] bc-mean 1.0973  min 0.908 max 1.344
+  dt 0.02/g   n  2000 k  32 R_E: mean 1.0394 SD 0.0353 SEmean 0.0062 jk-se 0.0385 kappa 0.92 [0.73, 1.22] bc-mean 1.0365  min 0.971 max 1.112
+  dt 0.02/g   n  2000 k  32 R_S: mean 1.0979 SD 0.0635 SEmean 0.0112 jk-se 0.0554 kappa 1.15 [0.92, 1.52] bc-mean 1.0968  min 1.002 max 1.246
+  dt 0.02/g   n  4000 k  16 R_E: mean 1.0378 SD 0.0248 SEmean 0.0062 jk-se 0.0278 kappa 0.89 [0.66, 1.38] bc-mean 1.0363  min 1.002 max 1.075
+  dt 0.02/g   n  4000 k  16 R_S: mean 1.0972 SD 0.0471 SEmean 0.0118 jk-se 0.0414 kappa 1.14 [0.84, 1.76] bc-mean 1.0966  min 1.017 max 1.206
+  dt 0.01/g   n   500 k 128 R_E: mean 1.0511 SD 0.0795 SEmean 0.0070 jk-se 0.0811 kappa 0.98 [0.87, 1.12] bc-mean 1.0392  min 0.888 max 1.253
+  dt 0.01/g   n   500 k 128 R_S: mean 1.0977 SD 0.1263 SEmean 0.0112 jk-se 0.1104 kappa 1.14 [1.02, 1.30] bc-mean 1.0933  min 0.743 max 1.439
+  dt 0.01/g   n  1000 k  64 R_E: mean 1.0454 SD 0.0519 SEmean 0.0065 jk-se 0.0574 kappa 0.90 [0.77, 1.10] bc-mean 1.0395  min 0.897 max 1.148
+  dt 0.01/g   n  1000 k  64 R_S: mean 1.0954 SD 0.0904 SEmean 0.0113 jk-se 0.0779 kappa 1.16 [0.99, 1.41] bc-mean 1.0931  min 0.893 max 1.318
+  dt 0.01/g   n  2000 k  32 R_E: mean 1.0419 SD 0.0353 SEmean 0.0062 jk-se 0.0389 kappa 0.91 [0.73, 1.20] bc-mean 1.0390  min 0.967 max 1.116
+  dt 0.01/g   n  2000 k  32 R_S: mean 1.0941 SD 0.0655 SEmean 0.0116 jk-se 0.0549 kappa 1.19 [0.96, 1.59] bc-mean 1.0929  min 0.972 max 1.236
+  dt 0.01/g   n  4000 k  16 R_E: mean 1.0401 SD 0.0233 SEmean 0.0058 jk-se 0.0279 kappa 0.83 [0.62, 1.29] bc-mean 1.0386  min 1.004 max 1.073
+  dt 0.01/g   n  4000 k  16 R_S: mean 1.0933 SD 0.0452 SEmean 0.0113 jk-se 0.0413 kappa 1.10 [0.81, 1.70] bc-mean 1.0926  min 1.018 max 1.188
+  dt 0.005/g  n   500 k 128 R_E: mean 1.0510 SD 0.0785 SEmean 0.0069 jk-se 0.0811 kappa 0.97 [0.86, 1.10] bc-mean 1.0391  min 0.893 max 1.265
+  dt 0.005/g  n   500 k 128 R_S: mean 1.0961 SD 0.1245 SEmean 0.0110 jk-se 0.1107 kappa 1.12 [1.00, 1.28] bc-mean 1.0918  min 0.736 max 1.433
+  dt 0.005/g  n  1000 k  64 R_E: mean 1.0453 SD 0.0515 SEmean 0.0064 jk-se 0.0574 kappa 0.90 [0.76, 1.09] bc-mean 1.0394  min 0.909 max 1.141
+  dt 0.005/g  n  1000 k  64 R_S: mean 1.0939 SD 0.0901 SEmean 0.0113 jk-se 0.0782 kappa 1.15 [0.98, 1.40] bc-mean 1.0916  min 0.874 max 1.304
+  dt 0.005/g  n  2000 k  32 R_E: mean 1.0418 SD 0.0349 SEmean 0.0062 jk-se 0.0390 kappa 0.90 [0.72, 1.19] bc-mean 1.0390  min 0.965 max 1.113
+  dt 0.005/g  n  2000 k  32 R_S: mean 1.0925 SD 0.0645 SEmean 0.0114 jk-se 0.0551 kappa 1.17 [0.94, 1.56] bc-mean 1.0914  min 0.968 max 1.226
+  dt 0.005/g  n  4000 k  16 R_E: mean 1.0401 SD 0.0222 SEmean 0.0055 jk-se 0.0276 kappa 0.80 [0.59, 1.24] bc-mean 1.0386  min 1.005 max 1.074
+  dt 0.005/g  n  4000 k  16 R_S: mean 1.0917 SD 0.0434 SEmean 0.0109 jk-se 0.0409 kappa 1.06 [0.78, 1.64] bc-mean 1.0911  min 1.022 max 1.176
+1/n trend, paired: D_g = mean(eight 500-run R) - R(4000-run group g); beta = mean D / (1/500 - 1/4000)
+  dt 0.02/g   R_E: mean D(500) +0.0109 ±0.0010 -> beta +6.2 ±0.6 (beta+2se 7.3);  1000 vs 4000 paired gap +0.0053 ±0.0009
+  dt 0.02/g   R_S: mean D(500) +0.0047 ±0.0008 -> beta +2.7 ±0.4 (beta+2se 3.6);  1000 vs 4000 paired gap +0.0023 ±0.0005
+  dt 0.02/g   R_E display fit (weights ignore the nesting): intercept 1.0363, slope +6.2
+  dt 0.02/g   R_S display fit (weights ignore the nesting): intercept 1.0966, slope +2.7
+  dt 0.01/g   R_E: mean D(500) +0.0111 ±0.0010 -> beta +6.3 ±0.6 (beta+2se 7.5);  1000 vs 4000 paired gap +0.0054 ±0.0010
+  dt 0.01/g   R_S: mean D(500) +0.0045 ±0.0009 -> beta +2.5 ±0.5 (beta+2se 3.5);  1000 vs 4000 paired gap +0.0021 ±0.0005
+  dt 0.01/g   R_E display fit (weights ignore the nesting): intercept 1.0387, slope +6.3
+  dt 0.01/g   R_S display fit (weights ignore the nesting): intercept 1.0927, slope +2.5
+  dt 0.005/g  R_E: mean D(500) +0.0109 ±0.0010 -> beta +6.2 ±0.6 (beta+2se 7.4);  1000 vs 4000 paired gap +0.0052 ±0.0010
+  dt 0.005/g  R_S: mean D(500) +0.0045 ±0.0008 -> beta +2.6 ±0.5 (beta+2se 3.5);  1000 vs 4000 paired gap +0.0022 ±0.0005
+  dt 0.005/g  R_E display fit (weights ignore the nesting): intercept 1.0387, slope +6.3
+  dt 0.005/g  R_S display fit (weights ignore the nesting): intercept 1.0912, slope +2.5
+  tail, dt 0.02/g: per-run gamma+ minus gamma- score mean: top 1% of runs carry 0.571 of its variance (normal ~0.057), kurtosis 65.24 (normal 3)
+  tail, dt 0.01/g: per-run gamma+ minus gamma- score mean: top 1% of runs carry 0.568 of its variance (normal ~0.057), kurtosis 63.97 (normal 3)
+  tail, dt 0.005/g: per-run gamma+ minus gamma- score mean: top 1% of runs carry 0.571 of its variance (normal ~0.057), kurtosis 66.41 (normal 3)
+  earlier 1000-run R_S 1.258: fraction of n=1000 replicates (dt 0.02/g) >= it: 0.062; z = 1.69; replicate median 1.0934, skewness 0.39
+  earlier 2000-run R_S 1.122: fraction of n=2000 replicates (dt 0.02/g) >= it: 0.344; z = 0.38; replicate median 1.0885, skewness 0.54
+  earlier 4000-run R_S 1.072: fraction of n=4000 replicates (dt 0.02/g) >= it: 0.688; z = -0.54; replicate median 1.0963, skewness 0.25
+  n=500 dt 0.02/g: corr(R_S, its jackknife se) over replicates +0.40; SD of the jackknife se / its mean 0.19
+  n=500 dt 0.01/g: corr(R_S, its jackknife se) over replicates +0.45; SD of the jackknife se / its mean 0.20
+  n=500 dt 0.005/g: corr(R_S, its jackknife se) over replicates +0.45; SD of the jackknife se / its mean 0.20
+  n=1000 dt 0.02/g: corr(R_S, its jackknife se) over replicates +0.46; SD of the jackknife se / its mean 0.21
+  n=1000 dt 0.01/g: corr(R_S, its jackknife se) over replicates +0.48; SD of the jackknife se / its mean 0.21
+  n=1000 dt 0.005/g: corr(R_S, its jackknife se) over replicates +0.50; SD of the jackknife se / its mean 0.22
+  n=2000 dt 0.02/g: corr(R_S, its jackknife se) over replicates +0.47; SD of the jackknife se / its mean 0.18
+  n=2000 dt 0.01/g: corr(R_S, its jackknife se) over replicates +0.46; SD of the jackknife se / its mean 0.20
+  n=2000 dt 0.005/g: corr(R_S, its jackknife se) over replicates +0.42; SD of the jackknife se / its mean 0.20
+  top 1% of runs by |h - mean h| contribute +0.009 of sum h (dt 0.02/g); top 0.1%: +0.002
+  dt 0.02/g: ratios without the 64 runs of largest |h - mean h| (diagnostic only, biased): [1.0352 1.0944 1.0026 1.0375]
+  dt 0.02/g: ratios without the 640 runs of largest |h - mean h| (diagnostic only, biased): [1.0379 1.1011 1.0043 1.0376]
+  dt 0.01/g: ratios without the 64 runs of largest |h - mean h| (diagnostic only, biased): [1.037  1.0901 1.     1.0325]
+  dt 0.01/g: ratios without the 640 runs of largest |h - mean h| (diagnostic only, biased): [1.0391 1.0947 1.0021 1.0334]
+  dt 0.005/g: ratios without the 64 runs of largest |h - mean h| (diagnostic only, biased): [1.0375 1.0888 0.9988 1.0299]
+  dt 0.005/g: ratios without the 640 runs of largest |h - mean h| (diagnostic only, biased): [1.0399 1.0939 1.0009 1.0306]
+
+================ Delta = 2.0 (secondary) ================
+Pooled over all runs, per level: value, 20-group jackknife se, 32-chunk jackknife se, jackknife bias-corrected
+  dt 0.02/g   R_E 0.9322 ±0.0078 (chunk ±0.0064) bc 0.9321  R_S 0.8490 ±0.0286 (chunk ±0.0235) bc 0.8488  H/Ia 0.9360 ±0.0036 (chunk ±0.0029) bc 0.9360  V/Ia 1.0274 ±0.0070 (chunk ±0.0060) bc 1.0274
+  dt 0.01/g   R_E 0.9335 ±0.0071 (chunk ±0.0067) bc 0.9334  R_S 0.8301 ±0.0281 (chunk ±0.0267) bc 0.8300  H/Ia 0.9329 ±0.0033 (chunk ±0.0029) bc 0.9329  V/Ia 1.0229 ±0.0069 (chunk ±0.0059) bc 1.0229
+  dt 0.005/g  R_E 0.9312 ±0.0069 (chunk ±0.0068) bc 0.9311  R_S 0.8230 ±0.0270 (chunk ±0.0261) bc 0.8229  H/Ia 0.9307 ±0.0036 (chunk ±0.0032) bc 0.9307  V/Ia 1.0207 ±0.0068 (chunk ±0.0059) bc 1.0207
+Step effects (pooled, paired by the coupling; 32-chunk jackknife se):
+  R_E: R(0.02)-R(0.005) +0.0010 ±0.0027 (+0.4 se)   R(0.01)-R(0.005) +0.0023 ±0.0018 (+1.3 se)   zero-step extrapolation 2R(0.005)-R(0.01) 0.9289 ±0.0074
+  R_S: R(0.02)-R(0.005) +0.0259 ±0.0090 (+2.9 se)   R(0.01)-R(0.005) +0.0071 ±0.0057 (+1.3 se)   zero-step extrapolation 2R(0.005)-R(0.01) 0.8159 ±0.0268
+  H/Ia: R(0.02)-R(0.005) +0.0052 ±0.0016 (+3.3 se)   R(0.01)-R(0.005) +0.0022 ±0.0012 (+1.9 se)   zero-step extrapolation 2R(0.005)-R(0.01) 0.9285 ±0.0039
+  V/Ia: R(0.02)-R(0.005) +0.0066 ±0.0003 (+22.9 se)   R(0.01)-R(0.005) +0.0022 ±0.0001 (+16.4 se)   zero-step extrapolation 2R(0.005)-R(0.01) 1.0185 ±0.0059
+  R_E: R(0.02)-R(0.01) -0.0013 ±0.0023; R(0.01)-R(0.005) +0.0023 ±0.0018
+  R_S: R(0.02)-R(0.01) +0.0188 ±0.0072; R(0.01)-R(0.005) +0.0071 ±0.0057
+Replicates (disjoint sets of n runs): k, mean, replicate SD, SE of mean, mean jackknife se, kappa = SD/mean-se [95%], mean bias-corrected
+  dt 0.02/g   n   500 k 128 R_E: mean 0.9531 SD 0.0894 SEmean 0.0079 jk-se 0.0917 kappa 0.97 [0.87, 1.11] bc-mean 0.9353  min 0.641 max 1.172
+  dt 0.02/g   n   500 k 128 R_S: mean 0.8626 SD 0.2597 SEmean 0.0230 jk-se 0.2409 kappa 1.08 [0.96, 1.23] bc-mean 0.8493  min 0.267 max 1.560
+  dt 0.02/g   n  1000 k  64 R_E: mean 0.9442 SD 0.0587 SEmean 0.0073 jk-se 0.0647 kappa 0.91 [0.77, 1.10] bc-mean 0.9351  min 0.772 max 1.056
+  dt 0.02/g   n  1000 k  64 R_S: mean 0.8572 SD 0.1918 SEmean 0.0240 jk-se 0.1717 kappa 1.12 [0.95, 1.35] bc-mean 0.8506  min 0.460 max 1.378
+  dt 0.02/g   n  2000 k  32 R_E: mean 0.9374 SD 0.0358 SEmean 0.0063 jk-se 0.0458 kappa 0.78 [0.63, 1.04] bc-mean 0.9326  min 0.867 max 0.996
+  dt 0.02/g   n  2000 k  32 R_S: mean 0.8515 SD 0.1334 SEmean 0.0236 jk-se 0.1227 kappa 1.09 [0.87, 1.45] bc-mean 0.8480  min 0.622 max 1.130
+  dt 0.02/g   n  4000 k  16 R_E: mean 0.9340 SD 0.0243 SEmean 0.0061 jk-se 0.0314 kappa 0.78 [0.57, 1.20] bc-mean 0.9314  min 0.884 max 0.978
+  dt 0.02/g   n  4000 k  16 R_S: mean 0.8493 SD 0.0865 SEmean 0.0216 jk-se 0.0901 kappa 0.96 [0.71, 1.49] bc-mean 0.8474  min 0.736 max 1.073
+  dt 0.01/g   n   500 k 128 R_E: mean 0.9544 SD 0.0907 SEmean 0.0080 jk-se 0.0918 kappa 0.99 [0.88, 1.13] bc-mean 0.9365  min 0.660 max 1.176
+  dt 0.01/g   n   500 k 128 R_S: mean 0.8424 SD 0.2555 SEmean 0.0226 jk-se 0.2413 kappa 1.06 [0.94, 1.21] bc-mean 0.8284  min 0.255 max 1.650
+  dt 0.01/g   n  1000 k  64 R_E: mean 0.9454 SD 0.0588 SEmean 0.0074 jk-se 0.0652 kappa 0.90 [0.77, 1.09] bc-mean 0.9363  min 0.783 max 1.061
+  dt 0.01/g   n  1000 k  64 R_S: mean 0.8374 SD 0.1900 SEmean 0.0237 jk-se 0.1694 kappa 1.12 [0.96, 1.36] bc-mean 0.8307  min 0.454 max 1.354
+  dt 0.01/g   n  2000 k  32 R_E: mean 0.9394 SD 0.0371 SEmean 0.0066 jk-se 0.0468 kappa 0.79 [0.64, 1.05] bc-mean 0.9346  min 0.863 max 0.994
+  dt 0.01/g   n  2000 k  32 R_S: mean 0.8338 SD 0.1508 SEmean 0.0267 jk-se 0.1204 kappa 1.25 [1.00, 1.67] bc-mean 0.8303  min 0.551 max 1.186
+  dt 0.01/g   n  4000 k  16 R_E: mean 0.9353 SD 0.0237 SEmean 0.0059 jk-se 0.0320 kappa 0.74 [0.55, 1.15] bc-mean 0.9327  min 0.888 max 0.985
+  dt 0.01/g   n  4000 k  16 R_S: mean 0.8305 SD 0.0867 SEmean 0.0217 jk-se 0.0874 kappa 0.99 [0.73, 1.54] bc-mean 0.8287  min 0.705 max 1.021
+  dt 0.005/g  n   500 k 128 R_E: mean 0.9519 SD 0.0927 SEmean 0.0082 jk-se 0.0914 kappa 1.01 [0.90, 1.16] bc-mean 0.9342  min 0.661 max 1.173
+  dt 0.005/g  n   500 k 128 R_S: mean 0.8359 SD 0.2585 SEmean 0.0228 jk-se 0.2394 kappa 1.08 [0.96, 1.23] bc-mean 0.8219  min 0.245 max 1.628
+  dt 0.005/g  n  1000 k  64 R_E: mean 0.9427 SD 0.0598 SEmean 0.0075 jk-se 0.0652 kappa 0.92 [0.78, 1.11] bc-mean 0.9336  min 0.781 max 1.050
+  dt 0.005/g  n  1000 k  64 R_S: mean 0.8304 SD 0.1890 SEmean 0.0236 jk-se 0.1691 kappa 1.12 [0.95, 1.35] bc-mean 0.8237  min 0.409 max 1.352
+  dt 0.005/g  n  2000 k  32 R_E: mean 0.9368 SD 0.0385 SEmean 0.0068 jk-se 0.0469 kappa 0.82 [0.66, 1.09] bc-mean 0.9320  min 0.865 max 0.992
+  dt 0.005/g  n  2000 k  32 R_S: mean 0.8265 SD 0.1502 SEmean 0.0265 jk-se 0.1213 kappa 1.24 [0.99, 1.65] bc-mean 0.8230  min 0.583 max 1.221
+  dt 0.005/g  n  4000 k  16 R_E: mean 0.9330 SD 0.0249 SEmean 0.0062 jk-se 0.0323 kappa 0.77 [0.57, 1.19] bc-mean 0.9304  min 0.881 max 0.976
+  dt 0.005/g  n  4000 k  16 R_S: mean 0.8232 SD 0.0849 SEmean 0.0212 jk-se 0.0883 kappa 0.96 [0.71, 1.49] bc-mean 0.8214  min 0.699 max 1.018
+1/n trend, paired: D_g = mean(eight 500-run R) - R(4000-run group g); beta = mean D / (1/500 - 1/4000)
+  dt 0.02/g   R_E: mean D(500) +0.0191 ±0.0018 -> beta +10.9 ±1.0 (beta+2se 12.9);  1000 vs 4000 paired gap +0.0101 ±0.0013
+  dt 0.02/g   R_S: mean D(500) +0.0133 ±0.0045 -> beta +7.6 ±2.5 (beta+2se 12.7);  1000 vs 4000 paired gap +0.0079 ±0.0024
+  dt 0.02/g   R_E display fit (weights ignore the nesting): intercept 0.9319, slope +11.0
+  dt 0.02/g   R_S display fit (weights ignore the nesting): intercept 0.8479, slope +7.6
+  dt 0.01/g   R_E: mean D(500) +0.0191 ±0.0017 -> beta +10.9 ±1.0 (beta+2se 12.9);  1000 vs 4000 paired gap +0.0101 ±0.0014
+  dt 0.01/g   R_S: mean D(500) +0.0119 ±0.0046 -> beta +6.8 ±2.6 (beta+2se 12.1);  1000 vs 4000 paired gap +0.0069 ±0.0026
+  dt 0.01/g   R_E display fit (weights ignore the nesting): intercept 0.9334, slope +10.8
+  dt 0.01/g   R_S display fit (weights ignore the nesting): intercept 0.8298, slope +6.5
+  dt 0.005/g  R_E: mean D(500) +0.0189 ±0.0016 -> beta +10.8 ±0.9 (beta+2se 12.7);  1000 vs 4000 paired gap +0.0097 ±0.0013
+  dt 0.005/g  R_S: mean D(500) +0.0126 ±0.0050 -> beta +7.2 ±2.9 (beta+2se 13.0);  1000 vs 4000 paired gap +0.0071 ±0.0027
+  dt 0.005/g  R_E display fit (weights ignore the nesting): intercept 0.9310, slope +10.8
+  dt 0.005/g  R_S display fit (weights ignore the nesting): intercept 0.8223, slope +7.0
+  tail, dt 0.02/g: per-run gamma+ minus gamma- score mean: top 1% of runs carry 0.617 of its variance (normal ~0.057), kurtosis 72.49 (normal 3)
+  tail, dt 0.01/g: per-run gamma+ minus gamma- score mean: top 1% of runs carry 0.624 of its variance (normal ~0.057), kurtosis 75.76 (normal 3)
+  tail, dt 0.005/g: per-run gamma+ minus gamma- score mean: top 1% of runs carry 0.622 of its variance (normal ~0.057), kurtosis 72.66 (normal 3)

@@ -1,0 +1,16 @@
+single_N2000_s1_dt0.02: sim 6s total 8s, |x| max [1.90194606], peak RSS 315 MB
+single_N2000_s2_dt0.02: sim 6s total 8s, |x| max [1.89325095], peak RSS 313 MB
+single_N2000_s3_dt0.02: sim 7s total 8s, |x| max [1.93356585], peak RSS 311 MB
+single_N2000_s4_dt0.02: sim 6s total 8s, |x| max [1.90835105], peak RSS 338 MB
+single_N2000_s5_dt0.02: sim 7s total 8s, |x| max [1.96230007], peak RSS 316 MB
+single_N2000_s6_dt0.02: sim 6s total 8s, |x| max [1.86019666], peak RSS 340 MB
+single_N2000_s7_dt0.02: sim 7s total 8s, |x| max [1.90595733], peak RSS 314 MB
+single_N2000_s8_dt0.02: sim 6s total 8s, |x| max [1.92844614], peak RSS 315 MB
+single_N2000_s9_dt0.02: sim 6s total 8s, |x| max [1.87945345], peak RSS 319 MB
+single_N2000_s10_dt0.02: sim 6s total 8s, |x| max [1.86282777], peak RSS 313 MB
+single_N2000_s11_dt0.02: sim 6s total 8s, |x| max [1.8986678], peak RSS 305 MB
+single_N2000_s12_dt0.02: sim 6s total 8s, |x| max [1.92252106], peak RSS 303 MB
+single_N2000_s13_dt0.02: sim 6s total 8s, |x| max [1.90649934], peak RSS 322 MB
+single_N2000_s14_dt0.02: sim 6s total 8s, |x| max [1.96069596], peak RSS 317 MB
+single_N2000_s15_dt0.02: sim 7s total 8s, |x| max [1.91097983], peak RSS 315 MB
+single_N2000_s16_dt0.02: sim 6s total 8s, |x| max [1.9249741], peak RSS 312 MB

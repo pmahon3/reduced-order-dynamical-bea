@@ -1,0 +1,2 @@
+Delta 1.0: 160000 runs, 80 sets: R_E 1.0434±0.0043  R_S 1.0966±0.0061  H/Ia 1.0047±0.0014  V/Ia 1.0352±0.0034; figures |R-1|+2se: entry 0.052, efficient 0.109
+Delta 2.0: 160000 runs, 80 sets: R_E 0.9434±0.0048  R_S 0.8556±0.0138  H/Ia 0.9372±0.0021  V/Ia 1.0208±0.0039; figures |R-1|+2se: entry 0.066, efficient 0.172
