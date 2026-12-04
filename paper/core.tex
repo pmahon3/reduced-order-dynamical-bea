@@ -66,7 +66,7 @@ The record:
 \item The \emph{record} $y\in Y$ is the time series the model is observed through.
 \item Its \emph{regularity} is the probability distribution on $Y$ the record is drawn from, a point of $\mathcal{P}(Y)$.
 \item A \emph{statistic} is a measurable map $\varphi:Y\to\mathbb{R}^k$.
-\item The \emph{data uncertainty} $\unc$ is a bound on how far $\varphi(y)$ can lie from the value of the system that produced the record, in a norm on the values of $\varphi$. With noise it comes from the sampling variability of $\varphi(y)$: an expanded uncertainty $\unc=k\,u_\varphi$, with $u_\varphi$ the standard deviation of $\varphi(y)$ and $k$ a stated coverage factor, which fixes the level of confidence. Without noise it comes from how the record was made: the resolution of the measurement or of what is reported, or the accuracy of the scheme that produced it. $B_{\unc}(\varphi(y))$ is the closed ball of radius $\unc$ about $\varphi(y)$.
+\item The \emph{data uncertainty} $\unc$ bounds how far $\varphi(y)$ can lie from the value of the system that produced the record, in a norm on the values of $\varphi$. With noise $\unc=k\,u_\varphi$, with $u_\varphi$ the standard deviation of $\varphi(y)$ and $k$ a coverage factor that sets the level of confidence.\footnote{Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}.} $B_{\unc}(\varphi(y))$ is the closed ball of radius $\unc$ about $\varphi(y)$.
 \end{itemize}
 The model:
 \begin{itemize}
@@ -77,7 +77,6 @@ The model:
 \item The coordinates $\pi:\Theta\to\Pi$ say which full model one has; the rest, $t$, tune it.
 \item Errors are written as changes. The backward error $\Delta\theta$ is a change of the parameters, the forward error $\Delta\varphi$ the change $\Delta\theta$ makes in a statistic. The condition number is $\kappa$.
 \end{itemize}
-$\unc$ belongs to the record, not to any model.\footnote{Data uncertainty: standard and expanded uncertainty, Type A evaluation by statistics and Type B by other means, \textcite[clauses 2.2.3, 2.3.1--2.3.6, 6.2.1]{jcgm2008}.}
 
 \subsection{The errors on the state}\label{sub:base}
 In numerical analysis the record is the output of a numerical scheme for an intended model $\theta_0$.
