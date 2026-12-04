@@ -3781,3 +3781,8 @@ reviewed: false. Plan and results live in the mathematics repository: `~/Researc
 - Delay mapping audited (full, 2026-12-04): PARKED; C1–C3 owned, C4 fails the methodology bar (`~/Research/Mathematics/Resolvent_Framework/notes/open_questions/delay_embedding/AUDIT_delay_reduction_2026-12-04.md`). Possible home here: one worked example in the paper, credited to Parlitz et al. 2015, Botvinick-Greenhouse–Martin–Yang 2024, Phillips 1973, Pavliotis–Stuart and Azencott–Beri–Timofeyev. Not added.
 - §1.2 Objects as two bullet lists, the record and the model (user); content identical apart from list markup (checked). Clean build, 23 pp.
 - §1.2: data uncertainty trimmed to its definition (user: no explication in definitions); kept U = k u_φ with the coverage factor, which later text uses; cut the without-noise sources and "U belongs to the record"; JCGM footnote moved onto the definition. Clean build, 23 pp.
+
+## 2026-12-04, notation pass; Figure 2 labelled
+
+reviewed: false. `notes/NOTATION_PASS_2026-12-04.md`: 5 recasts (the leak by kind as a display; the injectivity remark one line per implication; Prop. 1 conclusions (i)–(iv); the reach as cases; Example A values as a numeric array) and 3 presignalling cuts. One cut reverted (status marker): "That figure rests on the slow equation corrected to first order in the leak, which is a conjecture" restored where Fig. 3(b) is cited. Figure 2 labelled to follow eq:tube (user): the disc $B_U(\varphi(y))$; the left set $\Theta_U(y)=\rho^{-1}(\varphi'^{-1}(B_U(\varphi(y))))$; the caption gives the union over fibres. Clean build, 24 pp.
+- Figure 2 labels adjusted (user): a short $\Theta_U(y)$ on the band, the composed inverse image below the left panel; "radius U" moved clear of the curve. Clean build, 24 pp.
