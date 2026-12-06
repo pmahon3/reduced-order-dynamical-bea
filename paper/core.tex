@@ -50,7 +50,7 @@ Fitting a full dynamical model through a reduced one is a computation with a for
 
 Backward error analysis says what is at stake \parencites{corless2016}[\S4]{fillion2014}[\S3]{fillion2018}. A model that reproduces the reduced observables has a small forward error on them. Its backward error is the distance to another model the record admits. The part of it that says which full model one has is bounded to first order by the forward error plus the data uncertainty, times the condition number of the fit. When a direction the reduction forgets changes which full model one has, that number is infinite for an exact reduction and at best large for an approximate one. Behind this is Lehmann's theorem: an invariant statistic and an equivariant model give a distribution that depends on the parameter only through its orbit.\footnote{Lehmann's theorem: \textcite[ch.~6]{lehmann2005}.} For an exact reduction its fibres are the orbits.
 
-Stated about the full parameter the theorem proves too much. The parameter is a coordinate on the model class. A claim is a functional $g$ of it with a meaning fixed outside the class, and it has a condition number $\cond_g$ of its own. What decides $\cond_g$ is whether the claim changes along the directions the reduction forgets. If it does not, the record fixes it no better than the reduced model does, and as well for an exact reduction. If it does, an exact reduction leaves it unfixed, and an approximate one fixes it only through its error, the leak, and the more poorly the smaller the leak. Where a leak of size $\epsilon$ reaches the claim, $\cond_g$ is of order $1/\epsilon$, or $1/\sqrt{\epsilon}$ when the observable is the whole of a continuous record and $\epsilon$ a fast time scale. Proposition~\ref{prop:target} sorts claims this way. Proposition~\ref{prop:forward} gives $\cond_g$, with its conditions.
+Stated about the full parameter the theorem proves too much. The parameter is a coordinate on the model class. A claim is a functional $g$ of it with a meaning fixed outside the class, and it has a condition number $\cond_g$ of its own. What decides $\cond_g$ is whether the claim changes along the directions the reduction forgets. If it does not, the record fixes it no better than the reduced model does, and as well for an exact reduction. If it does, an exact reduction leaves it unfixed, and an approximate one fixes it only through its error, the leak, and the more poorly the smaller the leak. Where a leak of size $\epsilon$ reaches the claim, $\cond_g$ is of order $1/\epsilon$; on the whole of a continuous record the order differs (\S\S\ref{sub:ex5}, \ref{sub:cond}). Proposition~\ref{prop:target} sorts claims this way. Proposition~\ref{prop:forward} gives $\cond_g$, with its conditions.
 
 Two questions are set aside (\path{archive/}): which of the directions a reduction forgets are facts about the system and which only relabel what is hidden, and what the record fixes about the response to an intervention.\footnote{Identifiability of predictions: under a new stimulation, \textcite{kreutz2012}.}
 
@@ -239,15 +239,38 @@ The \emph{full model} is the generative model as written with all its parameters
 \Psi=\Lambda\circ\rho+O(\epsilon),\qquad \Lambda:\mathcal{C}\to\mathcal{P}(Y).
 \label{eq:factor}
 \end{equation}
-The $O(\epsilon)$ term is the \emph{leak}, the error of the reduced model as an approximation to the full one, of order $\epsilon$, as are its first derivatives in $\theta$, here and in \eqref{eq:flowobs}. By kind, with the examples of Appendix~\ref{app:examples},
+The $O(\epsilon)$ term is the \emph{leak}, $\Psi-\Lambda\circ\rho$, the error of the reduced model as an approximation to the full one, of order $\epsilon$, as are its first derivatives in $\theta$, here and in \eqref{eq:flowobs}. The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients. Only \eqref{eq:factor} is used, whether the coefficients arise from symmetry breaking, a renormalisation flow or another route.\footnote{Symmetry breaking: \textcite{pillai2017}.}
+\begin{definition}[classes of reduction, by control of the leak]\label{def:classes}
+In a stated norm on signed measures, with $\epsilon\ge0$ a constant or a function on $\Theta$,
 \[
-\Psi-\Lambda\circ\rho=\begin{cases}
-0 & \text{exact marginalisation (B, at equilibrium)},\\
-O(\epsilon),\ \epsilon\ \text{its small parameter} & \text{asymptotic elimination (A, slow--fast, }\epsilon=1/\gamma),\\
-\text{what it truncated} & \text{truncation (C, Markov reduction: the second pole of \eqref{eq:sxx})}.
-\end{cases}
+\begin{array}{@{}l@{\quad}l@{\quad}l@{}}
+ & \Psi-\Lambda\circ\rho & \text{condition}\\[2pt]
+\text{(E) exact} & 0 & \Lambda\text{ induced on }\rho(\Theta)\\[2pt]
+\text{(A) asymptotic} & \epsilon\,\Psi^{(1)}+o(\epsilon) & \text{in }C^{1}\text{, uniformly on compact sets}\\[2pt]
+\text{(T) truncation} & \sum_{k>m}\Psi_k & \Psi=\sum_k\Psi_k,\ \ \bigl\|\sum_{k>m}\Psi_k\bigr\|_{C^{1}}\le\epsilon\ \text{a priori}\\[2pt]
+\text{(U) uncontrolled} & \text{no a priori bound} & \Lambda\circ\rho\ \text{(or only }\varphi'\circ\rho\text{ of \eqref{eq:flowobs}) an ansatz}
+\end{array}
 \]
-Only \eqref{eq:factor} is used, however the coefficients arise: eliminating fast variables, symmetry breaking, a renormalisation flow, truncating a spectrum.\footnote{Eliminating fast variables: \textcite{haken1980}. Symmetry breaking: \textcite{pillai2017}.} The fibres of $\rho$ are the sets of full parameters with the same reduced coefficients.
+\end{definition}
+In (A) derivatives along the fibres are taken in a coordinate in which the leak enters at order $\epsilon$; the order in the units of \eqref{eq:beta} depends on the record (\S\ref{sub:ex5}).\footnote{Fibres inside the orbits of an invariance give (E) \parencite[ch.~6]{lehmann2005}. Sources of (A) include the elimination of fast variables: singular perturbation, slow manifolds, averaging, homogenisation \parencite{haken1980,pavliotis2008}. (U) holds moment closures and the mean-field approximation of a given finite network: no general accuracy results, \textcite[v2, \S3.4]{kuehn2015}; not an expansion in a small parameter, and moments rather than a law, \textcite[\S4.3.2 of the arXiv version]{schnoerr2017}. A closure proved to be a limit, or a term of a sequence with a tail bound given in advance, is not (U).} In (T) the terms may be signed (modes, moments, cumulants, the pole terms of a spectral density), $\Lambda\circ\rho$ is defined where the kept sum is a law, and $\epsilon$ is in the units of \eqref{eq:beta}. A convergent sequence of reduced models telescopes into (T); a finite expansion kept whole is (E). The results are
+\[
+\begin{array}{@{}l@{\enspace}l@{}}
+\text{(E):} & \text{Propositions~\ref{prop:kernel}--\ref{prop:rank}, with }\Lambda\text{ extended to }\mathcal{C}\text{ where asked, and~\ref{prop:forward}(i); }\|\Delta\varphi\|_v=0\text{ on the fibre (\S\ref{sub:grades});}\\[2pt]
+\text{(A):} & \text{Propositions~\ref{prop:kernel}--\ref{prop:rank} for }\Lambda\circ\rho;\ \text{for }\Psi,\ \eqref{eq:kernel},\text{ and }\eqref{eq:fisher}\text{ where root densities expand}\\
+ & \text{likewise in }L^{2}\text{ (Hellinger); Proposition~\ref{prop:forward}(ii); }\|\Delta\varphi\|_v>0\text{ where the leak reaches }v;\\
+ & \text{the limits of Proposition~\ref{prop:forward}(ii) as }\epsilon\to0\text{ and the regimes of \S\ref{sub:ex5};}\\[2pt]
+\text{(T):} & \text{(A) without the limits and the regimes: for a fixed }\varphi,\text{ raising }m\text{ changes }\rho,\ \ker D\rho\\
+ & \text{and the blocks of \eqref{eq:blocksJ}, not }\Psi,\ \cond_g\text{ or }\|\Delta\varphi\|_v;\\[2pt]
+\text{(U):} & \text{(T), once the leak is measured in }C^{1}\text{ on the neighbourhood in use (simulation, residual bound).}
+\end{array}
+\]
+Examples (Appendix~\ref{app:examples}):
+\begin{itemize}
+\item B is (E), for the equilibrium record;
+\item A is (A) in $\epsilon=1/\gamma$; with noise, under Conjecture~\ref{conj:leaky} and the assumed expansion of the score;
+\item C is (E) with four coefficients; its Markov reduction is (T) on the pole terms of \eqref{eq:sxx}, with the kept pole to leading order in the fast time scale, so (A) too for a sampled record.
+\end{itemize}
+A reduction can combine classes. In none: a limit with no rate, or without convergence of first derivatives in $\theta$ (\eqref{eq:kernel} needs the derivatives, the limits of Proposition~\ref{prop:forward}(ii) a leading term); an exact reduction with infinitely many coefficients, such as the Mori--Zwanzig projection with its memory in general.
 
 \subsection{Reduced observables}\label{sub:ex1}
 A statistic is a \emph{reduced observable} if it depends on the full parameters through the reduced coefficients alone: there is $\varphi':\mathcal{C}\to\mathbb{R}^k$ with
@@ -540,7 +563,7 @@ and the bound is $c_g^{2}/(\epsilon^{2}T)$. It is valid, and $g$ resolved, once 
 I_{\ker}=\epsilon L_{\mathrm{f}},\qquad (I_T^{-1})_{\ker}=L_{\mathrm{f}\perp}^{-1}/(\epsilon T),\qquad c_g^{2}=D_{\ker}g\,L_{\mathrm{f}\perp}^{-1}D_{\ker}g^{\top},
 \label{eq:continuous}
 \end{equation}
-and the bound is $c_g^{2}/(\epsilon T)$. It is valid, and $g$ resolved, once $\epsilon T$ is large. In the linear pair the information comes from frequencies of order $1/\epsilon$, where the effective noise level of the reduced model meets the bare one ($69\%$ of it at $\gamma/10<\omega<\gamma$, \path{notes/blocks_reversal/freqsplit.py}). The slow noise level is then fixed by the quadratic variation and is not a coordinate. For such a record the leak's derivative along the fibre is of order $\sqrt{\epsilon}$ in the units of \eqref{eq:beta}, not $\epsilon$, so it meets \eqref{eq:factor} only in a weaker sense.
+and the bound is $c_g^{2}/(\epsilon T)$. It is valid, and $g$ resolved, once $\epsilon T$ is large. In the linear pair the information comes from frequencies of order $1/\epsilon$, where the effective noise level of the reduced model meets the bare one ($69\%$ of it at $\gamma/10<\omega<\gamma$, \path{notes/blocks_reversal/freqsplit.py}). The slow noise level is then fixed by the quadratic variation and is not a coordinate. For such a record, with a reduced model that keeps that slow noise level, the leak's derivative along the fibre is of order $\sqrt{\epsilon}$ in the units of \eqref{eq:beta}, not $\epsilon$, so it meets \eqref{eq:factor} only in a weaker sense.
 \end{itemize}
 Both cases are checked numerically on a linear slow--fast pair, by three independent routes between them, and for Example~A the second case by Monte Carlo (\path{notes/blocks_reversal/}) and, for the kernel block and its efficient part, the first by two routes (\path{notes/exampleA_coarse/}).
 
@@ -796,7 +819,7 @@ with record $x$, $\alpha+\delta>0$, $\alpha\delta-\mu\mu'>0$, $\sigma_x>0$ and $
 S_{xx}(\omega)=\frac{\sigma_x^{2}\,\omega^{2}+\bigl(\delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)}{\bigl(\alpha\delta-\mu\mu'-\omega^{2}\bigr)^{2}+\omega^{2}(\alpha+\delta)^{2}},
 \label{eq:sxx}
 \end{equation}
-so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\delta,\ \alpha\delta-\mu\mu',\ \sigma_x^{2},\ \delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)$ and the fibre is two-dimensional. Where the numerator and the denominator of \eqref{eq:sxx} share a root, as at $\mu=0$, the record has one pole and does not determine $\rho(\theta)$. Proposition~\ref{prop:target} applies off that set. It contains the scaling $(\mu,\mu',\sigma_z)\mapsto(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and a trade between $\alpha$ and $\delta$ at fixed sum and fixed $\alpha\delta-\mu\mu'$. When $z$ is fast the record is approximately a one-dimensional Markov process with rate $\alpha-\mu\mu'/\delta$ and noise $\sigma_x^{2}+\mu^{2}\sigma_z^{2}/\delta^{2}$, the reduction a practitioner would fit; its leak is the second pole of \eqref{eq:sxx}.
+so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\delta,\ \alpha\delta-\mu\mu',\ \sigma_x^{2},\ \delta^{2}\sigma_x^{2}+\mu^{2}\sigma_z^{2}\bigr)$ and the fibre is two-dimensional. Where the numerator and the denominator of \eqref{eq:sxx} share a root, as at $\mu=0$, the record has one pole and does not determine $\rho(\theta)$. Proposition~\ref{prop:target} applies off that set. It contains the scaling $(\mu,\mu',\sigma_z)\mapsto(\lambda\mu,\mu'/\lambda,\sigma_z/\lambda)$ and a trade between $\alpha$ and $\delta$ at fixed sum and fixed $\alpha\delta-\mu\mu'$. When $z$ is fast the record is approximately a one-dimensional Markov process with rate $\alpha-\mu\mu'/\delta$ and noise $\sigma_x^{2}+\mu^{2}\sigma_z^{2}/\delta^{2}$, the reduction a practitioner would fit. Its rate and noise are the slow pole's rate and weight only to leading order in $1/\delta$, with the other parameters fixed. Its leak is the second pole of \eqref{eq:sxx} together with the gap between these coefficients and the slow pole's. Relative to $S_{xx}$, at $\omega$ of order one the gap is $O(\delta^{-2})$ and leads, against $O(\delta^{-4})$ for the dropped pole; at $\omega=0$ the two cancel.
 
 \emph{Reduced observables (\S\ref{sub:ex1}).} For the four-coefficient reduction they are every statistic of the $x$-path; for the Markov reduction the variance and leading decay rate of $x$ but not the second pole.
 
@@ -810,7 +833,7 @@ so the record determines exactly four combinations $\rho(\theta)=\bigl(\alpha+\d
 
 \emph{Two conditions (\S\ref{sub:ex4}).} A known constant push $u$ on the hidden coordinate is a condition. It shifts the mean of $x$ by $-\mu u/(\alpha\delta-\mu\mu')$ and so adds $\mu$ to the identified algebra. With $\mu$ known the scaling is fixed. One interventional condition therefore cuts the scaling direction of the fibre entirely. The trade between $\alpha$ and $\delta$ survives it, and along it $\mu'$ and $\sigma_z$ still vary.
 
-\emph{Information about the fibre (\S\ref{sub:ex5}).} The full $x$-path carries no information about the two fibre directions. A continuous record fixes $\sigma_x$ exactly by its quadratic variation. The Whittle information of \eqref{eq:sxx} on $|\omega|\le50$ has rank four at the checked point (\path{notes/check_efficient_information.py}; the band is a cutoff, not the sampling of \S\ref{sub:ex5}), and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole, and that is where any information about the discarded coordinate sits.
+\emph{Information about the fibre (\S\ref{sub:ex5}).} The full $x$-path carries no information about the two fibre directions. A continuous record fixes $\sigma_x$ exactly by its quadratic variation. The Whittle information of \eqref{eq:sxx} on $|\omega|\le50$ has rank four at the checked point (\path{notes/check_efficient_information.py}; the band is a cutoff, not the sampling of \S\ref{sub:ex5}), and the response $\delta/(\alpha\delta-\mu\mu')$ to a push on $x$ has a component in its null space, so its bound is infinite at every record length: structural, as the four combinations force. The Markov reduction has a leak, the second pole and the gap. On a continuous record with $z$ fast the information about the discarded coordinates sits mostly at the second pole; on a record sampled at intervals of order one, in the gap.
 
 
 \clearpage
