@@ -1,0 +1,237 @@
+51: mogenisation: the prediction by a limit theorem for one prediction (\S[§ 2.5]), the mismatch for a reduced model fitted to
+51:  the mismatch for a reduced model fitted to data from the full one (\S[§ 4.4]). \textcite{pavliotis2007,papavasiliou2009} 
+55: rror, the leak, and the more poorly the smaller the leak. Proposition~[Prop 2] sorts claims this way. Proposition~\ref{prop
+55: eak. Proposition~\ref{prop:target} sorts claims this way. Proposition~[Prop 4] gives $\cond_g$, with its conditions.
+57: record fixes about the response to an intervention, itself a claim (\S[§ 2.5]).\footnote{Computed for differential-equatio
+61: ximate solution is the exact one \parencite[\S2]{corless2016} (Figure~[Fig 1]). A backward error may not exist. There can 
+89: r case the residual is carried forward to the forward error (Appendix~[App A.1]).
+126: expansion below, then by Girsanov's theorem\footnote{Relative entropy [eq 1] by Girsanov's theorem: \textcite[(A.8)--(A.9
+131: re, the derivative in $\theta$ of the record's log-likelihood, and by [eq 1] the second derivative in $\theta'$, at $\the
+138: $ at the stated level of confidence. So equality cannot test a fit (\S[§ 1.3]), and the level set gives way to the inverse
+138: rozov, in lecture notes that follow Engl, Hanke and Neubauer. Reading [eq 2] and \eqref{eq:forward} as what a fit establi
+138: tes that follow Engl, Hanke and Neubauer. Reading \eqref{eq:beta} and [eq 6] as what a fit establishes follows the accept
+138: modelling error, with conditioning to bound the forward error (Figure~[Fig 1]).}
+156:  statistic's sampling variability over a unit length of record, as in [eq 1] for the whole record; without noise, a norm 
+167:  in none smaller: \textcite[Thm~5, p.~10]{forchini2005}.} Proposition~[Prop 4] is in these units; Propositions~\ref{prop:ke
+167: 005}.} Proposition~\ref{prop:forward} is in these units; Propositions~[Prop 1] to~\ref{prop:rank} hold for any norm.
+167: ef{prop:forward} is in these units; Propositions~\ref{prop:kernel} to~[Prop 3] hold for any norm.
+169: Let $g$ be as in Definition~[Def 2], $\theta'\in\Theta_{\unc}(y)$, $\Delta\theta
+190: The first term on the right is at most $\unc$. This gives [eq 5], and \eqref{eq:forward} when the second term
+190: rm on the right is at most $\unc$. This gives \eqref{eq:settled}, and [eq 6] when the second term is at most $\unc$ too. 
+190: and \eqref{eq:forward} when the second term is at most $\unc$ too. By [eq 4] and the same chain,
+194: which is [eq 7]. If $Dg\,v\neq0$ for some $v\in\ker J$, then
+201: e standard bound runs from the backward error to the forward error (\S[§ 1.1]); \eqref{eq:settled} runs from the statistic
+201: s from the backward error to the forward error (\S\ref{sec:concept}); [eq 5] runs from the statistic to the parameters, s
+201: in the coordinates $\pi$ by $\cond$ times the forward error (Appendix~[App A.1]).
+203: (0)$, $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ by [eq 1]. Without noise, Appendix~\ref{app:exS}.
+203: _1\,\Delta\theta$ by \eqref{eq:pathdistance}. Without noise, Appendix~[App A.1].
+214: der $\epsilon$, as are its first derivatives in $\theta$, here and in [eq 9]. The fibres of $\rho$ are the sets of full p
+214:  the sets of full parameters with the same reduced coefficients. Only [eq 8] is used, whether the coefficients arise from
+223: bound} & \Lambda\circ\rho\ \text{(or only }\varphi'\circ\rho\text{ of [eq 9]) an ansatz}
+227:  which the leak enters at order $\epsilon$; the order in the units of [eq 2] depends on the record (\S\ref{sub:ex5}).\foo
+227: $; the order in the units of \eqref{eq:beta} depends on the record (\S[§ 4.2]).\footnote{Fibres inside the orbits of an in
+227: efined where the kept sum is a law, and $\epsilon$ is in the units of [eq 2]. A convergent sequence of reduced models tel
+230: \text{(E):} & \text{Propositions~[Prop 1]--\ref{prop:rank}, with }\Lambda\text{ extend
+230: \text{(E):} & \text{Propositions~\ref{prop:kernel}--[Prop 3], with }\Lambda\text{ extended to }\mathcal{C
+230: , with }\Lambda\text{ extended to }\mathcal{C}\text{ where asked, and~[Prop 4](i); }\|\Delta\varphi\|_v=0\text{ on the fibr
+230: d~\ref{prop:forward}(i); }\|\Delta\varphi\|_v=0\text{ on the fibre (\S[§ 4.1]);}\\[2pt]
+231: \text{(A):} & \text{Propositions~[Prop 1]--\ref{prop:rank} for }\Lambda\circ\rho;\ \te
+231: \text{(A):} & \text{Propositions~\ref{prop:kernel}--[Prop 3] for }\Lambda\circ\rho;\ \text{for }\Psi,\ \e
+231: op:kernel}--\ref{prop:rank} for }\Lambda\circ\rho;\ \text{for }\Psi,\ [eq 11],\text{ and }\eqref{eq:fisher}\text{ where th
+231: r }\Lambda\circ\rho;\ \text{for }\Psi,\ \eqref{eq:kernel},\text{ and }[eq 12]\text{ where the root densities }\sqrt{p}\tex
+232:  & \text{likewise in }L^{2}\text{ (Hellinger); Proposition~[Prop 4](ii); }\|\Delta\varphi\|_v>0\text{ where the 
+233:  & \text{the limits of Proposition~[Prop 4](ii) as }\epsilon\to0\text{ and the regimes o
+233: on~\ref{prop:forward}(ii) as }\epsilon\to0\text{ and the regimes of \S[§ 4.2];}\\[2pt]
+235:  & \text{and the blocks of [eq 24], not }\Psi,\ \cond_g\text{ or }\|\Delta\varp
+239: Examples (Appendix~[App A]):
+242: \item A is (A) in $\epsilon=1/\gamma$; with noise, under Conjecture~[Conj 1] and the assumed expansion of the score;
+243: h four coefficients; its Markov reduction is (T) on the pole terms of [eq 42], with the kept pole to leading order in the 
+245: ith no rate, or without convergence of first derivatives in $\theta$ ([eq 11] needs the derivatives, the limits of Proposi
+245: $ (\eqref{eq:kernel} needs the derivatives, the limits of Proposition~[Prop 4](ii) a leading term); an exact reduction with
+247: er model can be fitted. Unless said otherwise it is the full model; \S[§ 4.4] fits the reduced one. With $u$ the parameter
+264: $ is well conditioned, pulled back to a union of whole fibres (Figure~[Fig 2]). In one diagram, with each set in the botto
+320: \caption{The models a record admits, [eq 10] read from the right. Right: the predictions 
+325: By [eq 9], along any direction $v$ with $D\rho(\theta)
+330: l_\theta x_\theta\,v$, with $x_\theta$ the model's solution (Appendix~[App A.1], \eqref{eq:sensitivity}), which by \eqref{eq
+330: ta\,v$, with $x_\theta$ the model's solution (Appendix~\ref{app:exS}, [eq 32]), which by \eqref{eq:kernel} the reduced obs
+330: s solution (Appendix~\ref{app:exS}, \eqref{eq:sensitivity}), which by [eq 11] the reduced observables do not see, up to th
+335: model are the ones a renormalisation or continuum limit discards, and [eq 12] is that observation for a general reduction.
+339: ics be given, each under its own condition where there are several (\S[§ 3]). A map $g$ on $\Theta$ is \emph{identified 
+347: le fibre of $\theta$ lies in $\Theta_{\unc}(y)$.\footnote{Proposition~[Prop 1] is not new. It is the invariant statistic an
+347: cular to reductions is that the reduction supplies the fibres (Figure~[Fig 2]). In elliptic homogenisation its form for sm
+351: \emph{Equivalence.} At $\epsilon=0$, [eq 8] is $\Psi=\Lambda\circ\rho$, so
+357: ntified neither on the fibre nor on its meet with any $V$ (Definition~[Def 4]), which is (ii).
+359: \emph{Fisher information.} At $\epsilon=0$, [eq 12] is $I(\theta)=D\rho(\theta)^{\top}I_{\mathca
+364: (\Psi(\theta))$, so $\Delta\varphi(\theta')=\Delta\varphi(\theta)$ in [eq 2]. If $\|\Delta\varphi(\theta)\|\le\unc$ then 
+366: Its clause (iv) is [eq 10] at one point.\footnote{Equally good models: 
+366: R}v$ with $D\rho\,v=0$ at $\theta$ will in general leave it (Appendix~[App A.2]).
+371: Proposition~[Prop 1] concerns $\theta$, a coordinate on the model
+390: th respect to every statistic (first step of the proof of Proposition~[Prop 1]), so $g(\theta)=g(\theta')$. Put $g'(c)=g(\t
+398: With $\Lambda$ injective Proposition~[Prop 2] says only that an identified functional is c
+398: eeps it is called a challenging task by \textcite[p.~7]{wieland2021}; [eq 14] asks which claims keep theirs.} It adds a co
+403: Proposition~[Prop 1] is the case $g=\mathrm{id}$. A prediction is
+403: en it lies in $\mathcal{A}_\rho$, and at $\epsilon=0$, by Proposition~[Prop 2], the record fixes no other. In elliptic homo
+412: For the condition number of \S[§ 1.4], at $\epsilon=0$
+416: . With equality on a neighbourhood the local condition of Proposition~[Prop 2] says that $\cond_g$ of \eqref{eq:condg} is f
+416: cal condition of Proposition~\ref{prop:target} says that $\cond_g$ of [eq 4] is finite on a neighbourhood.
+419: umber of basins, is identified if $g\in\mathcal{A}_\rho$ (Proposition~[Prop 2]). Estimating it from a finite record is a hy
+427: Acting on $\theta$ tests it; a single record never does. By [eq 13] the diameter \eqref{eq:diam} of $g$ is zero 
+427: ts it; a single record never does. By \eqref{eq:algebra} the diameter [eq 3] of $g$ is zero over every fibre exactly when
+427: set of parameters observationally equivalent to $\theta$ (Proposition~[Prop 2]), $g$ of it is the identification region of 
+443: he identified algebra of the family. For a claim $g$ and each $k$, by [eq 16] and \eqref{eq:diam},
+443: he family. For a claim $g$ and each $k$, by \eqref{eq:jointfibre} and [eq 3],
+451: ch $\Theta_{\unc_k}(y_k)$ is a union of fibres of its own $\rho_k$ by [eq 10], so this set is a union of joint fibres \eqr
+451: n $\rho_k$ by \eqref{eq:tube}, so this set is a union of joint fibres [eq 16]. Where it is empty no model in the class is 
+453: Lambda_k$ be injective near $\rho_k(\theta)$.\footnote{Rank condition [eq 17]: \textcite[Thm~8, p.~586]{rothenberg1971}, a
+453: eant in Wald's sense, which compares other points only with that one. [eq 17] puts $Dg$ in place of the unit row; for a li
+460: $, so they are jointly equivalent. So, as in the proof of Proposition~[Prop 2], $g$ is identified on $V\cap\Theta_{\mathrm{
+465: theta$, so they are equal on a neighbourhood of $\theta$, and that is [eq 17]. Conversely, with $V$ shrunk into the neighb
+465: eqref{eq:rank}. Conversely, with $V$ shrunk into the neighbourhood of [eq 17], \eqref{eq:rank} gives the annihilation on $
+465: onversely, with $V$ shrunk into the neighbourhood of \eqref{eq:rank}, [eq 17] gives the annihilation on $V\cap\Theta_{\mat
+467: at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by [eq 12], with null space $\bigcap_k\ker D\rho_k$.
+479: Under the constant-rank hypothesis of Proposition~[Prop 3] the tangent space of $\mathcal{F}(\theta)$ i
+483: ement, a row of $Dh$, or by a statistic that reads the leak. Applying [eq 17] needs the $\rho_k$, $Dh$ and a way to decide
+486:  order set by the leak and by the sampling of the record (Proposition~[Prop 4], \S\ref{sub:ex5}).
+486:  and by the sampling of the record (Proposition~\ref{prop:forward}, \S[§ 4.2]).
+488: ghbourhood $V$ of $\theta$ on which the leak and the $O(\epsilon)$ of [eq 9] for $\varphi$ are uniform. The grade depends
+497: f that size counts. The grade reads the leak within one fibre, $L$ of [eq 24] to first order; a record resolves only its p
+497: hat a change of the reduced coefficients cannot imitate, $L_\perp$ of [eq 25]. A record long enough to bring $\unc$ below 
+497: that part along $v$ resolves a functional in the approximate grade (\S[§ 4.2]). Where the leak only shifts the reduced coe
+505: a stiff block $I_{\mathcal{C}}$, the information of [eq 12] for a unit length, a cross block $\epsilon C
+505: n$ and a kernel block $I_{\ker}$ whose order depends on the sampling, [eq 22] and \eqref{eq:continuous} below. The factor 
+505: $I_{\ker}$ whose order depends on the sampling, \eqref{eq:coarse} and [eq 23] below. The factor $T$ is for an ergodic reco
+510: ifts the reduced coefficients; the inverse is taken on its range, and [eq 20] holds as a quadratic form on that range. So 
+517: erval. To leading order in $\epsilon$ the sampling gives two cases of [eq 19] and \eqref{eq:leakrate}, with
+517: r in $\epsilon$ the sampling gives two cases of \eqref{eq:blocks} and [eq 21], with
+540: wn $L_\perp$ grows with it and meets the case of a continuous record, [eq 23], at $\tau_{\mathrm{s}}\sim\epsilon$ (same ch
+546: ivative along the fibre is of order $\sqrt{\epsilon}$ in the units of [eq 2], not $\epsilon$, so it meets \eqref{eq:facto
+546: psilon}$ in the units of \eqref{eq:beta}, not $\epsilon$, so it meets [eq 8] only in a weaker sense.
+550:  Theirs are theorems for extremum estimators under their assumptions; [eq 21] is only the information bound for an assumed
+552: tes, a property of the reduction and of the record's sampling (Figure~[Fig 3](b), for a record sampled at one unit of time
+552: rrected to first order in the leak, which is a conjecture (Conjecture~[Conj 1], \S\ref{app:exA}). Using the bound needs the
+552: er in the leak, which is a conjecture (Conjecture~\ref{conj:leaky}, \S[App A.2]). Using the bound needs the three blocks of 
+552: j:leaky}, \S\ref{app:exA}). Using the bound needs the three blocks of [eq 19] with their constants. Simulation-based infer
+561: with $A$ positive definite. The condition number $\cond_g$ of [eq 4] at $\theta$ is as follows.
+572:  & \text{which is }c_g\text{ of a coarse record, [eq 22], when }J^{\top}J=I_1 .
+581: d_g$ its supremum on that neighbourhood.\footnote{None of Proposition~[Prop 4] is new. The bound \eqref{eq:forwardrho}: the
+581: od.\footnote{None of Proposition~\ref{prop:forward} is new. The bound [eq 26]: the standard one for the fit \parencite{hig
+584: \emph{Finite or infinite.} By [eq 4], $\cond_g=\sup\{|Dg\,v|:\|Jv\|\le1\}$. By Le
+584: } By \eqref{eq:condg}, $\cond_g=\sup\{|Dg\,v|:\|Jv\|\le1\}$. By Lemma~[Lem 1] it is finite if and only if $Dg$ vanishes on
+590: \emph{Case (i).} At $\epsilon=0$, [eq 24] gives $\|Jv\|^{2}=u^{\top}Au$ for $v=(u,k)$.
+596: so $u=E^{\top}v$ turns [eq 4] into the supremum of $|D_{\mathcal{C}}g\,u_1
+596: lon^{2}L_\perp)$ for $M$ and $(D_{\mathcal{C}}g,\ w)$ for $Dg$, gives [eq 25]. $L=L_\perp+CA^{-1}C^{\top}$ is positive def
+602: . Along it $g$ changes by at most $\cond_g$ times the length. That is [eq 26]. On a neighbourhood of another shape the lev
+604: $. How much such a claim varies over a fibre is its diameter there (\S[§ 2.6]).
+606: one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so [eq 26] covers it; none is assumed to exist. The two
+606: {eq:forwardrho} covers it; none is assumed to exist. The two terms of [eq 25] depend on the choice of the coordinates $k$;
+606: ^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S[§ 2.5]).
+608: \emph{The whole record.} Take for the observable in [eq 4] the whole record in the units of \eqref{eq:b
+608: r the observable in \eqref{eq:condg} the whole record in the units of [eq 2]. Let $I_1=\lim_{T\to\infty}I_T/T$ be the inf
+608:  limit is finite. To leading order in $\epsilon$ it is the bracket of [eq 19], with the kernel block of the record's case 
+608: of \eqref{eq:blocks}, with the kernel block of the record's case in \S[§ 4.2]. With the whole state recorded, drift parame
+608: h the whole state recorded, drift parameters and a stationary record, [eq 1] gives $I_1$ in closed form; for a slow--fast
+608: sed form; for a slow--fast system that record is in neither case of \S[§ 4.2], and its kernel block is not worked out here
+608: e standard deviation, $k=1$. Then $A=I_{\mathcal{C}}$, $C$ is that of [eq 19], $\epsilon^{2}L=I_{\ker}$, and for a scalar 
+611: T}\,D_{\ker}g\,\tilde I_{\ker}^{-1}D_{\ker}g^{\top},\ \text{the bound [eq 21], to leading order in }\epsilon .
+613:  of the working-paper version]{potscher2002}.} For a coarse record (\S[§ 4.2]) $L$ is fixed as $\epsilon\to0$ and $\epsilo
+624: so the union of fibres of [eq 10] closes along them to a length of order
+631: [eq 27] follows from the factorisation in the proof 
+631: {eq:reach} follows from the factorisation in the proof of Proposition~[Prop 4], and is checked numerically (\path{notes/che
+633: {\ker}g\neq0$ is not structural: a long enough record resolves $g$ (\S[§ 4.2]).\footnote{Structural and practical non-iden
+636: Proposition~[Prop 4] concerns a fit of the full model.
+638: ote{Focused information criterion, whose quadratic form is matched to [eq 25] in \eqref{eq:fic}: \textcite[(2.2), (3.1) wi
+638: ion criterion, whose quadratic form is matched to \eqref{eq:split} in [eq 28]: \textcite[(2.2), (3.1) with $S$ the full mo
+643: orm is the limiting mean squared error of the wide model's estimator; [eq 26] bounds the diameter of a set.
+658:  condition is (34) of \textcite[Thm~12]{nolen2012}, the limit form of [eq 9] with no rate and no derivative: observations
+661: Everything above assumes [eq 8]. Where it fails, \eqref{eq:kernel} fails wit
+661: Everything above assumes \eqref{eq:factor}. Where it fails, [eq 11] fails with it and the reduced observables se
+661:  whichever order parameters are used, derived or chosen. Propositions~[Prop 1] to~\ref{prop:rank} are stated at $\epsilon=0
+661: meters are used, derived or chosen. Propositions~\ref{prop:kernel} to~[Prop 3] are stated at $\epsilon=0$. Proposition~\ref
+661: op:kernel} to~\ref{prop:rank} are stated at $\epsilon=0$. Proposition~[Prop 3] and the local form of Proposition~\ref{prop:
+661: lon=0$. Proposition~\ref{prop:rank} and the local form of Proposition~[Prop 2] also assume constant rank.
+663: ith one, at $\epsilon=0$ what is said along a fibre is the prior's (\S[§ 2.5]), and the choice of the space in which the p
+665: The bound [eq 26] is to first order, and Proposition~\ref{prop
+665: The bound \eqref{eq:forwardrho} is to first order, and Proposition~[Prop 4] has two limits; a fit of the reduced model i
+665: on~\ref{prop:forward} has two limits; a fit of the reduced model is \S[§ 4.4].
+667: \item \emph{The data uncertainty against the leak.} [eq 26] needs $\Theta_{\unc}(y)$ inside one neighbou
+667: {\unc}(y)$ inside one neighbourhood of constant rank. Where the reach [eq 27] is not small against the diameter of the fib
+667: mall against the diameter of the fibre's slice in that neighbourhood ([eq 3] with $g$ the identity), $\Theta_{\unc}(y)$ l
+667: ibre, $\Theta_{\unc}(y)$ runs the length of the fibre and Proposition~[Prop 4](i) describes it. So the limits $\unc\to0$ an
+667: een lie the regimes of weak, semi-strong and strong identification (\S[§ 4.2]).
+672: and [eq 25] then holds with the inverse taken on the ran
+672:  inverse taken on the range. The supremum in the proof of Proposition~[Prop 4](ii), whose factorisation needs only $A$ posi
+672: there, the Cauchy--Schwarz inequality on the range of $L_\perp$ gives [eq 25] (checked numerically, \path{notes/check_forw
+681: orked rate for a coarse record on a conjectured generator (Conjecture~[Conj 1]), checked against a simulation of the full s
+681:  system for $\gamma$ from $10$ to $40$ (within $15\%$ for the entry). [eq 21] holds in the regime its case in \S\ref{sub:e
+681: for the entry). \eqref{eq:leakrate} holds in the regime its case in \S[§ 4.2] gives: $\epsilon\sqrt{T}$ large for a coarse
+686:  $\Lambda$ injective the record identifies exactly these (Proposition~[Prop 2]). Independent measurements and families of c
+686: es of conditions enlarge the set, locally and under constant rank, by [eq 17].
+687: _\perp$ positive definite), the claim has the finite condition number [eq 25], of order
+690: 1/\epsilon & \text{for a statistic with the blocks fixed (Proposition~[Prop 4])};\\
+695: the last two for a slow--fast reduction (\S\S[§ 4.2], \ref{sub:cond}). Where the leak does not re
+695: the last two for a slow--fast reduction (\S\S\ref{sub:ex5}, [§ 4.3]). Where the leak does not reach the claim, o
+696: the full one, the reduced fit has the condition number of Proposition~[Prop 4](i), no larger than the full fit's (Propositi
+696: ion~\ref{prop:forward}(i), no larger than the full fit's (Proposition~[Prop 4](ii)), and to first order a bias of order $\e
+696: st order a bias of order $\epsilon$; the full fit has no such bias (\S[§ 4.4]). Where that bias is not zero it dominates o
+696: . Where that bias is not zero it dominates once the record is long (\S[§ 4.4], footnote). For $g\notin\mathcal{A}_\rho$ on
+698: ed here: a general way to compute $D\rho$ away from an instability (\S[§ 2.5]); when a family of conditions spans what a c
+698: sub:ex3}); when a family of conditions spans what a claim requires (\S[§ 3]); whether the response to a given interventi
+698: athcal{A}_\rho$ (Opening); the expansion of the score, and Conjecture~[Conj 1], behind the rates for the approximate grade;
+698: mptotics of the focused information criterion cover $\epsilon\to0$ (\S[§ 4.4]). All of this is assembled from known pieces
+705: The residual $r_\theta$ of \S[§ 1.3] is \emph{structured} if for some model $\the
+717: \theta'\ \text{reproduces}\ \hat x\iff r_{\theta'}=0\iff[eq 29],
+719: y uniqueness of the solution of the Lipschitz equation, the second by [eq 30]. The right side of \eqref{eq:structured} is 
+719: z equation, the second by \eqref{eq:residualshift}. The right side of [eq 29] is $\partial_\theta F_\theta(\hat x(t))\,\De
+726: ear variation-of-constants formula.\footnote{Residual carried forward [eq 31]: the nonlinear variation-of-constants formul
+727: heta'}(x)$ from $x_\theta(0)$. The residual of $\hat x$ is structured [eq 29], and \eqref{eq:carried} gives the integral b
+727: )$. The residual of $\hat x$ is structured \eqref{eq:structured}, and [eq 31] gives the integral below to first order in $
+733: t x(0)=x_\theta(0)$, at the times of the record, in the notation of \S[§ 1.4],
+738: With noise, $dX=F_\theta(X)\,dt+\sigma\,dW$ as in \S[§ 1.3]: for a computed trajectory driven by the sam
+738: ctory driven by the same noise as the exact one, from the same start, [eq 31] holds almost surely at each time when the no
+744: pend on the length of the record; the forward error grows with it. By [eq 32], with $A_\theta=\theta_1I+\theta_2R$ and $R$
+746: In the notation of \S[§ 1.4], $\Delta\varphi(\hat\theta)=0$. The curve $\
+750: which is structured [eq 29]. With the twenty recorded states stacked int
+750:  states stacked into one vector and Euclidean norms, the two sides of [eq 5] are $0.0499$ and $0.0518$ (checked numerical
+750: eta_1$ has $Dg\neq0$ on $\ker J$: its condition number is infinite (\S[§ 1.4]). The frequency, read as the advance of the 
+752: cked numerically, \path{notes/check_backward_error_on_state.py}), and [eq 31] still holds, for a continuously differentiab
+782: d a new quintic one. With process noise $\sigma$ on $x$ the expansion [eq 39] gives to $O(1/\gamma)$ the It\^o equation
+789: For the general system [eq 33] at $\epsilon=0$ the fast coordinate at froze
+799: heir first-order term is, by my reading, the order-$\epsilon$ part of [eq 39] (checked symbolically and on a linear slow--
+799: eck_averaging_correction.py}). With a deterministic fast sector it is [eq 36] (by hand). With slow noise it is \eqref{eq:l
+799: t sector it is \eqref{eq:correction} (by hand). With slow noise it is [eq 38], whose stationary density matches a pre-regi
+801: \emph{Reduced observables (\S[§ 2.2]).} The number and position of the fixed poin
+803: \emph{Lines and fibres (\S[§ 2.4]).} $v=(0,a,-b,0)$ lies in $\ker D\rho$ but $
+805: \emph{The identified algebra (\S[§ 2.5]).} $\mathcal{A}_\rho$ consists of the functi
+807: \emph{A class-level claim (\S[§ 2.6]).} One basin or two.
+809: \emph{The fibre as a prediction (\S[§ 2.6]).} Changing $\gamma$ leaves the long-run dis
+811: \emph{Two conditions (\S[§ 3]).} A known input $u$ on the fast variable, $
+817: \emph{Information about the fibre (\S[§ 4.2]).} In a stationary record with process noise
+817:  coarser than $1/\gamma$, with $\sigma$ known, the effective equation [eq 38] depends on $\gamma$ only through $1/\gamma$,
+817: erval: order $\epsilon^{2}$ per unit of $\log\gamma$, the first case, [eq 22]. With the values of Figure~\ref{fig:leak} an
+817: \gamma$, the first case, \eqref{eq:coarse}. With the values of Figure~[Fig 3] and the interval $\tau_{\mathrm{s}}$ in unit
+826: The first two rows are exact for [eq 38], by two independent solvers. A simulation of
+826: oarse/}). At $\gamma=10$ the drift-only continuous-record formula for [eq 38] \parencite{kutoyants2004} gives about $3.5$ 
+830: \caption{Example A's leak, from [eq 34] with $\varepsilon_0=a=b=1$. (a) The slow dri
+830: t $\dot x_0$ and the corrected drift $\dot x_0(1+2abx^{2}/\gamma)$ of [eq 36] for two values of $\gamma$; the three fixed 
+830: sampled at intervals of one unit of time, from the effective equation [eq 38] at $\gamma=10$, with $\sigma=0.45$ known and
+830: th $\psi$ the score of the transition density; and its efficient part [eq 20], $\propto\pi(x)\,\mathbb{E}[r^{2}\mid x(t)=x
+842: \emph{Reduced observables (\S[§ 2.2]).} Every statistic of $m$ is a reduced obser
+844: \emph{Lines and fibres (\S[§ 2.4]).} The fibre $\{(c,k)\}$ is a coordinate pla
+846: \emph{The identified algebra (\S[§ 2.5]).} $\mathcal{A}_\rho$ consists of the functi
+848: \emph{A class-level claim (\S[§ 2.6]).} Ordered or disordered.
+850: \emph{The fibre as a prediction (\S[§ 2.6]).} Changing $c$ or $k$ leaves the regularity
+852: \emph{Two conditions (\S[§ 3]).} Temperatures are conditions with $\theta=
+854: \emph{Information about the fibre (\S[§ 4.2]).} The information about $(c,k)$ in a record
+867:  fibre is two-dimensional. Where the numerator and the denominator of [eq 42] share a root, as at $\mu=0$, the record has 
+867: ecord has one pole and does not determine $\rho(\theta)$. Proposition~[Prop 2] applies off that set. It contains the scalin
+867: lta$, with the other parameters fixed. Its leak is the second pole of [eq 42] together with the gap between these coeffici
+869: \emph{Reduced observables (\S[§ 2.2]).} For the four-coefficient reduction they a
+871: \emph{Lines and fibres (\S[§ 2.4]).} The scaling direction is a curve $(\lambd
+873: \emph{The identified algebra (\S[§ 2.5]).} $\mathcal{A}_\rho$ consists of the functi
+875: \emph{A class-level claim (\S[§ 2.6]).} One pole in the record's spectrum or two.
+877: \emph{The fibre as a prediction (\S[§ 2.6]).} The scaling $(\lambda\mu,\mu'/\lambda,\si
+879: \emph{Two conditions (\S[§ 3]).} A known constant push $u$ on the hidden c
+881: \emph{Information about the fibre (\S[§ 4.2]).} The full $x$-path carries no information 
+881: gma_x$ exactly by its quadratic variation. The Whittle information of [eq 42] on $|\omega|\le50$ has rank four at the chec
+881: fficient_information.py}; the band is a cutoff, not the sampling of \S[§ 4.2]), and the response $\delta/(\alpha\delta-\mu
+total 236

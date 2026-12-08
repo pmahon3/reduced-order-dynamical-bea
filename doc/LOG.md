@@ -4001,4 +4001,41 @@ Audit verdict unchanged: park. Full read of Forchini–Hillier and Cai–Low res
   §5.4 pp. 19–20). The Pötscher and Cai–Low credits rest on one reader. In the Opening's second paragraph the sentence
   "Here the full model is the one fitted …" now comes before the account of identifiability analysis and
   econometrics, so that it is not set against them. Builds at 27 pp. **Only durable revert point: HEAD 93e1534**
-  (before the restructure); the per-pass snapshots are in the job's scratch folder.
+  (before the restructure); the per-pass snapshots are in the job's scratch folder. (Superseded the next day: the
+  state of this entry is commit `a84ce71`.)
+
+### 2026-12-08: checkpoint, concision pass, first whole read
+
+reviewed: false.
+- **Checkpoint commit `a84ce71`**: the paper at 27 pp. after the restructure, cuts, displays, recalls and credits, with
+  the notes of 6–8 December. The revert point before the restructure is still `93e1534`.
+- **Reading of the audit of 7 December corrected (user).** An audit is a map of where the fields' frontier lies, not a
+  verdict to park. Where each owner stops, as read: Forchini and Hillier 2005 need a nonsingular information, give the
+  singular case one paragraph with no proof and the nearly singular case one worked model, and have no sampling;
+  Pötscher 2002 has the exact case as risk bounds, with no derivatives or rates; Cox and Reid 1987 have the
+  orthogonality condition and no measure of its failure. The work after 2005 (weak and higher-order identification)
+  is not yet read.
+- **Receipts.** `notes/CHECKS.md` gained four rows for the Lean files of 7 December (`LocalFibres`, `ReductionHub`,
+  `LeakGeometry`) and lost five stale references (a "Table 1" the paper no longer has; a third item of Limits; a
+  display removed on 3 December).
+- **Concision and presentation pass** (`notes/CONCISION_PASS_2026-12-08.md`): four cuts and one recast, 68 words;
+  still 27 pp. The eleven Forchini–Hillier citations were found to carry nine distinct facts, so no footnote changed.
+  One cut was reverted after the whole read. Under "lose no hypothesis, number or locator" the paper is near its
+  shortest; a shorter one needs a decision on content.
+- **First read of the whole paper in its present state** (`notes/WHOLE_READ_2026-12-08.md`; 109 findings: 4 false or
+  unsupported statements, 4 broken references or terms, 69 unclear, 32 of style). The propositions and their proofs
+  held by hand; every Forchini–Hillier, Pötscher and Nolen–Pavliotis–Stuart credit says what its source says; all 236
+  cross-references resolve. Applied: thirteen findings, listed with old → new at the foot of that file. Two were applied
+  in another form than proposed (the differentiability of φ′ goes where Dφ′ is used, not into the definition; the
+  range condition of §4.2 is stated on w, as in Limits).
+  **One change of meaning:** a statistic that depends on the position along a fibre at order ε is a reduced
+  observable that reads the leak; Example A's speed along orbits is therefore one (hand check against (36) and (38);
+  no second reader).
+- **Not applied, for the author:** the paper's own repository address; rewordings of Proposition 2 and of
+  Proposition 4's title; the letters k and 𝓕; a definition of "the leak reaches"; writing down the linear pair of
+  §4.2; twenty-one smaller calls; and seven places where the paper does not read as one argument (§1's split and κ
+  unused later; the results array of §2.1 before any result; "reduced observable" and "forward error"; §4.2 before
+  the proposition of §4.3; §2.6; the three questions absent between the Opening and the Conclusion; no worked case
+  for Proposition 4 or the reduced fit).
+- Builds at 27 pp.
+
