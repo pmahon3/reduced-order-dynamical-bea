@@ -499,6 +499,47 @@ A coordinate that enters none of the $\rho_k$ is reached only by an independent 
 
 \section{A leak}\label{sec:leak}
 Where a leak reaches a claim the reduction forgets, and does more than shift the reduced coefficients along it, the claim has a finite condition number, of an order set by the leak and by the sampling of the record (Proposition~\ref{prop:forward}, \S\ref{sub:ex5}).
+\subsection{The condition number of a claim}\label{sub:cond}
+\begin{proposition}[condition number of a claim through a reduction]\label{prop:forward}
+Let $g$ be a scalar claim, differentiable near $\theta$, and $J$ the Jacobian of the binding function of the observables in use. Let $D\rho$ be onto near $\theta$. In coordinates $(c,k)$ near $\theta$, with $c=\rho(\theta)$ the reduced coefficients and $k$ along the fibres, write
+\begin{equation}
+J^{\top}J=\begin{pmatrix} A & \epsilon\,C^{\top}\\[2pt] \epsilon\,C & \epsilon^{2}L\end{pmatrix},\qquad Dg=\bigl(D_{\mathcal{C}}g,\ D_{\ker}g\bigr),
+\label{eq:blocksJ}
+\end{equation}
+with $A$ positive definite. The condition number $\cond_g$ of \eqref{eq:condg} at $\theta$ is as follows.
+\begin{enumerate}
+\item[(i)] \emph{No leak}, $\epsilon=0$. If $D_{\ker}g=0$ then $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$, the condition number of the claim in the reduced model. Otherwise $\cond_g=\infty$.
+\item[(ii)] \emph{A leak}, $\epsilon>0$, with $L_\perp=L-C\,A^{-1}C^{\top}$ positive definite. Then
+\begin{gather}
+\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+\epsilon^{-2}\,w\,L_\perp^{-1}w^{\top},\qquad w=D_{\ker}g-\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top};
+\label{eq:split}\\[2pt]
+\begin{array}{@{}l@{\quad}l@{}}
+D_{\ker}g=0: & \cond_g^{2}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},\ \text{in which }\epsilon\text{ has cancelled};\\
+ & \text{the value is at least that of (i), with equality if and only if }D_{\mathcal{C}}g\,A^{-1}C^{\top}=0;\\[2pt]
+D_{\ker}g\neq0: & \epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}\ \text{as }\epsilon\to0\text{ with the blocks held fixed},\\
+ & \text{which is }c_g\text{ of a coarse record, \eqref{eq:coarse}, when }J^{\top}J=I_1 .
+\end{array}\notag
+\end{gather}
+\end{enumerate}
+Where the hypotheses above hold at every point of a neighbourhood $V$ of the kind in Lemma~\ref{lem:bound}(a) for the binding function, with $\cond_g$ the supremum of these values over $V$, \eqref{eq:forwardrho} bounds the diameter of $g$ over $\Theta_{\unc}(y)\cap V$; in case (i), where $D_{\ker}g=0$ on $V$.\footnote{None of Proposition~\ref{prop:forward} is new. $\cond_g^{2}=Dg\,M^{-1}Dg^{\top}$, its invariance to the coordinates, and the Schur complement for a subvector: \textcite[Thm~3 and Cor.~1(ii), p.~8]{forchini2005}; case (i) in their terms, p.~18, stated without proof. A condition number inversely proportional to a small quantity: in the linear instrumental-variables model theirs is inversely proportional to the square root of the smallest eigenvalue of the instruments' contribution to the information (Thm~11, p.~16), with the strength of the instruments in the place of $\epsilon$.}
+\end{proposition}
+\begin{proof}
+\emph{Case (i).} At $\epsilon=0$, \eqref{eq:blocksJ} gives $\|Jv\|^{2}=v_{\mathcal{C}}^{\top}Av_{\mathcal{C}}$ for $v=(v_{\mathcal{C}},v_{\ker})$. $A$ is positive definite, so $\ker J$ is the fibre direction $v_{\mathcal{C}}=0$. If $D_{\ker}g\neq0$ then $\cond_g=\infty$ by Lemma~\ref{lem:bound}(b). If $D_{\ker}g=0$ then $Dg\,v=D_{\mathcal{C}}g\,v_{\mathcal{C}}$, and Lemma~\ref{lem:bound}(b) with $A$ for $M$ and $D_{\mathcal{C}}g$ for $Dg$ gives $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$.
+
+\emph{Case (ii).} With $E=\bigl(\begin{smallmatrix}I&0\\ \epsilon CA^{-1}&I\end{smallmatrix}\bigr)$,
+\[
+J^{\top}J=E\,\operatorname{diag}(A,\epsilon^{2}L_\perp)\,E^{\top},\qquad Dg\,E^{-\top}=(D_{\mathcal{C}}g,\ w),
+\]
+so $u=E^{\top}v$ turns \eqref{eq:condg} into the supremum of $|D_{\mathcal{C}}g\,u_1+w\,u_2|$ over $u_1^{\top}Au_1+\epsilon^{2}u_2^{\top}L_\perp u_2\le1$. With $A$ and $L_\perp$ positive definite, Lemma~\ref{lem:bound}(b) with $\operatorname{diag}(A,\epsilon^{2}L_\perp)$ for $M$ and $(D_{\mathcal{C}}g,\ w)$ for $Dg$ gives \eqref{eq:split}. $L=L_\perp+CA^{-1}C^{\top}$ is positive definite, so invertible. With $D_{\ker}g=0$ the two terms sum to
+\[
+D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathcal{C}}g^{\top}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},
+\]
+the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
+\end{proof}
+Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ has $D_{\ker}g=0$. A $g\notin\mathcal{A}_\rho$ can have it at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
+
+A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it if it lies in $V$; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. The split $(c,k)$ is the reduction's and the split $(\pi,t)$ of Definition~\ref{def:cond} the fit's: the tuning coordinates $t$ need not be the fibre coordinates $k$. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
+
 \subsection{Exact, approximate, none}\label{sub:grades}
 Fix a bounded neighbourhood $V$ of $\theta$ on which the leak and the $O(\epsilon)$ of \eqref{eq:flowobs} for $\varphi$ are uniform. Grade the invariance of the statistic along a direction $v$ by its change within $V$,
 \begin{equation}
@@ -565,47 +606,6 @@ Both cases are checked numerically on a linear slow--fast pair,\footnote{For tha
 Where $w$ of \eqref{eq:split} lies in the range of the case's $L_\perp$ or $L_{\mathrm{f}\perp}$, the record resolves $g$ in the regime that case gives (Limits). Where it does not, because the leak does not reach $g$ or only shifts the reduced coefficients along it, the record resolves nothing at this order. It may at a higher order or never. The regimes in $\epsilon\sqrt{T}$ for a coarse record, and in $\sqrt{\epsilon T}$ for a continuous one, have the form of weak, semi-strong and strong identification, with the leak setting the strength.\footnote{Weak, semi-strong and strong identification: \textcite[\S2.3, Table~I, p.~2164]{andrews2012}, by the limits of the parameter that sets the strength of identification and of the square root of the sample size times it; the estimator's limits in each category are their Theorems~3.1 and~3.2. Theirs are theorems for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. For a condition number: with instruments of fixed strength it tends to zero as the sample grows, and with strength of order $T^{-1/2}$ to a constant \parencite[p.~17]{forchini2005}.}
 
 Which statistics resolve the fibre in a long record depends on where in state space the efficient information is collected, a property of the reduction and of the record's sampling (in Figure~\ref{fig:leak}(b), by starting point, for a record sampled at one unit of time). That figure rests on the slow equation corrected to first order in the leak, which is a conjecture (Conjecture~\ref{conj:leaky}, Appendix~\ref{app:exA}). Using the bound needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them; in the cases I know they are not reported.\footnote{Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.}
-
-\subsection{The condition number of a claim}\label{sub:cond}
-\begin{proposition}[condition number of a claim through a reduction]\label{prop:forward}
-Let $g$ be a scalar claim, differentiable near $\theta$, and $J$ the Jacobian of the binding function of the observables in use. Let $D\rho$ be onto near $\theta$. In coordinates $(c,k)$ near $\theta$, with $c=\rho(\theta)$ the reduced coefficients and $k$ along the fibres, write
-\begin{equation}
-J^{\top}J=\begin{pmatrix} A & \epsilon\,C^{\top}\\[2pt] \epsilon\,C & \epsilon^{2}L\end{pmatrix},\qquad Dg=\bigl(D_{\mathcal{C}}g,\ D_{\ker}g\bigr),
-\label{eq:blocksJ}
-\end{equation}
-with $A$ positive definite. The condition number $\cond_g$ of \eqref{eq:condg} at $\theta$ is as follows.
-\begin{enumerate}
-\item[(i)] \emph{No leak}, $\epsilon=0$. If $D_{\ker}g=0$ then $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$, the condition number of the claim in the reduced model. Otherwise $\cond_g=\infty$.
-\item[(ii)] \emph{A leak}, $\epsilon>0$, with $L_\perp=L-C\,A^{-1}C^{\top}$ positive definite. Then
-\begin{gather}
-\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+\epsilon^{-2}\,w\,L_\perp^{-1}w^{\top},\qquad w=D_{\ker}g-\epsilon\,D_{\mathcal{C}}g\,A^{-1}C^{\top};
-\label{eq:split}\\[2pt]
-\begin{array}{@{}l@{\quad}l@{}}
-D_{\ker}g=0: & \cond_g^{2}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},\ \text{in which }\epsilon\text{ has cancelled};\\
- & \text{the value is at least that of (i), with equality if and only if }D_{\mathcal{C}}g\,A^{-1}C^{\top}=0;\\[2pt]
-D_{\ker}g\neq0: & \epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}\ \text{as }\epsilon\to0\text{ with the blocks held fixed},\\
- & \text{which is }c_g\text{ of a coarse record, \eqref{eq:coarse}, when }J^{\top}J=I_1 .
-\end{array}\notag
-\end{gather}
-\end{enumerate}
-Where the hypotheses above hold at every point of a neighbourhood $V$ of the kind in Lemma~\ref{lem:bound}(a) for the binding function, with $\cond_g$ the supremum of these values over $V$, \eqref{eq:forwardrho} bounds the diameter of $g$ over $\Theta_{\unc}(y)\cap V$; in case (i), where $D_{\ker}g=0$ on $V$.\footnote{None of Proposition~\ref{prop:forward} is new. $\cond_g^{2}=Dg\,M^{-1}Dg^{\top}$, its invariance to the coordinates, and the Schur complement for a subvector: \textcite[Thm~3 and Cor.~1(ii), p.~8]{forchini2005}; case (i) in their terms, p.~18, stated without proof. A condition number inversely proportional to a small quantity: in the linear instrumental-variables model theirs is inversely proportional to the square root of the smallest eigenvalue of the instruments' contribution to the information (Thm~11, p.~16), with the strength of the instruments in the place of $\epsilon$.}
-\end{proposition}
-\begin{proof}
-\emph{Case (i).} At $\epsilon=0$, \eqref{eq:blocksJ} gives $\|Jv\|^{2}=v_{\mathcal{C}}^{\top}Av_{\mathcal{C}}$ for $v=(v_{\mathcal{C}},v_{\ker})$. $A$ is positive definite, so $\ker J$ is the fibre direction $v_{\mathcal{C}}=0$. If $D_{\ker}g\neq0$ then $\cond_g=\infty$ by Lemma~\ref{lem:bound}(b). If $D_{\ker}g=0$ then $Dg\,v=D_{\mathcal{C}}g\,v_{\mathcal{C}}$, and Lemma~\ref{lem:bound}(b) with $A$ for $M$ and $D_{\mathcal{C}}g$ for $Dg$ gives $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$.
-
-\emph{Case (ii).} With $E=\bigl(\begin{smallmatrix}I&0\\ \epsilon CA^{-1}&I\end{smallmatrix}\bigr)$,
-\[
-J^{\top}J=E\,\operatorname{diag}(A,\epsilon^{2}L_\perp)\,E^{\top},\qquad Dg\,E^{-\top}=(D_{\mathcal{C}}g,\ w),
-\]
-so $u=E^{\top}v$ turns \eqref{eq:condg} into the supremum of $|D_{\mathcal{C}}g\,u_1+w\,u_2|$ over $u_1^{\top}Au_1+\epsilon^{2}u_2^{\top}L_\perp u_2\le1$. With $A$ and $L_\perp$ positive definite, Lemma~\ref{lem:bound}(b) with $\operatorname{diag}(A,\epsilon^{2}L_\perp)$ for $M$ and $(D_{\mathcal{C}}g,\ w)$ for $Dg$ gives \eqref{eq:split}. $L=L_\perp+CA^{-1}C^{\top}$ is positive definite, so invertible. With $D_{\ker}g=0$ the two terms sum to
-\[
-D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathcal{C}}g^{\top}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},
-\]
-the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
-\end{proof}
-Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ has $D_{\ker}g=0$. A $g\notin\mathcal{A}_\rho$ can have it at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
-
-A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it if it lies in $V$; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. The split $(c,k)$ is the reduction's and the split $(\pi,t)$ of Definition~\ref{def:cond} the fit's: the tuning coordinates $t$ need not be the fibre coordinates $k$. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
 
 \emph{The whole record.} Take for the observable in \eqref{eq:condg} the whole record in the units of Definition~\ref{def:cond}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}, with the kernel block of the record's case in \S\ref{sub:ex5}. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form; for a slow--fast system that record is in neither case of \S\ref{sub:ex5}, and its kernel block is not worked out here. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ and let $\unc$ be one standard deviation. Then $A=I_{\mathcal{C}}$, $C$ is that of \eqref{eq:blocks}, $\epsilon^{2}L=I_{\ker}$, and for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
 \begin{gather*}
