@@ -248,18 +248,7 @@ In a stated norm on signed measures, with $\epsilon\ge0$ a constant or a functio
 \end{array}
 \]
 \end{definition}
-In (A) $\Psi^{(1)}$ is the leading term of the leak, the limit is $\epsilon\to0$ at fixed values of the other coordinates, and derivatives along the fibres are taken in a coordinate in which the leak enters at order $\epsilon$; the order in the units of Definition~\ref{def:cond} depends on the record (\S\ref{sub:ex5}).\footnote{Fibres inside the orbits of an invariance give (E) \parencite[ch.~6]{lehmann2005}. Sources of (A) include the elimination of fast variables: singular perturbation, slow manifolds, averaging, homogenisation \parencite{haken1980,pavliotis2008}. (U) holds moment closures and the mean-field approximation of a given finite network: no general accuracy results, \textcite[v2, \S3.4]{kuehn2015}; not an expansion in a small parameter, and moments rather than a law, \textcite[\S4.3.2 of the arXiv version]{schnoerr2017}. A closure proved to be a limit, or a term of a sequence with a tail bound given in advance, is not (U).} In (T) the terms may be signed (modes, moments, cumulants, the pole terms of a spectral density), $\Lambda\circ\rho$ is defined where the kept sum is a law, and $\epsilon$ is in the units of Definition~\ref{def:cond}. A convergent sequence of reduced models telescopes into (T); a finite expansion kept whole is (E). The results are
-\[
-\begin{array}{@{}l@{\enspace}l@{}}
-\text{(E):} & \text{Propositions~\ref{prop:kernel}--\ref{prop:rank}, with }\Lambda\text{ extended to }\mathcal{C}\text{ where asked, and~\ref{prop:forward}(i); }\|\Delta\varphi\|_v=0\text{ on the fibre (\S\ref{sub:grades});}\\[2pt]
-\text{(A):} & \text{Propositions~\ref{prop:kernel}--\ref{prop:rank} and~\ref{prop:forward}(i) for }\Lambda\circ\rho;\ \text{for }\Psi,\ \eqref{eq:kernel},\text{ and }\eqref{eq:fisher}\text{ where the root densities}\\
- & \sqrt{p}\text{ of the laws expand likewise in }L^{2}\text{ (Hellinger); Proposition~\ref{prop:forward}(ii); }\|\Delta\varphi\|_v=O(\epsilon)\text{ on the fibre;}\\
- & \text{the limits of Proposition~\ref{prop:forward}(ii) as }\epsilon\to0\text{ and the regimes of \S\ref{sub:ex5};}\\[2pt]
-\text{(T):} & \text{(A) without the limits and the regimes: for a fixed }\varphi,\text{ raising }m\text{ changes }\rho,\ \ker D\rho\\
- & \text{and the blocks of \eqref{eq:blocksJ}, not }\Psi,\ \cond_g\text{ or }\|\Delta\varphi\|_v;\\[2pt]
-\text{(U):} & \text{(T), once the leak is measured in }C^{1}\text{ on the neighbourhood in use (simulation, residual bound).}
-\end{array}
-\]
+In (A) $\Psi^{(1)}$ is the leading term of the leak, the limit is $\epsilon\to0$ at fixed values of the other coordinates, and derivatives along the fibres are taken in a coordinate in which the leak enters at order $\epsilon$; the order in the units of Definition~\ref{def:cond} depends on the record (\S\ref{sub:ex5}).\footnote{Fibres inside the orbits of an invariance give (E) \parencite[ch.~6]{lehmann2005}. Sources of (A) include the elimination of fast variables: singular perturbation, slow manifolds, averaging, homogenisation \parencite{haken1980,pavliotis2008}. (U) holds moment closures and the mean-field approximation of a given finite network: no general accuracy results, \textcite[v2, \S3.4]{kuehn2015}; not an expansion in a small parameter, and moments rather than a law, \textcite[\S4.3.2 of the arXiv version]{schnoerr2017}. A closure proved to be a limit, or a term of a sequence with a tail bound given in advance, is not (U).} In (T) the terms may be signed (modes, moments, cumulants, the pole terms of a spectral density), $\Lambda\circ\rho$ is defined where the kept sum is a law, and $\epsilon$ is in the units of Definition~\ref{def:cond}. A convergent sequence of reduced models telescopes into (T); a finite expansion kept whole is (E).
 Examples (Appendix~\ref{app:examples}):
 \begin{itemize}
 \item B is (E), for the equilibrium record;
@@ -660,6 +649,19 @@ For $g\notin\mathcal{A}_\rho$ the reduced fit returns no value. The criterion's 
 
 \section{Limits}
 Everything above assumes \eqref{eq:factor}. Where it fails, \eqref{eq:kernel} fails with it and the reduced observables see the full model. The argument applies to whichever reduced coefficients are used, derived or chosen. Propositions~\ref{prop:kernel} to~\ref{prop:rank} are stated at $\epsilon=0$. Proposition~\ref{prop:rank} and the local form of Proposition~\ref{prop:target} also assume constant rank. Propositions~\ref{prop:target} and~\ref{prop:rank} assume $\Lambda$, or each $\Lambda_k$, injective. Proposition~\ref{prop:forward} and \S\ref{sub:ex5} also assume $D\rho$ onto and $A$ positive definite; Proposition~\ref{prop:forward} is for a scalar claim.
+
+The results are
+\[
+\begin{array}{@{}l@{\enspace}l@{}}
+\text{(E):} & \text{Propositions~\ref{prop:kernel}--\ref{prop:rank}, with }\Lambda\text{ extended to }\mathcal{C}\text{ where asked, and~\ref{prop:forward}(i); }\|\Delta\varphi\|_v=0\text{ on the fibre (\S\ref{sub:grades});}\\[2pt]
+\text{(A):} & \text{Propositions~\ref{prop:kernel}--\ref{prop:rank} and~\ref{prop:forward}(i) for }\Lambda\circ\rho;\ \text{for }\Psi,\ \eqref{eq:kernel},\text{ and }\eqref{eq:fisher}\text{ where the root densities}\\
+ & \sqrt{p}\text{ of the laws expand likewise in }L^{2}\text{ (Hellinger); Proposition~\ref{prop:forward}(ii); }\|\Delta\varphi\|_v=O(\epsilon)\text{ on the fibre;}\\
+ & \text{the limits of Proposition~\ref{prop:forward}(ii) as }\epsilon\to0\text{ and the regimes of \S\ref{sub:ex5};}\\[2pt]
+\text{(T):} & \text{(A) without the limits and the regimes: for a fixed }\varphi,\text{ raising }m\text{ changes }\rho,\ \ker D\rho\\
+ & \text{and the blocks of \eqref{eq:blocksJ}, not }\Psi,\ \cond_g\text{ or }\|\Delta\varphi\|_v;\\[2pt]
+\text{(U):} & \text{(T), once the leak is measured in }C^{1}\text{ on the neighbourhood in use (simulation, residual bound).}
+\end{array}
+\]
 
 The parameters here are finite in number; the question of \textcite{nolen2012} is posed for functions. No prior or penalty is placed on $\Theta$. With one, at $\epsilon=0$ what is said along a fibre is the prior's (\S\ref{sub:ex3}), and the choice of the space in which the parameter is sought is itself a regularisation \parencite[\S3]{nolen2012}.
 
