@@ -299,7 +299,7 @@ a set of reduced coefficients pulled back to a union of whole fibres (Figure~\re
  & \cond_g=\infty\ \text{where }Dg\,(\ker D\rho)\neq0\ \text{(Lemma~\ref{lem:bound}(b), }J=D\varphi'\,D\rho).
 \end{array}
 \]
-The second line is \eqref{eq:forwardrho} for the reduced model: binding function $\varphi'$, claim the identity of $\mathcal{C}$. With each set in the bottom row the inverse image of the next,
+The second line is \eqref{eq:forwardrho} for the reduced model, in a chosen norm on $\mathcal{C}$: binding function $\varphi'$, claim the identity of $\mathcal{C}$, constant $C_V$. With each set in the bottom row the inverse image of the next,
 \[
 \begin{tikzcd}[column sep=2.8em, row sep=1.4em]
 \Theta \arrow[r, "\rho"] & \mathcal{C} \arrow[r, "\varphi'"] & \mathbb{R}^{d}\\
@@ -509,7 +509,7 @@ Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
 \end{proof}
 With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by \eqref{eq:fisher}, with null space $\bigcap_k\ker D\rho_k$. So, by Lemma~\ref{lem:bound}(b) and with $\cond_g^{(j)}$ the condition number \eqref{eq:condg} at $\theta$ for $\|Jv\|^{2}=v^{\top}\bigl(\sum_{k\le j}D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k\bigr)v$, $j\le K$,
 \[
-\cond_g^{(K)}<\infty\iff Dg\,v=0\ \text{ for every }v\in\bigcap_{k\le K}\ker D\rho_k ,\qquad \cond_g^{(j+1)}\le\cond_g^{(j)} ,
+\cond_g^{(K)}<\infty\iff Dg\,v=0\ \text{ for every }v\in\bigcap_{k\le K}\ker D\rho_k ,\qquad \cond_g^{(j+1)}\le\cond_g^{(j)}\quad(j<K),
 \]
 the second because a further condition adds a term to the information.
 \begin{remark}
@@ -585,15 +585,14 @@ as \emph{exact} ($\|\Delta\varphi\|_v=0$), \emph{approximate} ($0<\|\Delta\varph
 \[
 \|\Delta\varphi\|_v=\begin{cases}0\ \text{(exact)}, & \epsilon=0,\ \text{or }\epsilon>0\text{ where the leak does not reach }v,\\ O(\epsilon)\ \text{(approximate while at most }\unc\text{)}, & \epsilon>0\text{ where the leak reaches }v.\end{cases}
 \]
-With $L$ and $L_\perp$ of Proposition~\ref{prop:forward}, for fibre directions $v$, $n$ and a claim $g$, the leak
+With $L$ of \eqref{eq:blocksJ}, for fibre directions $v$, $n$ and a claim $g$, the leak
 \[
 \begin{array}{@{}l@{\quad}l@{}}
 \text{\emph{reaches} }v: & \|\Delta\varphi\|_v\neq0;\ \text{to first order, }Lv\neq0;\\[2pt]
-\text{\emph{reaches} }g: & Dg\,n=0\ \text{ for every }n\text{ with }Ln=0;\\[2pt]
-\text{\emph{only shifts the reduced coefficients} along }n: & Ln\neq0,\ L_\perp n=0 .
+\text{\emph{reaches} }g: & Dg\,n=0\ \text{ for every }n\text{ with }Ln=0 .
 \end{array}
 \]
-The second holds for every $g$ that does not vary along the fibre, and vacuously where $L$ is positive definite. The data uncertainty decides whether a leak of that size counts. The grade reads the leak within one fibre, $L$ of \eqref{eq:blocksJ} to first order; a record resolves only its part that a change of the reduced coefficients cannot imitate, $L_\perp$ of \eqref{eq:split}. A record long enough to bring $\unc$ below that part along $v$ takes $v$ out of the approximate grade and resolves a claim that varies along $v$ (\S\ref{sub:ex5}). Where the leak along $v$ only shifts the reduced coefficients, no record resolves $v$ at first order in the leak, even with $\|\Delta\varphi\|_v>\unc$. So the set of claims a record resolves grows with the record, and sloppy does not mean structurally unidentifiable.\footnote{Sloppiness against structural unidentifiability: \textcite{chis2014}.}
+The second holds for every $g$ that does not vary along the fibre, and vacuously where $L$ is positive definite. The data uncertainty decides whether a leak of that size counts. The grade reads the leak within one fibre, $L$ of \eqref{eq:blocksJ} to first order; a record resolves only its part that a change of the reduced coefficients cannot imitate, $L_\perp$ of \eqref{eq:split}. A record long enough to bring $\unc$ below that part along $v$ takes $v$ out of the approximate grade and resolves a claim that varies along $v$ (\S\ref{sub:ex5}). Where the leak along $v$ only shifts the reduced coefficients ($v\in\ker L_\perp$ with $C^{\top}v\neq0$, Limits), no record resolves $v$ at first order in the leak, even with $\|\Delta\varphi\|_v>\unc$. So the set of claims a record resolves grows with the record, and sloppy does not mean structurally unidentifiable.\footnote{Sloppiness against structural unidentifiability: \textcite{chis2014}.}
 
 \subsection{Information}\label{sub:ex5}
 In the coordinates $(c,k)$ of Proposition~\ref{prop:forward}, the Fisher information of a record of length $T$ is, block by block to leading order,
@@ -613,7 +612,7 @@ with $\tilde I_{\ker}$ the efficient information for the kernel coordinates: wha
 \end{equation}
 to leading order in $\epsilon$, for the assumed expansion of the score in the first case below and as checked numerically in the second.
 
-For a slow--fast reduction let $\epsilon$ be the fast time scale and $\tau_{\mathrm{s}}$ the sampling interval. To leading order in $\epsilon$, \eqref{eq:blocks} and \eqref{eq:leakrate} depend on the sampling. With $\epsilon^{2}L$ and $\epsilon L_{\mathrm{f}}$ the kernel blocks of the two cases, \eqref{eq:coarse} and \eqref{eq:continuous}, $L_\perp$ of \eqref{eq:split} and its counterpart are, for the whole record, where $J^{\top}J=I_1$ and $A=I_{\mathcal{C}}$ (\S\ref{sub:bea}),
+For a slow--fast reduction let $\epsilon$ be the fast time scale and $\tau_{\mathrm{s}}$ the sampling interval. To leading order in $\epsilon$, \eqref{eq:blocks} and \eqref{eq:leakrate} depend on the sampling. With $\epsilon^{2}L$ and $\epsilon L_{\mathrm{f}}$ the kernel blocks of the two cases, \eqref{eq:coarse} and \eqref{eq:continuous}, $L_\perp$ of \eqref{eq:split} and its counterpart are, for the whole record, where $J^{\top}J=I_1$ (\S\ref{sub:bea}), so that $A=I_{\mathcal{C}}$ by \eqref{eq:blocksJ} and \eqref{eq:blocks},
 \[
 L_\perp=L-C\,I_{\mathcal{C}}^{-1}C^{\top},\qquad L_{\mathrm{f}\perp}=L_{\mathrm{f}}-\epsilon\,C\,I_{\mathcal{C}}^{-1}C^{\top}=L_{\mathrm{f}}+O(\epsilon).
 \]

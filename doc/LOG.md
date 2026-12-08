@@ -4336,6 +4336,15 @@ mathematics repository (pushed). The paper builds, 28 pages (27 before the displ
   and (22), which it instantiates; its fibre is written without μ′.
   Reported and not changed: "reaches" (§4.2) beside "the reach" (28) (§4.3), now consecutive; μ in Examples A and C;
   ξ in Lemma 1 and in Example A; u in the dictionary of §2.1; five older letters with two meanings (D, S, I, L, π).
+- **Confirmation pass by the same reader** (foot of `notes/ROUND4_READ_2026-12-08.md`, `r4_confirm.py`): every fix
+  landed and holds as printed except four, now corrected. (1) κ_g^{(j+1)} ≤ κ_g^{(j)} lacked its range, j < K.
+  (2, 3) The third row of the display of what the leak reaches was under-stated twice over: Proposition 4 takes
+  L_⊥ positive definite, where the row is never met; the phrase is used at leading order in the blocks; and for a
+  claim the condition runs through w, not Dg (case A = C = L = 1, g = c: κ_g = ∞ though g does not vary along the
+  fibre). The row is withdrawn. The phrase keeps the condition it had, in Limits (n ∈ ker L_⊥ with Cᵀn ≠ 0), quoted
+  once in §4.2. The reader's fuller form (blocks held fixed; "along g: w n ≠ 0 for some such n") is in its report,
+  for the author's call. (4) "(§1.4)" covered J^⊤J = I_1 only; A = I_𝒞 is now said to follow from (20) and (23).
+  Also: C_V and the norm on 𝒞 are named after the display of §2.2. No numbered equation moved.
 - **The application's paper** (`~/Research/Neuroscience/tvb-error-analysis/notes/rebuild_pdf/tvb_reduction.tex`,
   private, untracked): the bare "over Θ_U(y), ‖Δg‖ ≤ 2κ_g U" is now the first-order statement (eq. 8) and the bound
   inside V (Lemma 1(c), eq. 9). Its sixteen other equation numbers from this note were mapped by label from the
