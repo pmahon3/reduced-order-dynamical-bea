@@ -4039,3 +4039,41 @@ reviewed: false.
   for Proposition 4 or the reduced fit).
 - Builds at 27 pp.
 
+### 2026-12-08 (later): two decisions; the Opening re-anchored; the hub page corrected for reading
+
+reviewed: false. `paper/core.tex` edited in place and **not committed**; the revert point is `95fcb1f`. Builds, 27 pp.
+- **Decided (user).** (1) The paper's one question is the condition number of a claim, credited in the Opening to the
+  econometrics sources; Nolen, Pavliotis and Stuart stay as the neighbouring situation. (2) The shared structure
+  (`notes/HUB_2026-12-07.md`) becomes the paper's centre, as one page of displays that replaces material, after the
+  user's own read of that page. Nothing of (2) is in the paper yet.
+- **Opening, old → new.**
+  - ¶2: "Here the full model is the one fitted, and the three questions are asked of a claim about it." →
+    "Here the full model is the one fitted."
+  - The sentence on econometrics moved from the end of ¶2 to ¶4, after "… a condition number κ_g of its own", with
+    the locator that stood there: "For a functional of the parameter, what the data fix is put in econometrics as the
+    continuity of the functional on the set of distributions (Pötscher 2002) and as its condition number (Forchini
+    and Hillier 2005, Def. 2 and Thm 3)." The "not read at the level cited" mark travels with it and is still the
+    first Pötscher citation in reading order.
+  - One new sentence, in ¶4: "The question here is what a reduction does to κ_g."
+- **Conclusion, old → new.** Lead: "The three questions of the Opening, asked of a claim g about the full model:" →
+  "What a reduction does to κ_g, the condition number of a claim g about the full model:". Labels: "Is the reduced
+  model enough?" → "An exact reduction."; "The mismatch." → "A leak."; "Which model to fit." → "Fitting the reduced
+  model." First item reordered, same content: "At ε = 0 with Λ injective the record identifies the claims g ∈ 𝒜_ρ and
+  no other (Proposition 2)." The items were already in the body's order.
+- **Checked.** Forchini and Hillier read at the locators the moved sentence rests on (PDF text): "ill-posedness is a
+  property of the functional of interest, not just of the model" (p. 2); "the condition number for the problem of
+  inference on η" (p. 3); Definition 2; Theorem 3, with the information matrix. Their own account of Pötscher (p. 2)
+  agrees with the sentence. The mechanical check against the pre-change copy: no locator, label, path or footnote
+  lost; one unlocated Forchini–Hillier citation merged into the located one; the "not read" marks still three.
+  Nothing says where the owners' work ends, or that the question is open: nothing after 2005 has been read.
+- **Section leads against the one question.** §2.5, §3, §4 and §4.4 open on a claim. §1 does not: it builds the
+  condition number of the fit κ on the split (π, t), and the paper never says that κ is κ_g at g = π. That is the
+  join the centre is for; not touched.
+- **Hub page.** The second read's corrections were at its foot and not in its statements. Folded in: every Λₖ
+  injective in H2; g differentiable and one neighbourhood in H5, with the scope of the Lean theorems; the unnamed
+  middle identity of H11; the hand marks on "ker I ⊆ ker J" and on "orbits are the local fibres"; five places where
+  "the propositions as corollaries" said more than the items carry. Owners found since (Forchini and Hillier,
+  Pötscher) added to its list. 183 lines.
+- **Still owed in the paper:** the three body credits (§1.4 diameter display, §2.6 allowance, §4.3 vocabulary); the
+  unapplied findings of the whole read.
+
