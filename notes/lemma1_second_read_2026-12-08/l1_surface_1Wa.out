@@ -1,0 +1,16 @@
+
+## S1 sphere, weighted W=[[1,.3,0],[.3,.5,.2],[0,.2,2]], g=t1 (colatitude; kappa=1 in the Euclidean norm) | sup_V kappa = 0.86980 | global spacing 2.2e-03 | kappa check at one point: formula 0.713868, direction scan 0.713868
+# record on the image at (pi/2, 0); third column: record moved towards the centre of the sphere by U^2/2
+U, out, nV(global), diam, rV, rU, | inward: diam, rV
+0.40000, 3405, 102190, 0.582435, 0.83702, 0.96799, | 0.583849, 0.83905
+0.20000, 0, 25759, 0.289312, 0.83154, 0.98726, | 0.289370, 0.83171
+0.10000, 0, 6392, 0.144386, 0.82999, 0.99373, | 0.144415, 0.83016
+0.05000, 0, 1592, 0.072160, 0.82961, 0.99667, | 0.072160, 0.82961
+0.02500, 0, 398, 0.036070, 0.82938, 0.99801, | 0.036079, 0.82958
+# record on the image at (pi/2+0.3, 0.4); third column: record moved towards the centre of the sphere by U^2/2
+U, out, nV(global), diam, rV, rU, | inward: diam, rV
+0.40000, 28620, 81784, 0.587804, 0.84474, 0.92070, | 0.592837, 0.85197
+0.20000, 4873, 26237, 0.292555, 0.84087, 0.96298, | 0.293139, 0.84254
+0.10000, 0, 7900, 0.146094, 0.83981, 0.98115, | 0.146175, 0.84028
+0.05000, 0, 1977, 0.073032, 0.83964, 0.99033, | 0.073047, 0.83981
+0.02500, 0, 496, 0.036520, 0.83974, 0.99517, | 0.036512, 0.83955

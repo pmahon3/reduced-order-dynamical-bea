@@ -4077,3 +4077,199 @@ reviewed: false. `paper/core.tex` edited in place and **not committed**; the rev
 - **Still owed in the paper:** the three body credits (§1.4 diameter display, §2.6 allowance, §4.3 vocabulary); the
   unapplied findings of the whole read.
 
+### 2026-12-08 (evening): the remaining findings, the credits, the centre, a scout after 2005
+
+reviewed: false. User: "complete what's left, I'll do the read last". `paper/core.tex` edited in place and **not
+committed**; the last commit is `7b5e41e` (the re-anchored Opening; made as a checkpoint, not asked for). Builds,
+27 pp. (body 1–19, appendix 20–24, references 25–27).
+- **Findings of the whole read.** About sixty applied, each recorded at the foot of
+  `notes/WHOLE_READ_2026-12-08.md` ("second round") as proposed or in another form, with the reason; the ones left
+  are listed there with why. Statements whose content changed: Proposition 2's local form (constant rank of Dρ
+  alone for the equivalence on a neighbourhood; [Dρ; Dg] of constant rank for the condition at the point);
+  Proposition 4's title ("condition number of a claim through a reduction") and "the reduced observables in use";
+  the information bound of §4.2 "for a functional g with D_ker g ≠ 0"; "the first-order account holds once ε√T
+  (εT) is large" for "it is valid"; the joint information of §3 with the L² hypothesis; "the leak reaches v"
+  defined; the whole record "in place of a statistic" as a convention; the linear slow–fast pair written out.
+- **Credits.** K6, K8, K10 and K16 of the read of 2026-12-07 added (Pötscher Cor. 2.2 moved to §1.4; Forchini and
+  Hillier p. 2 at §2.5; Pötscher Remark C.1(b) at §2.6's allowance; Forchini and Hillier p. 9 at §4.3). All sixteen
+  are now in or covered; the list is ticked in the same file. Pages 2 and 9 of Forchini and Hillier were read in the
+  PDF for this.
+- **The centre.** Lemma 1 is now "fibres, null directions, condition number": (a) sorting on the slices of a smooth
+  map of constant rank; (b) finite or infinite at a point, and the supremum formula; (c) the bounds, with
+  (forwardrho) moved in from Proposition 4. Definition 2 gives the condition number of the fit as κ_g at g = π
+  (hand; worked cases in `notes/CHECKS.md`). Propositions 2 and 3 cite (a), Proposition 4 cites (b) and keeps the
+  block formulas. The constant rank theorem is invoked once. Saved as `notes/CENTRE_2026-12-08.patch`; its reversal
+  was tested. Cost: about ten lines of body; the page count did not move. Not put in: the hub's H3, H4, H8 and
+  "ker I ⊆ ker J".
+- **Receipts.** `notes/CHECKS.md`: the rows for Lemma 1 and Proposition 2 renamed; rows added for Lemma 1(b), for
+  Definition 2's identity and for Example C's last sentence. The hub page's list of propositions follows.
+- **Scout on the work after 2005** (`notes/SCOUT_FRONTIER_2026-12-08.md`, one reader, nothing in the paper). What
+  it read in the source: Han and McCloskey 2019 treat a nearly singular Jacobian with a drifting strength and give
+  inference for subvectors and low-dimensional functions, with no model reduction, no order of a condition number
+  and no continuous-time sampling; Gailus and Spiliopoulos 2017 and 2018 estimate only the slow-drift parameters
+  that survive averaging or homogenisation, with identifiability stated on the limit. What it could not open:
+  Rotnitzky et al. 2000, Andrews–Mikusheva, Antoine–Renault, Dovonon–Hall, the hypoelliptic and CARMA lines beyond
+  abstracts, and the list of papers citing Forchini and Hillier. It found no source giving the information about
+  the forgotten fast-scale parameters as a function of ε and the sampling interval; with those gaps that is a
+  pointer, not a finding.
+- **Independent check of the changed mathematics** (`notes/CENTRE_CHECK_2026-12-08.md`; a fresh reader given the
+  two versions of the text and nothing else; 76 entries: 60 hold, 13 hold with a change, 1 unproved, 1 false).
+  **False as printed, and it predates today:** the neighbourhood bound (forwardrho), in Proposition 4 until now.
+  With the binding function (cos θ, sin θ) on (−π, π), g = θ and the record's value at (−1, 0), every stated
+  hypothesis holds and the diameter of g over the admitted set is 2π for every U, against 2U. The missing
+  hypothesis is that the cube has its closure in the chart, and "to first order in U" means as U → 0 with the
+  neighbourhood fixed. Both are now in Lemma 1(a) and (c), and in the text without the centre. The first-order
+  bounds (settled), (forward), (forwardg) are not affected. Elsewhere the bound is cited by label and its use is
+  unchanged (§4.3, §4.4, Limits); the hub page's H12 was corrected.
+  Held, with worked cases: κ = κ_π (full rank, σ_min = 0, non-Euclidean norms); Lemma 1(a), (b); both clauses of
+  Proposition 2's local form; Proposition 3's use of (a) on the slices in Θ_adm; both cases of Proposition 4
+  through (b). Three of today's own wordings were undone by it ("J^⊤ is the adjoint"; "reduced observables in
+  use"; "as a backward error"), and "the first-order account holds once …" became "can hold only once …". The
+  list, old → new, is at the foot of that file. The repaired text has not had a second reader.
+- **State.** `paper/core.tex` uncommitted on top of `7b5e41e`; 27 pp. with the centre and 27 pp. without it
+  (`notes/CENTRE_2026-12-08.patch`, reversal tested after the repairs).
+- Limits follows the repair ("one neighbourhood of the kind in Lemma 1(a)"). The application's paper states the
+  bound bare (`tvb-error-analysis`, `notes/rebuild_pdf/tvb_reduction.tex`, l. 253); not edited. The scout's remark
+  on the title of Forchini and Hillier's paper concerned the wording of its brief; `refs.bib` has the title of the
+  PDF's first page.
+
+### 2026-12-08 (night): registered before running `notes/check_exampleC_class.py`
+
+reviewed: false. User: "check the markov reduction and the credits and the header".
+- **Claim under test** (§2.1, "its Markov reduction is (T) …, so (A) too for a sampled record", which names neither
+  the small parameter nor the scaling). For the record x of Example C sampled at intervals of one unit, take the
+  leak to be the autocovariance of x at lags 0 to 5 minus that of the Markov model with rate α − μμ′/δ and noise
+  σ_x² + μ²σ_z²/δ². Class (A) asks the leak and its first derivatives in the parameters to be of one order ε with a
+  leading term. (i) With the other parameters fixed: ε = δ⁻². (ii) In the scaling of §4.2 (δ = γ, μ′ and σ_z²
+  proportional to γ): ε = 1/γ.
+- **Prior, by hand.** The slow pole is λ₁ = α − m/δ − mα/δ² + O(δ⁻³) with m = μμ′, against the Markov rate
+  α − m/δ: a gap of order δ⁻². At lags of one unit and more the fast pole enters as e^{−δ}, flat in 1/δ. The family
+  is smooth in the parameters and in 1/δ there, so the derivatives should have the order of the leak. I expect
+  slopes −2 in (i) and −1 in (ii), for the leak and for every column of its Jacobian (δ entering through log δ).
+  Lag 0 is the variance and carries the fast pole's weight algebraically; I expect the same order but do not know.
+- **What would defeat the sentence as I would rewrite it:** a derivative column that falls off more slowly than the
+  leak (slope shallower by more than 0.2 at the largest δ); δ² × leak in (i), or γ × leak in (ii), not settling
+  (the ratio between the two largest δ off 1 by more than 10 %); or lag 0 of another order than lags 1 to 5.
+- **Sizes.** δ = 20, 40, …, 640; two parameter points, one with μμ′ < 0; central differences, relative step 10⁻⁴.
+  μ = 0, where x is exactly Markov, is excluded. Seconds of compute, one process.
+
+### 2026-12-08 (night): results of `notes/check_exampleC_class.py`; two credits; a Lean header
+
+reviewed: false. `paper/core.tex` uncommitted on top of `7b5e41e`; builds, 27 pp.
+- **Example C's Markov reduction, for a record sampled at unit intervals** (registered above). Observed, at two
+  parameter points per scaling, δ from 20 to 640:
+  - other parameters fixed: the leak falls with slope −2.00 at lag 0 and −2.00 at lags 1 to 5 (−1.99 and −2.00 at
+    the second point); the columns of its Jacobian with slopes −2.00, except the column of σ_z with −3.00;
+  - scaling of §4.2: −1.00 and −1.00 (−0.98, −1.01); Jacobian −1.00, except the column of D_z with −2.00;
+  - no derivative column falls off more slowly than the leak by as much as 0.2 at the largest δ (the nearest:
+    −0.96 against −0.98 at the second point of the second scaling), and lag 0 has the order of the other lags.
+  - **The registered test of settling, taken over all entries, was not met:** δ² × leak (δ × leak) changes by up to
+    50 % between δ = 320 and 640. A second listing, added after the first run and not registered, shows which
+    entries: the whole column of σ_z (D_z), which is of the next order, and lag 1 at the two points whose Markov
+    rate is 1. Every other entry changes by at most 0.7 %, 1.9 %, 0.9 % and 7.6 % at the four points.
+  - By hand, after the run: the two spectra agree at ω = 0 ("at ω = 0 the two cancel", Appendix C), so the leading
+    term of the leak, e^{−rt}(ΔV − V Δλ t), integrates to zero and vanishes at lag 1/r; with r = 1 that is lag 1.
+    And the slow pole is α − m/δ − mα/δ² + O(δ⁻³), m = μμ′, against the Markov rate α − m/δ; in the scaling of
+    §4.2, m/δ = bc and the pole is (a − bc)(1 − bc/γ). The orders are forced by this expansion; the computation
+    adds that the derivatives and the variance follow it at these points.
+  - What it does not show: class (A) as Definition 3 words it (a norm on signed measures, C¹ uniformly on compact
+    sets); anything for a continuous record, where the second pole is in view.
+  - §2.1 now reads "… so (A) too for a sampled record: in ε = δ⁻² with the other parameters fixed, in ε = 1/δ in
+    the scaling of §4.2 (checked numerically on the autocovariance at six lags, …)". Row added to
+    `notes/CHECKS.md`.
+- **"Binding function"** (the whole read's K-8). Gouriéroux, Monfort and Renault 1993 could not be opened (paywall);
+  its record was seen on RePEc (J. Appl. Econometrics 8(S), S85–118). The attribution was read in the authors'
+  manuscript of the introduction by Halbleib, Kristensen, Renault and Veredas to an Annals issue of the Journal of
+  Econometrics (UCL Discovery, eprint 10059813), p. 2, by a scout and then by me in the saved PDF: the binding
+  function is "a term coined in the indirect inference article" of those three. Footnote added at the term's
+  definition in §1.2, with the 1993 paper marked "not read at the level cited"; two bibliography entries. The
+  published version of the introduction was not seen (its volume and pages are not in `refs.bib`).
+- **Raue and co-authors' Definition 1** (K-10). Two reads of the publisher's page through the fetch tool agree that
+  the article's headings are 2.3 Identifiability, 2.3.1 Structural non-identifiability, 2.3.2 Practical
+  non-identifiability, that Definition 1 is the only numbered definition and sits under 2.3.2, and that (10), the
+  profile likelihood, is in §4. Neither read saw the definition's lines verbatim (the tool summarises beyond the
+  first 40 000 characters); the page numbers were not obtained. The footnote of §4.3 now says "§2.3.2, Def. 1", as
+  the sentence after it already did.
+- One page (14) is now 0.9 pt too tall in the build log; not visible.
+- **Lean header.** `DualStructure.lean` (mathematics repository, branch `lean-identification-through-reduction`,
+  not committed): the header and two docstrings now name the paper's places as they are (Lemma 1(b), first
+  sentence; §2.2 for (tube); §3 for the records admitted together; the bounds as Lemma 1(c) with (forwardrho); the
+  removed display `eq:jointmetric` said to be removed). Comments only; the file was recompiled under the lakefile's
+  options (exit 0, 32 s, no error). Seen and left: the headers of `ReductionExamples.lean` (dated 2026-11-20, it
+  cites a "Proposition 4" and a "§4.3" of the paper as it then was) and of `LocalIdentification.lean` (it says the
+  constant rank theorem is not available; `LocalFibres.lean` has it since 2026-12-07).
+
+### 2026-12-08 (late): second reader on Lemma 1(a) and (c); the neighbourhood bound corrected again
+
+reviewed: false. User: "second reader". `notes/LEMMA1_BOUND_REVERSAL_CHECK.md` (a fresh reader given the paper
+only; 921 lines; predictions written before its runs; one of its runs broke the 2 GB cap and was killed by its
+alarm, then rewritten). `paper/core.tex` uncommitted on top of `7b5e41e`; builds, 27 pp.
+- **What it found about the repair of this morning.** The bound as I had restated it asked for Θ_U(y) inside a cube
+  with closure in the chart. Where J is not injective that holds only for the empty set: a slice of the open cube
+  has closure points on its boundary, still in Θ, with the same value of the binding function, so admitted and
+  outside the cube. So the statement was true and said nothing in the case with fibres, and Proposition 4's pointer
+  to it, for case (i), bounded the diameter of the empty set. Read as an exact inequality for small U it was also
+  false on any curved image (unit circle, g the arclength: 4 arcsin(U/2) > 2U).
+- **What the paper's proof had been arguing all along, and what is now stated:** over the admitted models inside
+  the cube, for every U and every record, ‖g(θ′) − g(θ″)‖ ≤ 2κ_gU(1 + C_VU), with κ_g its supremum on the cube
+  and C_V = 2M_V/3m_V² set by the binding function, the cube and the norm. Proof by hand in the paper and, in
+  full, in §4 of the check; read through by me before the change. Not machine-checked.
+- **Held:** Lemma 1(a) in every clause, for g merely differentiable; the three first-order bounds, read as bounds
+  up to a term small against ‖Δθ‖ (not against U); Propositions 2 and 3 take from (a) only what it gives.
+- **Changed in the paper:** the statement and proof of (forwardrho); (a) names both sets of coordinates; one gloss
+  of "to first order in Δθ"; Proposition 4's pointer ("over Θ_U(y) ∩ V", "where the hypotheses above hold at every
+  point of V"); "covers it if it lies in V"; the first sentence of Limits' first bullet. Hub page H12 and the
+  receipts row follow. The text without the centre got the same repair.
+- **Open:** the excess over 2κ_gU was of relative order U² in every run, against the proved order U; whether the
+  supremum of κ_g over the admitted set alone suffices for small U.
+
+### 2026-12-08 (late): the four sources read; no "not read" mark left
+
+reviewed: false. User: "do the sources then the whole read". Record: `notes/READS_SOURCES_2026-12-08.md`. Read in
+the browser through the library's access or on open pages; nothing saved to disk; one reader.
+- **Pötscher 2002, journal text.** Corollary 2.2 is at p. 1041. Remarks A.2 and C.1 are not in the journal: it
+  refers to the working paper for them (pp. 1041, 1043). The paper's locators say so; the Opening cites pp. 1038,
+  1041; the §2.6 footnote adds the journal's Theorem 3.2(ii).
+- **Kennedy and O'Hagan 2001**, §§4.1–4.3: the discrepancy term is (5), p. 435, with Gaussian-process priors,
+  p. 436. **Brynjarsdóttir and O'Hagan 2014**, in full: the confounding is §4.2, (16)–(17). Locators added in §4.4.
+- **van der Vaart**, §25.4, pp. 368–369: efficient score and efficient information as the paper uses them.
+- **Gouriéroux, Monfort and Renault 1993**, p. S88: they introduce "the so-called binding function" with a
+  reference to a 1992 paper of the first two authors, and define it in (7). The footnote in §1.2 now says that, and
+  gives the later "coined in that article" as Halbleib and co-authors' statement.
+- The bibliography's notes were shortened to keep the references on three pages. Builds, 27 pp.
+
+### 2026-12-08 (late): second whole read; its ten must-fix items applied
+
+reviewed: false. `notes/WHOLE_READ_2_2026-12-08.md` (a fresh reader given the paper, the receipts list and the
+shelf; 86 findings: 1 false statement, 9 broken, 45 unclear, 31 of style; interrupted once by a usage limit and
+resumed). `paper/core.tex` uncommitted on top of `7b5e41e`; builds, 27 pp.
+- **Held.** No false statement in any definition, lemma, proposition or proof. Lemma 1 as rebuilt is sound in all
+  three parts by the reader's hand, with C_V = 2M_V/3m_V², and every citation of it points at the part it uses.
+  Every locator checked against the shelf is right (Forchini and Hillier in twelve places; Nolen, Pavliotis and
+  Stuart; Andrews and Cheng; Claeskens and Hjort; Rothenberg; Fillion and Moir). All 21 paths in the paper exist.
+- **The one false statement:** the last sentence of Example C claimed a result for a record sampled at intervals of
+  order one; the check behind it integrates over frequency bands. Replaced by what was computed.
+- **Left over from before Lemma 1 was rebuilt:** "The bound (9) is to first order" in Limits; replaced.
+- **The other eight:** listed with the changes at the foot of that file. One source (Kutoyants 2004) is marked as
+  not read, since the publisher asks for a login; Watanabe 2009 was read at the level cited.
+- **Where the paper does not yet read as one argument** (the reader's judgment, for the author): the step from
+  identification to the condition number is two sentences long; §3 is not brought back to κ_g; "reaches" in §4.1
+  leans on displays three pages on; one split of claims has three names; §2.6 and "Recovering the reduced
+  coefficients" stand beside the argument.
+- Seventy-six findings are under "Author's call" in that file and were not applied.
+
+### 2026-12-08 (night): the recommended changes from the second whole read
+
+reviewed: false. User: "go for all recommended changes". About fifty edits, listed with reasons at the foot of
+`notes/WHOLE_READ_2_2026-12-08.md` ("second round"); `paper/core.tex` uncommitted on top of `7b5e41e`; builds, 27 pp.
+- **Two joins closed** (hand, no second reader): §2.5 now says that, where the statistic fixes the reduced
+  coefficients, locally identified and finitely conditioned are the same, and that otherwise a claim in 𝒜_ρ can
+  still have κ_g = ∞; §3 now says that a further condition can only lower κ_g, which is finite for the records
+  together exactly when Dg vanishes on the joint null space.
+- **One name:** "claim" (Definition 5: "A claim, or target functional, …").
+- **Hypotheses moved to where they are used:** Proposition 1(ii); Lemma 1's Θ; the L² expansion before (fisher);
+  injectivity and the scalar claim named in Limits. Proposition 3 says the condition at θ is equivalent.
+- **Wording:** about thirty-five replacements from the read, several shortened to keep 27 pages.
+- **Left:** the items for which no recommendation was made, and three owners that need a source; listed there.
+- One page is 0.25 pt too tall in the build log; not visible. One of the two overfull bibliography lines is gone.
+

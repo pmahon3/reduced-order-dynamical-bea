@@ -1,0 +1,11 @@
+/Users/pmahon/.claude/jobs/898b1db8/tmp/secondread/l1_fibres.py:160: RuntimeWarning: invalid value encountered in divide
+  dk = lambda s: np.where(s > -0.5, np.exp(-1.0 / np.maximum(s + 0.5, 1e-300)) / np.maximum(s + 0.5, 1e-300) ** 2, 0.0)
+
+F5 C-shaped V, b=th1: |Dg| on ker J max over V 0.0e+00; sup_V kappa = 0.54134
+U, nV, diam of g over admitted points in V, rV   (record value 0.5)
+0.20000, 112000, 0.434528, 2.0067
+0.10000, 56000, 0.402824, 3.7206
+0.05000, 28000, 0.385757, 7.1260
+0.02500, 14000, 0.376900, 13.9247
+0.01250, 7000, 0.372387, 27.5159
+0.00625, 3500, 0.370018, 54.6817

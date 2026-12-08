@@ -1,0 +1,10 @@
+arc of the unit circle on [0.05, 2pi-0.05]: m = 0.01617, M = 1.0000, C_V = 2550.9
+  largest arclength/chord over pairs = 61.858
+  largest |g(a)-g(c)| / (delta + (M/3)|a-c|^2) = 0.99897   (claim: at most 1)
+  largest |g(a)-g(c)| / (delta (1 + C_V delta/2)) = 0.48141   (claim: at most 1)
+  row U = 0.05 of the report: observed ratio 61.83; 1 + C_V U = 128.5
+spiral r = 1 + 0.02 t on [0, 4pi]: m = 0.02000, M = 1.2520, C_V = 2086.6
+  largest arclength/chord over pairs = 59.433
+  largest |g(a)-g(c)| / (delta + (M/3)|a-c|^2) = 0.99791   (claim: at most 1)
+  largest |g(a)-g(c)| / (delta (1 + C_V delta/2)) = 0.44989   (claim: at most 1)
+  row U = 0.0629 of the report (g = t there, K = 0.9998): observed ratio 49.98; 1 + C_V U = 132.2

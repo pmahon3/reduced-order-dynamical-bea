@@ -1,0 +1,187 @@
+--- /Users/pmahon/.claude/jobs/898b1db8/tmp/batch/core_before_centre.tex	2026-12-08 14:16:22
++++ paper/core.tex	2026-12-08 14:16:22
+@@ -149,22 +149,30 @@
+ \end{equation}
+ for the diameter of $g$ over $S$. A claim is the same across $\Theta_0(y)$ to first order exactly when $Dg$ vanishes on $\ker J$.
+ 
+-\begin{definition}[condition numbers of the fit]\label{def:cond}
+-Let the norms come from inner products, with those on $\Theta$ and $\Pi$ chosen and stated. The norm on the values of $\varphi$ sets the units: with noise, the statistic's sampling variability over a unit length of record, as in \eqref{eq:pathdistance} for the whole record; without noise, a norm chosen and stated. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. The \emph{condition number of the fit}\footnote{The symbol $\kappa$ for a condition number: \textcite{arioli2004}. For a subvector with the rest as nuisance, and the Fisher information in place of $J^{\top}J$, it is the inverse square root of the smallest eigenvalue of the subvector's partial information, the Schur complement of the nuisance block \parencite[Cor.~1(ii), (7)--(8), p.~8]{forchini2005}.} is
+-\[
+-\cond=1\big/\sigma_{\min}\!\bigl(J_\pi\bigr),\qquad J_\pi=(I-P)J_1,\qquad \sigma_{\min}(J_\pi)=\min_{\|\Delta\pi\|=1}\|J_\pi\,\Delta\pi\| .
+-\]
+-To first order $J_\pi\,\Delta\pi$ is the part of the change in the statistic that no retuning $\Delta t$ can undo, and $\sigma_{\min}(J_\pi)$ is the least such change per unit of $\Delta\pi$, the smallest of its $\dim\Pi$ singular values.
+-For a differentiable functional $g$ of the parameters with values in $\mathbb{R}^{q}$, the condition number\footnote{Partial condition number: \textcite[\S2]{arioli2004}; in the journal version, \S2 and, for the data vector alone, \S2.1, p.~421; for a linear function of a least-squares solution with full column rank, with only the data vector perturbed, $\cond_g$ is that number. In statistics: the largest change of a functional $g$ over an information ball about a model, per unit of its radius as the radius tends to zero, is the square root of the largest eigenvalue of $Dg\,I^{-1}Dg^{\top}$ for a nonsingular Fisher information $I$ \parencite[Def.~2 and Thm~3, pp.~7--8]{forchini2005}, who call it the condition number for the problem of inference on the functional (p.~3); with $J^{\top}J$ for $I$, $\cond_g$ is that number. Inference aimed at a quantity of interest in a model posed on the full parameter is goal-oriented inference: for a linear Gaussian inverse problem with a Gaussian prior, \textcite[\S1, Thm~2.3]{spantini2017}, who approximate the posterior of the quantity without computing that of the parameter.} is
++\begin{definition}[condition number of a claim, and of the fit]\label{def:cond}
++Let the norms come from inner products, with those on $\Theta$ and $\Pi$ chosen and stated; in the coordinates in use on $\Theta$, $J^{\top}J$ is the matrix of the form $v\mapsto\|Jv\|^{2}$. The norm on the values of $\varphi$ sets the units: with noise, the statistic's sampling variability over a unit length of record, as in \eqref{eq:pathdistance} for the whole record; without noise, a norm chosen and stated. For a differentiable functional $g$ of the parameters with values in $\mathbb{R}^{q}$, the condition number\footnote{Partial condition number: \textcite[\S2]{arioli2004}; in the journal version, \S2 and, for the data vector alone, \S2.1, p.~421; for a linear function of a least-squares solution with full column rank, with only the data vector perturbed, $\cond_g$ is that number. In statistics: the largest change of a functional $g$ over an information ball about a model, per unit of its radius as the radius tends to zero, is the square root of the largest eigenvalue of $Dg\,I^{-1}Dg^{\top}$ for a nonsingular Fisher information $I$ \parencite[Def.~2 and Thm~3, pp.~7--8]{forchini2005}, who call it the condition number for the problem of inference on the functional (p.~3); with $J^{\top}J$ for $I$, $\cond_g$ is that number. Inference aimed at a quantity of interest in a model posed on the full parameter is goal-oriented inference: for a linear Gaussian inverse problem with a Gaussian prior, \textcite[\S1, Thm~2.3]{spantini2017}, who approximate the posterior of the quantity without computing that of the parameter.} is
+ \begin{equation}
+ \cond_g=\sup\bigl\{\|Dg\,v\|:\ \|Jv\|\le1\bigr\}.
+ \label{eq:condg}
+ \end{equation}
++The \emph{condition number of the fit}\footnote{The symbol $\kappa$ for a condition number: \textcite{arioli2004}. For a subvector with the rest as nuisance, and the Fisher information in place of $J^{\top}J$, it is the inverse square root of the smallest eigenvalue of the subvector's partial information, the Schur complement of the nuisance block \parencite[Cor.~1(ii), (7)--(8), p.~8]{forchini2005}.} is that of the functional $\pi$. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. The least of $\|J_1\Delta\pi+J_2\Delta t\|$ over $\Delta t$ is $\|J_\pi\Delta\pi\|$, so
++\[
++\cond=\cond_\pi=1\big/\sigma_{\min}\!\bigl(J_\pi\bigr),\qquad J_\pi=(I-P)J_1,\qquad \sigma_{\min}(J_\pi)=\min_{\|\Delta\pi\|=1}\|J_\pi\,\Delta\pi\| .
++\]
++To first order $J_\pi\,\Delta\pi$ is the part of the change in the statistic that no retuning $\Delta t$ can undo, and $\sigma_{\min}(J_\pi)$ is the least such change per unit of $\Delta\pi$, the smallest of its $\dim\Pi$ singular values.
+ \end{definition}
+ The two condition numbers measure $\Theta_{\unc}(y)$ per unit of $\unc$.\footnote{The image under a functional of an information ball of radius $r$ lies, to first order, in a ball of radius $r$ times that number, and in none smaller: \textcite[Thm~5, p.~10]{forchini2005}.} Proposition~\ref{prop:forward} is in these units; Propositions~\ref{prop:kernel} to~\ref{prop:rank} hold for any norm.
+-\begin{lemma}[the bound]\label{lem:bound}
+-Let $g$ be as in Definition~\ref{def:cond}, $\theta'\in\Theta_{\unc}(y)$, $\Delta\theta=\theta'-\theta$ and $\Delta\pi=\pi(\theta')-\pi(\theta)$. To first order in $\Delta\theta$,
++\begin{lemma}[fibres, null directions, condition number]\label{lem:bound}
++Let $\Theta$ be open in a Euclidean space, $g$ as in Definition~\ref{def:cond}.
++\begin{enumerate}[label=(\alph*),nosep]
++\item \emph{Sorting.} Let $f$ be a smooth map from $\Theta$ to a Euclidean space with $Df$ of constant rank near $\theta$. Then there are coordinates near $\theta$ and near $f(\theta)$ in which $f$ is a linear projection, and $\theta$ has arbitrarily small neighbourhoods $V$ of this kind: $V$ is an open cube in the coordinates near $\theta$, with closure in their domain; each level set of $f$ meets $V$ in one connected slice, with tangent space $\ker Df$; and on each slice $S$
+ \begin{equation}
++g\ \text{is constant on }S\iff Dg\ \text{vanishes on }\ker Df\ \text{at every point of }S .
++\label{eq:slices}
++\end{equation}
++\item \emph{At a point.} $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$.\footnote{Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, for the whole parameter. For a functional of interest: \textcite{forchini2005}, whose condition number is infinite where the functional is discontinuous on the set of distributions (Thm~4(iii), p.~9) and, where the information is singular, finite if the functional depends only on the identified coordinates and infinite otherwise (p.~18, stated without proof).} For a scalar $g$ and a positive definite $M$, $\sup\{|Dg\,v|:\ v^{\top}Mv\le1\}=(Dg\,M^{-1}Dg^{\top})^{1/2}$; so where $J^{\top}J$ is invertible, $\cond_g^{2}=Dg\,(J^{\top}J)^{-1}Dg^{\top}$.
++\item \emph{The bounds.} Let $\theta'\in\Theta_{\unc}(y)$, $\Delta\theta=\theta'-\theta$ and $\Delta\pi=\pi(\theta')-\pi(\theta)$. To first order in $\Delta\theta$, that is up to a term of smaller order than $\|\Delta\theta\|$ as $\theta'\to\theta$,
++\begin{equation}
+ \|\Delta\pi\|\ \le\ \cond\,\bigl(\|\Delta\varphi(\theta)\|+\unc\bigr).
+ \label{eq:settled}
+ \end{equation}
+@@ -177,23 +185,42 @@
+ \|\Delta g\|=\|g(\theta')-g(\theta)\|\;\le\;2\cond_g\,\unc .
+ \label{eq:forwardg}
+ \end{equation}
+-At a point, $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$.\footnote{Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, for the whole parameter. For a functional of interest: \textcite{forchini2005}, whose condition number is infinite where the functional is discontinuous on the set of distributions (Thm~4(iii), p.~9) and, where the information is singular, finite if the functional depends only on the identified coordinates and infinite otherwise (p.~18, stated without proof).}
++Let the binding function be smooth, with $J$ of constant rank near $\theta$, and $V$ a neighbourhood of $\theta$ of the kind in (a) for it, on which $g$ is differentiable and $Dg$ vanishes on $\ker J$. Then there is a constant $C_V$, which depends on the binding function, on $V$ with its coordinates and on the norm on the values of $\varphi$, and not on $g$, the record or $\unc$, with
++\begin{equation}
++\|g(\theta')-g(\theta'')\|\ \le\ 2\,\cond_g\,\unc\,(1+C_V\,\unc)\qquad\text{for }\theta',\theta''\in\Theta_{\unc}(y)\cap V,
++\label{eq:forwardrho}
++\end{equation}
++with $\cond_g$ its supremum on $V$.\footnote{The bound \eqref{eq:forwardrho}: to first order the standard one for the fit \parencite{higham2002,corless2016}, for the diameter of a set.} The bound is over the admitted models in $V$: where $J$ is not injective, $\Theta_{\unc}(y)$ lies in no such $V$ unless it is empty.
++\end{enumerate}
+ \end{lemma}
+ \begin{proof}
+-To first order $\varphi(\Psi(\theta'))-\varphi(\Psi(\theta))=J\Delta\theta=J_1\Delta\pi+J_2\Delta t$. Since $(I-P)J_2=0$ and $\|I-P\|\le1$,
++\emph{(a).} By the constant rank theorem \parencite[Thm~4.12, p.~81]{lee2012} there are coordinates near $\theta$ and near $f(\theta)$ in which $f$ is a linear projection. Take $V$ a cube about $\theta$ in the first whose closure lies in their domain, as small as wished. Each level set meets $V$ in one slice, connected, with tangent space $\ker Df$. Parametrise a slice by $\chi:W\to V$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker Df(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
+ \[
+-\sigma_{\min}(J_\pi)\,\|\Delta\pi\|\ \le\ \|(I-P)(J_1\Delta\pi+J_2\Delta t)\|\ \le\ \|\Delta\varphi(\theta')-\Delta\varphi(\theta)\|\ \le\ \|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\| .
++g\circ\chi\ \text{is constant on }W\iff Dg(\chi(x))\,D\chi(x)=0\ \text{for every }x\in W ,
+ \]
+-The first term on the right is at most $\unc$. This gives \eqref{eq:settled}, and \eqref{eq:forward} when the second term is at most $\unc$ too. By \eqref{eq:condg} and the same chain,
++which is \eqref{eq:slices}.
++
++\emph{(b).} If $Dg\,v\neq0$ for some $v\in\ker J$, then $J(sv)=0$ and $\|Dg\,(sv)\|\to\infty$ as $s\to\infty$, so $\cond_g=\infty$. If $Dg$ vanishes on $\ker J$ and $J=0$, then $Dg=0$ and $\cond_g=0$. If $Dg$ vanishes on $\ker J$ and $J\neq0$, let $v_\perp$ be the part of $v$ orthogonal to $\ker J$ and $\eta$ the least nonzero singular value of $J$. Then
+ \[
+-\|Dg\,\Delta\theta\|\le\cond_g\,\|J\Delta\theta\|\le2\cond_g\,\unc,
++\|Dg\,v\|=\|Dg\,v_\perp\|\le\|Dg\|\,\|Jv\|/\eta,\qquad\text{so}\qquad\cond_g\le\|Dg\|/\eta .
+ \]
+-which is \eqref{eq:forwardg}. If $Dg\,v\neq0$ for some $v\in\ker J$, then $J(sv)=0$ and $\|Dg\,(sv)\|\to\infty$ as $s\to\infty$, so $\cond_g=\infty$. If $Dg$ vanishes on $\ker J$ and $J=0$, then $Dg=0$ and $\cond_g=0$. If $Dg$ vanishes on $\ker J$ and $J\neq0$, let $v_\perp$ be the part of $v$ orthogonal to $\ker J$ and $\eta$ the least nonzero singular value of $J$. Then
++The Cauchy--Schwarz inequality in the inner product of $M$ gives
+ \[
+-\|Dg\,v\|=\|Dg\,v_\perp\|\le\|Dg\|\,\|Jv\|/\eta,\qquad\text{so}\qquad\cond_g\le\|Dg\|/\eta .
++|Dg\,v|=\bigl|(M^{-1}Dg^{\top})^{\top}Mv\bigr|\le\bigl(Dg\,M^{-1}Dg^{\top}\bigr)^{1/2}\bigl(v^{\top}Mv\bigr)^{1/2},
++\]
++with equality at $v\propto M^{-1}Dg^{\top}$.
++
++\emph{(c).} To first order $g(\theta')-g(\theta)=Dg\,\Delta\theta$ and $\varphi(\Psi(\theta'))-\varphi(\Psi(\theta))=J\Delta\theta=\Delta\varphi(\theta')-\Delta\varphi(\theta)$. By \eqref{eq:condg},
++\[
++\|Dg\,\Delta\theta\|\le\cond_g\,\|J\Delta\theta\|\le\cond_g\bigl(\|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\|\bigr).
+ \]
++The first term in the bracket is at most $\unc$; for $\cond_g$ infinite the bounds are empty. With $g=\pi$ this is \eqref{eq:settled}; when the second term is at most $\unc$ too it is \eqref{eq:forward} and \eqref{eq:forwardg}. For \eqref{eq:forwardrho}, take the coordinates of (a) for the binding function, with $V$ the open cube $Q\times Q'$ and the slices $\{a\}\times Q'$. On the closed cube the binding function is $(a,w)\mapsto e(a)$, where $e$ is the inverse of the coordinates near the value, restricted to the plane of the first coordinates: smooth and injective on $\bar Q$, with $De$ injective. $\bar Q$ is compact and convex, so
++\[
++m_V=\inf_{a\neq a'}\frac{\|e(a)-e(a')\|}{|a-a'|}>0,\qquad M_V=\max_{a\in\bar Q}\|D^{2}e(a)\|<\infty .
++\]
++$Dg$ vanishes on $\ker J$ on $V$, so by \eqref{eq:slices} $g$ is constant on the slices: on $V$ it is a function $\Gamma(a)$, and by \eqref{eq:condg} $\|D\Gamma(a)\,v\|\le\cond_g\,\|De(a)\,v\|$ for every $v$, with $\cond_g$ the supremum on $V$. Let $\theta',\theta''\in\Theta_{\unc}(y)\cap V$ have first coordinates $a',a''$. The values $e(a')$ and $e(a'')$ lie within $\unc$ of $\varphi(y)$, so $\|e(a'')-e(a')\|\le2\unc$. The segment from $a'$ to $a''$ lies in $Q$. Along it $De$ changes by at most $M_V|a''-a'|$, so its image has length at most $\|e(a'')-e(a')\|+\tfrac13M_V|a''-a'|^{2}\le2\unc\,(1+2M_V\unc/3m_V^{2})$. By the mean value inequality $\Gamma$ changes along the segment by at most $\cond_g$ times that length. This is \eqref{eq:forwardrho} with $C_V=2M_V/3m_V^{2}$. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
+ \end{proof}
+-The bound near $\theta$ needs $Dg$ to vanish on $\ker J$ on a neighbourhood, not at one point: with binding function $\theta_1$ the claim $g=\theta_2^{2}$ passes at $0$ and fails beside it.
++\eqref{eq:forwardrho} needs $Dg$ to vanish on $\ker J$ on a neighbourhood, not at one point: with binding function $\theta_1$ the claim $g=\theta_2^{2}$ passes at $0$ and fails beside it.
+ 
+ The standard bound runs from the backward error to the forward error (\S\ref{sec:concept}); \eqref{eq:settled} runs from the statistic to the parameters, so $\cond$ is the condition number of the inverse map. At zero data uncertainty it bounds the backward error in the coordinates $\pi$ by $\cond$ times the forward error (Appendix~\ref{app:exS}).
+ 
+@@ -380,11 +407,7 @@
+ 
+ \emph{Only if.} Let $g$ be identified. Two points $\theta,\theta'$ of one fibre are observationally equivalent with respect to every statistic (first step of the proof of Proposition~\ref{prop:kernel}), so $g(\theta)=g(\theta')$. Put $g'(c)=g(\theta)$ for any $\theta$ with $\rho(\theta)=c$, and any value where $c$ is not in the image of $\rho$. Then $g=g'\circ\rho$.
+ 
+-\emph{Locally.} By the constant rank theorem \parencite[Thm~4.12, p.~81]{lee2012} there are coordinates near $\theta$ in which $\rho$ is a linear projection. Take $V$ a cube about $\theta$ in them. Each fibre meets $V$ in one slice, connected, with tangent space $\ker D\rho$, and $\theta',\theta''\in V$ have $\rho(\theta')=\rho(\theta'')$ if and only if they lie in one slice. With $\Lambda$ injective, observational equivalence is $\rho(\theta')=\rho(\theta'')$, as in the step \emph{If}. So $g$ is identified on $V$ if and only if it is constant on every slice. Parametrise a slice by $\chi:W\to V$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker D\rho(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
+-\[
+-g\circ\chi\ \text{is constant on }W\iff Dg(\chi(x))\,D\chi(x)=0\ \text{for every }x\in W .
+-\]
+-So $g$ is identified on $V$ if and only if $Dg$ annihilates $\ker D\rho$ on $V$. A neighbourhood on which either holds contains such a cube, which gives the statement. With $[D\rho;\,Dg]$ of constant rank as well, the condition at the point suffices: there $Dg\in\operatorname{rowspan}D\rho$, so the two ranks agree at $\theta$ and so near it. Without that hypothesis it does not ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).
++\emph{Locally.} Take $V$ as in Lemma~\ref{lem:bound}(a) with $\rho$ for $f$: $\theta',\theta''\in V$ have $\rho(\theta')=\rho(\theta'')$ if and only if they lie in one slice. With $\Lambda$ injective, observational equivalence is $\rho(\theta')=\rho(\theta'')$, as in the step \emph{If}. So $g$ is identified on $V$ if and only if it is constant on every slice, and by \eqref{eq:slices} if and only if $Dg$ annihilates $\ker D\rho$ on $V$. A neighbourhood on which either holds contains such a $V$, which gives the statement. With $[D\rho;\,Dg]$ of constant rank as well, the condition at the point suffices: there $Dg\in\operatorname{rowspan}D\rho$, so the two ranks agree at $\theta$ and so near it. Without that hypothesis it does not ($\rho=\theta_1$, $g=\theta_2^2$ at $0$).
+ \end{proof}
+ With $\Lambda$ injective Proposition~\ref{prop:target} says only that an identified functional is constant on the fibres of $\Psi$, which is standard.\footnote{For two observationally equivalent parameters every estimator has maximal risk at least a multiple of the loss between the functional's two values, typically positive unless the functional is constant on the observational equivalence classes: \textcite[Remark~A.2, pp.~29--30 of the working paper, to which the journal text refers for it at p.~1041]{potscher2002}. For a statistic, the functions of the parameter for which it is informative are those of the parameter it induces: \textcite[\S5.4, pp.~19--20]{forchini2005}. A reparametrisation can cost the parameters their mechanistic meaning \parencite[p.~3]{massonis2020}, and one that keeps it is called a challenging task by \textcite[p.~7]{wieland2021}; \eqref{eq:sort} asks which claims keep theirs.} Its local form is a computation, Rothenberg's rank condition with $Dg$ for the unit row (footnote to Proposition~\ref{prop:rank}): at a point $\theta$ near which $D\rho$ has constant rank, a claim $g$ is
+ \begin{equation}
+@@ -404,7 +427,7 @@
+ \[
+ J=D\varphi'\,D\rho,\qquad \ker J\supseteq\ker D\rho,\quad\text{with equality when }D\varphi'\text{ is injective}.
+ \]
+-Injectivity of $\Lambda$ does not give equality. With equality on a neighbourhood, the local condition of Proposition~\ref{prop:target} holds exactly where $\cond_g$ is finite on a neighbourhood (Lemma~\ref{lem:bound}): locally identified and finitely conditioned are the same. Without equality a claim in $\mathcal{A}_\rho$ can have $\cond_g=\infty$ for the statistic in use.
++Injectivity of $\Lambda$ does not give equality. With equality on a neighbourhood, the local condition of Proposition~\ref{prop:target} holds exactly where $\cond_g$ is finite on a neighbourhood (Lemma~\ref{lem:bound}(b)): locally identified and finitely conditioned are the same. Without equality a claim in $\mathcal{A}_\rho$ can have $\cond_g=\infty$ for the statistic in use.
+ 
+ \subsection{Class-level claims as tests; the fibre as a prediction}\label{sub:ex6}\label{sec:content}\label{sub:ex7}
+ At $\epsilon=0$ with $\Lambda$ injective a discrete functional $g$, such as bistability or the number of basins, a \emph{class-level claim}, is identified if $g\in\mathcal{A}_\rho$ (Proposition~\ref{prop:target}). Estimating it from a finite record is a hypothesis test whose null is the set of reduced coefficients on which $g'$ takes a value other than the one claimed. Such a test needs its power at the record lengths used. For $T$ independent blocks and simple hypotheses $c=c_0$ against $c=c_1$, the best exponent in $T$ of the average error over all tests is the Chernoff information between $\Lambda(c_0)$ and $\Lambda(c_1)$ for one block.\footnote{\textcite[Thm~2, p.~500, with Lemma~8, p.~504]{chernoff1952}: for tests that threshold a sum of $T$ independent observations, the least weighted sum of the two error probabilities decays exponentially in $T$, at a rate that does not depend on the weights. When the observation is the log-likelihood ratio, with $f_0$ and $f_1$ the densities of one block under $c_0$ and $c_1$, the rate is the Chernoff information $-\log\inf_{0<t<1}\mathbb{E}_{0}\bigl[(f_1/f_0)^{t}\bigr]$. A test that minimises such a weighted sum thresholds the likelihood ratio.}
+@@ -449,14 +472,14 @@
+ Under these hypotheses the condition at $\theta$ is equivalent.
+ \end{proposition}
+ \begin{proof}
+-\emph{Equivalence near $\theta$.} Each $\Lambda_k$ is injective near $\rho_k(\theta)$ and each $\rho_k$ is continuous, so there is a neighbourhood $V$ of $\theta$ on which joint equivalence of $\theta',\theta''\in V\cap\Theta_{\mathrm{adm}}$ gives $\rho_k(\theta')=\rho_k(\theta'')$ for every $k$. With $h(\theta')=h(\theta'')=0$ they lie on one level set of $(\rho_1,\dots,\rho_K,h)$, whose differential is $R$. Shrink $V$ to a cube in the coordinates the constant rank theorem gives for that map. Each level set meets $V$ in one connected slice with tangent space $\ker R$. Conversely two points of one slice have equal $\rho_k$, so they are jointly equivalent. So, as in the proof of Proposition~\ref{prop:target}, $g$ is identified on $V\cap\Theta_{\mathrm{adm}}$ if and only if $Dg$ annihilates $\ker R$ at every point of $V\cap\Theta_{\mathrm{adm}}$. By linear algebra
++\emph{Equivalence near $\theta$.} Each $\Lambda_k$ is injective near $\rho_k(\theta)$ and each $\rho_k$ is continuous, so there is a neighbourhood $V$ of $\theta$ on which joint equivalence of $\theta',\theta''\in V\cap\Theta_{\mathrm{adm}}$ gives $\rho_k(\theta')=\rho_k(\theta'')$ for every $k$. With $h(\theta')=h(\theta'')=0$ they lie on one level set of $(\rho_1,\dots,\rho_K,h)$, whose differential is $R$. Shrink $V$ to a neighbourhood of the kind Lemma~\ref{lem:bound}(a) gives for that map: each level set meets $V$ in one connected slice with tangent space $\ker R$. Conversely two points of one slice have equal $\rho_k$, so they are jointly equivalent. So, by \eqref{eq:slices} on the slices in $\Theta_{\mathrm{adm}}$, $g$ is identified on $V\cap\Theta_{\mathrm{adm}}$ if and only if $Dg$ annihilates $\ker R$ at every point of $V\cap\Theta_{\mathrm{adm}}$. By linear algebra
+ \[
+ Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
+ \]
+ 
+ \emph{From $\Theta_{\mathrm{adm}}$ to a neighbourhood.} At the points of $V\cap\Theta_{\mathrm{adm}}$, $Dg\in\operatorname{rowspan}R$, so $[R;Dg]$ and $R$ have equal rank there. Both ranks are constant near $\theta$, so they are equal on a neighbourhood of $\theta$, and that is \eqref{eq:rank}. Conversely, with $V$ shrunk into the neighbourhood of \eqref{eq:rank}, \eqref{eq:rank} gives the annihilation on $V\cap\Theta_{\mathrm{adm}}$.
+ \end{proof}
+-With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by \eqref{eq:fisher}, with null space $\bigcap_k\ker D\rho_k$. So for the records together $\cond_g$ is finite at $\theta$ exactly when $Dg$ vanishes on that null space (Lemma~\ref{lem:bound}), and a further condition, which adds a term to the information, can only lower it.
++With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by \eqref{eq:fisher}, with null space $\bigcap_k\ker D\rho_k$. So for the records together $\cond_g$ is finite at $\theta$ exactly when $Dg$ vanishes on that null space (Lemma~\ref{lem:bound}(b)), and a further condition, which adds a term to the information, can only lower it.
+ \begin{remark}
+ Injectivity of $\Lambda_k$ and a nonsingular $I_{\mathcal{C},k}$ are different hypotheses:
+ \[
+@@ -565,41 +588,24 @@
+ \end{array}\notag
+ \end{gather}
+ \end{enumerate}
+-Let the binding function be smooth, with $J$ of constant rank near $\theta$, and let $V$ be a neighbourhood of $\theta$ that is an open cube, with closure in their domain, in the coordinates near $\theta$ that the constant rank theorem gives, on which $Dg$ vanishes on $\ker J$. Then there is a constant $C_V$, which depends on the binding function, on $V$ with its coordinates and on the norm on the values of $\varphi$, and not on $g$, the record or $\unc$, with
+-\begin{equation}
+-\|g(\theta')-g(\theta'')\|\ \le\ 2\,\cond_g\,\unc\,(1+C_V\,\unc)\qquad\text{for }\theta',\theta''\in\Theta_{\unc}(y)\cap V,
+-\label{eq:forwardrho}
+-\end{equation}
+-with $\cond_g$ its supremum on $V$. The bound is over the admitted models in $V$: where $J$ is not injective, $\Theta_{\unc}(y)$ lies in no such $V$ unless it is empty.\footnote{None of Proposition~\ref{prop:forward} is new. The bound \eqref{eq:forwardrho}: the standard one for the fit \parencite{higham2002,corless2016}, taken for the diameter of a set. $\cond_g^{2}=Dg\,M^{-1}Dg^{\top}$, its invariance to the coordinates, and the Schur complement for a subvector: \textcite[Thm~3 and Cor.~1(ii), p.~8]{forchini2005}; case (i) in their terms, p.~18, stated without proof. A condition number inversely proportional to a small quantity: in the linear instrumental-variables model theirs is inversely proportional to the square root of the smallest eigenvalue of the instruments' contribution to the information (Thm~11, p.~16), with the strength of the instruments in the place of $\epsilon$.}
++Where the hypotheses above hold at every point of a neighbourhood $V$ of the kind in Lemma~\ref{lem:bound}(a) for the binding function, with $\cond_g$ the supremum of these values over $V$, \eqref{eq:forwardrho} bounds the diameter of $g$ over $\Theta_{\unc}(y)\cap V$; in case (i), where $D_{\ker}g=0$ on $V$.\footnote{None of Proposition~\ref{prop:forward} is new. $\cond_g^{2}=Dg\,M^{-1}Dg^{\top}$, its invariance to the coordinates, and the Schur complement for a subvector: \textcite[Thm~3 and Cor.~1(ii), p.~8]{forchini2005}; case (i) in their terms, p.~18, stated without proof. A condition number inversely proportional to a small quantity: in the linear instrumental-variables model theirs is inversely proportional to the square root of the smallest eigenvalue of the instruments' contribution to the information (Thm~11, p.~16), with the strength of the instruments in the place of $\epsilon$.}
+ \end{proposition}
+ \begin{proof}
+-\emph{Finite or infinite.} By \eqref{eq:condg}, $\cond_g=\sup\{|Dg\,v|:\|Jv\|\le1\}$. By Lemma~\ref{lem:bound} it is finite if and only if $Dg$ vanishes on $\ker J$. Where $M=J^{\top}J$ is invertible the Cauchy--Schwarz inequality in the inner product of $M$ gives
+-\[
+-|Dg\,v|=\bigl|(M^{-1}Dg^{\top})^{\top}Mv\bigr|\le\bigl(Dg\,M^{-1}Dg^{\top}\bigr)^{1/2}\bigl(v^{\top}Mv\bigr)^{1/2},
+-\]
+-with equality at $v\propto M^{-1}Dg^{\top}$. So $\cond_g^{2}=Dg\,M^{-1}Dg^{\top}$.
+-
+-\emph{Case (i).} At $\epsilon=0$, \eqref{eq:blocksJ} gives $\|Jv\|^{2}=v_{\mathcal{C}}^{\top}Av_{\mathcal{C}}$ for $v=(v_{\mathcal{C}},v_{\ker})$. $A$ is positive definite, so $\ker J$ is the fibre direction $v_{\mathcal{C}}=0$. If $D_{\ker}g\neq0$ then $\cond_g=\infty$ by Lemma~\ref{lem:bound}. If $D_{\ker}g=0$ then $Dg\,v=D_{\mathcal{C}}g\,v_{\mathcal{C}}$, and the same inequality with $A$ for $M$ gives $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$.
++\emph{Case (i).} At $\epsilon=0$, \eqref{eq:blocksJ} gives $\|Jv\|^{2}=v_{\mathcal{C}}^{\top}Av_{\mathcal{C}}$ for $v=(v_{\mathcal{C}},v_{\ker})$. $A$ is positive definite, so $\ker J$ is the fibre direction $v_{\mathcal{C}}=0$. If $D_{\ker}g\neq0$ then $\cond_g=\infty$ by Lemma~\ref{lem:bound}(b). If $D_{\ker}g=0$ then $Dg\,v=D_{\mathcal{C}}g\,v_{\mathcal{C}}$, and Lemma~\ref{lem:bound}(b) with $A$ for $M$ and $D_{\mathcal{C}}g$ for $Dg$ gives $\cond_g^{2}=D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}$.
+ 
+ \emph{Case (ii).} With $E=\bigl(\begin{smallmatrix}I&0\\ \epsilon CA^{-1}&I\end{smallmatrix}\bigr)$,
+ \[
+ J^{\top}J=E\,\operatorname{diag}(A,\epsilon^{2}L_\perp)\,E^{\top},\qquad Dg\,E^{-\top}=(D_{\mathcal{C}}g,\ w),
+ \]
+-so $u=E^{\top}v$ turns \eqref{eq:condg} into the supremum of $|D_{\mathcal{C}}g\,u_1+w\,u_2|$ over $u_1^{\top}Au_1+\epsilon^{2}u_2^{\top}L_\perp u_2\le1$. With $A$ and $L_\perp$ positive definite the first step, with $\operatorname{diag}(A,\epsilon^{2}L_\perp)$ for $M$ and $(D_{\mathcal{C}}g,\ w)$ for $Dg$, gives \eqref{eq:split}. $L=L_\perp+CA^{-1}C^{\top}$ is positive definite, so invertible. With $D_{\ker}g=0$ the two terms sum to
++so $u=E^{\top}v$ turns \eqref{eq:condg} into the supremum of $|D_{\mathcal{C}}g\,u_1+w\,u_2|$ over $u_1^{\top}Au_1+\epsilon^{2}u_2^{\top}L_\perp u_2\le1$. With $A$ and $L_\perp$ positive definite, Lemma~\ref{lem:bound}(b) with $\operatorname{diag}(A,\epsilon^{2}L_\perp)$ for $M$ and $(D_{\mathcal{C}}g,\ w)$ for $Dg$ gives \eqref{eq:split}. $L=L_\perp+CA^{-1}C^{\top}$ is positive definite, so invertible. With $D_{\ker}g=0$ the two terms sum to
+ \[
+ D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathcal{C}}g^{\top}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},
+ \]
+ the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
+-
+-\emph{The bound.} By the constant rank theorem \parencite[Thm~4.12, p.~81]{lee2012} there are coordinates near $\theta$ and near the value of the binding function in which it is a linear projection; take them, with $V$ the open cube $Q\times Q'$ and the slices $\{a\}\times Q'$. On the closed cube the binding function is $(a,w)\mapsto e(a)$, where $e$ is the inverse of the coordinates near the value, restricted to the plane of the first coordinates: smooth and injective on $\bar Q$, with $De$ injective. $\bar Q$ is compact and convex, so
+-\[
+-m_V=\inf_{a\neq a'}\frac{\|e(a)-e(a')\|}{|a-a'|}>0,\qquad M_V=\max_{a\in\bar Q}\|D^{2}e(a)\|<\infty .
+-\]
+-$Dg$ vanishes on $\ker J$ on $V$, so as in the proof of Proposition~\ref{prop:target} $g$ is constant on the slices: on $V$ it is a function $\Gamma(a)$, and by \eqref{eq:condg} $\|D\Gamma(a)\,v\|\le\cond_g\,\|De(a)\,v\|$ for every $v$, with $\cond_g$ the supremum on $V$. Let $\theta',\theta''\in\Theta_{\unc}(y)\cap V$ have first coordinates $a',a''$. The values $e(a')$ and $e(a'')$ lie within $\unc$ of $\varphi(y)$, so $\|e(a'')-e(a')\|\le2\unc$. The segment from $a'$ to $a''$ lies in $Q$. Along it $De$ changes by at most $M_V|a''-a'|$, so its image has length at most $\|e(a'')-e(a')\|+\tfrac13M_V|a''-a'|^{2}\le2\unc\,(1+2M_V\unc/3m_V^{2})$. By the mean value inequality $\Gamma$ changes along the segment by at most $\cond_g$ times that length. This is \eqref{eq:forwardrho} with $C_V=2M_V/3m_V^{2}$. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
+ \end{proof}
+ Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ has $D_{\ker}g=0$. A $g\notin\mathcal{A}_\rho$ can have it at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
+ 
+-A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it if it lies in $V$; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
++A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it if it lies in $V$; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. The split $(c,k)$ is the reduction's and the split $(\pi,t)$ of Definition~\ref{def:cond} the fit's: the tuning coordinates $t$ need not be the fibre coordinates $k$. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
+ 
+ \emph{The whole record.} Take for the observable in \eqref{eq:condg} the whole record in the units of Definition~\ref{def:cond}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}, with the kernel block of the record's case in \S\ref{sub:ex5}. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form; for a slow--fast system that record is in neither case of \S\ref{sub:ex5}, and its kernel block is not worked out here. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ and let $\unc$ be one standard deviation. Then $A=I_{\mathcal{C}}$, $C$ is that of \eqref{eq:blocks}, $\epsilon^{2}L=I_{\ker}$, and for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
+ \begin{gather*}
+@@ -660,7 +666,7 @@
+ 
+ The bound \eqref{eq:forwardrho} holds inside one neighbourhood $V$ and Proposition~\ref{prop:forward} gives values at one point; they stop short in two places.
+ \begin{itemize}
+-\item \emph{The data uncertainty against the leak.} \eqref{eq:forwardrho} bounds the spread of $g$ over the part of $\Theta_{\unc}(y)$ inside one such neighbourhood $V$; its constant $C_V$ grows as the image of $V$ comes close to itself. Where the reach \eqref{eq:reach} is not small against the diameter of the fibre's slice in that neighbourhood (\eqref{eq:diam} with $g$ the identity), $\Theta_{\unc}(y)$ leaves the neighbourhood. Where the reach is not small against the diameter of the whole fibre, $\Theta_{\unc}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\unc\to0$ and $\epsilon\to0$ do not commute. For $g\in\mathcal{A}_\rho$, in a linear model with a bounded fibre, at fixed $\unc$ the diameter of $g$ over $\Theta_{\unc}(y)$ passes from (ii) to (i) without a jump (checked numerically in a two-parameter case, \path{notes/check_forward_error_through_reduction.py}). Between lie the regimes of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
++\item \emph{The data uncertainty against the leak.} \eqref{eq:forwardrho} bounds the spread of $g$ over the part of $\Theta_{\unc}(y)$ inside one neighbourhood $V$ of the kind in Lemma~\ref{lem:bound}(a); $C_V$ grows as the image of $V$ comes close to itself. Where the reach \eqref{eq:reach} is not small against the diameter of the fibre's slice in that neighbourhood (\eqref{eq:diam} with $g$ the identity), $\Theta_{\unc}(y)$ leaves the neighbourhood. Where the reach is not small against the diameter of the whole fibre, $\Theta_{\unc}(y)$ runs the length of the fibre and Proposition~\ref{prop:forward}(i) describes it. So the limits $\unc\to0$ and $\epsilon\to0$ do not commute. For $g\in\mathcal{A}_\rho$, in a linear model with a bounded fibre, at fixed $\unc$ the diameter of $g$ over $\Theta_{\unc}(y)$ passes from (ii) to (i) without a jump (checked numerically in a two-parameter case, \path{notes/check_forward_error_through_reduction.py}). Between lie the regimes of weak, semi-strong and strong identification (\S\ref{sub:ex5}).
+ \item \emph{A singular $L_\perp$.} Then that reach is unbounded along $\ker L_\perp$:
+ \[
+ \cond_g<\infty\iff w\,n=0\ \text{for every }n\in\ker L_\perp ,

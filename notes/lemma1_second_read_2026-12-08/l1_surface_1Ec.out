@@ -1,0 +1,16 @@
+
+## S1 sphere, Euclidean, g=identity (values in R^2) | sup_V kappa = 1.21101 | global spacing 2.2e-03 | kappa check at one point: formula 1.000567, direction scan 1.000567
+# record on the image at (pi/2, 0); third column: record moved towards the centre of the sphere by U^2/2
+U, out, nV(global), diam, rV, rU, | inward: diam, rV
+0.40000, 0, 101841, 0.810895, 0.83700, 0.93289, | 0.828855, 0.85554
+0.20000, 0, 25097, 0.401322, 0.82849, 0.98325, | 0.403401, 0.83278
+0.10000, 0, 6237, 0.200154, 0.82640, 0.99579, | 0.200404, 0.82743
+0.05000, 0, 1565, 0.100014, 0.82587, 0.99890, | 0.100050, 0.82617
+0.02500, 0, 385, 0.050000, 0.82576, 0.99969, | 0.050004, 0.82583
+# record on the image at (pi/2+0.3, 0.4); third column: record moved towards the centre of the sphere by U^2/2
+U, out, nV(global), diam, rV, rU, | inward: diam, rV
+0.40000, 30358, 76477, 0.820696, 0.84712, 0.84683, | 0.837337, 0.86430
+0.20000, 149, 26104, 0.418181, 0.86329, 0.91743, | 0.420145, 0.86735
+0.10000, 0, 6538, 0.209388, 0.86452, 0.96431, | 0.209703, 0.86582
+0.05000, 0, 1630, 0.104677, 0.86438, 0.98335, | 0.104707, 0.86463
+0.02500, 0, 408, 0.052328, 0.86421, 0.99180, | 0.052332, 0.86427

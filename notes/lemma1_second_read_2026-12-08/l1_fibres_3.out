@@ -1,0 +1,8 @@
+
+F3 b=th1+th2^2, pi=th1, record value 0, theta=0: kappa(theta)=1 by hand; share of grid points of V with kappa infinite: 0.9950
+U, out, max|pi(th')-pi(0)| over admitted th' in V, same/(2U), same over admitted th' with |th'|<0.1, that/(2U)
+0.10000, 40100, 1.08677, 5.434, 0.09997, 0.500
+0.05000, 20100, 1.03678, 10.368, 0.05630, 0.563
+0.02500, 10100, 1.01179, 20.236, 0.03298, 0.660
+0.01250, 5100, 0.99929, 39.972, 0.02049, 0.820
+0.00625, 2500, 0.99280, 79.424, 0.01399, 1.119

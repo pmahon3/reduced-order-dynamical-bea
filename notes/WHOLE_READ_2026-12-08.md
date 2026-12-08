@@ -1011,3 +1011,137 @@ Left for the author (not applied):
 - **4.2-2**: writing down the linear slow–fast pair in §4.2.
 - The twenty-one items under "Author's call" and the seven places where the paper does not read as one argument.
 
+## Applied 2026-12-08, second round (user: "complete what's left"; reviewed: false)
+
+Done in two separate steps, so that the second can be dropped alone: first the findings, on the text as it stood
+(`paper/core.tex` at commit `7b5e41e`); then the centre, saved as `notes/CENTRE_2026-12-08.patch` (reverse it with
+`patch -R paper/core.tex < notes/CENTRE_2026-12-08.patch` from the project root; tested: it reproduces the text
+before the centre). An independent check of the changed mathematics is `notes/CENTRE_CHECK_2026-12-08.md`. Builds, 27 pp.
+(body 1–19, appendix 20–24, references 25–27); no undefined reference; the three overfull lines of the baseline.
+
+### Findings applied as proposed
+O-1, O-2, O-3, O-4; 1.2-2 ("selected" removed; the word occurs nowhere else); 1.3-1, 1.3-2, 1.3-3; 1.4-1, 1.4-2;
+2.1-1; 2.2-4; 2.2-5 with X-U3 (the clause cut from the text, the figure kept); 2.4-1, 2.4-2; 2.5-3; 2.5-5 (the
+comma); 2.6-2; 3-2, 3-3; 4.1-2, 4.1-3, 4.1-4; 4.2-1, 4.2-4, 4.2-5, 4.2-6 (and the matching sentence in Limits),
+4.2-7; 4.3-1 (the title of Proposition 4, and Limits), 4.3-2, 4.3-6 with P1; 4.4-2, 4.4-3; L-2, L-3, L-4; C-2; A.1-1
+(the check script was read: it takes the least singular value of the whole J and the misfit of the intended model,
+so π = θ and U = 0); A.2-2; A.2-3 (the announcing sentence only); A.2-5 (the notes call it a hand estimate:
+`notes/BLOCKS_REVERSAL_CHECK.md`); A.4-1; X-S4 (the line parameter is s in (kernelprediction), (betav) and Example A);
+X-S7; K-2, K-5, K-11; the cross-references "units of Definition 2" (four places), "Appendix A.2", and the footnote
+named in the Conclusion.
+
+### Findings applied in another form
+- **1.4-6.** The last paragraph of §1.4 is now a convention ("With noise and the whole record in place of a
+  statistic, let ‖JΔθ‖² = Δθ^⊤I_1Δθ …; for drift parameters and a stationary record of the whole state … this is
+  the form of (1)"). Neither of the read's two options was taken whole: no statistic with J^⊤J = I_1 is asserted to
+  exist.
+- **2.5-1.** Proposition 2's local statement recast as proposed. **A statement changed.** Checked by hand: with
+  ρ = θ_1 and g = θ_2², [Dρ; Dg] has rank 1 at θ_2 = 0 and 2 beside it, Dg vanishes on ker Dρ at the point and g is
+  not constant on fibres near it, so the second clause needs its hypothesis; under it the two ranks agree at the
+  point, hence nearby, which is the proof's own last step.
+- **2.6-1.** "Class-level claim" is defined at its first use, since the examples use the term; the null of the test
+  reads as proposed. The title is unchanged.
+- **3-1.** "its own model" in words; Ψ_k would collide with the terms of Definition 3.
+- **4.1-1.** "The leak reaches v" is defined for a direction (to first order, Lv ≠ 0 in (blocksJ): the kernel block
+  of J^⊤J is ε²L, so ‖Jv‖² = ε²v^⊤Lv). The sense for a claim was left as the Conclusion glosses it
+  (D_ker g ≠ 0, L_⊥ positive definite); the noun "the reach" was left.
+- **4.2-2.** The linear pair is written out in §4.2 with the letters of `notes/CHECKS.md`, and related to Example C
+  by matching coefficients (α = a, μ = −b, μ′ = −γc, δ = γ, σ_x² = 2D_x, σ_z² = 2γD_z; ⟦HAND⟧, the read's and mine).
+- **A.1-2.** One display: J = ∂_θ x_θ, with Dφ ∂_θ x_θ for a statistic of the states, in the same line.
+- **A.2-1.** Two words only: "an invariant law ν_x" for "a quasi-stationary distribution", and "so D = σ²/2" where
+  the noise enters (the generator of σ dW is (σ²/2)∂²). The statement of Conjecture 1 was not rewritten.
+- **A.3-1.** "the equilibrium mean of z".
+- **A.4-2.** The sentence keeps its content, names "the two coefficients the Markov reduction drops", and has a
+  receipt (`notes/leak_classes/`); a row was added to `notes/CHECKS.md`.
+- **A.4-3.** "not which way the coupling runs", without the parenthesis (it cost a page).
+- **P5.** The sentence on temperatures moved into the item "Two conditions".
+- **X-S1.** ℝ^d for the values of a statistic (three places); the coverage factor in words (two places). Example
+  B's (c, k) and the source's k_0 were left.
+- **X-S2.** The dictionary of §2.1 is one sentence in words; 𝓕 is now only the joint fibre.
+- **X-S10.** Andrews and Cheng's symbols replaced by words; Definition 5 says G = ℝ^q wherever g is differentiated.
+- **K-6.** The credit to Pötscher's oscillation (Cor. 2.2, p. 9) moved from the footnote of §4.3 to "its spread over
+  Θ_U(y)" in §1.4.
+
+### Credits added (the sixteen of `notes/READS_CONDITION_NUMBER_2026-12-07.md` §4, ticked)
+K1, K2 (Opening, ¶4); K3, K4 (Definition 2); K5 (after it); K6 (§1.4, moved today); K7 (Lemma 1(b)); K8 (§2.5,
+first paragraph: added today, Forchini and Hillier p. 2, read in the PDF by me); K9 (§2.5, "which is standard");
+K10 (§2.6, the allowance: added today, Pötscher Remark C.1(b), p. 40, seen on the page by two readers); K11
+(Proposition 4's footnote); K12 (§4.2); K13 (§4.2, regimes); K14 (§4.3); K15 (covered by Proposition 4's footnote:
+"its invariance to the coordinates"); K16 (§4.3, the vocabulary paragraph: added today, Forchini and Hillier p. 9,
+read in the PDF by me). Not used: the parts of K6, K8, K12, K13 that rest on sources read only through another
+(Donoho and Liu, Phillips, Staiger and Stock); van der Vaart stays marked "not read at the level cited".
+
+Sentences of §5 of that file, by what now covers them: the Opening's ¶3–¶4 and §2.5's first paragraph, by the
+Opening's credit and K8; ll. 148–167 and Definition 2, by K3–K6; Lemma 1(b), the caption of Figure 2, the display
+of §2.5 on ker J and the criterion in Limits, by the footnote of Lemma 1(b); §2.5's algebra, "which is standard"
+and the Conclusion's first item, by the footnote at "which is standard"; §2.6, by K10; §4.2's efficient
+information and regimes, by their footnotes; Proposition 4 and its proof, "their sum does not" and the Conclusion's
+second item, by Proposition 4's footnote; §4.3 "The whole record" and the reach, by its footnote; the vocabulary
+paragraph, by K16. No pointer was added where a credit already stands within the same subsection.
+
+### Left, with the reason
+- **F-1, F-2**: the date; the note's own repository address (a sharing decision).
+- **K-9**: "nothing is claimed" beside Conjecture 1. **A.2-3**: the word "pre-registered".
+- **K-8, K-10**: need a source opened ("binding function" and indirect inference; Raue's Definition 1 at §2.3 or
+  §2.3.2).
+- **K-7**: the Opening's ¶3 has no credit of its own; ¶4 has it one paragraph on.
+- **2.1-2**: the units of ε in class (T); no replacement was certain.
+- **2.1-3**: the results array of §2.1 (the author's arrangement of 2026-12-05). **X-U2**: Proposition 4 before
+  §4.2. Neither was agreed.
+- **2.1-4**: Example C's Markov reduction as class (A) "in the fast time scale" against a leak of relative order
+  δ⁻²: needs the derivatives checked, not only the size of the gap. Open.
+- **2.5-5** (the algebra named three lines before its definition); **2.6-1** (the title); **2.6-3** (the sentence
+  "the details make no difference to g" is the author's and was not touched; the footnote K10 hangs on it).
+- **X-S3, X-S5, X-S6, X-S8, X-S9**: letters (T, m, π(x), ε_0, local reuse). **X-S1** in part.
+- **C-1**: moot since the Conclusion's labels changed. **T-1**: the Conclusion no longer ends a page with two
+  lines. **T-2, T-4**: the bibliography's overfull lines and the labels in Figure 2.
+
+### The centre (one step, removable)
+- **Definition 2** defines κ_g first and the condition number of the fit as the case g = π. **New statement,
+  ⟦HAND⟧:** "The least of ‖J_1Δπ + J_2Δt‖ over Δt is ‖J_πΔπ‖". Worked cases are in `notes/CHECKS.md`. It also says
+  J^⊤ is the adjoint in the stated inner products (1.4-4).
+- **Lemma 1** has three parts. (a) Sorting, for a smooth map f of constant rank: arbitrarily small neighbourhoods
+  in which each level set is one connected slice with tangent space ker Df, and on each slice g is constant exactly
+  when Dg vanishes on ker Df (new display (slices)). (b) At a point: finite exactly when Dg vanishes on ker J; the
+  supremum formula for a positive definite form. (c) The three first-order bounds as before, and the neighbourhood
+  bound (forwardrho), moved from Proposition 4 with 4.3-3 and 4.3-5 applied ("at the stated level of confidence"
+  removed; θ′, θ″; a cube whose closure lies in the chart).
+- **Its proof** is built from sentences that were in three proofs: (a) from Proposition 2's "Locally"; (b) from
+  Lemma 1 and from Proposition 4's "Finite or infinite"; (c) from Lemma 1 and from Proposition 4's "The bound". The
+  projection chain for (settled) was removed: with κ = κ_π it is the chain for κ_g at g = π.
+- **Proposition 2's** "Locally" and **Proposition 3's** proof cite Lemma 1(a) and (slices). **Proposition 4's**
+  statement keeps a one-line pointer to (forwardrho); its proof keeps Case (i) and Case (ii), citing Lemma 1(b).
+- One sentence after Proposition 4 relates the two splits (X-U1).
+- Equation numbers from (7) to (26) changed: (slices) is new and (forwardrho) moved. Lemma 1, Propositions 1 to 4
+  and every label keep their names. The application's log and code cite "Definition 2", "Lemma 1" and "Proposition
+  4(i), (ii)", which still name the same things; the header of `DualStructure.lean` says "Lemma 1, last sentence"
+  for what is now Lemma 1(b).
+- Cost: the body is about ten lines longer than before this step; the page count is unchanged.
+- Not put in: the hub's H3, H4, H8 and "ker I ⊆ ker J".
+
+### Amended after the independent check (`notes/CENTRE_CHECK_2026-12-08.md`)
+Of what is listed above as applied, the check undid or changed: 4.3-2 (reverted), 4.1-3 (reverted), X-S4 (reverted),
+1.4-4 (another wording), 4.2-2 (the pair named through Example C's process, no new letters), 4.2-6 ("only once",
+"needs"), 4.1-1 (now defined for a claim too), L-3 (the two records' rates kept apart). It found the neighbourhood
+bound (forwardrho) false as printed, here and in the paper before today; the repair is in Lemma 1(a) and (c).
+Limits now says the bound needs the admitted set "inside one neighbourhood of the kind in Lemma 1(a)", not "of
+constant rank". Rewordings in the appendix made only to keep the page count, content unchanged: "started at time s
+from the computed trajectory" (Example S's set-up); "not c, k or the equilibrium mean of z" (Example B); the
+receipt of Example C's last sentence points to the folder `notes/leak_classes/`; J for the whole record and for a
+statistic of the states in one display. The mechanical check against `7b5e41e` was read in full after the last
+edit: the only citation, locator or number lost is the second citation of the constant rank theorem; "constant
+rank" 15 → 12, "at the stated level of confidence" 3 → 2 and "stationary" 15 → 14 are the merged arguments, 4.3-3
+and "invariant law".
+Not edited, in another repository: the application's paper (`tvb-error-analysis`,
+`notes/rebuild_pdf/tvb_reduction.tex`, l. 253) states "Over Θ_U(y), ‖Δg‖ ≤ 2κ_gU (eq. 11)" with no hypothesis on
+the neighbourhood and no "to first order".
+
+### Three items closed later the same day (user: "check the markov reduction and the credits and the header")
+- **2.1-4.** Checked with derivatives, for a sampled record (`notes/check_exampleC_class.py`, registered first):
+  order δ⁻² with the other parameters fixed, 1/δ in the scaling of §4.2. §2.1 names both. Results and limits:
+  `doc/LOG.md`, last entry of 2026-12-08.
+- **K-8.** "Binding function" credited at its definition, through a secondary source read twice; the 1993 paper is
+  marked as not read.
+- **K-10.** Raue's Definition 1 is under §2.3.2 by two reads of the publisher's page (not verbatim); the footnote
+  now agrees with the sentence.
+
