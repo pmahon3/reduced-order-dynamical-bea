@@ -224,7 +224,7 @@ $Dg$ vanishes on $\ker J$ on $V$, so by \eqref{eq:slices} $g$ is constant on the
 
 The standard bound runs from the backward error to the forward error (\S\ref{sec:concept}); \eqref{eq:settled} runs from the statistic to the parameters, so $\cond$ is the condition number of the inverse map. At zero data uncertainty it bounds the backward error in the coordinates $\pi$ by $\cond$ times the forward error (Appendix~\ref{app:exS}).
 
-With noise and the whole record in place of a statistic, let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$, with $I_1$ the information of a unit length of record (\S\ref{sub:cond}); for drift parameters and a stationary record of the whole state given $X(0)$ this is the form of \eqref{eq:pathdistance}. Without noise, Appendix~\ref{app:exS}.
+With noise and the whole record in place of a statistic, let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$, with $I_1$ the information of a unit length of record (\S\ref{sub:ex5}); for drift parameters and a stationary record of the whole state given $X(0)$ this is the form of \eqref{eq:pathdistance}. Without noise, Appendix~\ref{app:exS}.
 
 \section{A reduction}\label{sec:face}
 \emph{Standing assumptions.} $\Theta$ and $\mathcal{C}$ are open sets of Euclidean spaces, and the reduction $\rho$ defined below is smooth.
@@ -516,8 +516,7 @@ with $A$ positive definite. The condition number $\cond_g$ of \eqref{eq:condg} a
 \begin{array}{@{}l@{\quad}l@{}}
 D_{\ker}g=0: & \cond_g^{2}=D_{\mathcal{C}}g\,(A-C^{\top}L^{-1}C)^{-1}D_{\mathcal{C}}g^{\top},\ \text{in which }\epsilon\text{ has cancelled};\\
  & \text{the value is at least that of (i), with equality if and only if }D_{\mathcal{C}}g\,A^{-1}C^{\top}=0;\\[2pt]
-D_{\ker}g\neq0: & \epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}\ \text{as }\epsilon\to0\text{ with the blocks held fixed},\\
- & \text{which is }c_g\text{ of a coarse record, \eqref{eq:coarse}, when }J^{\top}J=I_1 .
+D_{\ker}g\neq0: & \epsilon\,\cond_g\to(D_{\ker}g\,L_\perp^{-1}D_{\ker}g^{\top})^{1/2}\ \text{as }\epsilon\to0\text{ with the blocks held fixed}.
 \end{array}\notag
 \end{gather}
 \end{enumerate}
@@ -536,7 +535,7 @@ D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathca
 \]
 the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
 \end{proof}
-Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ has $D_{\ker}g=0$. A $g\notin\mathcal{A}_\rho$ can have it at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
+Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ is a reduced-model claim near every point \eqref{eq:sort}, and a reduced-model claim near $\theta$ has $D_{\ker}g=0$ at $\theta$. Neither converse holds: a $g\notin\mathcal{A}_\rho$ can have $D_{\ker}g=0$ at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
 
 A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it if it lies in $V$; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. The split $(c,k)$ is the reduction's and the split $(\pi,t)$ of Definition~\ref{def:cond} the fit's: the tuning coordinates $t$ need not be the fibre coordinates $k$. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
 
@@ -570,7 +569,7 @@ with $\tilde I_{\ker}$ the efficient information for the kernel coordinates: wha
 \end{equation}
 to leading order in $\epsilon$, for the assumed expansion of the score in the first case below and as checked numerically in the second, with $D_{\ker}g$ the differential of $g$ along the kernel.
 
-For a slow--fast reduction let $\epsilon$ be the fast time scale and $\tau_{\mathrm{s}}$ the sampling interval. To leading order in $\epsilon$, \eqref{eq:blocks} and \eqref{eq:leakrate} depend on the sampling. With $\epsilon^{2}L$ and $\epsilon L_{\mathrm{f}}$ the kernel blocks of the two cases, \eqref{eq:coarse} and \eqref{eq:continuous}, write
+For a slow--fast reduction let $\epsilon$ be the fast time scale and $\tau_{\mathrm{s}}$ the sampling interval. To leading order in $\epsilon$, \eqref{eq:blocks} and \eqref{eq:leakrate} depend on the sampling. With $\epsilon^{2}L$ and $\epsilon L_{\mathrm{f}}$ the kernel blocks of the two cases, \eqref{eq:coarse} and \eqref{eq:continuous}, $L_\perp$ of \eqref{eq:split} and its counterpart are, with $I_{\mathcal{C}}$ for $A$,
 \[
 L_\perp=L-C\,I_{\mathcal{C}}^{-1}C^{\top},\qquad L_{\mathrm{f}\perp}=L_{\mathrm{f}}-\epsilon\,C\,I_{\mathcal{C}}^{-1}C^{\top}=L_{\mathrm{f}}+O(\epsilon).
 \]
@@ -607,12 +606,12 @@ Where $w$ of \eqref{eq:split} lies in the range of the case's $L_\perp$ or $L_{\
 
 Which statistics resolve the fibre in a long record depends on where in state space the efficient information is collected, a property of the reduction and of the record's sampling (in Figure~\ref{fig:leak}(b), by starting point, for a record sampled at one unit of time). That figure rests on the slow equation corrected to first order in the leak, which is a conjecture (Conjecture~\ref{conj:leaky}, Appendix~\ref{app:exA}). Using the bound needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them; in the cases I know they are not reported.\footnote{Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.}
 
-\emph{The whole record.} Take for the observable in \eqref{eq:condg} the whole record in the units of Definition~\ref{def:cond}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}, with the kernel block of the record's case in \S\ref{sub:ex5}. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form; for a slow--fast system that record is in neither case of \S\ref{sub:ex5}, and its kernel block is not worked out here. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ and let $\unc$ be one standard deviation. Then $A=I_{\mathcal{C}}$, $C$ is that of \eqref{eq:blocks}, $\epsilon^{2}L=I_{\ker}$, and for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
+\emph{The whole record.} Take for the observable in \eqref{eq:condg} the whole record in the units of Definition~\ref{def:cond}. Let $I_1=\lim_{T\to\infty}I_T/T$ be the information per unit length of what is recorded, at its sampling, where the limit is finite. To leading order in $\epsilon$ it is the bracket of \eqref{eq:blocks}, with the kernel block of the record's case above. With the whole state recorded, drift parameters and a stationary record, \eqref{eq:pathdistance} gives $I_1$ in closed form; for a slow--fast system that record is in neither case above, and its kernel block is not worked out here. Let $\|J\Delta\theta\|^{2}=\Delta\theta^{\top}I_1\,\Delta\theta$ and let $\unc$ be one standard deviation. Then $A=I_{\mathcal{C}}$, $C$ is that of \eqref{eq:blocks}, $\epsilon^{2}L=I_{\ker}$, and for a scalar $g$ with $D_{\ker}g\neq0$, and $I_{\mathcal{C}}$ and $L_\perp$ positive definite,
 \begin{gather*}
 J^{\top}J=I_1,\qquad \unc=T^{-1/2},\qquad \cond_g^{2}=Dg\,I_1^{-1}Dg^{\top},\\
 (\cond_g\,\unc)^{2}=\frac{1}{T}\,D_{\ker}g\,\tilde I_{\ker}^{-1}D_{\ker}g^{\top},\ \text{the bound \eqref{eq:leakrate}, to leading order in }\epsilon .
 \end{gather*}
-One side bounds a variance from below, the other a diameter from above.\footnote{The same number on both sides: $Dg\,I^{-1}Dg^{\top}$ is the covariance of an efficient estimator, a quarter of its largest eigenvalue bounds the local maximal risk from below per unit of squared radius, and the square root of that eigenvalue is the radius of the image of a unit information ball \parencite[Remark~4, p.~8; Thm~2, p.~7; Thm~5, p.~10]{forchini2005}. For a convex class of functions the risk lies within constants of the squared local modulus of continuity at the point \parencite[Thm~1 of the preprint]{cai2015}.} For a coarse record (\S\ref{sub:ex5}) $L$ is fixed as $\epsilon\to0$ and $\epsilon\,\cond_g\to c_g$. For a continuous one $L=L_{\mathrm{f}}/\epsilon$, so $\epsilon^{2}L_\perp=\epsilon L_{\mathrm{f}\perp}$ and
+One side bounds a variance from below, the other a diameter from above.\footnote{The same number on both sides: $Dg\,I^{-1}Dg^{\top}$ is the covariance of an efficient estimator, a quarter of its largest eigenvalue bounds the local maximal risk from below per unit of squared radius, and the square root of that eigenvalue is the radius of the image of a unit information ball \parencite[Remark~4, p.~8; Thm~2, p.~7; Thm~5, p.~10]{forchini2005}. For a convex class of functions the risk lies within constants of the squared local modulus of continuity at the point \parencite[Thm~1 of the preprint]{cai2015}.} For a coarse record $L$ is fixed as $\epsilon\to0$ and $\epsilon\,\cond_g\to c_g$. For a continuous one $L=L_{\mathrm{f}}/\epsilon$, so $\epsilon^{2}L_\perp=\epsilon L_{\mathrm{f}\perp}$ and
 \[
 \cond_g^{2}=D_{\mathcal{C}}g\,I_{\mathcal{C}}^{-1}D_{\mathcal{C}}g^{\top}+\epsilon^{-1}\,w\,L_{\mathrm{f}\perp}^{-1}w^{\top}.
 \]
@@ -632,7 +631,7 @@ so the union of fibres of \eqref{eq:tube} closes along them to a length of order
 \]
 \eqref{eq:reach} follows from the factorisation in the proof of Proposition~\ref{prop:forward}, and is checked numerically (\path{notes/check_reach_along_fibre.py}; a continuous record, \path{notes/check_prop4_generic.py}).
 
-In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ is not structural: a long enough record resolves $g$ (\S\ref{sub:ex5}).\footnote{Structural and practical non-identifiability: in Fisher terms \textcite[\S II]{transtrum2014}; by profile likelihood \textcite[\S2.3.2, Def.~1 and \S4, (10)]{raue2009}. In econometrics inference on a functional is called ill-conditioned where its condition number is infinite at some point, and ill-posed where its oscillation is positive \parencite[p.~9]{forchini2005}.} Practical non-identifiability of a parameter in the sense of \textcite[\S2.3.2, Def.~1]{raue2009} needs in addition a likelihood-based confidence region extended without bound, which a first-order analysis cannot show.
+In the vocabulary of identifiability analysis the fibre at $\epsilon=0$ is structural non-identifiability and case (ii) with $D_{\ker}g\neq0$ is not structural: a long enough record resolves $g$.\footnote{Structural and practical non-identifiability: in Fisher terms \textcite[\S II]{transtrum2014}; by profile likelihood \textcite[\S2.3.2, Def.~1 and \S4, (10)]{raue2009}. In econometrics inference on a functional is called ill-conditioned where its condition number is infinite at some point, and ill-posed where its oscillation is positive \parencite[p.~9]{forchini2005}.} Practical non-identifiability of a parameter in the sense of \textcite[\S2.3.2, Def.~1]{raue2009} needs in addition a likelihood-based confidence region extended without bound, which a first-order analysis cannot show.
 
 \subsection{Fitting the reduced model}\label{sub:reducedfit}
 Proposition~\ref{prop:forward} concerns a fit of the full model.
