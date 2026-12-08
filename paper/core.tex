@@ -507,7 +507,12 @@ Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
 
 \emph{From $\Theta_{\mathrm{adm}}$ to a neighbourhood.} At the points of $V\cap\Theta_{\mathrm{adm}}$, $Dg\in\operatorname{rowspan}R$, so $[R;Dg]$ and $R$ have equal rank there. Both ranks are constant near $\theta$, so they are equal on a neighbourhood of $\theta$, and that is \eqref{eq:rank}. Conversely, with $V$ shrunk into the neighbourhood of \eqref{eq:rank}, \eqref{eq:rank} gives the annihilation on $V\cap\Theta_{\mathrm{adm}}$.
 \end{proof}
-With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by \eqref{eq:fisher}, with null space $\bigcap_k\ker D\rho_k$. So, by Lemma~\ref{lem:bound}(b) and with $\cond_g^{(j)}$ the condition number \eqref{eq:condg} at $\theta$ for $\|Jv\|^{2}=v^{\top}\bigl(\sum_{k\le j}D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k\bigr)v$, $j\le K$,
+With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment of the first $j\le K$ conditions at $\epsilon=0$ is, by \eqref{eq:fisher},
+\begin{gather*}
+I^{(j)}(\theta)=\sum_{k\le j}D\rho_k^{\top}\,I_{\mathcal{C},k}\,D\rho_k ,\\
+v^{\top}I^{(j)}\,v=\sum_{k\le j}(D\rho_k v)^{\top}I_{\mathcal{C},k}\,(D\rho_k v)=0\iff D\rho_k v=0\ \text{for every }k\le j .
+\end{gather*}
+So, by Lemma~\ref{lem:bound}(b) and with $\cond_g^{(j)}$ the condition number \eqref{eq:condg} at $\theta$ for $\|Jv\|^{2}=v^{\top}I^{(j)}v$,
 \[
 \cond_g^{(K)}<\infty\iff Dg\,v=0\ \text{ for every }v\in\bigcap_{k\le K}\ker D\rho_k ,\qquad \cond_g^{(j+1)}\le\cond_g^{(j)}\quad(j<K),
 \]

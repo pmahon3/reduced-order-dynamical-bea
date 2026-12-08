@@ -4279,7 +4279,7 @@ reviewed: false. User: "yes for 1-8. keep the centre. 10. I'll read first. 11. W
 logical progression. 12. If it is clearly a different context fine, if likely to clash, change", then: "can we make
 sure we aren't doing the thing where we substitute what should be math explication presentation with prose?"
 Commits `dfcfc1b`, `3f17a58`, `04adb05`, `18f5d1b`, `aef6a08`, `c34c141` here; `78830b4`, `fde1cdf` in the
-mathematics repository (pushed). The paper builds, 28 pages (27 before the displays).
+mathematics repository (pushed); later the same night `b740080`, `0500445` and the commit of this entry's last items here, `0fed0c3` there. The paper builds, 29 pages (27 before the displays).
 
 - **Order (11).** Proposition 4 stands at the head of §4: 4.1 the condition number of a claim, 4.2 exact,
   approximate, none, 4.3 information (with the whole record and the reach), 4.4 fitting the reduced model. Moved
@@ -4350,5 +4350,17 @@ mathematics repository (pushed). The paper builds, 28 pages (27 before the displ
   inside V (Lemma 1(c), eq. 9). Its sixteen other equation numbers from this note were mapped by label from the
   5 December build to today's; §4.1 → §4.2; "identified algebra (Definition 4)" → Definition 5, which was already
   the right number on 5 December. It builds, 14 pages as before.
+- **Displays, against the text of 5 December as well** (`93e1534`, rebuilt in scratch). Two displays of §3 had become
+  one sentence in this morning's checkpoint (`a84ce71`): the joint information Σ_k Dρ_kᵀ I_{𝒞,k} Dρ_k and the line
+  that its null space is ⋂_k ker Dρ_k. Both are displays again, unnumbered so that no equation number moves, written
+  for the first j conditions as I^{(j)}, which κ_g^{(j)} now cites. The other nine displays of 5 December with no
+  close match are present in another display (the proofs of Lemma 1 and Proposition 4 were rewritten in displays; the
+  type of Λ is stated once, in the sentence before (10)). With these the paper is 29 pages; the body's last four
+  lines stand alone on page 21. I did not trim to recover the page.
+- **A sentence I wrote into a Lean header was wrong and is corrected** (`0fed0c3`, pushed): it said only one of three
+  counterexamples was still in the paper. The search behind it used a pattern that did not match the paper's
+  spelling. All three are there (g = θ₂² after Lemma 1; c ↦ c³ and c + c² sin(1/c) in the Remark of §3).
+- The application's paper: its reference entry for this note now gives the date and the source of 8 December.
+  `README.md`: the page count.
 - **Not done here:** Conjecture 1 (the user reads it first). Not answered: owners for the Mori–Zwanzig statements
   and the slow-manifold theorem; Kutoyants 2004 (the publisher asks for a login).
