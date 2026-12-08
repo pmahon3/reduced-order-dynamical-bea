@@ -1145,3 +1145,4 @@ the neighbourhood and no "to first order".
 - **K-10.** Raue's Definition 1 is under §2.3.2 by two reads of the publisher's page (not verbatim); the footnote
   now agrees with the sentence.
 
+**Superseded, 2026-12-08 (late).** The user kept the centre. Section 4 was then reordered, so `notes/CENTRE_2026-12-08.patch` no longer reverses against `paper/core.tex`, and the text without the centre is no longer maintained; it is in git at commit `7b5e41e`.

@@ -4273,3 +4273,73 @@ reviewed: false. User: "go for all recommended changes". About fifty edits, list
 - **Left:** the items for which no recommendation was made, and three owners that need a source; listed there.
 - One page is 0.25 pt too tall in the build log; not visible. One of the two overfull bibliography lines is gone.
 
+### 2026-12-08 (late): the decisions on what was left, and displays for the mathematics
+
+reviewed: false. User: "yes for 1-8. keep the centre. 10. I'll read first. 11. Whatever makes sense in terms of
+logical progression. 12. If it is clearly a different context fine, if likely to clash, change", then: "can we make
+sure we aren't doing the thing where we substitute what should be math explication presentation with prose?"
+Commits `dfcfc1b`, `3f17a58`, `04adb05`, `18f5d1b`, `aef6a08`, `c34c141` here; `78830b4`, `fde1cdf` in the
+mathematics repository (pushed). The paper builds, 28 pages (27 before the displays).
+
+- **Order (11).** Proposition 4 stands at the head of §4: 4.1 the condition number of a claim, 4.2 exact,
+  approximate, none, 4.3 information (with the whole record and the reach), 4.4 fitting the reduced model. Moved
+  as a pure move, then the wording for the new order as its own commit. The list of which results hold in which
+  class moved from §2.1 to Limits the same way; §2.1 points to it.
+- **The centre is kept.** `notes/CENTRE_2026-12-08.patch` is superseded: after the reorder it no longer reverses.
+- **Date (3), regimes (4), Figure 2 (5), the three sortings of a claim (6).** Title-page date 8 December. The
+  three regimes are given in Andrews and Cheng's terms from their Table I (shelf copy read). Figure 2's caption
+  only describes; its three interpreting clauses are in §2.2. After Proposition 4:
+  g ∈ 𝒜_ρ ⟹ Dg(ker Dρ) = 0 near θ ⟹ D_ker g = 0 at θ, with a counterexample to each converse.
+- **Letters (12), by the user's test (two meanings in one subsection or display).** Changed: Example A's linear
+  rate ε₀ → μ (it stood beside ε in one display), its generators L₀, L_eff → 𝓛 (beside the blocks L, L_⊥), its
+  line parameter t → s (beside time t); Lemma 1's chart coordinates are (ξ, ζ). Example A is otherwise identical
+  (checked by substitution), so Conjecture 1 changed in notation only. Left as different contexts: Example B's
+  own parameters (c, k) and its temperature T; the index k of §3. No figure prints ε₀ (label strings of
+  `paper/fig_instantiated.py` read). Lean and the scripts keep `ε₀`/`eps0`; the Lean header and `CHECKS.md` say so.
+- **Displays.** Compared every display of this morning's text (`a84ce71`) with the present one: one had become a
+  sentence (the dictionary with Nolen, Pavliotis and Stuart; restored as it was); the others are present or were
+  replaced by another display. Today's added sentences that carried mathematics are now displays (list in commit
+  `c34c141`). A scan for equivalences and relations left in prose found thirteen sentences, all older than this
+  session (statements and proof steps of Propositions 2 and 3, the grades, two sentences of §2.5–2.6); not
+  changed, listed in the report to the user.
+- **Content that changed with the form** ⟦HAND⟧, given to a fresh reader (`notes/ROUND4_READ_2026-12-08.md`):
+  §2.2, the reduced coefficients' line is bound (9) for the reduced model inside V (a first version, stated for
+  any admitted pair to first order, fails on the curved example of `notes/LEMMA1_BOUND_REVERSAL_CHECK.md` and was
+  not kept); §2.5, κ_g = ∞ for some g ∈ 𝒜_ρ where ker J ⊋ ker Dρ; §3, κ_g for K+1 conditions is at most that for
+  K; the two counterexamples after Proposition 4; Lemma 1(a)'s proof in the coordinates its statement names.
+- **Undone.** Hypotheses I had trimmed to hold 27 pages (Lemma 1's "Θ open in a Euclidean space", the standing
+  assumptions, a clause in Proposition 3's proof) are back as they were.
+- **Lean headers (7).** `ReductionExamples.lean` and `LocalIdentification.lean` each gain a dated block: the
+  paper's present numbering, the theorems the receipts list cites, the letters that differ, what other files have
+  formalised since. Comments only; both compile (exit 0, 32 s and 22 s).
+- **Receipts.** `notes/CHECKS.md`: section numbers for the new order of §4; μ noted. `mech2.py`: a stale anchor fixed;
+  run to the end against `18f5d1b`: citations, locators, labels, paths and the one \CHECK mark are conserved, and
+  each phrase it counted fewer of is accounted for by a display.
+- **The fresh reader's report** (`notes/ROUND4_READ_2026-12-08.md`, with `notes/round4_read_2026-12-08/r4_checks.py`,
+  which I reran: same output). It found no display false as printed. Five were true only with something not
+  printed, and are now stated in full:
+  - §2.2: ε = 0, the point c₀ and the neighbourhood V are named; the reduced coefficients' line is (9) for the
+    reduced model inside V. On the curved case of the reversal check the bound holds inside every V tried
+    (200,000 random pairs) and there is no such bound over the whole admitted set (two admitted coefficients
+    6.08 apart at U = 0.1 with σ_min = 1), so the caption's old clause "small where φ′ is well conditioned" was
+    false unscoped. The figure's own label carried the same clause; it now reads "locally small if …".
+  - §3: κ_g^{(j)} is defined through the summed information of the first j conditions. With the information taken
+    per unit of total record length the inequality fails (2,000 of 2,000 random draws), so the definition matters.
+  - §4.3, the regimes: the weak column now has ε > 0 (ε = 0 throughout is Andrews and Cheng's unidentified
+    category); the lead says which of their quantities ε and √ε stand for, along a sequence ε = ε_T; the line
+    after the array says what each row rests on (assumed expansion of the score; checked numerically).
+  - §4.1: the second counterexample names Θ = ℝ². §2.5: the witness is g = ρ, "for the statistic in use".
+  Wording and order from the same report, applied: Proposition 2's local form in two sentences; the display of what
+  the leak reaches gains a third row, "only shifts the reduced coefficients along n: Ln ≠ 0, L_⊥n = 0" (the case
+  Cᵀn ≠ 0 of Limits; 500 random draws); six pointers and repeated definitions left by the reorder (§4.3, Limits,
+  Conclusion); Lemma 1(b)'s footnote mark; x → θ′ in Lemma 1(a). Example A's line parameter is t again, as in (17)
+  and (22), which it instantiates; its fibre is written without μ′.
+  Reported and not changed: "reaches" (§4.2) beside "the reach" (28) (§4.3), now consecutive; μ in Examples A and C;
+  ξ in Lemma 1 and in Example A; u in the dictionary of §2.1; five older letters with two meanings (D, S, I, L, π).
+- **The application's paper** (`~/Research/Neuroscience/tvb-error-analysis/notes/rebuild_pdf/tvb_reduction.tex`,
+  private, untracked): the bare "over Θ_U(y), ‖Δg‖ ≤ 2κ_g U" is now the first-order statement (eq. 8) and the bound
+  inside V (Lemma 1(c), eq. 9). Its sixteen other equation numbers from this note were mapped by label from the
+  5 December build to today's; §4.1 → §4.2; "identified algebra (Definition 4)" → Definition 5, which was already
+  the right number on 5 December. It builds, 14 pages as before.
+- **Not done here:** Conjecture 1 (the user reads it first). Not answered: owners for the Mori–Zwanzig statements
+  and the slow-manifold theorem; Kutoyants 2004 (the publisher asks for a login).
