@@ -415,3 +415,12 @@ Searched thinly or not at all:
 
 Searches: 15 web searches, open-access only, default client, no browser, no login. Full or passage reads: 10
 sources, plus 4 by grep. Checks: two scripts in `/tmp/audit_relax/scripts/`, scratch outside the project, not kept.
+
+## Correction, 2026-12-08 (user)
+
+The verdict above ("park") is not how this audit is to be used. An audit is run to find where the fields' frontier
+lies and where the work sits against it; it does not decide whether a line of inquiry stops. Read the owner entries
+above as that map: who owns each piece, and where each stops. The stopping points as read are in `doc/LOG.md`,
+entry of 2026-12-08. "No bar is cleared" stands as a statement about a claim of novelty for the day's results, and
+about nothing else.
+

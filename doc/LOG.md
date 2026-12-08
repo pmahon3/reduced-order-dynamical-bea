@@ -4013,7 +4013,7 @@ reviewed: false.
   verdict to park. Where each owner stops, as read: Forchini and Hillier 2005 need a nonsingular information, give the
   singular case one paragraph with no proof and the nearly singular case one worked model, and have no sampling;
   Pötscher 2002 has the exact case as risk bounds, with no derivatives or rates; Cox and Reid 1987 have the
-  orthogonality condition and no measure of its failure. The work after 2005 (weak and higher-order identification)
+  orthogonality condition and no measure of its failure (pp. 1–18 read; the printed discussion, pp. 19–39, unread). The work after 2005 (weak and higher-order identification)
   is not yet read.
 - **Receipts.** `notes/CHECKS.md` gained four rows for the Lean files of 7 December (`LocalFibres`, `ReductionHub`,
   `LeakGeometry`) and lost five stale references (a "Table 1" the paper no longer has; a third item of Limits; a
