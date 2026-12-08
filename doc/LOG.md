@@ -3794,3 +3794,211 @@ reviewed: false. §2.1 rewritten (user): four classes, exact (E), asymptotic (A)
 ## 2026-12-05, prior-art scouts for two candidate results
 
 reviewed: false. (A) Gluing of set-valued records with continuous values (seam C), `notes/SCOUT_A_GLUING_SETS_2026-12-05.md`: frame and finite versions owned (Abramsky–Brandenburger 2011, read: possibilistic level only for finite outcome sets; Barbosa et al. 2022, read: continuous but probabilistic only); the stated lemmas (intervals glue on one loop; centre lemma; convex two-loop twist; disc counterexample; rotation-number reading) not found in ~15 searches. Main risk: constraint satisfaction on convex constraints (Sam-Haroud–Faltings 1996), unread. (B) Information about a hidden fast scale against sampling, `notes/SCOUT_B_RESOLUTION_2026-12-05.md`: the multiscale-estimation literature treats the fast scale as a nuisance; the orders in γ against Δ, the per-pair law and the τ₀ zero not found; methods owned (Whittle; aliasing); main risks Aït-Sahalia–Mykland 2005 and sampled-CARMA information (Brockwell and coauthors), unread. Neither is a novelty verdict.
+- Candidate B read in full (`notes/READS_B_RESOLUTION_2026-12-05.md`): not stated anywhere, but each result is a consequence of published closed forms: continuous record via Pham-Dinh-Tuan 1977 (as quoted in Brockwell–Lindner 2019, eqs. 4.33, 4.37); fixed Δ via Brockwell–Lindner 2019 eqs. 2.4, 4.23–4.25; per pair via the 2×2 Gaussian information with their eq. 1.6–1.7. The fast rate is a near pole–zero pair whose gap (2uD_x − B)/(2D_x) carries the information: continuous-record constant (2uD_x − B)²ε/(16D_x²) (⟦HAND⟧, reproduces BLOCKS to every digit). A referee would read B as a routine exercise: PARKED. Owed: credit Pham-Dinh-Tuan / Brockwell–Lindner in the core paper §4.2 for the method behind its two cases.
+- Candidate A read in full (`notes/READS_A_GLUING_2026-12-05.md`, 11 sources): contextuality and gluing results are finite or linear only; the CSP theorems for convex continuous constraints (Sam-Haroud–Faltings 1996 Thm 2, 4, 7, 9; Dechter–Meiri–Pearl; van Beek–Dechter) assume path consistency; the discrete one-loop twist is printed (van Beek–Dechter §2.1). Plausibly new regime: arc consistency (no-disturbance) only, compact continuous values, existence of a joint point; six results not found (one loop glues for connected scalar records; composition lemma for spanning continua; cycle rank ≤ 1; centre lemma; convex two-loop twist needing asymmetric 2-D ranges; disc example). Highest remaining risk: Faltings 1994, "Arc consistency for continuous variables", AIJ 65; then Sam-Haroud thesis 1995 (EPFL, CAPTCHA).
+- Sam-Haroud thesis 1995 read in full by OCR (`notes/READS_A_THESIS_2026-12-05.md`): none of the six lemmas owned; every structural result needs path consistency or more; the tree case (arc consistency suffices on trees, Freuder) relayed; Faltings 1994 restated only at survey depth (propagation with total constraints; Fig. 3.3, four arc-consistent constraints on one pair with no solution, a Helly-type failure). Faltings 1994 still to read directly (reader's unvalidated guess: 5–10% chance it states the one-loop lemma or the scalar centre lemma). Open conflict to check: Deville–Van Hentenryck [41] (functional monotone constraints) against van Beek–Dechter §2.1.
+- Faltings 1994 (AIJ 65) is not available online through SFU; the user will get it in person. Until it is read, no novelty claim for candidate A.
+
+## 2026-12-06, driving questions for the opening: held
+
+reviewed: false. Open-problem scout running (`notes/OPEN_PROBLEMS_SCOUT_2026-12-06.md`). Held, not incorporated (user: wait for the fuller picture): (B) stated gaps the core speaks to: multiscale estimation treats the fast scale as a nuisance; Gloter–Gobet 2008 leave partial-coordinate discrete sampling open; Aït-Sahalia–Mykland §9 "would have to be repeated" for OU noise (all in `notes/READS_B_RESOLUTION_2026-12-05.md`). (A) ⟦HAND, unchecked⟧ bridge: admitted sets are set-valued records; combining fits across studies is a gluing problem; ellipsoidal (first-order) admitted sets glue by the centre lemma, so twists need beyond-first-order sets.
+- Scout back (`notes/OPEN_PROBLEMS_SCOUT_2026-12-06.md`): no hit asks the core's exact question. Nearest posed questions: Nolen–Pavliotis–Stuart 2012 (arXiv 1009.2943, Intro; answered by them for elliptic homogenisation; not in refs.bib); Machta et al. 2013 §V (answered for RG-class models by Raju–Machta–Sethna 2018); Wieland et al. 2021 (re-parameterisation "remains a challenging task"; check Massonis et al. 2012.09826). Prior-art checks owed before the leak section is called new: Majda–Chen 2018. Still held, not incorporated.
+- Opening reads (`notes/READS_OPENING_2026-12-06.md`): none of Raju–Machta–Sethna 2018 (overlaps, directions only), Massonis 2020 (overlaps for exact reductions; Gunn et al. 1997 is prior art for the local form of Prop. 2), Majda–Chen 2018 (frames only) owns κ_g, A_ρ or the leak classes. Spine: sentence 1 holds once scoped (NPS answer it for elliptic homogenisation; RMS for directions in RG-class models); sentence 2 ("per claim") fails, since NPS already answer per prediction and functional identification is classical. Contrast that holds: with a leak, a forgotten claim has a finite condition number set by how the leak varies along the fibre and by sampling. Owed (not applied): bib entries raju2018, nolen2012, massonis2020, wieland2021; credit Gunn 1997; cite pavliotis2007. Held.
+
+## 2026-12-06, the driving question: re-evaluation of the spine (proposal, nothing applied)
+
+reviewed: false. Read directly in Nolen–Pavliotis–Stuart (shelf text): Introduction; Theorem 3 and the summary after it;
+§4.3 with Theorem 12 and the remarks after its proof; §5 opening through the covariance after (38). Findings:
+- Their case fits the **reduced** (homogenised) model to data from the full system (§4.3, §5). The core's standing case
+  fits the **full** model through reduced observables; the reduced fit sits only in Limits item 3 and the focused
+  information criterion paragraph of §4.3. Which model is fitted is the hinge of any restructure.
+- "Limits without rates" (my wording, 2026-12-06) is wrong for their §5: (38) is a fluctuation limit at rate ε^{1/2}, with
+  a covariance that depends on the homogenised coefficient, used to improve the estimate of that coefficient. What
+  homogenisation forgets (σ², ε) is given there, not estimated.
+- "Dynamical reductions" is not the gap: the remark after Theorem 12 points to the same phenomenon for multiscale
+  diffusions (their [25, 23]; Pavliotis–Stuart 2007 and Papavasiliou et al. 2009 are on the shelf). The gap is the side
+  the reduction forgets.
+- The source is a set of lecture notes; its questions frame an overview and are not posed as open problems.
+- Dropped: "we have found no answer" (rests on about 14 searches; conflicts with the author line "nothing is claimed").
+Proposed section map and owed checks: in the session reply of this date. ⟦HAND, unverified⟧: the sampling that biases
+the reduced fit (Pavliotis–Stuart 2007) is the sampling at which the record carries most about the forgotten scale
+(§4.2). Field not yet searched: calibration and inverse problems on model discrepancy and misspecified fits.
+
+## 2026-12-06, paper restructured round the three-part question; first cuts (uncommitted)
+
+reviewed: false. `paper/core.tex` edited in place; nothing committed. Builds, 26 pp. (24 at 93e1534; body 18, appendix 5,
+references 3). Build needs a writable temp directory for biber: `TMPDIR=<scratch> latexmk -xelatex core.tex`.
+- **Threaded:** Opening (the question in three parts, Nolen–Pavliotis–Stuart §1; where it is answered; the note takes
+  the full model as the one fitted); end of §2.1 (either model can be fitted; dictionary to their u, G, F); §2.5
+  (a prediction is a claim; Massonis, Wieland); §3 and §4 leads; new §4.4 "Fitting the reduced model" (the focused
+  information criterion paragraph and Limits item 3 moved there; their Theorem 12 condition as the limit form of the
+  reduced-observable condition); Limits (finite parameters, no prior); Conclusion (answers to the three parts; what is
+  not decided). Credits: Raju–Machta–Sethna at eq:fisher; Brockwell–Lindner (and Pham-Dinh-Tuan as quoted there) in §4.2.
+  Six bibliography entries added.
+- **Cut after the user's review (tiers 1–2):** from the Opening, the list of their findings, the Lehmann sentences and
+  the preview of the 1/ε orders (each has a home elsewhere); the second sentence of §3's lead; the first of §4's; the
+  data-metric display of §2.5; the joint-metric paragraph of §3 reduced to one sentence.
+- **Owed before any commit:** (1) a hostile check of every new sentence against its source, and of the six new
+  bibliography entries' metadata, none run yet; (2) credits found by `notes/SCOUT_MODEL_DISCREPANCY_2026-12-06.md`:
+  goal-oriented inference (Spantini et al. 2017; Lieberman–Willcox) for inference aimed at a quantity, and
+  Brynjarsdóttir–O'Hagan 2014 with Kennedy–O'Hagan 2001 and Kaipio–Somersalo 2007 for the mismatch in a reduced fit
+  (the last three read at abstract or slide depth only). ⟦HAND, unverified⟧ and not printed: the link between the
+  sampling that biases a reduced fit and the sampling that informs the forgotten scale.
+- **Second round of cuts (user: "proceed with recommended"), still uncommitted.** (1) §1.3's deterministic residual
+  calculus (structured residual, the residual carried forward, the sensitivity formula, the same-noise statement) moved
+  verbatim to the head of appendix §A.1 with Example S; §1.3 keeps the residual, Figure 1 and the noisy case that sets
+  the units; one repeat removed in Example S; `notes/CHECKS.md` row updated. (2) Proposition 4, Case (ii), now proved
+  from the factorisation that was in Limits item 2; Limits item 2 keeps the statement. Checked numerically on 200 random
+  blocks (factorisation, Dg E^{-T} = (D_C g, w), the formula, and the D_ker g = 0 form). (3) The six new bibliography
+  notes shortened. (4) Credits added: Spantini et al. 2017 at the condition number of a claim; in §4.4 calibration
+  (Kennedy–O'Hagan 2001, Tuo–Wu 2015, Brynjarsdóttir–O'Hagan 2014), the first and last under a "not read at the level
+  cited" mark. Builds at 25 pp.: body 17, appendix 5, references 3. Hostile check of the whole diff launched:
+  `notes/CHECK_SPINE_2026-12-06.md`.
+- **Hostile check of the whole diff: `notes/CHECK_SPINE_2026-12-06.md`** (67 entries: 34 true as worded, 31 true with a
+  change, 1 false, 1 not verifiable). No locator wrong. Mathematics confirmed independently: Proposition 4 Case (ii)
+  by hand and on 200 random cases; Limits item 2 and (reach) still follow; the appendix move is the same mathematics;
+  the narrow/wide match to Claeskens–Hjort (3.1) by a least-squares simulation. **Applied** (all its "must change"
+  items and the wording items): the Opening now says inverse problems meet the same situation and that Nolen et al.
+  work the two parts out in an example (not "the theory asks it", not "they answer"); the leak as a model error scoped
+  to a random fine scale and to the homogenised coefficient; the (38) sentence scoped to one dimension and to their
+  numerical example; the narrow/wide sentence conditioned on the reduced model being the slice, with the risks written
+  out; the calibration sentence reworded ("confounded with the discrepancy … only with realistic priors") with the
+  mark kept and made exact; the Conclusion's orders given with their supports and conditions; Limits' last sentence;
+  x_θ defined where §2.3 uses it; the Spantini footnote; Tuo–Wu's journal entry. **Dropped rather than qualified:** the
+  credit to Massonis et al. Theorem 1 (from Gunn et al. 1997): a published comment (Rahimabadi and Benali 2025, Int. J.
+  Robust Nonlinear Control 35, 7463–7465; abstract only read) reports its conditions incomplete, and Proposition 2
+  does not rest on it. Four repeats the check listed were cut. Builds at 25 pp.: body 17, appendix 5, references 3.
+- **Still not read at the level cited** (one mark in §4.4): Kennedy–O'Hagan 2001 main text; Brynjarsdóttir–O'Hagan
+  2014 body. Both paywalled: library reads for the user. Not verified by the check: the derivation of the two sampling
+  cases from the Brockwell–Lindner closed forms (the footnote now says one computation reproduced the numbers).
+- **Last fixes before the user's read.** The closed-form check was rerun and saved as
+  `notes/check_carma_closed_forms.py` (all recorded numbers reproduced; row added to `notes/CHECKS.md`), and the §4.2
+  footnote now points to it. Typeset pages for §2.1, §4.4, Limits and the Conclusion read in the PDF. The one overfull
+  line over 3 pt is an older bibliography entry. Working tree: `paper/core.tex`, `paper/refs.bib`, `paper/core.pdf`,
+  `notes/CHECKS.md`, `doc/LOG.md` modified; new notes and the check script untracked. Not committed.
+
+## 2026-12-07, notation pass before the user's read (uncommitted)
+
+reviewed: false. The user asked for a pass on mathematical reasoning carried by dense prose. Record:
+`notes/NOTATION_PASS_2026-12-07.md` (old → new, reasons, what was left as prose and why). Five recasts, no statement,
+number, citation or label changed (mechanical check against the snapshot in the job scratch folder; each recast read
+against the original by a second reader, and the typeset pages viewed): §4.2 coarse-record item (C, L, L⊥ in one
+display, L⊥ written as the second moment of the leak score after regression on the reduced scores; the two cases of
+the slow noise level as a two-row display); Proposition 4(ii) (the two cases after (split) as rows); §4.4 (the two
+limiting risks stacked); Conclusion (the orders of the condition number as cases). One ambiguity the pass created was
+fixed ("the second case" → "the case of a continuous record, (continuous)"). Eleven candidates were examined; six were
+left as prose (units in words, missing symbols, or already displayed). Builds at 26 pp. (the body's last page holds a
+third of a page).
+- **Recall pass (user's request), then its check.** One clause at the first use of concepts the argument leans on:
+  `notes/RECALL_PASS_2026-12-07.md` (thirteen edits, old → new; one later re-explanation removed in Proposition 1).
+  The independent check (`notes/RECALL_CHECK_2026-12-07.md`) found seven recalls inexact as first written; all are
+  corrected to its wording, and it found nothing else changed and no later re-explanation that must go. Builds at
+  26 pp., no new overfull line. Uncommitted.
+- **Hub page and Lean** (user: "draft the page and formalize"): `notes/HUB_2026-12-07.md` states the shared structure
+  in three layers (sets, tangents, metric), each proposition as a corollary, with existing Lean names; new theorems
+  under way in `QuerySystem/ReductionHub.lean` in the mathematics repository. Nothing of the hub is in the paper.
+- **Lean for the hub: done.** `QuerySystem/ReductionHub.lean` (mathematics repository, branch
+  `lean-identification-through-reduction`, pushed): 24 theorems, no `sorry`, axioms pinned, the module builds
+  (rebuilt independently, 2026-12-07). Card: `notes/LEAN_HUB_2026-12-07.md`. Three corrections to the hub page came out
+  of it and are folded in: the kernel equality of H7 needs a positive definite I_C (nonsingular alone fails; proved
+  counterexample); H3 needs measurability; the factorisation of H11 needs A symmetric. Two existing theorem names the
+  page cited are in the root namespace, not `ReductionExamples`. Not in Lean: the constant rank theorem, flows, the
+  singular leak block, and the link from these matrix statements to derivatives of a model.
+- **Constant rank in Lean (user: options 2 and 3).** `QuerySystem/LocalFibres.lean` (mathematics repository, pushed):
+  22 theorems, no `sorry`; rebuilt and re-elaborated independently. The submersion case from Mathlib's implicit
+  function theorem (chart, connected slices, "g constant on local fibres iff Dg vanishes on ker Dρ near the point",
+  factorisation, kernel as velocities of curves in the fibre), then constant rank by reduction to it, and the
+  classical normal form in C¹. `constantRank_sorting_germ` is the sentence of Proposition 2 "Locally". Scope: target
+  finite-dimensional, C¹; so a finite statistic is covered and the whole record (root density in L²) is not. Not
+  formalised: the bound H12; the step through Λ injective stays in `LocalIdentification.lean`. Hub page updated.
+  Card: `notes/LEAN_LOCAL_FIBRES_2026-12-07.md`.
+- **Lean extended to the whole record's case (user: "lets do the lean attempt").** `LocalFibres.lean` now has 41
+  theorems, no `sorry` (pushed; re-elaborated independently). Constant rank holds with any normed target when the
+  ranges of the derivative are finite-dimensional; for the form I(v, w) = 4⟨Ds v, Ds w⟩ of a C¹ map s into an inner
+  product space, `information_sorting_germ`: a claim is locally constant on the fibres of s iff its derivative
+  vanishes on the null space of I near the point, under constant rank (also with the rank stated on the matrix of I);
+  same kernels give the same local fibres; two points of a local fibre are joined by a curve in it. Still an
+  assumption in words: the space is L² of a measure, s is the root density, and s is C¹ into it. Hub page updated.
+- **Relaxing exactness (user: "lets pursue this").** `notes/COLLAPSE_2026-12-07.md`: the pointwise algebra by hand
+  (horizontal directions −ε⁻¹L⁻¹C, base form A − CᵀL⁻¹C, a second split of κ_g²; checked on 300 random blocks), with
+  the correction that this much is forced for any positive definite form, so the "submersion" reading has content
+  only if the base form is constant along fibres and the horizontal field is integrable. Pre-registered computation
+  on the linear slow–fast pair (closed forms), then run: neither holds there (base form varies along the fibre by
+  0.0015 to 0.13 per unit log γ; curvature ratio 0.10 to 1.0 against a threshold of 10⁻⁶; stable in the step; formula
+  checked on known cases). One system, four points, one route. Lean for the pointwise statements and a prior-art
+  scout are running. Nothing of this is in the paper.
+- Scout on the leak geometry back (`notes/SCOUT_LEAK_GEOMETRY_2026-12-07.md`): the connection, the Schur-complement
+  base metric and the orthogonality obstruction are owned (Bickel et al.; de Sá 2026, arXiv 2608.15312, read; Amari–
+  Kawanabe; Cox–Reid 1987, unread); thin directions, collapse and loop shifts are owned in kind; not found: a cost on
+  fibre-preserving maps, a computed loop shift in a fitted model, the graded identified set. Le Cam deficiency not
+  searched. Summary appended to `notes/COLLAPSE_2026-12-07.md` §5.
+- Lean for the pointwise leak geometry: `QuerySystem/LeakGeometry.lean` (pushed; 22 theorems, no `sorry`;
+  re-elaborated independently). Four corrections to the note's wording folded into `notes/COLLAPSE_2026-12-07.md` §6.
+- Second batch on the leak geometry (user: "continue 1-4"), pre-registered then run. (1) Size: the loop shift over a
+  one-standard-error cell of the reduced coefficients is between 0.06 % and 1 % of the fibre's resolution at the
+  record length where the fibre is first resolved (r = T_F/T_res between 3.5e−7 and 1.0e−4 at the four points):
+  below resolution in this system; the coarse rows are explained by hand (orders in ε), the fine rows are not.
+  (4) Second route: a time-domain computation reproduces F = 15.86 at (γ = 10, interval 1) to 0.16 % at n = 800, with
+  the deviation halving as n doubles. Records: `notes/COLLAPSE_2026-12-07.md` §7. (2), (3): reads running.
+- (2) Scout on the cost of a transformation back: no owner found; neighbours to cite are Le Cam's Δ-distance bound
+  (via Mariucci, Property 3.1), ε-approximate equivariance (Wang–Walters–Yu 2022, Def. 2.1; Assaad et al. Lemma 2) and
+  pseudo-norms on groups (Burago–Ivanov–Polterovich 2008). Torgersen 1991 and Le Cam 1986 unopened (library).
+- (3) Reads back (`notes/READS_LEAK_GEOMETRY_2026-12-07.md`): the connection and the Schur-complement base form are
+  de Sá 2026 eqs. (13)–(18) (observed information) and Cox–Reid 1987 eq. (4) (expected); the flatness condition (F)
+  is Cox and Reid's compatibility condition for a vector of interest (pp. 3–4); Amari–Kawanabe (1993 report) own none
+  of it. Not found: (B) as a named condition, the obstruction named as a curvature, a computed value, the loop shift.
+  New caution from the reader (hand, lightly checked): the observed-information connection is always flat, so the
+  curvature of §4 is a property of the expected information. Cox–Reid's discussion (pp. 19–39) is not in the copy.
+- "Continue to press": the records already hold the set-level account of the leak (`notes/seams/SEAM_A_2026-12-03.md`);
+  the day's geometry meets it at the valley floor (a leaf of the observed-information connection) and at the first-
+  order split. Hand identity for the curvature, i_kk F = E[(∂_k s̃₁)s̃₂] − E[(∂_k s̃₂)s̃₁] with s̃ the efficient scores,
+  pre-registered and then confirmed numerically at n = 200 and 400 to 2e−6; it explains the computed curvature and
+  the exponential-family case of Cox and Reid. `notes/COLLAPSE_2026-12-07.md` §8.
+- "Resolve this to its conclusion" (user). `notes/COLLAPSE_2026-12-07.md` §9: the curvature is not the missing
+  quantity of seam A's open case, by seam A's own counterexample (the two members share their derivatives to third
+  order at the point and have opposite fates; the regular geometry uses derivatives to second order). Pre-registered
+  and run: the coefficient shadow's area falls as U^0.75 for both signs while the claim's spread is U^{1/4} or order
+  one, so a volume exponent does not decide a claim's exponent. §10: where it lands (three regimes of a claim's
+  spread; the group with a cost; what is owned; nothing changes a statement of the paper). Closing steps launched:
+  an independent hostile read (`notes/COLLAPSE_SECOND_READ_2026-12-07.md`) and a full audit with declared types
+  (`notes/AUDIT_SEED_relaxation_2026-12-07.md` → `notes/AUDIT_relaxation_2026-12-07.md`).
+- **Audit of the relaxation package: park** (`notes/AUDIT_relaxation_2026-12-07.md`). Nothing clears a bar. New
+  owners for the paper's central object, not previously in the records: Forchini and Hillier 2005 (cemmap CWP04/05:
+  the condition number for inference on a functional, equal to κ_g; passage depth) and Cai and Low 2015 (local
+  modulus anchored at a point). Credits owed in the paper at Lemma 1's footnote; a full read of both is running
+  before any edit. Corrections owed to `COLLAPSE` §10 (the regimes are not exhaustive without analyticity; "differ
+  in p" overstated) and to seam A R2.5.
+
+## 2026-12-08, second read of the relaxation notes; corrections recorded
+
+reviewed: false. `notes/COLLAPSE_SECOND_READ_2026-12-07.md`: 44 confirmed, 27 gaps, 4 entries false. Recorded in
+`notes/COLLAPSE_2026-12-07.md` §12 and at the foot of `notes/HUB_2026-12-07.md`; false statements tagged in place.
+Chief changes: a Riemannian submersion needs only the base form constant along fibres, flatness being a separate
+property; the regular regime needs uniqueness of θ* in its fibre and compactness; "κ of order one on the identified
+algebra and 1/ε off it" needs Proposition 4 (ii)'s hypotheses; **"the loop shift is below resolution" is withdrawn**:
+it is 0.06 % to 1 % of the marginal resolution but 3 % to 10 % of the within-fibre resolution at coarse sampling, with
+a dimensionless ratio of order one there; the box correction of §9 was wrong (the exponent ¾ stands, by proof).
+Audit verdict unchanged: park. Full read of Forchini–Hillier and Cai–Low resumed after a usage limit.
+- **Owner found for the paper's central object; credits added (uncommitted).** Full read
+  (`notes/READS_CONDITION_NUMBER_2026-12-07.md`; the key statements spot-checked in the PDF by a third reader):
+  Forchini and Hillier 2005 (cemmap CWP04/05, read in full) define the condition number for inference on a functional
+  (their Def. 2, Thm 3: [λ_max(η̇G⁻¹η̇ᵀ)]^{1/2}, the paper's κ_g; Cor. 1(ii): the subvector form, the paper's κ; Thm 5:
+  the bound; Thm 4(iii) and p. 18: infinite or finite; Thm 11: inversely proportional to instrument strength; p. 17:
+  regimes; "ill-posedness is a property of the functional of interest"). Pötscher 2002 (working-paper version read)
+  owns the exact case in risk terms. Cai and Low 2015 (preprint) own the local modulus as a name and a nonparametric
+  theorem. The paper's footnote to Lemma 1 said the literature had the condition number "of the whole parameter and
+  not of a claim": false, now corrected. Eleven credits added in `paper/core.tex` (Opening ¶2 and ¶4; Definition 2's
+  two footnotes; after it; Lemma 1's footnote; §2.5; Proposition 4's footnote; §4.2 efficient information and
+  regimes; §4.3 "the whole record") and three bibliography entries. Builds at 27 pp. Not yet credited from the
+  reader's list of sixteen: the diameter display in §1.4, §2.6's allowance, the vocabulary paragraph of §4.3.
+  What the read supports as the note's own setting: the admitted set through one statistic centred on the data; the
+  proof of finite-or-infinite at a rank-deficient point; the split with an explicit ε for a general claim; fibres
+  from a reduction of a dynamical model with orders that depend on sampling.
+- Credits tightened after review: the source's symbols replaced by words or the paper's own (G, σ, Π, M clashed);
+  the "not read at the level cited" mark added for Pötscher at first citation; an unvalidated clause cut;
+  "stated without proof" added for the singular case; every Forchini–Hillier locator checked against the PDF's text
+  (Cor. 1 (7)–(8) p. 8; Thm 4(iii) p. 9; Thm 5 p. 10; (17) p. 14, Cor. 3 p. 15; Thm 11 p. 16; Prop. 2 p. 17; p. 18;
+  §5.4 pp. 19–20). The Pötscher and Cai–Low credits rest on one reader. In the Opening's second paragraph the sentence
+  "Here the full model is the one fitted …" now comes before the account of identifiability analysis and
+  econometrics, so that it is not set against them. Builds at 27 pp. **Only durable revert point: HEAD 93e1534**
+  (before the restructure); the per-pass snapshots are in the job's scratch folder.
