@@ -155,22 +155,33 @@ Let the norms come from inner products, with those on $\Theta$ and $\Pi$ chosen 
 \cond_g=\sup\bigl\{\|Dg\,v\|:\ \|Jv\|\le1\bigr\}.
 \label{eq:condg}
 \end{equation}
-The \emph{condition number of the fit}\footnote{The symbol $\kappa$ for a condition number: \textcite{arioli2004}. For a subvector with the rest as nuisance, and the Fisher information in place of $J^{\top}J$, it is the inverse square root of the smallest eigenvalue of the subvector's partial information, the Schur complement of the nuisance block \parencite[Cor.~1(ii), (7)--(8), p.~8]{forchini2005}.} is that of the functional $\pi$. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. The least of $\|J_1\Delta\pi+J_2\Delta t\|$ over $\Delta t$ is $\|J_\pi\Delta\pi\|$, so
-\[
-\cond=\cond_\pi=1\big/\sigma_{\min}\!\bigl(J_\pi\bigr),\qquad J_\pi=(I-P)J_1,\qquad \sigma_{\min}(J_\pi)=\min_{\|\Delta\pi\|=1}\|J_\pi\,\Delta\pi\| .
-\]
+The \emph{condition number of the fit}\footnote{The symbol $\kappa$ for a condition number: \textcite{arioli2004}. For a subvector with the rest as nuisance, and the Fisher information in place of $J^{\top}J$, it is the inverse square root of the smallest eigenvalue of the subvector's partial information, the Schur complement of the nuisance block \parencite[Cor.~1(ii), (7)--(8), p.~8]{forchini2005}.} is that of the functional $\pi$. In coordinates $(\pi,t)$, with $t$ the tuning coordinates, write $J=(J_1,J_2)$ and let $P$ be the orthogonal projection onto the range of $J_2$. Then
+\begin{gather*}
+\min_{\Delta t}\|J_1\Delta\pi+J_2\Delta t\|=\|J_\pi\,\Delta\pi\|,\qquad J_\pi=(I-P)J_1,\\
+\cond=\cond_\pi=1\big/\sigma_{\min}\!\bigl(J_\pi\bigr),\qquad \sigma_{\min}(J_\pi)=\min_{\|\Delta\pi\|=1}\|J_\pi\,\Delta\pi\| .
+\end{gather*}
 To first order $J_\pi\,\Delta\pi$ is the part of the change in the statistic that no retuning $\Delta t$ can undo, and $\sigma_{\min}(J_\pi)$ is the least such change per unit of $\Delta\pi$, the smallest of its $\dim\Pi$ singular values.
 \end{definition}
 The two condition numbers measure $\Theta_{\unc}(y)$ per unit of $\unc$.\footnote{The image under a functional of an information ball of radius $r$ lies, to first order, in a ball of radius $r$ times that number, and in none smaller: \textcite[Thm~5, p.~10]{forchini2005}.} Proposition~\ref{prop:forward} is in these units; Propositions~\ref{prop:kernel} to~\ref{prop:rank} hold for any norm.
 \begin{lemma}[fibres, null directions, condition number]\label{lem:bound}
 Let $\Theta$ be open in a Euclidean space, $g$ as in Definition~\ref{def:cond}.
 \begin{enumerate}[label=(\alph*),nosep]
-\item \emph{Sorting.} Let $f$ be a smooth map from $\Theta$ to a Euclidean space with $Df$ of constant rank near $\theta$. Then there are coordinates near $\theta$ and near $f(\theta)$ in which $f$ is a linear projection, and $\theta$ has arbitrarily small neighbourhoods $V$ of this kind: $V$ is an open cube in the coordinates near $\theta$, with closure in their domain; each level set of $f$ meets $V$ in one connected slice, with tangent space $\ker Df$; and on each slice $S$
+\item \emph{Sorting.} Let $f$ be a smooth map from $\Theta$ to a Euclidean space with $Df$ of constant rank near $\theta$. Then there are coordinates $(\xi,\zeta)$ near $\theta$, coordinates near $f(\theta)$, and arbitrarily small neighbourhoods $V$ of $\theta$ with
+\begin{gather*}
+f(\xi,\zeta)=(\xi,0),\qquad V=Q\times Q'\ \text{an open cube with closure in the domain of }(\xi,\zeta),\\
+\{x\in V:\ f(x)=f(\xi,\zeta)\}=\{\xi\}\times Q',\ \text{a connected slice with tangent space }\ker Df ,
+\end{gather*}
+and on each slice $S$
 \begin{equation}
 g\ \text{is constant on }S\iff Dg\ \text{vanishes on }\ker Df\ \text{at every point of }S .
 \label{eq:slices}
 \end{equation}
-\item \emph{At a point.} $\cond_g$ is finite exactly when $Dg$ vanishes on $\ker J$.\footnote{Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, for the whole parameter. For a functional of interest: \textcite{forchini2005}, whose condition number is infinite where the functional is discontinuous on the set of distributions (Thm~4(iii), p.~9) and, where the information is singular, finite if the functional depends only on the identified coordinates and infinite otherwise (p.~18, stated without proof).} For a scalar $g$ and a positive definite $M$, $\sup\{|Dg\,v|:\ v^{\top}Mv\le1\}=(Dg\,M^{-1}Dg^{\top})^{1/2}$; so where $J^{\top}J$ is invertible, $\cond_g^{2}=Dg\,(J^{\top}J)^{-1}Dg^{\top}$.
+\item \emph{At a point.} For $M$ positive definite, and $g$ scalar in the last two lines,\footnote{Identifiability as conditioning: \textcite[Thm~25]{maclaren2019}, who put it as well-posedness and conditioning, for the whole parameter. For a functional of interest: \textcite{forchini2005}, whose condition number is infinite where the functional is discontinuous on the set of distributions (Thm~4(iii), p.~9) and, where the information is singular, finite if the functional depends only on the identified coordinates and infinite otherwise (p.~18, stated without proof).}
+\begin{gather*}
+\cond_g<\infty\iff Dg\ \text{vanishes on }\ker J,\\
+\sup\bigl\{|Dg\,v|:\ v^{\top}Mv\le1\bigr\}=\bigl(Dg\,M^{-1}Dg^{\top}\bigr)^{1/2},\\
+\cond_g^{2}=Dg\,(J^{\top}J)^{-1}Dg^{\top}\ \text{ where }J^{\top}J\text{ is invertible}.
+\end{gather*}
 \item \emph{The bounds.} Let $\theta'\in\Theta_{\unc}(y)$, $\Delta\theta=\theta'-\theta$ and $\Delta\pi=\pi(\theta')-\pi(\theta)$. To first order in $\Delta\theta$, that is up to a term of smaller order than $\|\Delta\theta\|$ as $\theta'\to\theta$,
 \begin{equation}
 \|\Delta\pi\|\ \le\ \cond\,\bigl(\|\Delta\varphi(\theta)\|+\unc\bigr).
@@ -194,9 +205,9 @@ with $\cond_g$ its supremum on $V$.\footnote{The bound \eqref{eq:forwardrho}: to
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\emph{(a).} By the constant rank theorem \parencite[Thm~4.12, p.~81]{lee2012} there are coordinates near $\theta$ and near $f(\theta)$ in which $f$ is a linear projection. Take $V$ a cube about $\theta$ in the first whose closure lies in their domain, as small as wished. Each level set meets $V$ in one slice, connected, with tangent space $\ker Df$. Parametrise a slice by $\chi:W\to V$ with $W$ open and connected and the range of $D\chi(x)$ equal to $\ker Df(\chi(x))$. A differentiable function on a connected open set is constant exactly when its differential vanishes, so
+\emph{(a).} By the constant rank theorem \parencite[Thm~4.12, p.~81]{lee2012} there are coordinates $(\xi,\zeta)$ near $\theta$ and coordinates near $f(\theta)$ with $f(\xi,\zeta)=(\xi,0)$. Take $V=Q\times Q'$ a cube about $\theta$ whose closure lies in the domain of $(\xi,\zeta)$, as small as wished. The level set through $(\xi,\zeta)$ meets $V$ in $\{\xi\}\times Q'$, and $\ker Df$ is the span of the $\zeta$ directions. $Q'$ is open and connected, and a differentiable function on such a set is constant exactly when its differential vanishes, so
 \[
-g\circ\chi\ \text{is constant on }W\iff Dg(\chi(x))\,D\chi(x)=0\ \text{for every }x\in W ,
+g(\xi,\cdot)\ \text{is constant on }Q'\iff \partial_\zeta g(\xi,\zeta)=0\ \text{for every }\zeta\in Q' ,
 \]
 which is \eqref{eq:slices}.
 
@@ -214,11 +225,15 @@ with equality at $v\propto M^{-1}Dg^{\top}$.
 \[
 \|Dg\,\Delta\theta\|\le\cond_g\,\|J\Delta\theta\|\le\cond_g\bigl(\|\Delta\varphi(\theta')\|+\|\Delta\varphi(\theta)\|\bigr).
 \]
-The first term in the bracket is at most $\unc$; for $\cond_g$ infinite the bounds are empty. With $g=\pi$ this is \eqref{eq:settled}; when the second term is at most $\unc$ too it is \eqref{eq:forward} and \eqref{eq:forwardg}. For \eqref{eq:forwardrho}, take the coordinates of (a) for the binding function, with $V$ the open cube $Q\times Q'$ and the slices $\{a\}\times Q'$. On the closed cube the binding function is $(a,w)\mapsto e(a)$, where $e$ is the inverse of the coordinates near the value, restricted to the plane of the first coordinates: smooth and injective on $\bar Q$, with $De$ injective. $\bar Q$ is compact and convex, so
+The first term in the bracket is at most $\unc$; for $\cond_g$ infinite the bounds are empty. With $g=\pi$ this is \eqref{eq:settled}; when the second term is at most $\unc$ too it is \eqref{eq:forward} and \eqref{eq:forwardg}. For \eqref{eq:forwardrho}, take the coordinates $(\xi,\zeta)$ and the cube $V=Q\times Q'$ of (a) for the binding function. On the closed cube the binding function is $(\xi,\zeta)\mapsto e(\xi)$, where $e$ is the inverse of the coordinates near the value, restricted to the plane of the first coordinates: smooth and injective on $\bar Q$, with $De$ injective. $\bar Q$ is compact and convex, so
 \[
-m_V=\inf_{a\neq a'}\frac{\|e(a)-e(a')\|}{|a-a'|}>0,\qquad M_V=\max_{a\in\bar Q}\|D^{2}e(a)\|<\infty .
+m_V=\inf_{\xi\neq\xi'}\frac{\|e(\xi)-e(\xi')\|}{|\xi-\xi'|}>0,\qquad M_V=\max_{\xi\in\bar Q}\|D^{2}e(\xi)\|<\infty .
 \]
-$Dg$ vanishes on $\ker J$ on $V$, so by \eqref{eq:slices} $g$ is constant on the slices: on $V$ it is a function $\Gamma(a)$, and by \eqref{eq:condg} $\|D\Gamma(a)\,v\|\le\cond_g\,\|De(a)\,v\|$ for every $v$, with $\cond_g$ the supremum on $V$. Let $\theta',\theta''\in\Theta_{\unc}(y)\cap V$ have first coordinates $a',a''$. The values $e(a')$ and $e(a'')$ lie within $\unc$ of $\varphi(y)$, so $\|e(a'')-e(a')\|\le2\unc$. The segment from $a'$ to $a''$ lies in $Q$. Along it $De$ changes by at most $M_V|a''-a'|$, so its image has length at most $\|e(a'')-e(a')\|+\tfrac13M_V|a''-a'|^{2}\le2\unc\,(1+2M_V\unc/3m_V^{2})$. By the mean value inequality $\Gamma$ changes along the segment by at most $\cond_g$ times that length. This is \eqref{eq:forwardrho} with $C_V=2M_V/3m_V^{2}$. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
+$Dg$ vanishes on $\ker J$ on $V$, so by \eqref{eq:slices} $g$ is constant on the slices: on $V$ it is a function $\Gamma(\xi)$, and by \eqref{eq:condg} $\|D\Gamma(\xi)\,v\|\le\cond_g\,\|De(\xi)\,v\|$ for every $v$, with $\cond_g$ the supremum on $V$. Let $\theta',\theta''\in\Theta_{\unc}(y)\cap V$ have first coordinates $\xi',\xi''$. The values $e(\xi')$ and $e(\xi'')$ lie within $\unc$ of $\varphi(y)$, so $\|e(\xi'')-e(\xi')\|\le2\unc$. The segment from $\xi'$ to $\xi''$ lies in $Q$. Along it $De$ changes by at most $M_V|\xi''-\xi'|$, so its image has length at most
+\[
+\|e(\xi'')-e(\xi')\|+\tfrac13M_V|\xi''-\xi'|^{2}\ \le\ 2\unc\,\bigl(1+2M_V\unc/3m_V^{2}\bigr).
+\]
+By the mean value inequality $\Gamma$ changes along the segment by at most $\cond_g$ times that length. This is \eqref{eq:forwardrho} with $C_V=2M_V/3m_V^{2}$. On a neighbourhood of another shape the level sets can be disconnected and the bound can fail.
 \end{proof}
 \eqref{eq:forwardrho} needs $Dg$ to vanish on $\ker J$ on a neighbourhood, not at one point: with binding function $\theta_1$ the claim $g=\theta_2^{2}$ passes at $0$ and fails beside it.
 
@@ -258,7 +273,11 @@ Examples (Appendix~\ref{app:examples}):
 \end{itemize}
 A reduction can combine classes. In none: a limit with no rate, or without convergence of first derivatives in $\theta$ (\eqref{eq:kernel} needs the derivatives, the limits of Proposition~\ref{prop:forward}(ii) a leading term); an exact reduction with infinitely many coefficients, such as the Mori--Zwanzig projection in general, which closes the equation of the recorded variables exactly with a noise and a memory term over their whole past.
 
-Either model can be fitted. Unless said otherwise it is the full model; \S\ref{sub:reducedfit} fits the reduced one. In the terms of \textcite[\S1]{nolen2012}, their parameter is $\theta$, their observation operator $\varphi\circ\Psi$, their prediction operator $g$ and their homogenised parameter $\rho(\theta)$. In their \S\S4--5 the fitted parameter, written $u$ and $k_0$ there, is the homogenised one. Their mismatch is $\theta$ against $\rho(\theta)$. What it does to the record is the leak; for a random fine scale they treat it as a model error whose law depends on the homogenised coefficient being fitted \parencite[\S5]{nolen2012}.
+Either model can be fitted. Unless said otherwise it is the full model; \S\ref{sub:reducedfit} fits the reduced one. With $u$ the parameter, $\mathcal{G}$ the observation operator and $\mathcal{F}$ the prediction operator of \textcite[\S1]{nolen2012},
+\[
+u\leftrightarrow\theta,\qquad \mathcal{G}\leftrightarrow\varphi\circ\Psi,\qquad \mathcal{F}\leftrightarrow g,\qquad \text{the homogenised parameter}\leftrightarrow\rho(\theta).
+\]
+In their \S\S4--5 the fitted parameter, written $u$ and $k_0$ there, is the homogenised one. Their mismatch is $\theta$ against $\rho(\theta)$. What it does to the record is the leak; for a random fine scale they treat it as a model error whose law depends on the homogenised coefficient being fitted \parencite[\S5]{nolen2012}.
 
 \subsection{Reduced observables}\label{sub:ex1}
 A statistic is a \emph{reduced observable} if it depends on the full parameters through the reduced coefficients alone: there is $\varphi':\mathcal{C}\to\mathbb{R}^d$ with
@@ -271,7 +290,16 @@ A statistic that depends on the position along a fibre at order $\epsilon$ is st
 \Theta_{\unc}(y)=\rho^{-1}\Bigl(\varphi'^{-1}\bigl(B_{\unc}(\varphi(y))\bigr)\Bigr),
 \label{eq:tube}
 \end{equation}
-a set of reduced coefficients pulled back to a union of whole fibres (Figure~\ref{fig:reduction}). Two admitted predictions lie within $2\unc$ of each other, and the set is small where $\varphi'$ is well conditioned. A claim whose level sets cross the fibres varies along $\Theta_{\unc}(y)$; at $\epsilon=0$ its condition number is infinite wherever they cross. With each set in the bottom row the inverse image of the next,
+a set of reduced coefficients pulled back to a union of whole fibres (Figure~\ref{fig:reduction}). Let $\varphi'$ be smooth, $\theta',\theta''\in\Theta_{\unc}(y)$ with $c'=\rho(\theta')$ and $c''=\rho(\theta'')$, $g$ a claim, and $V\subseteq\mathcal{C}$ as in Lemma~\ref{lem:bound}(c) for $\varphi'$ with $D\varphi'$ injective. Then
+\[
+\begin{array}{@{}l@{\quad}l@{}}
+\text{predictions:} & \|\varphi'(c')-\varphi'(c'')\|\le2\unc;\\
+\text{reduced coefficients:} & \|c'-c''\|\le2\unc\,(1+C_V\unc)\,\sup_V\sigma_{\min}(D\varphi')^{-1}\ \text{ for }c',c''\in V\ \text{\eqref{eq:forwardrho}};\\
+\text{the claim:} & \operatorname{diam}g(\Theta_{\unc}(y))>0\ \text{where }g\text{ is not constant on a fibre in }\Theta_{\unc}(y),\\
+ & \cond_g=\infty\ \text{where }Dg\,(\ker D\rho)\neq0\ \text{(Lemma~\ref{lem:bound}(b), }J=D\varphi'\,D\rho).
+\end{array}
+\]
+With each set in the bottom row the inverse image of the next,
 \[
 \begin{tikzcd}[column sep=2.8em, row sep=1.4em]
 \Theta \arrow[r, "\rho"] & \mathcal{C} \arrow[r, "\varphi'"] & \mathbb{R}^{d}\\
@@ -387,7 +415,11 @@ A \emph{claim}, or target functional, is a map $g:\Theta\to G$, with $G=\mathbb{
 the functionals that factor through the reduction.
 \end{definition}
 \begin{proposition}[identification relative to a target]\label{prop:target}
-Let $\epsilon=0$ and let $\Lambda$ be injective. Then $g$ is identified by reduced observables if and only if $g\in\mathcal{A}_\rho$. Locally: at a point near which $g$ is differentiable and $D\rho$ has constant rank, $g$ is locally identified by reduced observables if and only if $Dg\,v=0$ for every $v\in\ker D\rho$ on a neighbourhood; where $[D\rho;\,Dg]$ has constant rank too, if and only if $Dg\,v=0$ for every $v\in\ker D\rho$ at the point.
+Let $\epsilon=0$ and let $\Lambda$ be injective. Then $g$ is identified by reduced observables if and only if $g\in\mathcal{A}_\rho$. Locally, for identification by reduced observables at a point near which $g$ is differentiable and $D\rho$ has constant rank,
+\[
+g\ \text{is locally identified}\iff Dg\,v=0\ \text{ for every }v\in\ker D\rho,\ \text{on a neighbourhood},
+\]
+and at the point alone where $[D\rho;\,Dg]$ has constant rank too.
 \end{proposition}
 \begin{proof}
 \emph{If.} Let $g=g'\circ\rho$ and let $\theta,\theta'$ be observationally equivalent. At $\epsilon=0$ every statistic is a reduced observable, so the regularities of the record are equal: $\Lambda(\rho(\theta))=\Lambda(\rho(\theta'))$. $\Lambda$ is injective, so $\rho(\theta)=\rho(\theta')$ and
@@ -417,7 +449,13 @@ For the condition number of \S\ref{sub:bea}, at $\epsilon=0$ with $\varphi'$ dif
 \[
 J=D\varphi'\,D\rho,\qquad \ker J\supseteq\ker D\rho,\quad\text{with equality when }D\varphi'\text{ is injective}.
 \]
-Injectivity of $\Lambda$ does not give equality. With equality on a neighbourhood, the local condition of Proposition~\ref{prop:target} holds exactly where $\cond_g$ is finite on a neighbourhood (Lemma~\ref{lem:bound}(b)): locally identified and finitely conditioned are the same. Without equality a claim in $\mathcal{A}_\rho$ can have $\cond_g=\infty$ for the statistic in use.
+Injectivity of $\Lambda$ does not give equality. By Lemma~\ref{lem:bound}(b), under the hypotheses of Proposition~\ref{prop:target},
+\[
+\begin{array}{@{}l@{\quad}l@{}}
+\ker J=\ker D\rho\ \text{near }\theta: & g\ \text{locally identified}\iff Dg\,(\ker D\rho)=0\ \text{near }\theta\iff\cond_g<\infty\ \text{near }\theta;\\[2pt]
+\ker J\supsetneq\ker D\rho\ \text{at }\theta: & \cond_g=\infty\ \text{for some }g\in\mathcal{A}_\rho .
+\end{array}
+\]
 
 \subsection{Class-level claims as tests; the fibre as a prediction}\label{sub:ex6}\label{sec:content}\label{sub:ex7}
 At $\epsilon=0$ with $\Lambda$ injective a discrete functional $g$, such as bistability or the number of basins, a \emph{class-level claim}, is identified if $g\in\mathcal{A}_\rho$ (Proposition~\ref{prop:target}). Estimating it from a finite record is a hypothesis test whose null is the set of reduced coefficients on which $g'$ takes a value other than the one claimed. Such a test needs its power at the record lengths used. For $T$ independent blocks and simple hypotheses $c=c_0$ against $c=c_1$, the best exponent in $T$ of the average error over all tests is the Chernoff information between $\Lambda(c_0)$ and $\Lambda(c_1)$ for one block.\footnote{\textcite[Thm~2, p.~500, with Lemma~8, p.~504]{chernoff1952}: for tests that threshold a sum of $T$ independent observations, the least weighted sum of the two error probabilities decays exponentially in $T$, at a rate that does not depend on the weights. When the observation is the log-likelihood ratio, with $f_0$ and $f_1$ the densities of one block under $c_0$ and $c_1$, the rate is the Chernoff information $-\log\inf_{0<t<1}\mathbb{E}_{0}\bigl[(f_1/f_0)^{t}\bigr]$. A test that minimises such a weighted sum thresholds the likelihood ratio.}
@@ -469,7 +507,11 @@ Dg\,v=0\ \text{for every }v\in\ker R\iff Dg\in\operatorname{rowspan}R .
 
 \emph{From $\Theta_{\mathrm{adm}}$ to a neighbourhood.} At the points of $V\cap\Theta_{\mathrm{adm}}$, $Dg\in\operatorname{rowspan}R$, so $[R;Dg]$ and $R$ have equal rank there. Both ranks are constant near $\theta$, so they are equal on a neighbourhood of $\theta$, and that is \eqref{eq:rank}. Conversely, with $V$ shrunk into the neighbourhood of \eqref{eq:rank}, \eqref{eq:rank} gives the annihilation on $V\cap\Theta_{\mathrm{adm}}$.
 \end{proof}
-With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by \eqref{eq:fisher}, with null space $\bigcap_k\ker D\rho_k$. So for the records together $\cond_g$ is finite at $\theta$ exactly when $Dg$ vanishes on that null space (Lemma~\ref{lem:bound}(b)), and a further condition, which adds a term to the information, can only lower it.
+With the records of the $K$ conditions independent, each root density differentiable in $L^{2}$ as in Proposition~\ref{prop:kernel}(iii), and each $I_{\mathcal{C},k}$ nonsingular at $\rho_k(\theta)$, the information of the joint experiment at $\epsilon=0$ is $\sum_k D\rho_k^{\top}I_{\mathcal{C},k}D\rho_k$ by \eqref{eq:fisher}, with null space $\bigcap_k\ker D\rho_k$. So for the records together, by Lemma~\ref{lem:bound}(b) and with $\cond_g^{(K)}$ the condition number for $K$ conditions,
+\[
+\cond_g^{(K)}<\infty\ \text{at }\theta\iff Dg\,v=0\ \text{ for every }v\in\bigcap_{k\le K}\ker D\rho_k ,\qquad \cond_g^{(K+1)}\le\cond_g^{(K)} ,
+\]
+the second because a further condition adds a term to the information.
 \begin{remark}
 Injectivity of $\Lambda_k$ and a nonsingular $I_{\mathcal{C},k}$ are different hypotheses:
 \[
@@ -525,7 +567,11 @@ D_{\mathcal{C}}g\,\bigl(A^{-1}+A^{-1}C^{\top}L_\perp^{-1}CA^{-1}\bigr)D_{\mathca
 \]
 the $\mathcal{C}$ block of the inverse taken with the other Schur complement, and $\epsilon$ has cancelled. The added term $A^{-1}C^{\top}L_\perp^{-1}CA^{-1}$ is positive semidefinite. So the value is at least that of (i), with equality if and only if $D_{\mathcal{C}}g\,A^{-1}C^{\top}=0$. If $D_{\ker}g\neq0$ then $\epsilon^{2}\cond_g^{2}=\epsilon^{2}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top}+w\,L_\perp^{-1}w^{\top}$, and $w\to D_{\ker}g$ as $\epsilon\to0$ with the blocks held fixed.
 \end{proof}
-Where $D\rho$ is onto, every differentiable $g\in\mathcal{A}_\rho$ is a reduced-model claim near every point \eqref{eq:sort}, and a reduced-model claim near $\theta$ has $D_{\ker}g=0$ at $\theta$. Neither converse holds: a $g\notin\mathcal{A}_\rho$ can have $D_{\ker}g=0$ at a point, as $\theta_1+\theta_2^{2}$ at $\theta_2=0$ with $\rho=\theta_1$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
+Where $D\rho$ is onto, for a differentiable $g$, with the middle condition that of a reduced-model claim \eqref{eq:sort},
+\[
+g\in\mathcal{A}_\rho\ \Longrightarrow\ Dg\,(\ker D\rho)=0\ \text{near }\theta\ \Longrightarrow\ D_{\ker}g=0\ \text{at }\theta .
+\]
+Neither reverses. With $\rho=\theta_1$ at $\theta_2=0$: the second fails for $g=\theta_1+\theta_2^{2}$, the first for $g=\theta_1+\max(\theta_2-1,0)^{2}$. How much such a claim varies over a fibre is its diameter there (\S\ref{sub:ex7}).
 
 A model that reproduces the system's regularity, if there is one, lies in $\Theta_{\unc}(y)$ at the stated level of confidence, so \eqref{eq:forwardrho} covers it if it lies in $V$; none is assumed to exist. The two terms of \eqref{eq:split} depend on the choice of the coordinates $k$; their sum does not. The split $(c,k)$ is the reduction's and the split $(\pi,t)$ of Definition~\ref{def:cond} the fit's: the tuning coordinates $t$ need not be the fibre coordinates $k$. For reduced observables at $\epsilon=0$, $A=D\varphi'^{\top}D\varphi'$, positive definite when $D\varphi'$ is injective (\S\ref{sub:ex3}).
 
@@ -539,7 +585,14 @@ as \emph{exact} ($\|\Delta\varphi\|_v=0$), \emph{approximate} ($0<\|\Delta\varph
 \[
 \|\Delta\varphi\|_v=\begin{cases}0\ \text{(exact)}, & \epsilon=0,\ \text{or }\epsilon>0\text{ where the leak does not reach }v,\\ O(\epsilon)\ \text{(approximate while at most }\unc\text{)}, & \epsilon>0\text{ where the leak reaches }v.\end{cases}
 \]
-The leak \emph{reaches} $v$ where this is not zero: to first order, where $Lv\neq0$ in \eqref{eq:blocksJ}. It reaches a claim $g$ where $Dg\,n=0$ for every fibre direction $n$ it does not reach (vacuously where $g$ does not vary along the fibre). The data uncertainty decides whether a leak of that size counts. The grade reads the leak within one fibre, $L$ of \eqref{eq:blocksJ} to first order; a record resolves only its part that a change of the reduced coefficients cannot imitate, $L_\perp$ of \eqref{eq:split}. A record long enough to bring $\unc$ below that part along $v$ takes $v$ out of the approximate grade and resolves a claim that varies along $v$ (\S\ref{sub:ex5}). Where the leak along $v$ only shifts the reduced coefficients, no record resolves $v$ at first order in the leak, even with $\|\Delta\varphi\|_v>\unc$. So the set of claims a record resolves grows with the record, and sloppy does not mean structurally unidentifiable.\footnote{Sloppiness against structural unidentifiability: \textcite{chis2014}.}
+To first order, with $L$ of \eqref{eq:blocksJ}, the leak \emph{reaches} a direction or a claim as follows:
+\[
+\begin{array}{@{}l@{\quad}l@{}}
+\text{reaches }v: & \|\Delta\varphi\|_v\neq0,\ \text{that is }Lv\neq0;\\[2pt]
+\text{reaches }g: & Dg\,n=0\ \text{ for every fibre direction }n\text{ with }Ln=0 .
+\end{array}
+\]
+The second holds vacuously where $g$ does not vary along the fibre. The data uncertainty decides whether a leak of that size counts. The grade reads the leak within one fibre, $L$ of \eqref{eq:blocksJ} to first order; a record resolves only its part that a change of the reduced coefficients cannot imitate, $L_\perp$ of \eqref{eq:split}. A record long enough to bring $\unc$ below that part along $v$ takes $v$ out of the approximate grade and resolves a claim that varies along $v$ (\S\ref{sub:ex5}). Where the leak along $v$ only shifts the reduced coefficients, no record resolves $v$ at first order in the leak, even with $\|\Delta\varphi\|_v>\unc$. So the set of claims a record resolves grows with the record, and sloppy does not mean structurally unidentifiable.\footnote{Sloppiness against structural unidentifiability: \textcite{chis2014}.}
 
 \subsection{Information}\label{sub:ex5}
 In coordinates that split $\Theta$ into reduced coefficients and kernel, with $D\rho$ onto near $\theta$, the Fisher information of a record of length $T$ is, block by block to leading order,
@@ -592,7 +645,14 @@ and the bound is $c_{g,\mathrm{f}}^{2}/(\epsilon T)$. The bound is small, and th
 \end{itemize}
 Both cases are checked numerically on a linear slow--fast pair,\footnote{For that pair the record of the slow coordinate is a Gaussian CARMA(2,1) process, whose information is in closed form: for the sampled process \parencite[(2.4), (4.23)--(4.25)]{brockwell2019} and, for a continuous record, its limit \parencite[(4.33), (4.37)]{brockwell2019}, which is the information of Pham-Dinh-Tuan (1977) as quoted there. A computation from these forms reproduces the numbers of both cases (\path{notes/check_carma_closed_forms.py}).} by three independent routes between them (\path{notes/blocks_reversal/}). For Example~A the second case by Monte Carlo (there), and the kernel block and its efficient part of the first case by two routes (\path{notes/exampleA_coarse/}).
 
-Where $w$ of \eqref{eq:split} lies in the range of the case's $L_\perp$ or $L_{\mathrm{f}\perp}$, the record resolves $g$ in the regime that case gives (Limits). Where it does not, because the leak does not reach $g$ or only shifts the reduced coefficients along it, the record resolves nothing at this order. It may at a higher order or never. The regimes in $\epsilon\sqrt{T}$ for a coarse record, and in $\sqrt{\epsilon T}$ for a continuous one, have the form of weak, semi-strong and strong identification, with the leak setting the strength: in their terms, with strength $\epsilon$ (coarse) or $\sqrt{\epsilon}$ (continuous) and $T$ for the sample size, weak where strength times $\sqrt{T}$ stays bounded, semi-strong where the strength tends to zero and that product to infinity, strong where the strength has a nonzero limit.\footnote{Weak, semi-strong and strong identification: \textcite[\S2.3, Table~I, p.~2164]{andrews2012}, by the limits of the parameter that sets the strength of identification and of the square root of the sample size times it; the estimator's limits in each category are their Theorems~3.1 and~3.2. Theirs are theorems for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. For a condition number: with instruments of fixed strength it tends to zero as the sample grows, and with strength of order $T^{-1/2}$ to a constant \parencite[p.~17]{forchini2005}.}
+Where $w$ of \eqref{eq:split} lies in the range of the case's $L_\perp$ or $L_{\mathrm{f}\perp}$, the record resolves $g$ in the regime that case gives (Limits). Where it does not, because the leak does not reach $g$ or only shifts the reduced coefficients along it, the record resolves nothing at this order. It may at a higher order or never. The regimes have the form of weak, semi-strong and strong identification, with the leak setting the strength.\footnote{Weak, semi-strong and strong identification: \textcite[\S2.3, Table~I, p.~2164]{andrews2012}, by the limits of the parameter that sets the strength of identification and of the square root of the sample size times it; the estimator's limits in each category are their Theorems~3.1 and~3.2. Theirs are theorems for extremum estimators under their assumptions; \eqref{eq:leakrate} is only the information bound for an assumed expansion of the score. For a condition number: with instruments of fixed strength it tends to zero as the sample grows, and with strength of order $T^{-1/2}$ to a constant \parencite[p.~17]{forchini2005}.} In their terms
+\[
+\begin{array}{@{}l@{\qquad}l@{\qquad}l@{\qquad}l@{}}
+ & \text{weak} & \text{semi-strong} & \text{strong}\\
+\text{coarse record} & \lim\epsilon\sqrt{T}<\infty & \epsilon\to0,\ \epsilon\sqrt{T}\to\infty & \lim\epsilon\neq0\\
+\text{continuous record} & \lim\sqrt{\epsilon T}<\infty & \epsilon\to0,\ \sqrt{\epsilon T}\to\infty & \lim\epsilon\neq0
+\end{array}
+\]
 
 Which statistics resolve the fibre in a long record depends on where in state space the efficient information is collected, a property of the reduction and of the record's sampling (in Figure~\ref{fig:leak}(b), by starting point, for a record sampled at one unit of time). That figure rests on the slow equation corrected to first order in the leak, which is a conjecture (Conjecture~\ref{conj:leaky}, Appendix~\ref{app:exA}). Using the bound needs the three blocks of \eqref{eq:blocks} with their constants. Simulation-based inference can estimate them; in the cases I know they are not reported.\footnote{Estimating the blocks: by simulation-based inference, \textcite{hashemi2024}.}
 
@@ -687,7 +747,11 @@ The rate for a coarse record rests on an expansion of the score in $\epsilon$ th
 \section{Conclusion}
 What a reduction does to $\cond_g$, the condition number of a claim $g$ about the full model:
 \begin{itemize}
-\item \emph{An exact reduction.} At $\epsilon=0$, $\cond_g$ is that of the claim in the reduced model where $D_{\ker}g=0$ and infinite otherwise (Proposition~\ref{prop:forward}(i)). With $\Lambda$ injective the record identifies the claims $g\in\mathcal{A}_\rho$ and no other (Proposition~\ref{prop:target}). Independent measurements and families of conditions enlarge the set, locally and under constant rank, by \eqref{eq:rank}.
+\item \emph{An exact reduction.} At $\epsilon=0$ (Proposition~\ref{prop:forward}(i)),
+\[
+\cond_g^{2}=\begin{cases}D_{\mathcal{C}}g\,A^{-1}D_{\mathcal{C}}g^{\top},\ \text{the reduced model's}, & D_{\ker}g=0,\\ \infty, & D_{\ker}g\neq0 .\end{cases}
+\]
+With $\Lambda$ injective the record identifies the claims $g\in\mathcal{A}_\rho$ and no other (Proposition~\ref{prop:target}). Independent measurements and families of conditions enlarge the set, locally and under constant rank, by \eqref{eq:rank}.
 \item \emph{A leak.} For a claim that varies along the fibre at the point ($D_{\ker}g\neq0$), where $L_\perp$ is positive definite, so that the leak reaches every fibre direction and nowhere only shifts the reduced coefficients, the condition number is finite, \eqref{eq:split}, of order
 \[
 \begin{cases}

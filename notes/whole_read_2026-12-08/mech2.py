@@ -92,12 +92,13 @@ print('   unchanged:', '; '.join(same))
 
 # 7. protected regions, byte for byte
 def between(s,a,b):
+    if a not in s or b not in s[s.index(a):]: return 'ANCHOR MISSING: '+a[:40]
     i=s.index(a); j=s.index(b,i); return s[i:j]
 prot={
  'Opening': (r'\section*{Opening}', r'\section{Backward error}'),
  'Definition 3 and the paragraph with the results array': (r'\begin{definition}[classes of reduction', 'Examples (Appendix'),
  'Figure 2 (environment, with caption)': (r'\begin{figure}[htbp]\centering'+'\n'+r'\resizebox', r'\subsection{The kernel of the reduction'),
- 'the diagram of \\S2.2 (tikzcd)': ('In one diagram', r'\begin{figure}[htbp]\centering'+'\n'+r'\resizebox'),
+ 'the diagram of \\S2.2 (tikzcd)': (r'\begin{tikzcd}', r'\end{tikzcd}'),
  'Figure 1 (environment, with caption)': (r'\begin{figure}[htbp]\centering'+'\n'+r'\begin{tikzpicture}', 'With noise the model is'),
  'Figure 3 (environment, with caption)': (r'\begin{figure}[htbp]\centering'+'\n'+r'\includegraphics', r'\subsection{Example B'),
  'the sentence of \\S2.6 on the details and its display': ('With no leak and $\\Lambda$ injective the fibre is', r'\section{Several conditions}'),
